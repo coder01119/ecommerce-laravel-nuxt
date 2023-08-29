@@ -29,4 +29,4 @@ jobs:
         server: ftp.huurbijdaniek.nl
         username: huurbijdaniek
         password: GAvmi78U5
-        server-dir: /domains/huurbijdaniek.nl/public_html/admin
+        server-dir: /domains/huurbijdaniek.nl/public_html/admin/
