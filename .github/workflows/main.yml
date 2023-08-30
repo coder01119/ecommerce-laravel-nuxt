@@ -21,8 +21,6 @@ jobs:
         script: |
           cd public_html && cd admin
           git pull
-          yarn
-          npm run build
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           php artisan key:generate
