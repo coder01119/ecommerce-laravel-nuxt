@@ -11,7 +11,7 @@ jobs:
     - name: Get the latest code
       uses: actions/checkout@v2.3.2
     - uses: actions/setup-node@master
-    - name: SSH into server and update code
+    - name: SS into server and update code
       uses: appleboy/ssh-action@master
       with: 
         host: 185.104.29.34
