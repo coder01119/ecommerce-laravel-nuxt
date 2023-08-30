@@ -11,7 +11,7 @@ jobs:
     - name: Get the latest code
       uses: actions/checkout@v2.3.2
     - uses: actions/setup-node@master
-    - name: SSH into server and update code
+    - name: Update code
       uses: appleboy/ssh-action@master
       with: 
         host: ${{ secrets.SSH_HOST }}
@@ -20,7 +20,7 @@ jobs:
         port: ${{ secrets.SSH_PORT }}
         script: |
           cd public_html && cd admin
-          git pull
+          git pull origin main
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           php artisan key:generate
