@@ -2602,7 +2602,7 @@
     "src": "resources/js/views/account/forgot-password.vue"
   },
   "resources/js/views/account/login.vue": {
-    "file": "assets/login-6bb527c4.js",
+    "file": "assets/login-6d0d04bd.js",
     "imports": [
       "_axios-82afda87.js",
       "_index-0a7ae820.js",
