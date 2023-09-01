@@ -1,5 +1,29 @@
 const horMenu = [
     {
+        label: "t-home",
+        isHeader: true,
+    },
+    {
+        id: "home",
+        label: "t-home",
+        icon: "ph-gauge",
+        link: "sidebarHome",
+        subItems: [
+            {
+                id: "analytics",
+                label: "t-analytics",
+                link: "/dashboard/analytics",
+                parentId: "dashboard",
+            },
+            {
+                id: "ecommerce",
+                label: "t-ecommerce",
+                link: "/",
+                parentId: "dashboard",
+            },
+        ],
+    },
+    {
         label: "t-menu",
         isHeader: true,
     },
