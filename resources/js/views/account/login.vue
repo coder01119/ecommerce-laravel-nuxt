@@ -100,14 +100,14 @@ export default {
                                     >
                                         <div class="text-center">
                                             <h3 class="text-white">
-                                                Start your journey with us.
+                                                Start your journey with us!
                                             </h3>
                                             <p
                                                 class="text-white opacity-75 fs-base"
                                             >
                                                 It brings together your tasks,
                                                 projects, timelines, files and
-                                                more
+                                                more!
                                             </p>
                                         </div>
 
@@ -231,7 +231,7 @@ export default {
                             <b-col xxl="6" class="mx-auto">
                                 <b-card
                                     no-body
-                                    class="mb-0 border-0 shadow-none mb-0"
+                                    class="mb-0 border-0 shadow-none"
                                 >
                                     <b-card-body class="p-sm-5 m-lg-4">
                                         <div class="text-center mt-5">
