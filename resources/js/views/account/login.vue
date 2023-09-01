@@ -333,7 +333,7 @@ export default {
                                                         }}
                                                     </b-button>
                                                 </div>
-
+                                                <!--
                                                 <div
                                                     class="mt-4 pt-2 text-center"
                                                 >
@@ -382,7 +382,7 @@ export default {
                                                             ></i
                                                         ></b-button>
                                                     </div>
-                                                </div>
+                                                </div> -->
                                             </b-form>
 
                                             <!-- <div class="text-center mt-5">
