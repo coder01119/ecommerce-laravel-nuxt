@@ -24,6 +24,12 @@ const horMenu = [
         ],
     },
     {
+        id: "t-orders",
+        label: "t-orders",
+        icon: "ph-orders",
+        link: "/orders",
+    },
+    {
         label: "t-menu",
         isHeader: true,
     },

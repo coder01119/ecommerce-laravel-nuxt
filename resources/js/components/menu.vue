@@ -254,6 +254,13 @@ export default {
                 </div>
             </li>
 
+            <li class="nav-item">
+                <router-link to="/ecommerce/orders" class="nav-link menu-link">
+                    <i class="ph-calendar"></i>
+                    <span data-key="t-orders">{{ $t("t-orders") }}</span>
+                </router-link>
+            </li>
+
             <hr />
             <hr />
             <hr />
