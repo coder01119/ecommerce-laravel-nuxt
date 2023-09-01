@@ -100,14 +100,14 @@ export default {
                                     >
                                         <div class="text-center">
                                             <h3 class="text-white">
-                                                Start your journey with us!
+                                                Start your journey with us.
                                             </h3>
                                             <p
                                                 class="text-white opacity-75 fs-base"
                                             >
                                                 It brings together your tasks,
                                                 projects, timelines, files and
-                                                more!
+                                                more.
                                             </p>
                                         </div>
 
