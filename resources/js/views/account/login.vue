@@ -385,7 +385,7 @@ export default {
                                                 </div>
                                             </b-form>
 
-                                            <div class="text-center mt-5">
+                                            <!-- <div class="text-center mt-5">
                                                 <p class="mb-0">
                                                     Don't have an account ?
                                                     <router-link
@@ -395,7 +395,7 @@ export default {
                                                         Sign Up</router-link
                                                     >
                                                 </p>
-                                            </div>
+                                            </div> -->
                                         </div>
                                     </b-card-body>
                                 </b-card>
