@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\APIController;
+use App\Http\Controllers\CustomerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,6 +21,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/login', [APIController::class, 'login']);
+Route::post('/login/token', [APIController::class, 'create_token']);
 Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
+
+Route::middleware('auth:sanctum')->group( function() {
+    // Customer APIs
+    Route::get("/customers", [CustomerController::class, 'index']);
+    Route::post("/customers", [CustomerController::class, 'store']);
+});

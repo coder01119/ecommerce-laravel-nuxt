@@ -208,7 +208,7 @@
       "resources/js/app.js"
     ]
   },
-  "_ecommerce-7d7c4102.js": {
+  "_ecommerce-bb64dd10.js": {
     "assets": [
       "images/img-72.png",
       "images/img-8.png",
@@ -216,11 +216,11 @@
       "images/img-11.png",
       "images/img-122.png"
     ],
-    "file": "assets/ecommerce-7d7c4102.js",
+    "file": "assets/ecommerce-bb64dd10.js",
     "imports": [
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_img-9-1d7f6104.js",
       "_avatar-5-95e04ab5.js",
       "_avatar-4-869a8bb0.js",
@@ -232,7 +232,7 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ]
   },
@@ -356,13 +356,13 @@
     ],
     "file": "assets/img-3-28695967.js"
   },
-  "_img-4-72d54382.js": {
+  "_img-4-00a1fff7.js": {
     "assets": [
       "images/img-4.png",
-      "images/img-5.png",
+      "images/img-52.png",
       "images/img-42.png"
     ],
-    "file": "assets/img-4-72d54382.js"
+    "file": "assets/img-4-00a1fff7.js"
   },
   "_img-4-d61a7ce1.js": {
     "assets": [
@@ -370,11 +370,11 @@
     ],
     "file": "assets/img-4-d61a7ce1.js"
   },
-  "_img-5-3740a993.js": {
+  "_img-5-4e3d9147.js": {
     "assets": [
-      "images/img-52.png"
+      "images/img-5.png"
     ],
-    "file": "assets/img-5-3740a993.js"
+    "file": "assets/img-5-4e3d9147.js"
   },
   "_img-5-c5dbc7c6.js": {
     "assets": [
@@ -604,14 +604,14 @@
     ],
     "file": "assets/react-ad7074a2.js"
   },
-  "_real-estate-4082b605.js": {
-    "file": "assets/real-estate-4082b605.js",
+  "_real-estate-20c3a459.js": {
+    "file": "assets/real-estate-20c3a459.js",
     "imports": [
       "_microsoft-b4f05713.js",
       "_main-64a4f249.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
@@ -922,7 +922,7 @@
     "src": "resources/images/companies/img-4.png"
   },
   "resources/images/companies/img-5.png": {
-    "file": "images/img-52.png",
+    "file": "images/img-5.png",
     "src": "resources/images/companies/img-5.png"
   },
   "resources/images/companies/img-6.png": {
@@ -2134,7 +2134,7 @@
     "src": "resources/images/products/img-4.png"
   },
   "resources/images/products/img-5.png": {
-    "file": "images/img-5.png",
+    "file": "images/img-52.png",
     "src": "resources/images/products/img-5.png"
   },
   "resources/images/products/img-6.png": {
@@ -3607,14 +3607,14 @@
     "src": "resources/js/views/dashboards/crm/index.vue"
   },
   "resources/js/views/dashboards/ecommerce/index.vue": {
-    "file": "assets/index-c2b23047.js",
+    "file": "assets/index-a1ec9ca3.js",
     "imports": [
       "_main-64a4f249.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
       "_SalesbyCountries-635af6db.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_avatar-1-7c72de36.js",
       "_avatar-2-a31a611c.js",
       "_avatar-4-a703f7bb.js",
@@ -3624,7 +3624,7 @@
       "_avatar-8-54f8652b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "resources/js/app.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
@@ -3734,7 +3734,7 @@
     "src": "resources/js/views/ecommerce/checkout.vue"
   },
   "resources/js/views/ecommerce/customers.vue": {
-    "file": "assets/customers-90d68a33.js",
+    "file": "assets/customers-24ed2d08.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
@@ -3743,10 +3743,10 @@
       "_ckeditor-2551fe45.js",
       "_avatar-5-95e04ab5.js",
       "_user-dummy-img-08af4d2b.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_index-0a7ae820.js",
       "_img-9-1d7f6104.js",
       "_avatar-4-869a8bb0.js",
@@ -3756,7 +3756,7 @@
       "_avatar-10-57664d07.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
@@ -3781,13 +3781,13 @@
     "src": "resources/js/views/ecommerce/order-overview.vue"
   },
   "resources/js/views/ecommerce/orders.vue": {
-    "file": "assets/orders-17fe413b.js",
+    "file": "assets/orders-2136ddb6.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
       "_chartsData-d2260691.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_flatpickr-ef991489.js",
       "_multi-user-c09da46e.js",
       "resources/js/app.js",
@@ -3795,7 +3795,7 @@
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_img-9-1d7f6104.js",
       "_avatar-4-869a8bb0.js",
       "_avatar-6-cfea314b.js",
@@ -3805,14 +3805,14 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/ecommerce/orders.vue"
   },
   "resources/js/views/ecommerce/product-details.vue": {
-    "file": "assets/product-details-0a57f41e.js",
+    "file": "assets/product-details-cb243b20.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
@@ -3820,12 +3820,12 @@
       "resources/js/app.js",
       "_swiper-bundle-164ce57b.js",
       "_VueStarRating.common-02e2bed5.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_img-6-adf49723.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_img-9-1d7f6104.js",
       "_avatar-4-869a8bb0.js",
       "_avatar-6-cfea314b.js",
@@ -3835,18 +3835,18 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/ecommerce/product-details.vue"
   },
   "resources/js/views/ecommerce/products-grid.vue": {
-    "file": "assets/products-grid-538f43c3.js",
+    "file": "assets/products-grid-2ec46548.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_multiselect-5c5f0982.js",
       "_default-d631164b.js",
       "resources/js/app.js",
@@ -3854,7 +3854,7 @@
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_img-9-1d7f6104.js",
       "_avatar-4-869a8bb0.js",
       "_avatar-6-cfea314b.js",
@@ -3864,14 +3864,14 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/ecommerce/products-grid.vue"
   },
   "resources/js/views/ecommerce/products.vue": {
-    "file": "assets/products-1c3bcd84.js",
+    "file": "assets/products-d398078f.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
@@ -3880,8 +3880,8 @@
       "_multiselect-5c5f0982.js",
       "_index-31943982.js",
       "_new-document-5540fc43.js",
-      "_ecommerce-7d7c4102.js",
-      "_img-4-72d54382.js",
+      "_ecommerce-bb64dd10.js",
+      "_img-4-00a1fff7.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
@@ -3895,14 +3895,14 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/ecommerce/products.vue"
   },
   "resources/js/views/ecommerce/seller-overview.vue": {
-    "file": "assets/seller-overview-dda9bd12.js",
+    "file": "assets/seller-overview-c4197415.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
@@ -3911,9 +3911,9 @@
       "_new-document-5540fc43.js",
       "resources/js/app.js",
       "_chartsData-d2260691.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_img-7-7dd846f6.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
@@ -3926,22 +3926,22 @@
       "_avatar-10-57664d07.js",
       "_user-dummy-img-08af4d2b.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/ecommerce/seller-overview.vue"
   },
   "resources/js/views/ecommerce/sellers.vue": {
-    "file": "assets/sellers-7d3bd058.js",
+    "file": "assets/sellers-c9e44b3f.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_chartsData-d2260691.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
@@ -3955,7 +3955,7 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
@@ -4638,13 +4638,13 @@
     "src": "resources/js/views/learning/courses/list.vue"
   },
   "resources/js/views/learning/courses/overview.vue": {
-    "file": "assets/overview-bf3240ba.js",
+    "file": "assets/overview-8c6097ac.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_react-ad7074a2.js",
       "_VueStarRating.common-02e2bed5.js",
       "_avatar-2-1be1dd34.js",
@@ -4652,7 +4652,7 @@
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_img-9-1d7f6104.js",
       "_avatar-4-869a8bb0.js",
       "_avatar-6-cfea314b.js",
@@ -4662,7 +4662,7 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
@@ -4763,7 +4763,7 @@
     "css": [
       "css/overview.min.css"
     ],
-    "file": "assets/overview-efc903fd.js",
+    "file": "assets/overview-8354115b.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
@@ -4777,7 +4777,7 @@
       "_avatar-5-e14cb6c2.js",
       "_avatar-7-cfed8767.js",
       "_avatar-8-54f8652b.js",
-      "_ecommerce-7d7c4102.js",
+      "_ecommerce-bb64dd10.js",
       "_flask-27cab221.js",
       "_laravel-9ab5f77d.js",
       "_sketch-d933bc12.js",
@@ -4786,7 +4786,7 @@
       "_avatar-5-95e04ab5.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-4-00a1fff7.js",
       "_img-9-1d7f6104.js",
       "_avatar-4-869a8bb0.js",
       "_avatar-6-cfea314b.js",
@@ -4796,7 +4796,7 @@
       "_user-dummy-img-08af4d2b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js"
     ],
     "isDynamicEntry": true,
@@ -5062,20 +5062,20 @@
     "src": "resources/js/views/real-estate/add-properties.vue"
   },
   "resources/js/views/real-estate/agencies/list.vue": {
-    "file": "assets/list-6e919e12.js",
+    "file": "assets/list-7b2ada9a.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
       "_img-6-1e1acc1a.js",
-      "_real-estate-4082b605.js",
+      "_real-estate-20c3a459.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_microsoft-b4f05713.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
       "_avatar-4-a703f7bb.js",
@@ -5095,7 +5095,7 @@
     "src": "resources/js/views/real-estate/agencies/list.vue"
   },
   "resources/js/views/real-estate/agencies/overview.vue": {
-    "file": "assets/overview-688aeade.js",
+    "file": "assets/overview-951bff14.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
@@ -5106,7 +5106,7 @@
       "_img-06-63454d55.js",
       "_img-07-06c8aa52.js",
       "_img-08-25d230a7.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "resources/js/app.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
@@ -5116,20 +5116,20 @@
     "src": "resources/js/views/real-estate/agencies/overview.vue"
   },
   "resources/js/views/real-estate/agent/grid.vue": {
-    "file": "assets/grid-e46fc101.js",
+    "file": "assets/grid-c01beea1.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
-      "_real-estate-4082b605.js",
+      "_real-estate-20c3a459.js",
       "_user-dummy-img-6b25027f.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_microsoft-b4f05713.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
@@ -5150,21 +5150,21 @@
     "src": "resources/js/views/real-estate/agent/grid.vue"
   },
   "resources/js/views/real-estate/agent/list.vue": {
-    "file": "assets/list-5248e922.js",
+    "file": "assets/list-af9688cd.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_moment-fbc5633a.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
-      "_real-estate-4082b605.js",
+      "_real-estate-20c3a459.js",
       "_user-dummy-img-6b25027f.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_microsoft-b4f05713.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
@@ -5205,13 +5205,13 @@
     "src": "resources/js/views/real-estate/agent/overview.vue"
   },
   "resources/js/views/real-estate/earnings.vue": {
-    "file": "assets/earnings-3b6f8fbb.js",
+    "file": "assets/earnings-c199111a.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
       "_chartsData-a6007482.js",
-      "_real-estate-4082b605.js",
+      "_real-estate-20c3a459.js",
       "_flatpickr-ef991489.js",
       "resources/js/app.js",
       "_index-0a7ae820.js",
@@ -5219,7 +5219,7 @@
       "_microsoft-b4f05713.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
@@ -5240,13 +5240,13 @@
     "src": "resources/js/views/real-estate/earnings.vue"
   },
   "resources/js/views/real-estate/listing-grid.vue": {
-    "file": "assets/listing-grid-c86188dc.js",
+    "file": "assets/listing-grid-1b809cd6.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
-      "_real-estate-4082b605.js",
+      "_real-estate-20c3a459.js",
       "_img-07-06c8aa52.js",
       "_default-d631164b.js",
       "_index-0a7ae820.js",
@@ -5254,7 +5254,7 @@
       "_microsoft-b4f05713.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
@@ -5275,21 +5275,21 @@
     "src": "resources/js/views/real-estate/listing-grid.vue"
   },
   "resources/js/views/real-estate/listing-list.vue": {
-    "file": "assets/listing-list-15f1121a.js",
+    "file": "assets/listing-list-d11399fa.js",
     "imports": [
       "_main-64a4f249.js",
       "_page-header-269d42fa.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
       "_new-document-5540fc43.js",
       "resources/js/app.js",
-      "_real-estate-4082b605.js",
+      "_real-estate-20c3a459.js",
       "_img-05-06ce34b4.js",
       "_index-0a7ae820.js",
       "_avatar-5-95e04ab5.js",
       "_microsoft-b4f05713.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
-      "_img-5-3740a993.js",
+      "_img-5-4e3d9147.js",
       "_img-6-1e1acc1a.js",
       "_avatar-1-7c72de36.js",
       "_avatar-3-76e0fba8.js",
