@@ -21,13 +21,19 @@ const horMenu = [
                 link: "/",
                 parentId: "dashboard",
             },
+            {
+                id: "customers",
+                label: "t-ecommerce",
+                link: "/",
+                parentId: "dashboard",
+            },
         ],
     },
     {
-        id: "t-orders",
-        label: "t-orders",
-        icon: "ph-orders",
-        link: "/orders",
+        id: "apps-customer",
+        label: "t-customers",
+        icon: "ph-users-three",
+        link: "/customers",
     },
     {
         label: "t-menu",
@@ -128,7 +134,7 @@ const horMenu = [
             {
                 id: 6,
                 label: "t-customers",
-                link: "/ecommerce/customers",
+                link: "/ecommerce/customers_sample",
                 parentId: "ecommerce",
             },
             {
