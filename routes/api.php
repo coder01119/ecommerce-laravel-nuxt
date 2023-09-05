@@ -20,7 +20,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::post('/login', [APIController::class, 'login']);
+Route::post('/login', [APIController::class, 'login'])->name("login");
 Route::post('/login/token', [APIController::class, 'create_token']);
 Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
