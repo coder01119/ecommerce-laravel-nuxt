@@ -145,4 +145,18 @@ class APIController extends Controller
             return $this->sendResponse(400, "Something went wrong, please contact support.");
         }
     }
+
+    //crate token
+    public function create_token(Request $request){
+        if(Auth::attempt(['email' => $request->email, 'password' => $request->password])){
+            $user = Auth::user();
+            $success['token'] = $user->createToken("Huurbijdaniek")->plainTextToken;
+            $success['name'] = $user->name;
+            $success['message'] = 'User login successful';
+
+            return response()->json($success, 200);
+        }else{
+            return response()->json(["error" => "Unauthorised"], 500);
+        }
+    }
 }
