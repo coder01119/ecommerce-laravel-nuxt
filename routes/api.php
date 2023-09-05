@@ -26,7 +26,7 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
-Route::middleware('auth:sanctum')->group( function() {
+Route::middleware('auth')->group( function() {
     // Customer APIs
     Route::get("/customers", [CustomerController::class, 'index']);
     Route::get("/customers/{customer}", [CustomerController::class, 'show']);
