@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger("billing_customer_id");
             $table->unsignedBigInteger("shipping_customer_id");
             $table->timestamp("date_start")->default(\DB::raw('CURRENT_TIMESTAP'));
-            $table->timestamp("date_end")->default(\DB::raw('CURRENT_TIMESTAP'));;
+            $table->timestamp("date_end")->default(\DB::raw('CURRENT_TIMESTAP'));
             $table->unsignedBigInteger("status_id")->nullable();
             $table->double("total");
             $table->timestamps();
