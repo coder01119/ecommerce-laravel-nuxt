@@ -100,7 +100,7 @@ export default {
                                     >
                                         <div class="text-center">
                                             <h3 class="text-white">
-                                                Start your journey with us!
+                                                Start your journey with us.
                                             </h3>
                                             <p
                                                 class="text-white opacity-75 fs-base"
@@ -217,7 +217,9 @@ export default {
                                                 class="text-white opacity-75 mb-0 mt-3"
                                             >
                                                 &copy;
-                                                {{ new Date().getFullYear() }}
+                                                {{
+                                                    new Date().getFullYear()
+                                                }}
                                                 Steex. Crafted with
                                                 <i
                                                     class="mdi mdi-heart text-danger"
@@ -334,68 +336,23 @@ export default {
                                                     </b-button>
                                                 </div>
 
-                                                <div
-                                                    class="mt-4 pt-2 text-center"
-                                                >
-                                                    <div
-                                                        class="signin-other-title position-relative"
-                                                    >
-                                                        <h5
-                                                            class="fs-sm mb-4 title"
-                                                        >
-                                                            Sign In with
-                                                        </h5>
-                                                    </div>
-                                                    <div
-                                                        class="pt-2 hstack gap-2 justify-content-center"
-                                                    >
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-primary"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-facebook-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-danger"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-google-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-dark"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-github-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-info"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-twitter-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                    </div>
+                                                <!-- <div class="mt-4 pt-2 text-center">
+                                                <div class="signin-other-title position-relative">
+                                                    <h5 class="fs-sm mb-4 title">Sign In with</h5>
                                                 </div>
+                                                <div class="pt-2 hstack gap-2 justify-content-center">
+                                                    <b-button type="button" variant="subtle-primary" class="btn-icon"><i class="ri-facebook-fill fs-lg"></i></b-button>
+                                                    <b-button type="button" variant="subtle-danger" class="btn-icon"><i class="ri-google-fill fs-lg"></i></b-button>
+                                                    <b-button type="button" variant="subtle-dark" class="btn-icon"><i class="ri-github-fill fs-lg"></i></b-button>
+                                                    <b-button type="button" variant="subtle-info" class="btn-icon"><i class="ri-twitter-fill fs-lg"></i></b-button>
+                                                </div>
+                                            </div> -->
                                             </b-form>
 
                                             <!-- <div class="text-center mt-5">
-                                                <p class="mb-0">
-                                                    Don't have an account ?
-                                                    <router-link
-                                                        to="/auth/register"
-                                                        class="fw-semibold text-secondary text-decoration-underline"
-                                                    >
-                                                        Sign Up</router-link
-                                                    >
-                                                </p>
-                                            </div> -->
+                                            <p class="mb-0">Don't have an account ? <router-link to="/auth/register" class="fw-semibold text-secondary text-decoration-underline"> Sign Up</router-link>
+                                            </p>
+                                        </div> -->
                                         </div>
                                     </b-card-body>
                                 </b-card>

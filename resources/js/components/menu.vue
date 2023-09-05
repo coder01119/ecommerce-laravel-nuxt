@@ -256,11 +256,12 @@ export default {
 
             <li class="nav-item">
                 <router-link to="/ecommerce/orders" class="nav-link menu-link">
-                    <i class="ph-calendar"></i>
+                    <i class="ph-list"></i>
                     <span data-key="t-orders">{{ $t("t-orders") }}</span>
                 </router-link>
             </li>
 
+            <hr />
             <hr />
             <hr />
             <hr />
