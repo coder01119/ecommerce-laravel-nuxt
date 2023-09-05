@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCustomerRequest;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 
@@ -17,38 +18,24 @@ class CustomerController extends Controller
         return response()->json($customer);
     }
 
-    public function store(Request $request){
-        $customer = new Customer;
+    public function store(StoreCustomerRequest $request){
+        $validated = $request->validated();
 
-        $customer->first_name = $request->first_name;
-        $customer->last_name = $request->last_name;
-        $customer->email = $request->email;
-        $customer->address_1 = $request->address_1;
-        $customer->address_2 = $request->address_2;
-        $customer->city = $request->city;
-        $customer->state = $request->state;
-        $customer->phone = $request->phone;
+        $customer = Customer::create($validated);
 
-        $customer->save();
-        return response()->json([
-            "message" => "Customer Added"
-        ], 201);
+        return response()->json($customer, 201);
     }
 
     public function update(Request $request, Customer $customer){
-        $customer->first_name = $request->first_name;
-        $customer->last_name = $request->last_name;
-        $customer->email = $request->email;
-        $customer->address_1 = $request->address_1;
-        $customer->address_2 = $request->address_2;
-        $customer->city = $request->city;
-        $customer->state = $request->state;
-        $customer->phone = $request->phone;
 
-        $customer->save();
-        return response()->json([
-            "message" => "Customer Updated"
-        ], 201);
+        $validated = $request->validate([
+            'email' => 'email|unique:customers,email',
+            'phone' => 'unique:customers,phone',
+        ]);
+
+        $customer->update($validated);
+
+        return response()->json($customer, 201);
     }
 
     public function destroy(Customer $customer){
