@@ -26,6 +26,12 @@ const routes = [
     },
 
     {
+        path: "/orders",
+        name: "Orders",
+        meta: { title: "Orders", authRequired: true },
+        component: () => import("../views/orders/index.vue"),
+    },
+    {
         path: "/customers",
         name: "Customers",
         meta: { title: "Customers", authRequired: true },

@@ -657,6 +657,26 @@ export default {
                                 </tbody>
                             </table>
                         </div>
+                        <div class="mt-4">
+                            <label class="form-label fs-md"
+                                >Private Notes</label
+                            >
+                            <div class="private-notes">
+                                <ckeditor
+                                    v-model="editorData"
+                                    :editor="editor"
+                                ></ckeditor>
+                            </div>
+
+                            <b-button
+                                type="submit"
+                                variant="success"
+                                id="add-btn"
+                                class="mr-0"
+                            >
+                                Save
+                            </b-button>
+                        </div>
                     </b-card-body>
                     <b-card-body class="px-0 pt-0">
                         <h6 class="fs-md px-4 mb-3">Order History</h6>
