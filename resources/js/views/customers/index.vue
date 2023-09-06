@@ -5,12 +5,12 @@ import { SimpleBar } from "simplebar-vue3";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
+import { customers } from "../../common/data";
+
 // Editors
 import { reactive } from "vue";
 import CKEditor from "@ckeditor/ckeditor5-vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-
-import { customers } from "../../common/data";
 
 import avatar5 from "../../../images/users/32/avatar-5.jpg";
 import dummyImg from "../../../images/users/32/user-dummy-img.jpg";
@@ -22,6 +22,7 @@ import pImg3 from "../../../images/products/img-3.png";
 import pImg4 from "../../../images/products/img-4.png";
 import pImg5 from "../../../images/products/img-5.png";
 import pImg6 from "../../../images/products/img-6.png";
+import axios from "axios";
 
 export default {
     setup() {
@@ -58,22 +59,14 @@ export default {
             page: 1,
             perPage: 10,
             pages: [],
-            customers: customers,
+            customers: [],
             date: null,
             config: {
                 mode: "range",
                 dateFormat: "d M, Y",
             },
 
-            overviewDetails: {
-                id: "1",
-                img: avatar5,
-                name: "Verona Mosciski",
-                email: "vmosciski@steex.com",
-                phone: "+(253) 12345 67890",
-                create_date: "20 Feb, 2023",
-                status: "Block",
-            },
+            overviewDetails: null,
 
             //
             submitted: false,
@@ -130,6 +123,9 @@ export default {
             },
         };
     },
+    async mounted() {
+        this.getCustomers();
+    },
     computed: {
         displayedPosts() {
             return this.paginate(this.customers);
@@ -139,7 +135,11 @@ export default {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
                     return (
-                        data.name.toLowerCase().includes(search) ||
+                        data.first_name.toLowerCase().includes(search) ||
+                        data.last_name.toLowerCase().includes(search) ||
+                        data.address_1.toLowerCase().includes(search) ||
+                        data.state.toLowerCase().includes(search) ||
+                        data.city.toLowerCase().includes(search) ||
                         data.email.toLowerCase().includes(search) ||
                         data.phone.toString().includes(search)
                     );
@@ -182,6 +182,18 @@ export default {
         this.setPages();
     },
     methods: {
+        async getCustomers() {
+            this.customers = customers;
+
+            // await axios.get("/sanctum/csrf-cookie");
+            // await axios
+            //     .get("/api/customers")
+            //     .then(({ data }) => {
+            //         console.log("response");
+            //     })
+            //     .catch(({ response: { data } }) => {})
+            //     .finally(() => {});
+        },
         setPages() {
             let numberOfPages = Math.ceil(this.customers.length / this.perPage);
             this.pages = [];
@@ -344,7 +356,7 @@ export default {
                                     <i class="ri-search-line search-icon"></i>
                                 </div>
                             </b-col>
-                            <b-col xl="3" md="4">
+                            <!-- <b-col xl="3" md="4">
                                 <div>
                                     <select
                                         class="form-control"
@@ -359,8 +371,8 @@ export default {
                                         <option value="Block">Block</option>
                                     </select>
                                 </div>
-                            </b-col>
-                            <b-col xl="3" md="4">
+                            </b-col> -->
+                            <!-- <b-col xl="3" md="4">
                                 <flat-pickr
                                     v-model="date"
                                     :config="config"
@@ -368,7 +380,7 @@ export default {
                                     id="datepicker-range"
                                     placeholder="Select date"
                                 ></flat-pickr>
-                            </b-col>
+                            </b-col> -->
                             <b-col xl="2" md="4">
                                 <b-button variant="subtle-primary" class="w-100"
                                     ><i
@@ -400,21 +412,17 @@ export default {
                                             <div
                                                 class="d-flex align-items-center"
                                             >
-                                                <!-- <div class="flex-shrink-0 me-2">
-                                                    <div>
-                                                        <img
-                                                            class="avatar-xs rounded-circle customer-image-elem"
-                                                            alt=""
-                                                            :src="data.img"
-                                                        />
-                                                    </div>
-                                                </div> -->
                                                 <div class="flex-grow-1">
                                                     <h5 class="fs-base mb-0">
                                                         <b-link
                                                             href="#"
                                                             class="text-reset customer-name-elem"
-                                                            >{{ data.name }}
+                                                        >
+                                                            {{
+                                                                data.first_name +
+                                                                " " +
+                                                                data.last_name
+                                                            }}
                                                         </b-link>
                                                     </h5>
                                                 </div>
@@ -422,37 +430,19 @@ export default {
                                         </td>
                                         <td class="email">{{ data.email }}</td>
                                         <td class="contact">
+                                            {{ data.address_1 }}
+                                            {{
+                                                data.address_2 &&
+                                                ", " + data.address_2
+                                            }}
+                                            {{ ", " + data.city }}
+                                            {{ ", " + data.state }}
+                                        </td>
+                                        <td class="phone">
                                             {{ data.phone }}
                                         </td>
                                         <td class="date">
-                                            {{ data.create_date }}
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="data.status == 'Unactive'"
-                                        >
-                                            <span
-                                                class="badge bg-secondary-subtle text-secondary"
-                                                >{{ data.status }}</span
-                                            >
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="data.status == 'Block'"
-                                        >
-                                            <span
-                                                class="badge bg-danger-subtle text-danger"
-                                                >{{ data.status }}</span
-                                            >
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="data.status == 'Active'"
-                                        >
-                                            <span
-                                                class="badge bg-success-subtle text-success"
-                                                >{{ data.status }}</span
-                                            >
+                                            {{ data.created_at }}
                                         </td>
                                         <td>
                                             <div class="dropdown">
@@ -598,85 +588,17 @@ export default {
                 </b-card>
             </b-col>
             <b-col xxl="4">
-                <b-card no-body id="overview-card">
+                <b-card no-body id="overview-card" v-if="overviewDetails">
                     <b-card-body>
                         <div class="d-flex gap-3 align-items-center flex-wrap">
-                            <div class="flex-shirnk-0">
-                                <img
-                                    :src="overviewDetails.img"
-                                    alt=""
-                                    class="avatar-sm rounded overview-img"
-                                />
-                            </div>
-                            <div class="flex-grow-1">
-                                <h6 class="fs-lg overview-name">
-                                    {{ overviewDetails.name }}
-                                </h6>
-                                <p class="text-muted mb-0">
-                                    <b-link href="#!" class="overview-nick-name"
-                                        >@{{
-                                            overviewDetails.name
-                                                .split(" ")
-                                                .slice(-1)
-                                                .join("")
-                                                .toLowerCase() || "@mosciski"
-                                        }}</b-link
-                                    >
-                                </p>
-                            </div>
-                            <div class="flex-shrink-0">
-                                <b-button
-                                    type="button"
-                                    variant="subtle-primary"
-                                    class="custom-toggle active me-1"
-                                    data-bs-toggle="button"
-                                >
-                                    <span class="icon-on"
-                                        ><i
-                                            class="ri-add-line align-bottom me-1"
-                                        ></i>
-                                        Follow</span
-                                    >
-                                    <span class="icon-off"
-                                        ><i
-                                            class="ri-user-unfollow-line align-bottom me-1"
-                                        ></i>
-                                        Unfollow</span
-                                    >
-                                </b-button>
-                                <b-button
-                                    variant="subtle-danger"
-                                    class="btn-icon"
-                                    ><i class="ph-trash"></i
-                                ></b-button>
-                            </div>
+                            <h6 class="fs-lg overview-name">
+                                {{
+                                    overviewDetails.first_name +
+                                    " " +
+                                    overviewDetails.last_name
+                                }}
+                            </h6>
                         </div>
-                        <ul
-                            class="d-flex align-items-center gap-2 list-unstyled mt-4"
-                        >
-                            <li>Social Media:</li>
-                            <li>
-                                <b-link
-                                    href="#!"
-                                    class="btn btn-subtle-success btn-icon btn-sm"
-                                    ><i class="bi bi-whatsapp"></i
-                                ></b-link>
-                            </li>
-                            <li>
-                                <b-link
-                                    href="#!"
-                                    class="btn btn-subtle-primary btn-icon btn-sm"
-                                    ><i class="bi bi-facebook"></i
-                                ></b-link>
-                            </li>
-                            <li>
-                                <b-link
-                                    href="#!"
-                                    class="btn btn-subtle-secondary btn-icon btn-sm"
-                                    ><i class="bi bi-github"></i
-                                ></b-link>
-                            </li>
-                        </ul>
                         <div>
                             <table class="table table-sm table-borderless">
                                 <tbody>
@@ -693,59 +615,37 @@ export default {
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th>Joining Date</th>
-                                        <td class="overview-date">
-                                            {{ overviewDetails.create_date }}
+                                        <th>Address 1</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.address_1 }}
+                                        </td>
+                                    </tr>
+                                    <tr v-if="overviewDetails.address_2">
+                                        <th>Address 2</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.address_2 }}
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th>Status</th>
-                                        <td class="overview-status">
-                                            <span
-                                                class="badge bg-success-subtle text-success"
-                                                v-if="
-                                                    overviewDetails.status ==
-                                                    'Active'
-                                                "
-                                                >{{
-                                                    overviewDetails.status
-                                                }}</span
-                                            >
-                                            <span
-                                                class="badge bg-danger-subtle text-danger"
-                                                v-if="
-                                                    overviewDetails.status ==
-                                                    'Block'
-                                                "
-                                                >{{
-                                                    overviewDetails.status
-                                                }}</span
-                                            >
-                                            <span
-                                                class="badge bg-secondary-subtle text-secondary"
-                                                v-if="
-                                                    overviewDetails.status ==
-                                                    'Unactive'
-                                                "
-                                                >{{
-                                                    overviewDetails.status
-                                                }}</span
-                                            >
+                                        <th>City</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.city }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>State</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.state }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Joining Date</th>
+                                        <td class="overview-date">
+                                            {{ overviewDetails.created_at }}
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
-                        </div>
-                        <div class="mt-4">
-                            <label class="form-label fs-md"
-                                >Private Notes</label
-                            >
-                            <div class="private-notes">
-                                <ckeditor
-                                    v-model="editorData"
-                                    :editor="editor"
-                                ></ckeditor>
-                            </div>
                         </div>
                     </b-card-body>
                     <b-card-body class="px-0 pt-0">
