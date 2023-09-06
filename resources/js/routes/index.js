@@ -31,6 +31,12 @@ const routes = [
         meta: { title: "Customers", authRequired: true },
         component: () => import("../views/customers/index.vue"),
     },
+    {
+        path: "/products",
+        name: "Products",
+        meta: { title: "Products", authRequired: true },
+        component: () => import("../views/products/index.vue"),
+    },
 
     {
         path: "/",
@@ -929,9 +935,7 @@ const router = createRouter({
 router.beforeEach(async (routeTo, routeFrom, next) => {
     // set title name
     if (routeTo.meta.title != undefined) {
-        document.title =
-            routeTo.meta.title +
-            " | Steex Laravel 10 + Vue 3 Admin & Dashboard";
+        document.title = routeTo.meta.title + " | HuurbijDaniek.nl Admin";
     }
 
     const authRequired = routeTo.matched.some(

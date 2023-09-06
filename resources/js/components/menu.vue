@@ -268,6 +268,13 @@ export default {
                 </router-link>
             </li>
 
+            <li class="nav-item">
+                <router-link to="/products" class="nav-link menu-link">
+                    <i class="ph-t-shirt"></i>
+                    <span data-key="t-products">{{ $t("t-products") }}</span>
+                </router-link>
+            </li>
+
             <hr />
             <hr />
             <hr />
