@@ -34,9 +34,10 @@ export default {
     methods: {
         async login() {
             this.processing = true;
+            await axios.get("/sanctum/csrf-cookie");
             await axios
                 .post("/api/login", this.auth)
-                .then(({ data }) => {
+                .then(async ({ data }) => {
                     if (data.success == true && data.message == "success") {
                         const logged_user = {
                             login: true,
@@ -217,9 +218,7 @@ export default {
                                                 class="text-white opacity-75 mb-0 mt-3"
                                             >
                                                 &copy;
-                                                {{
-                                                    new Date().getFullYear()
-                                                }}
+                                                {{ new Date().getFullYear() }}
                                                 Steex. Crafted with
                                                 <i
                                                     class="mdi mdi-heart text-danger"
@@ -233,7 +232,7 @@ export default {
                             <b-col xxl="6" class="mx-auto">
                                 <b-card
                                     no-body
-                                    class="mb-0 border-0 shadow-none mb-0"
+                                    class="mb-0 border-0 shadow-none"
                                 >
                                     <b-card-body class="p-sm-5 m-lg-4">
                                         <div class="text-center mt-5">
