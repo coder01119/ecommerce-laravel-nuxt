@@ -185,14 +185,14 @@ export default {
         async getCustomers() {
             this.customers = customers;
 
-            // await axios.get("/sanctum/csrf-cookie");
-            // await axios
-            //     .get("/api/customers")
-            //     .then(({ data }) => {
-            //         console.log("response");
-            //     })
-            //     .catch(({ response: { data } }) => {})
-            //     .finally(() => {});
+            await axios.get("/sanctum/csrf-cookie");
+            await axios
+                .get("/api/customers")
+                .then(({ data }) => {
+                    console.log("response");
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
         setPages() {
             let numberOfPages = Math.ceil(this.customers.length / this.perPage);
