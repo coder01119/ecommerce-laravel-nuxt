@@ -29,6 +29,7 @@ class StoreCustomerRequest extends FormRequest
             'address_1' => "required|string",
             'address_2' => "required|string",
             'city' => "required|string",
+            'zipcode' => "required|string",
             'state' => "required|string",
             'phone' => 'required|unique:customers,phone',
         ];
@@ -46,6 +47,7 @@ class StoreCustomerRequest extends FormRequest
             'last_name.required' => "You forgot to write customer`s last name",
             'address_1.required' => "You forgot to write customer`s address 1",
             'address_2.required' => "You forgot to write customer`s address 2",
+            'zipcode.required' => "You forgot to write customer`s zipcode",
             'city.required' => "You forgot to write customer`s city",
             'state.required' => "You forgot to write customer`s state",
             'email.required' => "You forgot to write customer`s email",

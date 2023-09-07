@@ -189,7 +189,7 @@ export default {
             await axios
                 .get("/api/customers")
                 .then(({ data }) => {
-                    console.log("response");
+                    console.log(data);
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
