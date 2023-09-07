@@ -295,7 +295,7 @@ export default {
 
 <template>
     <Layout>
-        <PageHeader :title="title" :items="items" />
+        <!-- <PageHeader :title="title" :items="items" /> -->
         <b-row>
             <b-col lg="12">
                 <b-card no-body>
@@ -341,7 +341,7 @@ export default {
         </b-row>
 
         <b-row id="customer-list">
-            <b-col xxl="8">
+            <b-col :xxl="overviewDetails ? 8 : 12">
                 <b-card no-body>
                     <b-card-body>
                         <b-row class="gy-3">
@@ -396,6 +396,16 @@ export default {
                     <b-card-body>
                         <div class="table-responsive table-card">
                             <table class="table align-middle table-nowrap">
+                                <thead class="list">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Address</th>
+                                        <th>Phone Number</th>
+                                        <th>Joined At</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
                                 <tbody class="list">
                                     <tr
                                         v-for="(data, index) of resultQuery"
@@ -587,8 +597,8 @@ export default {
                     </b-card-body>
                 </b-card>
             </b-col>
-            <b-col xxl="4">
-                <b-card no-body id="overview-card" v-if="overviewDetails">
+            <b-col xxl="4" v-if="overviewDetails">
+                <b-card no-body id="overview-card">
                     <b-card-body>
                         <div class="d-flex gap-3 align-items-center flex-wrap">
                             <h6 class="fs-lg overview-name">
@@ -646,6 +656,26 @@ export default {
                                     </tr>
                                 </tbody>
                             </table>
+                        </div>
+                        <div class="mt-4">
+                            <label class="form-label fs-md"
+                                >Private Notes</label
+                            >
+                            <div class="private-notes">
+                                <ckeditor
+                                    v-model="editorData"
+                                    :editor="editor"
+                                ></ckeditor>
+                            </div>
+
+                            <b-button
+                                type="submit"
+                                variant="success"
+                                id="add-btn"
+                                class="mr-0"
+                            >
+                                Save
+                            </b-button>
                         </div>
                     </b-card-body>
                     <b-card-body class="px-0 pt-0">

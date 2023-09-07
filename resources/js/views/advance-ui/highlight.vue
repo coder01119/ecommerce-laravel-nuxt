@@ -29,26 +29,32 @@ export default {
 <template>
     <Layout>
         <PageHeader :title="title" :items="items" />
-            <b-row>
-                <b-col lg="12">
-                    <b-card no-body>
-                        <b-card-header>
-                            <b-card-title class="mb-0">HTML Highlight</b-card-title>
-                        </b-card-header>
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-header>
+                        <b-card-title class="mb-0">HTML Highlight</b-card-title>
+                    </b-card-header>
 
-                        <b-card-body>
-                            <p class="text-muted mb-0">HTML highlight is used to mark or highlight text that is of property, relevance, or special interest to an HTML document. here is the example shown below.</p>
-
-                        </b-card-body>
-                        <b-card-body class="bg-light border-bottom border-top bg-opacity-25">
-                            <h5 class="fs-xs text-muted mb-0">HTML Preview</h5>
-                        </b-card-body>
-                        <b-card-body>
-<pre><code class="language-markup">
+                    <b-card-body>
+                        <p class="text-muted mb-0">
+                            HTML highlight is used to mark or highlight text
+                            that is of property, relevance, or special interest
+                            to an HTML document. here is the example shown
+                            below.
+                        </p>
+                    </b-card-body>
+                    <b-card-body
+                        class="bg-light border-bottom border-top bg-opacity-25"
+                    >
+                        <h5 class="fs-xs text-muted mb-0">HTML Preview</h5>
+                    </b-card-body>
+                    <b-card-body>
+                        <pre><code class="language-markup">
 &lt;!DOCTYPE html&gt;
 &lt;html&gt;
     &lt;head&gt;
-        &lt;title&gt;Steex - Responsive Admin Dashboard Template&lt;/title&gt;
+        &lt;title&gt;HuurbijDaniek - Responsive Admin Dashboard Template&lt;/title&gt;
     &lt;/head&gt;
     &lt;body&gt;
         &lt;div&gt;
@@ -61,61 +67,84 @@ export default {
     &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-                        </b-card-body>
-                    </b-card>
-                </b-col>
-            </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
 
-            <b-row>
-                <b-col lg="12">
-                    <b-card no-body>
-                        <b-card-header>
-                            <b-card-title class="mb-0">CSS Highlight</b-card-title>
-                        </b-card-header>
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-header>
+                        <b-card-title class="mb-0">CSS Highlight</b-card-title>
+                    </b-card-header>
 
-                        <b-card-body>
-                            <p class="text-muted mb-0">CSS highlight is used to mark or highlight text that is of property, relevance, or special interest to a CSS document. Here is the example shown below.</p>
-                        </b-card-body>
-                        <b-card-body class="bg-light border-bottom border-top bg-opacity-25 d-flex align-items-center">
-                            <h5 class="flex-grow-1 fs-xs text-muted mb-0">CSS Preview</h5>
-                            <div class="flex-shrink-0">
-                                <b-link href="#!"><i class="bi bi-clipboard"></i></b-link>
-                            </div>
-                        </b-card-body>
-                        <b-card-body>
-<pre><code class="language-css">body {
-    color: #212529; 
+                    <b-card-body>
+                        <p class="text-muted mb-0">
+                            CSS highlight is used to mark or highlight text that
+                            is of property, relevance, or special interest to a
+                            CSS document. Here is the example shown below.
+                        </p>
+                    </b-card-body>
+                    <b-card-body
+                        class="bg-light border-bottom border-top bg-opacity-25 d-flex align-items-center"
+                    >
+                        <h5 class="flex-grow-1 fs-xs text-muted mb-0">
+                            CSS Preview
+                        </h5>
+                        <div class="flex-shrink-0">
+                            <b-link href="#!"
+                                ><i class="bi bi-clipboard"></i
+                            ></b-link>
+                        </div>
+                    </b-card-body>
+                    <b-card-body>
+                        <pre><code class="language-css">body {
+    color: #212529;
     background-color: #f3f3f9;
     font-family: "Poppins",sans-serif;
 }
 
 .example {
     margin: 0;
-    color: #74788d; 
+    color: #74788d;
 }</code></pre>
-                        </b-card-body>
-                    </b-card>
-                </b-col>
-            </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
 
-            <b-row>
-                <b-col lg="12">
-                    <b-card no-body>
-                        <b-card-header>
-                            <b-card-title class="mb-0">Javascript Highlight</b-card-title>
-                        </b-card-header>
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-header>
+                        <b-card-title class="mb-0"
+                            >Javascript Highlight</b-card-title
+                        >
+                    </b-card-header>
 
-                        <b-card-body>
-                            <p class="text-muted mb-0">Javascript highlight is used to mark or highlight text that is of property, relevance, or special interest to a Javascript document. Here is the example shown below.</p>
-                        </b-card-body>
-                        <b-card-body class="bg-light border-bottom border-top bg-opacity-25 d-flex align-items-center">
-                            <h5 class="flex-grow-1 fs-xs text-muted mb-0">Javascript Preview</h5>
-                            <div class="flex-shrink-0">
-                                <b-link href="#!"><i class="bi bi-clipboard"></i></b-link>
-                            </div>
-                        </b-card-body>
-                        <b-card-body>
-<pre><code class="language-js">function myFunction() {
+                    <b-card-body>
+                        <p class="text-muted mb-0">
+                            Javascript highlight is used to mark or highlight
+                            text that is of property, relevance, or special
+                            interest to a Javascript document. Here is the
+                            example shown below.
+                        </p>
+                    </b-card-body>
+                    <b-card-body
+                        class="bg-light border-bottom border-top bg-opacity-25 d-flex align-items-center"
+                    >
+                        <h5 class="flex-grow-1 fs-xs text-muted mb-0">
+                            Javascript Preview
+                        </h5>
+                        <div class="flex-shrink-0">
+                            <b-link href="#!"
+                                ><i class="bi bi-clipboard"></i
+                            ></b-link>
+                        </div>
+                    </b-card-body>
+                    <b-card-body>
+                        <pre><code class="language-js">function myFunction() {
     var divElement = document.getElementById("myDIV");
     if (divElement.style.display === "none") {
         divElement.style.display = "block";
@@ -123,9 +152,9 @@ export default {
         divElement.style.display = "none";
     }
 }</code></pre>
-                        </b-card-body>
-                    </b-card>
-                </b-col>
-            </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
     </Layout>
 </template>
