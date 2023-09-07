@@ -4848,7 +4848,7 @@
     "src": "resources/js/views/maps/google/index.vue"
   },
   "resources/js/views/orders/index.vue": {
-    "file": "assets/index-b23ab928.js",
+    "file": "assets/index-5431e73e.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
