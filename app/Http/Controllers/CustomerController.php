@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCustomerRequest;
+use App\Http\Requests\UpdateCustomerRequest;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 
@@ -26,14 +27,8 @@ class CustomerController extends Controller
         return response()->json($customer, 201);
     }
 
-    public function update(Request $request, Customer $customer){
-
-        $validated = $request->validate([
-            'email' => 'email|unique:customers,email',
-            'phone' => 'unique:customers,phone',
-        ]);
-
-        $customer->update($validated);
+    public function update(UpdateCustomerRequest $request, Customer $customer){
+        $customer->fill($request->all())->save();
 
         return response()->json($customer, 201);
     }

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Auth;
 
 class StoreCustomerRequest extends FormRequest
@@ -56,5 +58,14 @@ class StoreCustomerRequest extends FormRequest
             'email.unique' => "This email is already used",
             'phone.unique' => "This phone is already used",
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $errors = $validator->errors();
+
+        $response = response()->json($errors->messages(), 400);
+
+        throw new HttpResponseException($response);
     }
 }

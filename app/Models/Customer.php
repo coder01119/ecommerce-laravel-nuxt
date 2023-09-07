@@ -17,6 +17,8 @@ class Customer extends Model
         'address_2',
         'city',
         'state',
-        'phone'
+        'phone',
+        'zipcode',
+        'note'
     ];
 }
