@@ -5,6 +5,8 @@ import { SimpleBar } from "simplebar-vue3";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
+import axios from "axios";
+
 import { customers } from "../../common/data";
 
 // Editors
@@ -22,7 +24,6 @@ import pImg3 from "../../../images/products/img-3.png";
 import pImg4 from "../../../images/products/img-4.png";
 import pImg5 from "../../../images/products/img-5.png";
 import pImg6 from "../../../images/products/img-6.png";
-import axios from "axios";
 
 export default {
     setup() {
@@ -220,11 +221,15 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.name &&
+                    this.event.first_name &&
+                    this.event.last_name &&
                     this.event.email &&
-                    this.event.phone &&
-                    this.event.create_date &&
-                    this.event.status
+                    this.event.address_1 &&
+                    this.event.address_2 &&
+                    this.event.city &&
+                    this.event.state &&
+                    this.event.zipcode &&
+                    this.event.phone
                 ) {
                     this.customers = this.customers.map((item) =>
                         item.id.toString() == this.event.id.toString()
@@ -237,16 +242,20 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.name &&
+                    this.event.first_name &&
+                    this.event.last_name &&
                     this.event.email &&
-                    this.event.phone &&
-                    this.event.create_date &&
-                    this.event.status
+                    this.event.address_1 &&
+                    this.event.address_2 &&
+                    this.event.city &&
+                    this.event.state &&
+                    this.event.zipcode &&
+                    this.event.phone
                 ) {
                     const data = {
                         id: Math.floor(Math.random() * 100 + 20) - 20,
-                        img: dummyImg,
                         ...this.event,
+                        created_at: new Date(),
                     };
                     this.customers.unshift(data);
                     this.customerModal = false;
@@ -280,6 +289,20 @@ export default {
                 });
                 this.deleteModal = false;
             }
+        },
+        formatDate(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            console.log(formattedDate);
+            return formattedDate;
+            // Do something with the formatted date
         },
         //
     },
@@ -400,7 +423,7 @@ export default {
                                     <tr>
                                         <th>Name</th>
                                         <th>Email</th>
-                                        <th>Address 1</th>
+                                        <th>Address</th>
                                         <th>City</th>
                                         <th>State</th>
                                         <th>Zipcode</th>
@@ -455,7 +478,11 @@ export default {
                                         <td>{{ data.zipcode }}</td>
                                         <td class="phone">{{ data.phone }}</td>
                                         <td class="date">
-                                            {{ data.created_at }}
+                                            {{
+                                                formatDate(
+                                                    new Date(data.created_at)
+                                                )
+                                            }}
                                         </td>
                                         <td class="d-flex">
                                             <b-link
@@ -1008,57 +1035,35 @@ export default {
             autocomplete="off"
             @submit.prevent="handleSubmit"
         >
-            <div class="text-center mb-3">
-                <div class="position-relative d-inline-block">
-                    <div
-                        class="position-absolute top-100 start-100 translate-middle"
+            <div class="d-flex justify-content-between mb-3 gap-3">
+                <div class="w-100">
+                    <label for="customername-field" class="form-label"
+                        >First name</label
                     >
-                        <label
-                            for="customer-image-input"
-                            class="mb-0"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="right"
-                            title="Select customer photo"
-                        >
-                            <span class="avatar-xs d-inline-block">
-                                <span
-                                    class="avatar-title bg-light border rounded-circle text-muted cursor-pointer"
-                                >
-                                    <i class="ri-image-fill"></i>
-                                </span>
-                            </span>
-                        </label>
-                        <input
-                            class="form-control d-none"
-                            id="customer-image-input"
-                            type="file"
-                            accept="image/png, image/gif, image/jpeg"
-                        />
-                    </div>
-                    <div class="avatar-lg">
-                        <div class="avatar-title bg-light rounded-3">
-                            <img
-                                :src="dummyImg"
-                                alt=""
-                                id="customer-img"
-                                class="avatar-md h-auto rounded-3 object-fit-cover"
-                            />
-                        </div>
-                    </div>
+                    <input
+                        type="text"
+                        id="customername-field"
+                        class="form-control"
+                        placeholder="Enter first name"
+                        v-model="event.first_name"
+                        :class="{
+                            'is-invalid': submitted && !event.first_name,
+                        }"
+                    />
                 </div>
-            </div>
-            <div class="mb-3">
-                <label for="customername-field" class="form-label"
-                    >Customer Name</label
-                >
-                <input
-                    type="text"
-                    id="customername-field"
-                    class="form-control"
-                    placeholder="Enter customer name"
-                    v-model="event.name"
-                    :class="{ 'is-invalid': submitted && !event.name }"
-                />
+                <div class="w-100">
+                    <label for="customerfirstname-field" class="form-label"
+                        >Last name</label
+                    >
+                    <input
+                        type="text"
+                        id="customerlastname-field"
+                        class="form-control"
+                        placeholder="Enter last name"
+                        v-model="event.last_name"
+                        :class="{ 'is-invalid': submitted && !event.last_name }"
+                    />
+                </div>
             </div>
             <div class="mb-3">
                 <label for="email-field" class="form-label">Email</label>
@@ -1072,42 +1077,70 @@ export default {
                 />
             </div>
             <div class="mb-3">
-                <label for="contact-field" class="form-label"
-                    >Contact no.</label
-                >
+                <label for="address1-field" class="form-label">Address 1</label>
                 <input
                     type="text"
-                    id="contact-field"
+                    id="address1-field"
                     class="form-control"
-                    placeholder="Enter contact no"
+                    placeholder="Enter address"
+                    v-model="event.address_1"
+                    :class="{ 'is-invalid': submitted && !event.address_1 }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="address2-field" class="form-label">Address 2</label>
+                <input
+                    type="text"
+                    id="address2-field"
+                    class="form-control"
+                    placeholder="Enter address"
+                    v-model="event.address_2"
+                    :class="{ 'is-invalid': submitted && !event.address_2 }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="city-field" class="form-label">City</label>
+                <input
+                    type="text"
+                    id="city-field"
+                    class="form-control"
+                    placeholder="Enter city"
+                    v-model="event.city"
+                    :class="{ 'is-invalid': submitted && !event.city }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="state-field" class="form-label">State</label>
+                <input
+                    type="text"
+                    id="state-field"
+                    class="form-control"
+                    placeholder="Enter state"
+                    v-model="event.state"
+                    :class="{ 'is-invalid': submitted && !event.state }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="zipcode-field" class="form-label">Zip Code</label>
+                <input
+                    type="text"
+                    id="zipcode-field"
+                    class="form-control"
+                    placeholder="Enter zip code"
+                    v-model="event.zipcode"
+                    :class="{ 'is-invalid': submitted && !event.zipcode }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="phone-field" class="form-label">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone-field"
+                    class="form-control"
+                    placeholder="Enter phone number"
                     v-model="event.phone"
                     :class="{ 'is-invalid': submitted && !event.phone }"
                 />
-            </div>
-            <div class="mb-3">
-                <label for="date-field" class="form-label">Joining Date</label>
-                <input
-                    type="date"
-                    id="date-field"
-                    class="form-control"
-                    v-model="event.create_date"
-                    :class="{ 'is-invalid': submitted && !event.create_date }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="status-field" class="form-label">Status</label>
-                <select
-                    class="form-control"
-                    name="status-field"
-                    id="status-field"
-                    v-model="event.status"
-                    :class="{ 'is-invalid': submitted && !event.status }"
-                >
-                    <option value="">Status</option>
-                    <option value="Active">Active</option>
-                    <option value="Block">Block</option>
-                    <option value="Unactive">Unactive</option>
-                </select>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
