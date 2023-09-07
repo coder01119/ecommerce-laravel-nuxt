@@ -65,7 +65,13 @@ export default {
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.orders);
+            return this.paginate(this.orders).filter((data) => {
+                console.log(data.delivery_status);
+                return (
+                    this.currentTab == "total" ||
+                    data.delivery_status.toLowerCase() == this.currentTab
+                );
+            });
         },
         resultQuery() {
             if (this.searchQuery) {
@@ -609,7 +615,7 @@ export default {
                                             class="sort cursor-pointer"
                                             data-sort="status"
                                         >
-                                            Delivery Status
+                                            Status
                                         </th>
                                         <th scope="col">Action</th>
                                     </tr>
