@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:public/build/assets/buttons-a8301666.js
 import{L as h}from"./main-7b275f76.js";import{P as v}from"./page-header-f500f0b1.js";import"./prism-ca2db7c1.js";import{_ as x,r as p,e as k,w as n,o as w,a as t,d as e,b as a}from"../js/app2.js";import"./index-f6d2e08c.js";import"./avatar-5-a0b2da24.js";const L={data(){return{title:"Buttons",items:[{text:"Base UI",href:"/"},{text:"Buttons",active:!0}]}},components:{Layout:h,PageHeader:v}},B=a("p",{class:"text-muted"},[e("Use the"),a("code",null," btn"),e(" class to show the default button style.")],-1),S={class:"d-flex flex-wrap gap-2"},D=a("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),P=a("pre",{class:"language-markup",style:{height:"240px"}},[a("code",null,`<!-- Base Buttons -->
+========
+import{L as h}from"./main-beb9f2bd.js";import{P as v}from"./page-header-97d52633.js";import"./prism-ca2db7c1.js";import{_ as x,r as p,i as k,w as n,o as w,a as t,d as e,b as a}from"../js/app2.js";import"./index-0b9ef894.js";import"./avatar-5-18a38c58.js";const L={data(){return{title:"Buttons",items:[{text:"Base UI",href:"/"},{text:"Buttons",active:!0}]}},components:{Layout:h,PageHeader:v}},B=a("p",{class:"text-muted"},[e("Use the"),a("code",null," btn"),e(" class to show the default button style.")],-1),S={class:"d-flex flex-wrap gap-2"},D=a("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),P=a("pre",{class:"language-markup",style:{height:"240px"}},[a("code",null,`<!-- Base Buttons -->
+>>>>>>>> main:public/build/assets/buttons-c54e3dc1.js
 <b-button type="button" variant="primary">Primary</b-button>
 <b-button type="button" variant="secondary">Secondary</b-button>
 <b-button type="button" variant="success">Success</b-button>

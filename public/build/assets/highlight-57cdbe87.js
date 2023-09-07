@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:public/build/assets/highlight-57cdbe87.js
 import{L as p}from"./main-7b275f76.js";import{P as b}from"./page-header-f500f0b1.js";import"./prism-ca2db7c1.js";import{_ as f,r as n,e as g,w as e,o as x,a as t,d as r,b as o}from"../js/app2.js";import"./index-f6d2e08c.js";import"./avatar-5-a0b2da24.js";const y={data(){return{title:"Highlight",items:[{text:"Advance UI",href:"/"},{text:"Highlight",active:!0}]}},components:{Layout:p,PageHeader:b}},v=o("p",{class:"text-muted mb-0"}," HTML highlight is used to mark or highlight text that is of property, relevance, or special interest to an HTML document. here is the example shown below. ",-1),H=o("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),w=o("pre",null,[o("code",{class:"language-markup"},`
+========
+import{L as p}from"./main-beb9f2bd.js";import{P as b}from"./page-header-97d52633.js";import"./prism-ca2db7c1.js";import{_ as f,r as n,i as g,w as e,o as x,a as t,d as r,b as o}from"../js/app2.js";import"./index-0b9ef894.js";import"./avatar-5-18a38c58.js";const y={data(){return{title:"Highlight",items:[{text:"Advance UI",href:"/"},{text:"Highlight",active:!0}]}},components:{Layout:p,PageHeader:b}},v=o("p",{class:"text-muted mb-0"},"HTML highlight is used to mark or highlight text that is of property, relevance, or special interest to an HTML document. here is the example shown below.",-1),H=o("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),w=o("pre",null,[o("code",{class:"language-markup"},`
+>>>>>>>> main:public/build/assets/highlight-830825c9.js
 <!DOCTYPE html>
 <html>
     <head>

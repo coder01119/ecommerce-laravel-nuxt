@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:public/build/assets/progress-6e7c2079.js
 import{L as _}from"./main-7b275f76.js";import{P as f}from"./page-header-f500f0b1.js";import"./prism-ca2db7c1.js";import{_ as h,r as u,e as x,w as e,o as y,a as s,d as t,b as a}from"../js/app2.js";import"./index-f6d2e08c.js";import"./avatar-5-a0b2da24.js";const w={data(){return{title:"Progress",items:[{text:"Base UI",href:"/"},{text:"Progress",active:!0}]}},components:{Layout:_,PageHeader:f}},P=a("p",{class:"text-muted"},[t("Use "),a("code",null,"progress"),t(" class to show default progress.")],-1),k=a("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),L=a("pre",{class:"language-markup",style:{height:"240px"}},[a("code",null,`<!-- Base Examples -->
+========
+import{L as _}from"./main-beb9f2bd.js";import{P as f}from"./page-header-97d52633.js";import"./prism-ca2db7c1.js";import{_ as h,r as u,i as x,w as e,o as y,a as s,d as t,b as a}from"../js/app2.js";import"./index-0b9ef894.js";import"./avatar-5-18a38c58.js";const w={data(){return{title:"Progress",items:[{text:"Base UI",href:"/"},{text:"Progress",active:!0}]}},components:{Layout:_,PageHeader:f}},P=a("p",{class:"text-muted"},[t("Use "),a("code",null,"progress"),t(" class to show default progress.")],-1),k=a("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),L=a("pre",{class:"language-markup",style:{height:"240px"}},[a("code",null,`<!-- Base Examples -->
+>>>>>>>> main:public/build/assets/progress-78c373b9.js
     <b-progress :value="0" class="mb-4"></b-progress>
 
     <b-progress :value="25" class="mb-4"></b-progress>
