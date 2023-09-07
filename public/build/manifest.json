@@ -3563,11 +3563,12 @@
     "src": "resources/js/views/custom-ui/ribbons.vue"
   },
   "resources/js/views/customers/index.vue": {
-    "file": "assets/index-6a8e57ed.js",
+    "file": "assets/index-e93e6e89.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
       "_flatpickr-a8f8fe79.js",
+      "_axios-82afda87.js",
       "_avatar-5-18a38c58.js",
       "_user-dummy-img-6110d34e.js",
       "_ecommerce-50b4a1b9.js",
@@ -3576,7 +3577,6 @@
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
       "_img-4-72d54382.js",
-      "_axios-82afda87.js",
       "_index-f6d2e08c.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
