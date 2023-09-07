@@ -400,7 +400,10 @@ export default {
                                     <tr>
                                         <th>Name</th>
                                         <th>Email</th>
-                                        <th>Address</th>
+                                        <th>Address 1</th>
+                                        <th>City</th>
+                                        <th>State</th>
+                                        <th>Zipcode</th>
                                         <th>Phone Number</th>
                                         <th>Joined At</th>
                                         <th>Action</th>
@@ -440,85 +443,47 @@ export default {
                                         </td>
                                         <td class="email">{{ data.email }}</td>
                                         <td class="contact">
-                                            {{ data.address_1 }}
-                                            {{
-                                                data.address_2 &&
-                                                ", " + data.address_2
-                                            }}
-                                            {{ ", " + data.city }}
-                                            {{ ", " + data.state }}
+                                            <p class="p-0 m-0">
+                                                {{ data.address_1 }}
+                                            </p>
+                                            <p class="p-0 m-0">
+                                                {{ data.address_2 }}
+                                            </p>
                                         </td>
-                                        <td class="phone">
-                                            {{ data.phone }}
-                                        </td>
+                                        <td>{{ data.city }}</td>
+                                        <td>{{ data.state }}</td>
+                                        <td>{{ data.zipcode }}</td>
+                                        <td class="phone">{{ data.phone }}</td>
                                         <td class="date">
                                             {{ data.created_at }}
                                         </td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <b-button
-                                                    variant="subtle-secondary"
-                                                    size="sm"
-                                                    class="dropdown"
-                                                    type="button"
-                                                    data-bs-toggle="dropdown"
-                                                    aria-expanded="false"
-                                                >
-                                                    <i
-                                                        class="ri-more-fill align-middle"
-                                                    ></i>
-                                                </b-button>
-                                                <ul
-                                                    class="dropdown-menu dropdown-menu-end"
-                                                >
-                                                    <li>
-                                                        <b-link
-                                                            class="dropdown-item view-item-btn"
-                                                            href="javascript: void(0);"
-                                                            @click="
-                                                                viewDetails(
-                                                                    data
-                                                                )
-                                                            "
-                                                        >
-                                                            <i
-                                                                class="ri-eye-fill align-bottom me-2 text-muted"
-                                                            ></i
-                                                            >View</b-link
-                                                        >
-                                                    </li>
-                                                    <li>
-                                                        <b-link
-                                                            class="dropdown-item edit-item-btn"
-                                                            href="javascript: void(0);"
-                                                            @click="
-                                                                editDetails(
-                                                                    data
-                                                                )
-                                                            "
-                                                            ><i
-                                                                class="ri-pencil-fill align-bottom me-2 text-muted"
-                                                            ></i>
-                                                            Edit</b-link
-                                                        >
-                                                    </li>
-                                                    <li>
-                                                        <b-link
-                                                            class="dropdown-item remove-item-btn"
-                                                            @click="
-                                                                deleteModalToggle(
-                                                                    data
-                                                                )
-                                                            "
-                                                            href="javascript: void(0);"
-                                                            ><i
-                                                                class="ri-delete-bin-fill align-bottom me-2 text-muted"
-                                                            ></i>
-                                                            Delete</b-link
-                                                        >
-                                                    </li>
-                                                </ul>
-                                            </div>
+                                        <td class="d-flex">
+                                            <b-link
+                                                class="dropdown-item view-item-btn"
+                                                href="javascript: void(0);"
+                                                @click="viewDetails(data)"
+                                            >
+                                                <i
+                                                    class="ri-eye-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
+                                            <b-link
+                                                class="dropdown-item edit-item-btn"
+                                                href="javascript: void(0);"
+                                                @click="editDetails(data)"
+                                            >
+                                                <i
+                                                    class="ri-pencil-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
+                                            <b-link
+                                                class="dropdown-item remove-item-btn"
+                                                @click="deleteModalToggle(data)"
+                                                href="javascript: void(0);"
+                                                ><i
+                                                    class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -600,14 +565,22 @@ export default {
             <b-col xxl="4" v-if="overviewDetails">
                 <b-card no-body id="overview-card">
                     <b-card-body>
-                        <div class="d-flex gap-3 align-items-center flex-wrap">
-                            <h6 class="fs-lg overview-name">
+                        <div
+                            class="d-flex gap-3 align-items-center justify-content-between flex-wrap pb-3"
+                        >
+                            <h6 class="fs-lg overview-name m-0 p-0">
                                 {{
                                     overviewDetails.first_name +
                                     " " +
                                     overviewDetails.last_name
                                 }}
                             </h6>
+                            <p
+                                class="m-0 p-0 cursor-pointer"
+                                @click="viewDetails(null)"
+                            >
+                                Close
+                            </p>
                         </div>
                         <div>
                             <table class="table table-sm table-borderless">
@@ -649,6 +622,12 @@ export default {
                                         </td>
                                     </tr>
                                     <tr>
+                                        <th>Zipcode</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.zipcode }}
+                                        </td>
+                                    </tr>
+                                    <tr>
                                         <th>Joining Date</th>
                                         <td class="overview-date">
                                             {{ overviewDetails.created_at }}
@@ -667,15 +646,16 @@ export default {
                                     :editor="editor"
                                 ></ckeditor>
                             </div>
-
-                            <b-button
-                                type="submit"
-                                variant="success"
-                                id="add-btn"
-                                class="mr-0"
-                            >
-                                Save
-                            </b-button>
+                            <div class="d-flex justify-content-end pt-2">
+                                <b-button
+                                    type="submit"
+                                    variant="success"
+                                    id="add-btn"
+                                    class="mr-0"
+                                >
+                                    Save
+                                </b-button>
+                            </div>
                         </div>
                     </b-card-body>
                     <b-card-body class="px-0 pt-0">
