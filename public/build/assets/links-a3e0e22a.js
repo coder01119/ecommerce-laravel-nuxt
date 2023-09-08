@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:public/build/assets/links-a3e0e22a.js
 import{L as b}from"./main-6038df3c.js";import{P as y}from"./page-header-97d52633.js";import"./prism-ca2db7c1.js";import{_ as m,r as a,i as g,w as e,o as x,a as i,d as l,b as n}from"../js/app2.js";import"./index-0b9ef894.js";import"./avatar-5-a0b2da24.js";const v={data(){return{title:"Colored Links",items:[{text:"Base UI",href:"/"},{text:"Colored Links",active:!0}]}},components:{Layout:b,PageHeader:y}},L={class:"text-muted"},w=n("code",null,".link-*",-1),U=n("code",null,".text-*",-1),I=n("code",null,":hover",-1),P=n("code",null,":focus",-1),D=n("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),S=n("pre",{class:"language-markup",style:{height:"240px"}},[n("code",null,'<p><b-link href="#" class="link-primary">Primary link</b-link></p>'),l(`
+========
+import{L as b}from"./main-1e5cb727.js";import{P as y}from"./page-header-f500f0b1.js";import"./prism-4142ed99.js";import{_ as m,r as a,e as g,w as e,o as x,a as i,d as l,b as n}from"../js/app2.js";import"./index-d8754a1a.js";import"./avatar-5-18a38c58.js";const v={data(){return{title:"Colored Links",items:[{text:"Base UI",href:"/"},{text:"Colored Links",active:!0}]}},components:{Layout:b,PageHeader:y}},L={class:"text-muted"},w=n("code",null,".link-*",-1),U=n("code",null,".text-*",-1),I=n("code",null,":hover",-1),P=n("code",null,":focus",-1),D=n("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),S=n("pre",{class:"language-markup",style:{height:"240px"}},[n("code",null,'<p><b-link href="#" class="link-primary">Primary link</b-link></p>'),l(`
+>>>>>>>> 69dafff0be88d0d2d522918d1be04f4ab9621a5e:public/build/assets/links-b13f9865.js
 
 `),n("code",null,'<p><b-link href="#" class="link-secondary">Secondary link</b-link></p>'),l(`
 

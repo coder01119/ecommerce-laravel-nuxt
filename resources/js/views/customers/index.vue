@@ -5,6 +5,9 @@ import { SimpleBar } from "simplebar-vue3";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
+import axios from "axios";
+import { toast } from "vue3-toastify";
+
 import { customers } from "../../common/data";
 
 // Editors
@@ -22,7 +25,6 @@ import pImg3 from "../../../images/products/img-3.png";
 import pImg4 from "../../../images/products/img-4.png";
 import pImg5 from "../../../images/products/img-5.png";
 import pImg6 from "../../../images/products/img-6.png";
-import axios from "axios";
 
 export default {
     setup() {
@@ -183,13 +185,14 @@ export default {
     },
     methods: {
         async getCustomers() {
-            this.customers = customers;
-
-            await axios.get("/sanctum/csrf-cookie");
             await axios
                 .get("/api/customers")
                 .then(({ data }) => {
+<<<<<<< HEAD
                     console.log(data);
+=======
+                    this.customers = data;
+>>>>>>> 69dafff0be88d0d2d522918d1be04f4ab9621a5e
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
@@ -220,36 +223,76 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.name &&
+                    this.event.first_name &&
+                    this.event.last_name &&
                     this.event.email &&
-                    this.event.phone &&
-                    this.event.create_date &&
-                    this.event.status
+                    this.event.address_1 &&
+                    this.event.city &&
+                    this.event.state &&
+                    this.event.zipcode &&
+                    this.event.phone
                 ) {
-                    this.customers = this.customers.map((item) =>
-                        item.id.toString() == this.event.id.toString()
-                            ? { ...item, ...this.event }
-                            : item
-                    );
-                    this.customerModal = false;
+                    const customer = {
+                        ...this.event,
+                    };
+
+                    // Add customer data
+                    axios
+                        .put("/api/customers/" + customer.id, customer)
+                        .then(async ({ data }) => {
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+
+                            this.customers = this.customers.map((item) =>
+                                item.id.toString() == this.event.id.toString()
+                                    ? { ...item, ...this.event }
+                                    : item
+                            );
+                            this.customerModal = false;
+                        })
+                        .catch(({ response: { data } }) => {
+                            console.log("Error", data);
+                            toast.error(data.message);
+                        })
+                        .finally(() => {
+                            //
+                        });
                 }
             } else {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.name &&
+                    this.event.first_name &&
+                    this.event.last_name &&
                     this.event.email &&
-                    this.event.phone &&
-                    this.event.create_date &&
-                    this.event.status
+                    this.event.address_1 &&
+                    this.event.city &&
+                    this.event.state &&
+                    this.event.zipcode &&
+                    this.event.phone
                 ) {
-                    const data = {
-                        id: Math.floor(Math.random() * 100 + 20) - 20,
-                        img: dummyImg,
+                    const customer = {
                         ...this.event,
                     };
-                    this.customers.unshift(data);
-                    this.customerModal = false;
+
+                    // Add customer data
+                    axios
+                        .post("/api/customers", customer)
+                        .then(async ({ data }) => {
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+                            this.customers.unshift(data);
+                            this.customerModal = false;
+                        })
+                        .catch(({ response: { data } }) => {
+                            console.log("Error", data);
+                            toast.error(data.message);
+                        })
+                        .finally(() => {
+                            //
+                        });
                 }
             }
         },
@@ -275,11 +318,39 @@ export default {
 
         deleteData() {
             if (this.event.id) {
-                this.customers = this.customers.filter((item) => {
-                    return item.id != this.event.id;
-                });
-                this.deleteModal = false;
+                // Add customer data
+                axios
+                    .delete("/api/customers/" + this.event.id)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        this.customers = this.customers.filter((item) => {
+                            return item.id != this.event.id;
+                        });
+                        this.deleteModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
+        },
+        formatDate(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            console.log(formattedDate);
+            return formattedDate;
+            // Do something with the formatted date
         },
         //
     },
@@ -295,7 +366,7 @@ export default {
 
 <template>
     <Layout>
-        <PageHeader :title="title" :items="items" />
+        <!-- <PageHeader :title="title" :items="items" /> -->
         <b-row>
             <b-col lg="12">
                 <b-card no-body>
@@ -341,7 +412,7 @@ export default {
         </b-row>
 
         <b-row id="customer-list">
-            <b-col xxl="8">
+            <b-col :xxl="overviewDetails ? 8 : 12">
                 <b-card no-body>
                     <b-card-body>
                         <b-row class="gy-3">
@@ -396,6 +467,19 @@ export default {
                     <b-card-body>
                         <div class="table-responsive table-card">
                             <table class="table align-middle table-nowrap">
+                                <thead class="list">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Address</th>
+                                        <th>City</th>
+                                        <th>State</th>
+                                        <th>Zipcode</th>
+                                        <th>Phone Number</th>
+                                        <th>Joined At</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
                                 <tbody class="list">
                                     <tr
                                         v-for="(data, index) of resultQuery"
@@ -430,85 +514,51 @@ export default {
                                         </td>
                                         <td class="email">{{ data.email }}</td>
                                         <td class="contact">
-                                            {{ data.address_1 }}
-                                            {{
-                                                data.address_2 &&
-                                                ", " + data.address_2
-                                            }}
-                                            {{ ", " + data.city }}
-                                            {{ ", " + data.state }}
+                                            <p class="p-0 m-0">
+                                                {{ data.address_1 }}
+                                            </p>
+                                            <p class="p-0 m-0">
+                                                {{ data.address_2 }}
+                                            </p>
                                         </td>
-                                        <td class="phone">
-                                            {{ data.phone }}
-                                        </td>
+                                        <td>{{ data.city }}</td>
+                                        <td>{{ data.state }}</td>
+                                        <td>{{ data.zipcode }}</td>
+                                        <td class="phone">{{ data.phone }}</td>
                                         <td class="date">
-                                            {{ data.created_at }}
+                                            {{
+                                                formatDate(
+                                                    new Date(data.created_at)
+                                                )
+                                            }}
                                         </td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <b-button
-                                                    variant="subtle-secondary"
-                                                    size="sm"
-                                                    class="dropdown"
-                                                    type="button"
-                                                    data-bs-toggle="dropdown"
-                                                    aria-expanded="false"
-                                                >
-                                                    <i
-                                                        class="ri-more-fill align-middle"
-                                                    ></i>
-                                                </b-button>
-                                                <ul
-                                                    class="dropdown-menu dropdown-menu-end"
-                                                >
-                                                    <li>
-                                                        <b-link
-                                                            class="dropdown-item view-item-btn"
-                                                            href="javascript: void(0);"
-                                                            @click="
-                                                                viewDetails(
-                                                                    data
-                                                                )
-                                                            "
-                                                        >
-                                                            <i
-                                                                class="ri-eye-fill align-bottom me-2 text-muted"
-                                                            ></i
-                                                            >View</b-link
-                                                        >
-                                                    </li>
-                                                    <li>
-                                                        <b-link
-                                                            class="dropdown-item edit-item-btn"
-                                                            href="javascript: void(0);"
-                                                            @click="
-                                                                editDetails(
-                                                                    data
-                                                                )
-                                                            "
-                                                            ><i
-                                                                class="ri-pencil-fill align-bottom me-2 text-muted"
-                                                            ></i>
-                                                            Edit</b-link
-                                                        >
-                                                    </li>
-                                                    <li>
-                                                        <b-link
-                                                            class="dropdown-item remove-item-btn"
-                                                            @click="
-                                                                deleteModalToggle(
-                                                                    data
-                                                                )
-                                                            "
-                                                            href="javascript: void(0);"
-                                                            ><i
-                                                                class="ri-delete-bin-fill align-bottom me-2 text-muted"
-                                                            ></i>
-                                                            Delete</b-link
-                                                        >
-                                                    </li>
-                                                </ul>
-                                            </div>
+                                        <td class="d-flex">
+                                            <b-link
+                                                class="dropdown-item view-item-btn"
+                                                href="javascript: void(0);"
+                                                @click="viewDetails(data)"
+                                            >
+                                                <i
+                                                    class="ri-eye-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
+                                            <b-link
+                                                class="dropdown-item edit-item-btn"
+                                                href="javascript: void(0);"
+                                                @click="editDetails(data)"
+                                            >
+                                                <i
+                                                    class="ri-pencil-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
+                                            <b-link
+                                                class="dropdown-item remove-item-btn"
+                                                @click="deleteModalToggle(data)"
+                                                href="javascript: void(0);"
+                                                ><i
+                                                    class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -587,17 +637,25 @@ export default {
                     </b-card-body>
                 </b-card>
             </b-col>
-            <b-col xxl="4">
-                <b-card no-body id="overview-card" v-if="overviewDetails">
+            <b-col xxl="4" v-if="overviewDetails">
+                <b-card no-body id="overview-card">
                     <b-card-body>
-                        <div class="d-flex gap-3 align-items-center flex-wrap">
-                            <h6 class="fs-lg overview-name">
+                        <div
+                            class="d-flex gap-3 align-items-center justify-content-between flex-wrap pb-3"
+                        >
+                            <h6 class="fs-lg overview-name m-0 p-0">
                                 {{
                                     overviewDetails.first_name +
                                     " " +
                                     overviewDetails.last_name
                                 }}
                             </h6>
+                            <p
+                                class="m-0 p-0 cursor-pointer"
+                                @click="viewDetails(null)"
+                            >
+                                Close
+                            </p>
                         </div>
                         <div>
                             <table class="table table-sm table-borderless">
@@ -639,6 +697,12 @@ export default {
                                         </td>
                                     </tr>
                                     <tr>
+                                        <th>Zipcode</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.zipcode }}
+                                        </td>
+                                    </tr>
+                                    <tr>
                                         <th>Joining Date</th>
                                         <td class="overview-date">
                                             {{ overviewDetails.created_at }}
@@ -646,6 +710,27 @@ export default {
                                     </tr>
                                 </tbody>
                             </table>
+                        </div>
+                        <div class="mt-4">
+                            <label class="form-label fs-md"
+                                >Private Notes</label
+                            >
+                            <div class="private-notes">
+                                <ckeditor
+                                    v-model="editorData"
+                                    :editor="editor"
+                                ></ckeditor>
+                            </div>
+                            <div class="d-flex justify-content-end pt-2">
+                                <b-button
+                                    type="submit"
+                                    variant="success"
+                                    id="add-btn"
+                                    class="mr-0"
+                                >
+                                    Save
+                                </b-button>
+                            </div>
                         </div>
                     </b-card-body>
                     <b-card-body class="px-0 pt-0">
@@ -994,61 +1079,39 @@ export default {
     >
         <b-form
             class="tablelist-form"
-            novalidate
             autocomplete="off"
+            novalidate
             @submit.prevent="handleSubmit"
         >
-            <div class="text-center mb-3">
-                <div class="position-relative d-inline-block">
-                    <div
-                        class="position-absolute top-100 start-100 translate-middle"
+            <div class="d-flex justify-content-between mb-3 gap-3">
+                <div class="w-100">
+                    <label for="customername-field" class="form-label"
+                        >First name</label
                     >
-                        <label
-                            for="customer-image-input"
-                            class="mb-0"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="right"
-                            title="Select customer photo"
-                        >
-                            <span class="avatar-xs d-inline-block">
-                                <span
-                                    class="avatar-title bg-light border rounded-circle text-muted cursor-pointer"
-                                >
-                                    <i class="ri-image-fill"></i>
-                                </span>
-                            </span>
-                        </label>
-                        <input
-                            class="form-control d-none"
-                            id="customer-image-input"
-                            type="file"
-                            accept="image/png, image/gif, image/jpeg"
-                        />
-                    </div>
-                    <div class="avatar-lg">
-                        <div class="avatar-title bg-light rounded-3">
-                            <img
-                                :src="dummyImg"
-                                alt=""
-                                id="customer-img"
-                                class="avatar-md h-auto rounded-3 object-fit-cover"
-                            />
-                        </div>
-                    </div>
+                    <input
+                        type="text"
+                        id="customername-field"
+                        class="form-control"
+                        placeholder="Enter first name"
+                        v-model="event.first_name"
+                        :class="{
+                            'is-invalid': submitted && !event.first_name,
+                        }"
+                    />
                 </div>
-            </div>
-            <div class="mb-3">
-                <label for="customername-field" class="form-label"
-                    >Customer Name</label
-                >
-                <input
-                    type="text"
-                    id="customername-field"
-                    class="form-control"
-                    placeholder="Enter customer name"
-                    v-model="event.name"
-                    :class="{ 'is-invalid': submitted && !event.name }"
-                />
+                <div class="w-100">
+                    <label for="customerfirstname-field" class="form-label"
+                        >Last name</label
+                    >
+                    <input
+                        type="text"
+                        id="customerlastname-field"
+                        class="form-control"
+                        placeholder="Enter last name"
+                        v-model="event.last_name"
+                        :class="{ 'is-invalid': submitted && !event.last_name }"
+                    />
+                </div>
             </div>
             <div class="mb-3">
                 <label for="email-field" class="form-label">Email</label>
@@ -1062,42 +1125,72 @@ export default {
                 />
             </div>
             <div class="mb-3">
-                <label for="contact-field" class="form-label"
-                    >Contact no.</label
-                >
+                <label for="address1-field" class="form-label">Address 1</label>
                 <input
                     type="text"
-                    id="contact-field"
+                    id="address1-field"
                     class="form-control"
-                    placeholder="Enter contact no"
+                    placeholder="Enter address"
+                    v-model="event.address_1"
+                    :class="{ 'is-invalid': submitted && !event.address_1 }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="address2-field" class="form-label">Address 2</label>
+                <input
+                    type="text"
+                    id="address2-field"
+                    class="form-control"
+                    placeholder="Enter address"
+                    v-model="event.address_2"
+                    :required="false"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="city-field" class="form-label">City</label>
+                <input
+                    type="text"
+                    id="city-field"
+                    class="form-control"
+                    placeholder="Enter city"
+                    v-model="event.city"
+                    :class="{ 'is-invalid': submitted && !event.city }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="state-field" class="form-label">State</label>
+                <input
+                    type="text"
+                    id="state-field"
+                    class="form-control"
+                    placeholder="Enter state"
+                    v-model="event.state"
+                    :class="{ 'is-invalid': submitted && !event.state }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="zipcode-field" class="form-label">Zip Code</label>
+                <input
+                    type="text"
+                    id="zipcode-field"
+                    class="form-control"
+                    placeholder="Enter zip code"
+                    v-model="event.zipcode"
+                    :class="{ 'is-invalid': submitted && !event.zipcode }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="phone-field" class="form-label">Phone Number</label>
+                <b-form-input
+                    type="text"
+                    v-maska
+                    data-maska="['+31## ### ####', '+31 ### ### ###']"
+                    id="cleave-phone"
+                    class="form-control"
+                    placeholder="Enter phone number"
                     v-model="event.phone"
                     :class="{ 'is-invalid': submitted && !event.phone }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="date-field" class="form-label">Joining Date</label>
-                <input
-                    type="date"
-                    id="date-field"
-                    class="form-control"
-                    v-model="event.create_date"
-                    :class="{ 'is-invalid': submitted && !event.create_date }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="status-field" class="form-label">Status</label>
-                <select
-                    class="form-control"
-                    name="status-field"
-                    id="status-field"
-                    v-model="event.status"
-                    :class="{ 'is-invalid': submitted && !event.status }"
-                >
-                    <option value="">Status</option>
-                    <option value="Active">Active</option>
-                    <option value="Block">Block</option>
-                    <option value="Unactive">Unactive</option>
-                </select>
+                ></b-form-input>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
@@ -1105,11 +1198,12 @@ export default {
                         type="button"
                         variant="light"
                         @click="customerModal = false"
-                        >Close</b-button
                     >
-                    <b-button type="submit" variant="success" id="add-btn">{{
-                        dataEdit ? "update" : "Add Customers"
-                    }}</b-button>
+                        Close
+                    </b-button>
+                    <b-button type="submit" variant="success" id="add-btn">
+                        {{ dataEdit ? "update" : "Add Customers" }}
+                    </b-button>
                 </div>
             </div>
         </b-form>

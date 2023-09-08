@@ -255,7 +255,7 @@ export default {
             </li>
 
             <li class="nav-item">
-                <router-link to="/ecommerce/orders" class="nav-link menu-link">
+                <router-link to="/orders" class="nav-link menu-link">
                     <i class="ph-list"></i>
                     <span data-key="t-orders">{{ $t("t-orders") }}</span>
                 </router-link>
@@ -265,6 +265,13 @@ export default {
                 <router-link to="/customers" class="nav-link menu-link">
                     <i class="ph-users-three"></i>
                     <span data-key="t-customers">{{ $t("t-customers") }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
+                <router-link to="/products" class="nav-link menu-link">
+                    <i class="ph-t-shirt"></i>
+                    <span data-key="t-products">{{ $t("t-products") }}</span>
                 </router-link>
             </li>
 

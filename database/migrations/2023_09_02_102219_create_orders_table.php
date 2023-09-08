@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger("billing_customer_id");
             $table->unsignedBigInteger("shipping_customer_id");
+
             $table->timestamp("date_start")->nullable();
             $table->timestamp("date_end")->nullable();
+
             $table->unsignedBigInteger("status_id")->nullable();
             $table->double("total");
             $table->timestamps();
