@@ -208,7 +208,7 @@
       "resources/js/app.js"
     ]
   },
-  "_ecommerce-50b4a1b9.js": {
+  "_ecommerce-d66ecd3a.js": {
     "assets": [
       "images/img-72.png",
       "images/img-8.png",
@@ -216,14 +216,15 @@
       "images/img-11.png",
       "images/img-122.png"
     ],
-    "file": "assets/ecommerce-50b4a1b9.js",
+    "file": "assets/ecommerce-d66ecd3a.js",
     "imports": [
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ]
@@ -348,19 +349,24 @@
     ],
     "file": "assets/img-3-28695967.js"
   },
-  "_img-4-72d54382.js": {
+  "_img-4-55aa235d.js": {
     "assets": [
-      "images/img-4.png",
-      "images/img-5.png",
       "images/img-42.png"
     ],
-    "file": "assets/img-4-72d54382.js"
+    "file": "assets/img-4-55aa235d.js"
   },
   "_img-4-d61a7ce1.js": {
     "assets": [
       "images/img-4.jpg"
     ],
     "file": "assets/img-4-d61a7ce1.js"
+  },
+  "_img-5-2bfab30e.js": {
+    "assets": [
+      "images/img-4.png",
+      "images/img-5.png"
+    ],
+    "file": "assets/img-5-2bfab30e.js"
   },
   "_img-5-3740a993.js": {
     "assets": [
@@ -3563,26 +3569,20 @@
     "src": "resources/js/views/custom-ui/ribbons.vue"
   },
   "resources/js/views/customers/index.vue": {
-    "file": "assets/index-e93e6e89.js",
+    "file": "assets/index-5ad845e5.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
       "_flatpickr-a8f8fe79.js",
       "_axios-82afda87.js",
+      "_index-f6d2e08c.js",
       "_avatar-5-18a38c58.js",
       "_user-dummy-img-6110d34e.js",
-      "_ecommerce-50b4a1b9.js",
-      "resources/js/app.js",
-      "_ckeditor-b35c9258.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
-      "_index-f6d2e08c.js",
-      "_img-9-1d7f6104.js",
-      "_img-7-7dd846f6.js",
-      "_img-3-167de665.js",
-      "_img-5-3740a993.js",
-      "_img-6-1e1acc1a.js"
+      "_img-5-2bfab30e.js",
+      "resources/js/app.js",
+      "_ckeditor-b35c9258.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/customers/index.vue"
@@ -3627,14 +3627,14 @@
     "src": "resources/js/views/dashboards/crm/index.vue"
   },
   "resources/js/views/dashboards/ecommerce/index.vue": {
-    "file": "assets/index-af053c3b.js",
+    "file": "assets/index-4122544f.js",
     "imports": [
       "_main-6289edac.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
       "_SalesbyCountries-6071a07a.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_avatar-1-7c72de36.js",
       "_avatar-2-a31a611c.js",
       "_avatar-4-a703f7bb.js",
@@ -3644,6 +3644,7 @@
       "_avatar-8-54f8652b.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "resources/js/app.js",
       "_index-f6d2e08c.js",
@@ -3754,7 +3755,7 @@
     "src": "resources/js/views/ecommerce/checkout.vue"
   },
   "resources/js/views/ecommerce/customers.vue": {
-    "file": "assets/customers-010bbcf5.js",
+    "file": "assets/customers-3c643e36.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
@@ -3763,14 +3764,15 @@
       "_ckeditor-b35c9258.js",
       "_avatar-5-18a38c58.js",
       "_user-dummy-img-6110d34e.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_index-f6d2e08c.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -3796,13 +3798,13 @@
     "src": "resources/js/views/ecommerce/order-overview.vue"
   },
   "resources/js/views/ecommerce/orders.vue": {
-    "file": "assets/orders-112cd821.js",
+    "file": "assets/orders-83c8f389.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
       "_chartsData-d2260691.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_flatpickr-a8f8fe79.js",
       "_multi-user-c09da46e.js",
       "resources/js/app.js",
@@ -3810,10 +3812,11 @@
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -3821,7 +3824,7 @@
     "src": "resources/js/views/ecommerce/orders.vue"
   },
   "resources/js/views/ecommerce/product-details.vue": {
-    "file": "assets/product-details-83de4c20.js",
+    "file": "assets/product-details-7419d330.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
@@ -3829,15 +3832,16 @@
       "resources/js/app.js",
       "_swiper-bundle-6ea221c4.js",
       "_VueStarRating.common-826324b7.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_img-6-adf49723.js",
       "_index-f6d2e08c.js",
       "_avatar-5-18a38c58.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -3845,11 +3849,11 @@
     "src": "resources/js/views/ecommerce/product-details.vue"
   },
   "resources/js/views/ecommerce/products-grid.vue": {
-    "file": "assets/products-grid-c3b138ed.js",
+    "file": "assets/products-grid-0ebb0f17.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_multiselect-953d9aad.js",
       "_default-3a4591ff.js",
       "resources/js/app.js",
@@ -3857,10 +3861,11 @@
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -3868,7 +3873,7 @@
     "src": "resources/js/views/ecommerce/products-grid.vue"
   },
   "resources/js/views/ecommerce/products.vue": {
-    "file": "assets/products-47a97e82.js",
+    "file": "assets/products-ef867d54.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
@@ -3877,8 +3882,8 @@
       "_multiselect-953d9aad.js",
       "_index-5323db98.js",
       "_new-document-a62a7825.js",
-      "_ecommerce-50b4a1b9.js",
-      "_img-4-72d54382.js",
+      "_ecommerce-d66ecd3a.js",
+      "_img-5-2bfab30e.js",
       "_index-f6d2e08c.js",
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
@@ -3886,6 +3891,7 @@
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -3893,7 +3899,7 @@
     "src": "resources/js/views/ecommerce/products.vue"
   },
   "resources/js/views/ecommerce/seller-overview.vue": {
-    "file": "assets/seller-overview-6f140365.js",
+    "file": "assets/seller-overview-53ff54b3.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
@@ -3902,15 +3908,16 @@
       "_new-document-a62a7825.js",
       "resources/js/app.js",
       "_chartsData-d2260691.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_img-7-7dd846f6.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_index-f6d2e08c.js",
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
       "_img-9-1d7f6104.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -3918,19 +3925,20 @@
     "src": "resources/js/views/ecommerce/seller-overview.vue"
   },
   "resources/js/views/ecommerce/sellers.vue": {
-    "file": "assets/sellers-285d84a7.js",
+    "file": "assets/sellers-c6df24b0.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
       "_chartsData-d2260691.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_new-document-a62a7825.js",
       "resources/js/app.js",
-      "_img-4-72d54382.js",
+      "_img-4-55aa235d.js",
       "_index-f6d2e08c.js",
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
@@ -4617,13 +4625,13 @@
     "src": "resources/js/views/learning/courses/list.vue"
   },
   "resources/js/views/learning/courses/overview.vue": {
-    "file": "assets/overview-a8e42c37.js",
+    "file": "assets/overview-4714bdd1.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
       "_new-document-a62a7825.js",
       "resources/js/app.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_react-ad7074a2.js",
       "_VueStarRating.common-826324b7.js",
       "_avatar-2-1be1dd34.js",
@@ -4631,10 +4639,11 @@
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -4736,7 +4745,7 @@
     "css": [
       "css/overview.min.css"
     ],
-    "file": "assets/overview-61425526.js",
+    "file": "assets/overview-4c81ff54.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
@@ -4750,7 +4759,7 @@
       "_avatar-5-e14cb6c2.js",
       "_avatar-7-cfed8767.js",
       "_avatar-8-54f8652b.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_flask-27cab221.js",
       "_laravel-9ab5f77d.js",
       "_sketch-d933bc12.js",
@@ -4759,10 +4768,11 @@
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -4848,12 +4858,12 @@
     "src": "resources/js/views/maps/google/index.vue"
   },
   "resources/js/views/orders/index.vue": {
-    "file": "assets/index-5431e73e.js",
+    "file": "assets/index-e4e924fb.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
       "_vue3-count-to.esm-6a2e7fc6.js",
-      "_ecommerce-50b4a1b9.js",
+      "_ecommerce-d66ecd3a.js",
       "_flatpickr-a8f8fe79.js",
       "_multi-user-c09da46e.js",
       "resources/js/app.js",
@@ -4861,10 +4871,11 @@
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
       "_img-2-e97dcacf.js",
-      "_img-4-72d54382.js",
+      "_img-5-2bfab30e.js",
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],
@@ -5039,7 +5050,7 @@
     "src": "resources/js/views/pages/timeline.vue"
   },
   "resources/js/views/products/index.vue": {
-    "file": "assets/index-7702216b.js",
+    "file": "assets/index-79bd1a4d.js",
     "imports": [
       "_main-6289edac.js",
       "_page-header-f500f0b1.js",
@@ -5048,8 +5059,8 @@
       "_multiselect-953d9aad.js",
       "_index-5323db98.js",
       "_new-document-a62a7825.js",
-      "_ecommerce-50b4a1b9.js",
-      "_img-4-72d54382.js",
+      "_ecommerce-d66ecd3a.js",
+      "_img-5-2bfab30e.js",
       "_index-f6d2e08c.js",
       "_avatar-5-18a38c58.js",
       "_img-6-adf49723.js",
@@ -5057,6 +5068,7 @@
       "_img-9-1d7f6104.js",
       "_img-7-7dd846f6.js",
       "_img-3-167de665.js",
+      "_img-4-55aa235d.js",
       "_img-5-3740a993.js",
       "_img-6-1e1acc1a.js"
     ],

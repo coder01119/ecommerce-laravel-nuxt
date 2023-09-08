@@ -6,6 +6,7 @@ import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
 import axios from "axios";
+import { toast } from "vue3-toastify";
 
 import { customers } from "../../common/data";
 
@@ -184,13 +185,10 @@ export default {
     },
     methods: {
         async getCustomers() {
-            this.customers = customers;
-
-            await axios.get("/sanctum/csrf-cookie");
             await axios
                 .get("/api/customers")
                 .then(({ data }) => {
-                    console.log("response");
+                    this.customers = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
@@ -217,6 +215,7 @@ export default {
 
         //
         handleSubmit() {
+            console.log("asdfasdf");
             if (this.dataEdit) {
                 this.submitted = true;
                 if (
@@ -225,18 +224,37 @@ export default {
                     this.event.last_name &&
                     this.event.email &&
                     this.event.address_1 &&
-                    this.event.address_2 &&
                     this.event.city &&
                     this.event.state &&
                     this.event.zipcode &&
                     this.event.phone
                 ) {
-                    this.customers = this.customers.map((item) =>
-                        item.id.toString() == this.event.id.toString()
-                            ? { ...item, ...this.event }
-                            : item
-                    );
-                    this.customerModal = false;
+                    const customer = {
+                        ...this.event,
+                    };
+
+                    // Add customer data
+                    axios
+                        .put("/api/customers/" + customer.id, customer)
+                        .then(async ({ data }) => {
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+
+                            this.customers = this.customers.map((item) =>
+                                item.id.toString() == this.event.id.toString()
+                                    ? { ...item, ...this.event }
+                                    : item
+                            );
+                            this.customerModal = false;
+                        })
+                        .catch(({ response: { data } }) => {
+                            console.log("Error", data);
+                            toast.error(data.message);
+                        })
+                        .finally(() => {
+                            //
+                        });
                 }
             } else {
                 this.submitted = true;
@@ -246,19 +264,32 @@ export default {
                     this.event.last_name &&
                     this.event.email &&
                     this.event.address_1 &&
-                    this.event.address_2 &&
                     this.event.city &&
                     this.event.state &&
                     this.event.zipcode &&
                     this.event.phone
                 ) {
-                    const data = {
-                        id: Math.floor(Math.random() * 100 + 20) - 20,
+                    const customer = {
                         ...this.event,
-                        created_at: new Date(),
                     };
-                    this.customers.unshift(data);
-                    this.customerModal = false;
+
+                    // Add customer data
+                    axios
+                        .post("/api/customers", customer)
+                        .then(async ({ data }) => {
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+                            this.customers.unshift(data);
+                            this.customerModal = false;
+                        })
+                        .catch(({ response: { data } }) => {
+                            console.log("Error", data);
+                            toast.error(data.message);
+                        })
+                        .finally(() => {
+                            //
+                        });
                 }
             }
         },
@@ -1031,8 +1062,8 @@ export default {
     >
         <b-form
             class="tablelist-form"
-            novalidate
             autocomplete="off"
+            novalidate
             @submit.prevent="handleSubmit"
         >
             <div class="d-flex justify-content-between mb-3 gap-3">
@@ -1095,7 +1126,7 @@ export default {
                     class="form-control"
                     placeholder="Enter address"
                     v-model="event.address_2"
-                    :class="{ 'is-invalid': submitted && !event.address_2 }"
+                    :required="false"
                 />
             </div>
             <div class="mb-3">
@@ -1148,11 +1179,12 @@ export default {
                         type="button"
                         variant="light"
                         @click="customerModal = false"
-                        >Close</b-button
                     >
-                    <b-button type="submit" variant="success" id="add-btn">{{
-                        dataEdit ? "update" : "Add Customers"
-                    }}</b-button>
+                        Close
+                    </b-button>
+                    <b-button type="submit" variant="success" id="add-btn">
+                        {{ dataEdit ? "update" : "Add Customers" }}
+                    </b-button>
                 </div>
             </div>
         </b-form>
