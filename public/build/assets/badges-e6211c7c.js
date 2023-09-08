@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:public/build/assets/badges-e6211c7c.js
 import{L as f}from"./main-6038df3c.js";import{P as m}from"./page-header-97d52633.js";import"./prism-ca2db7c1.js";import{_ as y,r as o,i as h,w as a,o as x,a as e,d as t,b as s}from"../js/app2.js";import"./index-0b9ef894.js";import"./avatar-5-a0b2da24.js";const v={data(){return{title:"Badges",items:[{text:"Base UI",href:"/"},{text:"Badges",active:!0}]}},components:{Layout:f,PageHeader:m}},w=s("p",{class:"text-muted"},[t("Use the "),s("code",null,"badge"),t(" class to set a default badge.")],-1),k={class:"d-flex flex-wrap gap-2"},D=s("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),P=s("pre",{class:"language-markup",style:{height:"175px"}},[t(""),s("code",null,`<b-badge class="bg-primary" variant="primary">Primary</b-badge>
+========
+import{L as f}from"./main-1e5cb727.js";import{P as m}from"./page-header-f500f0b1.js";import"./prism-4142ed99.js";import{_ as y,r as o,e as h,w as a,o as x,a as e,d as t,b as s}from"../js/app2.js";import"./index-d8754a1a.js";import"./avatar-5-18a38c58.js";const v={data(){return{title:"Badges",items:[{text:"Base UI",href:"/"},{text:"Badges",active:!0}]}},components:{Layout:f,PageHeader:m}},w=s("p",{class:"text-muted"},[t("Use the "),s("code",null,"badge"),t(" class to set a default badge.")],-1),k={class:"d-flex flex-wrap gap-2"},D=s("h5",{class:"fs-xs text-muted mb-0"},"HTML Preview",-1),P=s("pre",{class:"language-markup",style:{height:"175px"}},[t(""),s("code",null,`<b-badge class="bg-primary" variant="primary">Primary</b-badge>
+>>>>>>>> 69dafff0be88d0d2d522918d1be04f4ab9621a5e:public/build/assets/badges-12d6a9e6.js
 <b-badge class="bg-secondary">Secondary</b-badge>
 <b-badge class="bg-success">Success</b-badge>
 <b-badge class="bg-info">Info</b-badge>
