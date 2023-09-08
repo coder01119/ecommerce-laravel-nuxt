@@ -215,7 +215,6 @@ export default {
 
         //
         handleSubmit() {
-            console.log("asdfasdf");
             if (this.dataEdit) {
                 this.submitted = true;
                 if (
@@ -315,10 +314,24 @@ export default {
 
         deleteData() {
             if (this.event.id) {
-                this.customers = this.customers.filter((item) => {
-                    return item.id != this.event.id;
-                });
-                this.deleteModal = false;
+                // Add customer data
+                axios
+                    .delete("/api/customers/" + this.event.id)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        this.customers = this.customers.filter((item) => {
+                            return item.id != this.event.id;
+                        });
+                        this.deleteModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
         formatDate(date) {
@@ -1164,14 +1177,16 @@ export default {
             </div>
             <div class="mb-3">
                 <label for="phone-field" class="form-label">Phone Number</label>
-                <input
-                    type="tel"
-                    id="phone-field"
+                <b-form-input
+                    type="text"
+                    v-maska
+                    data-maska="['+31## ### ####', '+31 ### ### ###']"
+                    id="cleave-phone"
                     class="form-control"
                     placeholder="Enter phone number"
                     v-model="event.phone"
                     :class="{ 'is-invalid': submitted && !event.phone }"
-                />
+                ></b-form-input>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
