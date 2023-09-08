@@ -34,9 +34,10 @@ export default {
     methods: {
         async login() {
             this.processing = true;
+            await axios.get("/sanctum/csrf-cookie");
             await axios
                 .post("/api/login", this.auth)
-                .then(({ data }) => {
+                .then(async ({ data }) => {
                     if (data.success == true && data.message == "success") {
                         const logged_user = {
                             login: true,
@@ -107,7 +108,7 @@ export default {
                                             >
                                                 It brings together your tasks,
                                                 projects, timelines, files and
-                                                more.
+                                                more
                                             </p>
                                         </div>
 
@@ -333,69 +334,24 @@ export default {
                                                         }}
                                                     </b-button>
                                                 </div>
-                                                <!--
-                                                <div
-                                                    class="mt-4 pt-2 text-center"
-                                                >
-                                                    <div
-                                                        class="signin-other-title position-relative"
-                                                    >
-                                                        <h5
-                                                            class="fs-sm mb-4 title"
-                                                        >
-                                                            Sign In with
-                                                        </h5>
-                                                    </div>
-                                                    <div
-                                                        class="pt-2 hstack gap-2 justify-content-center"
-                                                    >
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-primary"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-facebook-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-danger"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-google-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-dark"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-github-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                        <b-button
-                                                            type="button"
-                                                            variant="subtle-info"
-                                                            class="btn-icon"
-                                                            ><i
-                                                                class="ri-twitter-fill fs-lg"
-                                                            ></i
-                                                        ></b-button>
-                                                    </div>
-                                                </div> -->
+
+                                                <!-- <div class="mt-4 pt-2 text-center">
+                                                <div class="signin-other-title position-relative">
+                                                    <h5 class="fs-sm mb-4 title">Sign In with</h5>
+                                                </div>
+                                                <div class="pt-2 hstack gap-2 justify-content-center">
+                                                    <b-button type="button" variant="subtle-primary" class="btn-icon"><i class="ri-facebook-fill fs-lg"></i></b-button>
+                                                    <b-button type="button" variant="subtle-danger" class="btn-icon"><i class="ri-google-fill fs-lg"></i></b-button>
+                                                    <b-button type="button" variant="subtle-dark" class="btn-icon"><i class="ri-github-fill fs-lg"></i></b-button>
+                                                    <b-button type="button" variant="subtle-info" class="btn-icon"><i class="ri-twitter-fill fs-lg"></i></b-button>
+                                                </div>
+                                            </div> -->
                                             </b-form>
 
                                             <!-- <div class="text-center mt-5">
-                                                <p class="mb-0">
-                                                    Don't have an account ?
-                                                    <router-link
-                                                        to="/auth/register"
-                                                        class="fw-semibold text-secondary text-decoration-underline"
-                                                    >
-                                                        Sign Up</router-link
-                                                    >
-                                                </p>
-                                            </div> -->
+                                            <p class="mb-0">Don't have an account ? <router-link to="/auth/register" class="fw-semibold text-secondary text-decoration-underline"> Sign Up</router-link>
+                                            </p>
+                                        </div> -->
                                         </div>
                                     </b-card-body>
                                 </b-card>

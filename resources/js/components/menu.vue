@@ -234,15 +234,6 @@ export default {
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
                             <router-link
-                                to="/"
-                                class="nav-link"
-                                data-key="t-ecommerce"
-                            >
-                                {{ $t("t-ecommerce") }}
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link
                                 to="/dashboard/analytics"
                                 class="nav-link"
                                 data-key="t-analytics"
@@ -250,14 +241,30 @@ export default {
                                 {{ $t("t-analytics") }}</router-link
                             >
                         </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/"
+                                class="nav-link"
+                                data-key="t-ecommerce"
+                            >
+                                {{ $t("t-ecommerce") }}
+                            </router-link>
+                        </li>
                     </ul>
                 </div>
             </li>
 
             <li class="nav-item">
                 <router-link to="/ecommerce/orders" class="nav-link menu-link">
-                    <i class="ph-calendar"></i>
+                    <i class="ph-list"></i>
                     <span data-key="t-orders">{{ $t("t-orders") }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
+                <router-link to="/customers" class="nav-link menu-link">
+                    <i class="ph-users-three"></i>
+                    <span data-key="t-customers">{{ $t("t-customers") }}</span>
                 </router-link>
             </li>
 

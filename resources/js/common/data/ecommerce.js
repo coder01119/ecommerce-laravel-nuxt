@@ -1,17 +1,16 @@
-
 // product imgs
-import pImg1 from "../../../images/products/img-1.png"
-import pImg2 from "../../../images/products/img-2.png"
-import pImg3 from "../../../images/products/img-3.png"
-import pImg4 from "../../../images/products/img-4.png"
-import pImg5 from "../../../images/products/img-5.png"
-import pImg6 from "../../../images/products/img-6.png"
-import pImg7 from "../../../images/products/img-7.png"
-import pImg8 from "../../../images/products/img-8.png"
-import pImg9 from "../../../images/products/img-9.png"
-import pImg10 from "../../../images/products/img-10.png"
-import pImg11 from "../../../images/products/img-11.png"
-import pImg12 from "../../../images/products/img-12.png"
+import pImg1 from "../../../images/products/img-1.png";
+import pImg2 from "../../../images/products/img-2.png";
+import pImg3 from "../../../images/products/img-3.png";
+import pImg4 from "../../../images/products/img-4.png";
+import pImg5 from "../../../images/products/img-5.png";
+import pImg6 from "../../../images/products/img-6.png";
+import pImg7 from "../../../images/products/img-7.png";
+import pImg8 from "../../../images/products/img-8.png";
+import pImg9 from "../../../images/products/img-9.png";
+import pImg10 from "../../../images/products/img-10.png";
+import pImg11 from "../../../images/products/img-11.png";
+import pImg12 from "../../../images/products/img-12.png";
 
 // avatar imgs
 import avatar1 from "../../../images/users/32/avatar-1.jpg";
@@ -47,8 +46,9 @@ const products = [
         discount: "25%",
         orders: "06",
         ratings: "4.9",
-        publish: "12 Oct, 2022"
-    }, {
+        publish: "12 Oct, 2022",
+    },
+    {
         id: 2,
         img: pImg2,
         img_alt: "img-2.png",
@@ -59,8 +59,9 @@ const products = [
         discount: "0%",
         orders: "02",
         ratings: "4.3",
-        publish: "06 Jan, 2023"
-    }, {
+        publish: "06 Jan, 2023",
+    },
+    {
         id: 3,
         img: pImg3,
         img_alt: "img-3.png",
@@ -71,8 +72,9 @@ const products = [
         discount: "42%",
         orders: "21",
         ratings: "4.3",
-        publish: "26 Mar, 2021"
-    }, {
+        publish: "26 Mar, 2021",
+    },
+    {
         id: 4,
         img: pImg4,
         img_alt: "img-4.png",
@@ -83,8 +85,9 @@ const products = [
         discount: "0%",
         orders: "19",
         ratings: "4.1",
-        publish: "19 Apr, 2021"
-    }, {
+        publish: "19 Apr, 2021",
+    },
+    {
         id: 5,
         img: pImg5,
         img_alt: "img-5.png",
@@ -95,8 +98,9 @@ const products = [
         discount: "10%",
         orders: "21",
         ratings: "4.0",
-        publish: "30 Mar, 2021"
-    }, {
+        publish: "30 Mar, 2021",
+    },
+    {
         id: 6,
         img: pImg6,
         img_alt: "img-6.png",
@@ -107,8 +111,9 @@ const products = [
         discount: "0%",
         orders: "02",
         ratings: "3.8",
-        publish: "12 Oct, 2021"
-    }, {
+        publish: "12 Oct, 2021",
+    },
+    {
         id: 7,
         img: pImg7,
         img_alt: "img-7.png",
@@ -119,8 +124,9 @@ const products = [
         discount: "0%",
         orders: "10",
         ratings: "4.0",
-        publish: "15 May, 2021"
-    }, {
+        publish: "15 May, 2021",
+    },
+    {
         id: 8,
         img: pImg8,
         img_alt: "img-8.png",
@@ -131,8 +137,9 @@ const products = [
         discount: "12%",
         orders: "20",
         ratings: "4.1",
-        publish: "21 Jun, 2021"
-    }, {
+        publish: "21 Jun, 2021",
+    },
+    {
         id: 9,
         img: pImg10,
         img_alt: "img-10.png",
@@ -143,8 +150,9 @@ const products = [
         discount: "0%",
         orders: "08",
         ratings: "4.4",
-        publish: "15 Jan, 2021"
-    }, {
+        publish: "15 Jan, 2021",
+    },
+    {
         id: 10,
         img: pImg9,
         img_alt: "img-9.png",
@@ -155,8 +163,9 @@ const products = [
         discount: "0%",
         orders: "10",
         ratings: "4.2",
-        publish: "06 Jan, 2023"
-    }, {
+        publish: "06 Jan, 2023",
+    },
+    {
         id: 11,
         img: pImg11,
         img_alt: "img-11.png",
@@ -167,8 +176,9 @@ const products = [
         discount: "25%",
         orders: "51",
         ratings: "3.9",
-        publish: "12 Oct, 2021"
-    }, {
+        publish: "12 Oct, 2021",
+    },
+    {
         id: 12,
         img: pImg12,
         img_alt: "img-12.png",
@@ -179,8 +189,9 @@ const products = [
         discount: "0%",
         orders: "06",
         ratings: "4.2",
-        publish: "06 Jan, 2021"
-    }, {
+        publish: "06 Jan, 2021",
+    },
+    {
         id: 13,
         img: pImg4,
         img_alt: "img-4.png",
@@ -191,8 +202,9 @@ const products = [
         discount: "0%",
         orders: "19",
         ratings: "4.1",
-        publish: "19 Apr, 2021"
-    }, {
+        publish: "19 Apr, 2021",
+    },
+    {
         id: 14,
         img: pImg7,
         img_alt: "img-7.png",
@@ -203,116 +215,193 @@ const products = [
         discount: "0%",
         orders: "10",
         ratings: "4.0",
-        publish: "15 May, 2021"
-    }
+        publish: "15 May, 2021",
+    },
 ];
 
 const customers = [
     {
-        id: "1",
-        img: avatar2,
-        name: "Javon Pouros",
-        email: "rashawn@steex.com",
-        phone: "+(253) 12345 67890",
-        create_date: "28 Feb, 2023",
-        status: "Unactive"
-    }, {
-        id: "2",
-        img: avatar3,
-        name: "Willy Gulgowski",
-        email: "gulgowski@steex.com",
-        phone: "+(152) 32165 49873",
-        create_date: "20 Feb, 2023",
-        status: "Block"
-    }, {
-        id: "3",
-        img: avatar4,
-        name: "Verona Mosciski",
-        email: "vmosciski@steex.com",
-        phone: "+(231) 14562 32165",
-        create_date: "16 Feb, 2023",
-        status: "Active"
-    }, {
-        id: "4",
-        img: avatar5,
-        name: "Vinnie Huels",
-        email: "vinnie@steex.com",
-        phone: "+(44) 98765 32104",
-        create_date: "23 Jan, 2023",
-        status: "Active"
-    }, {
-        id: "5",
-        img: avatar6,
-        name: "Deondre Huel",
-        email: "rashawn@steex.com",
-        phone: "+(251) 25874 13690",
-        create_date: "17 Jan, 2023",
-        status: "Active"
-    }, {
-        id: "6",
-        img: avatar7,
-        name: "Nelson Schaden",
-        email: "nelson@steex.com",
-        phone: "+(92) 67890 12345",
-        create_date: "02 Feb, 2023",
-        status: "Unactive"
-    }, {
-        id: "7",
-        img: avatar8,
-        name: "Juanita Price",
-        email: "juanitaprice@steex.com",
-        phone: "+(62) 35791 15935",
-        create_date: "29 Dec, 2022",
-        status: "Block"
-    }, {
-        id: "8",
-        img: avatar9,
-        name: "Mac Gyver",
-        email: "macGyver@steex.com",
-        phone: "+(251) 15935 35795",
-        create_date: "24 Dec, 2022",
-        status: "Active"
-    }, {
-        id: "9",
-        img: avatar10,
-        name: "Zachary Stokes",
-        email: "zacharystokes@steex.com",
-        phone: "+(532) 35795 15935",
-        create_date: "14 Dec, 2022",
-        status: "Active"
-    }, {
-        id: "10",
-        img: userDummy,
-        name: "Sarai Schmidt",
-        email: "sschmidt@steex.com",
-        phone: "+(120) 15935 32165",
-        create_date: "08 Dec, 2022",
-        status: "Block"
-    }, {
-        id: "11",
-        img: avatar1,
-        name: "Ubaldo Bartell",
-        email: "ubaldobartell@steex.com",
-        phone: "+(105) 93521 23165",
-        create_date: "01 Dec, 2022",
-        status: "Unactive"
-    }, {
-        id: "12",
-        img: avatar2,
-        name: "Soledad Vandervort",
-        email: "vandervort@steex.com",
-        phone: "+(210) 95162 15935",
-        create_date: "24 Nov, 2022",
-        status: "Active"
-    }, {
-        id: "13",
-        img: avatar3,
-        name: "Marcelino Smith",
-        email: "marcelino@steex.com",
-        phone: "+(512) 34682 17935",
-        create_date: "21 Nov, 2022",
-        status: "Active"
-    }
+        id: 1,
+        first_name: "Daan",
+        last_name: "Jansen",
+        email: "daan.jansen@example.com",
+        address_1: "Kerkstraat 1",
+        address_2: "",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-12345678",
+        created_at: "2021-01-01T10:00:00Z",
+        updated_at: "2021-02-01T15:30:00Z",
+    },
+    {
+        id: 2,
+        first_name: "Emma",
+        last_name: "de Vries",
+        email: "emma.devries@example.com",
+        address_1: "Dorpsstraat 10",
+        address_2: "Apt 20",
+        city: "Rotterdam",
+        state: "ZH",
+        phone: "06-23456789",
+        created_at: "2021-01-02T09:30:00Z",
+        updated_at: "2021-02-03T13:45:00Z",
+    },
+    {
+        id: 3,
+        first_name: "Liam",
+        last_name: "van der Berg",
+        email: "liam.vandenberg@example.com",
+        address_1: "Prinsengracht 50",
+        address_2: "",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-34567890",
+        created_at: "2021-01-05T11:15:00Z",
+        updated_at: "2021-02-10T09:30:00Z",
+    },
+    {
+        id: 4,
+        first_name: "Sophie",
+        last_name: "Hendriks",
+        email: "sophie.hendriks@example.com",
+        address_1: "Keizersgracht 25",
+        address_2: "",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-45678901",
+        created_at: "2021-01-08T14:45:00Z",
+        updated_at: "2021-02-15T16:20:00Z",
+    },
+    {
+        id: 5,
+        first_name: "Noah",
+        last_name: "Bakker",
+        email: "noah.bakker@example.com",
+        address_1: "Oudezijds Voorburgwal 100",
+        address_2: "Floor 2",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-56789012",
+        created_at: "2021-01-12T13:30:00Z",
+        updated_at: "2021-02-18T10:10:00Z",
+    },
+    {
+        id: 6,
+        first_name: "Mila",
+        last_name: "Smit",
+        email: "mila.smit@example.com",
+        address_1: "Hoofdstraat 15",
+        address_2: "",
+        city: "Utrecht",
+        state: "UT",
+        phone: "06-67890123",
+        created_at: "2021-01-15T16:20:00Z",
+        updated_at: "2021-02-22T13:50:00Z",
+    },
+    {
+        id: 7,
+        first_name: "Lucas",
+        last_name: "Dijkstra",
+        email: "lucas.dijkstra@example.com",
+        address_1: "Marktplein 8",
+        address_2: "",
+        city: "Groningen",
+        state: "GR",
+        phone: "06-78901234",
+        created_at: "2021-01-18T09:45:00Z",
+        updated_at: "2021-02-25T11:40:00Z",
+    },
+    {
+        id: 8,
+        first_name: "Julia",
+        last_name: "Meijer",
+        email: "julia.meijer@example.com",
+        address_1: "Singel 5",
+        address_2: "Unit 12",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-89012345",
+        created_at: "2021-01-22T12:30:00Z",
+        updated_at: "2021-03-01T14:15:00Z",
+    },
+    {
+        id: 9,
+        first_name: "Sem",
+        last_name: "Schouten",
+        email: "sem.schouten@example.com",
+        address_1: "Nieuwestraat 3",
+        address_2: "",
+        city: "Haarlem",
+        state: "NH",
+        phone: "06-90123456",
+        created_at: "2021-01-26T15:15:00Z",
+        updated_at: "2021-03-04T17:00:00Z",
+    },
+    {
+        id: 10,
+        first_name: "Sara",
+        last_name: "Visser",
+        email: "sara.visser@example.com",
+        address_1: "Laan van Meerdervoort 75",
+        address_2: "",
+        city: "The Hague",
+        state: "ZH",
+        phone: "06-01234567",
+        created_at: "2021-01-30T10:20:00Z",
+        updated_at: "2021-03-08T12:05:00Z",
+    },
+    {
+        id: 11,
+        first_name: "Bram",
+        last_name: "Kuijpers",
+        email: "bram.kuijpers@example.com",
+        address_1: "Spoorstraat 12",
+        address_2: "Suite 6",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-12345678",
+        created_at: "2021-02-03T13:30:00Z",
+        updated_at: "2021-03-12T15:25:00Z",
+    },
+    {
+        id: 12,
+        first_name: "Liv",
+        last_name: "Vermeer",
+        email: "liv.vermeer@example.com",
+        address_1: "Hofstraat 20",
+        address_2: "",
+        city: "Amersfoort",
+        state: "UT",
+        phone: "06-23456789",
+        created_at: "2021-02-07T16:40:00Z",
+        updated_at: "2021-03-16T18:35:00Z",
+    },
+    {
+        id: 13,
+        first_name: "Finn",
+        last_name: "Bosman",
+        email: "finn.bosman@example.com",
+        address_1: "Dorpstraat 30",
+        address_2: "",
+        city: "Eindhoven",
+        state: "NB",
+        phone: "06-34567890",
+        created_at: "2021-02-11T09:50:00Z",
+        updated_at: "2021-03-20T11:45:00Z",
+    },
+    {
+        id: 14,
+        first_name: "Eva",
+        last_name: "Hermans",
+        email: "eva.hermans@example.com",
+        address_1: "Zuiderstraat 10",
+        address_2: "Apartment 8",
+        city: "Amsterdam",
+        state: "NH",
+        phone: "06-45678901",
+        created_at: "2021-02-15T13:00:00Z",
+        updated_at: "2021-03-24T15:55:00Z",
+    },
 ];
 
 const orders = [
@@ -327,8 +416,9 @@ const orders = [
         pay_method: "COD",
         price: "$109.00",
         ratings: "-",
-        delivery_status: "New"
-    }, {
+        delivery_status: "New",
+    },
+    {
         id: "2",
         order_date: "14 Feb, 2023",
         delivery_date: "27 Feb, 2023",
@@ -339,8 +429,9 @@ const orders = [
         pay_method: "Mastercard",
         price: "$149.00",
         ratings: "4.5",
-        delivery_status: "Pending"
-    }, {
+        delivery_status: "Pending",
+    },
+    {
         id: "3",
         order_date: "30 Jan, 2023",
         delivery_date: "10 Feb, 2023",
@@ -351,8 +442,9 @@ const orders = [
         pay_method: "Visa",
         price: "$215.00",
         ratings: "4.9",
-        delivery_status: "Out of Delivered"
-    }, {
+        delivery_status: "Out of Delivered",
+    },
+    {
         id: "4",
         order_date: "25 Jan, 2023",
         delivery_date: "03 Feb, 2023",
@@ -363,8 +455,9 @@ const orders = [
         pay_method: "Mastercard",
         price: "$199.00",
         ratings: "4.3",
-        delivery_status: "Shipping"
-    }, {
+        delivery_status: "Shipping",
+    },
+    {
         id: "5",
         order_date: "19 Jan, 2023",
         delivery_date: "27 Jan, 2023",
@@ -375,8 +468,9 @@ const orders = [
         pay_method: "COD",
         price: "$330.00",
         ratings: "4.7",
-        delivery_status: "Delivered"
-    }, {
+        delivery_status: "Delivered",
+    },
+    {
         id: "6",
         order_date: "16 Jan, 2023",
         delivery_date: "19 Jan, 2023",
@@ -387,8 +481,9 @@ const orders = [
         pay_method: "Visa",
         price: "$745.11",
         ratings: "4.6",
-        delivery_status: "Pending"
-    }, {
+        delivery_status: "Pending",
+    },
+    {
         id: "7",
         order_date: "01 Jan, 2023",
         delivery_date: "11 Jan, 2023",
@@ -399,8 +494,9 @@ const orders = [
         pay_method: "Mastercard",
         price: "$99.99",
         ratings: "4.9",
-        delivery_status: "New"
-    }, {
+        delivery_status: "New",
+    },
+    {
         id: "8",
         order_date: "27 Dec, 2022",
         delivery_date: "02 Jan, 2023",
@@ -411,8 +507,9 @@ const orders = [
         pay_method: "Mastercard",
         price: "$150.00",
         ratings: "4.6",
-        delivery_status: "Pending"
-    }, {
+        delivery_status: "Pending",
+    },
+    {
         id: "9",
         order_date: "22 Dec, 2022",
         delivery_date: "28 Dec, 2022",
@@ -423,8 +520,9 @@ const orders = [
         pay_method: "Visa",
         price: "$136.14",
         ratings: "4.6",
-        delivery_status: "Pending"
-    }, {
+        delivery_status: "Pending",
+    },
+    {
         id: "10",
         order_date: "21 Dec, 2022",
         delivery_date: "29 Dec, 2022",
@@ -435,8 +533,9 @@ const orders = [
         pay_method: "COD",
         price: "$179.99",
         ratings: "4.7",
-        delivery_status: "Delivered"
-    }, {
+        delivery_status: "Delivered",
+    },
+    {
         id: "11",
         order_date: "25 Jan, 2023",
         delivery_date: "03 Feb, 2023",
@@ -447,8 +546,9 @@ const orders = [
         pay_method: "Mastercard",
         price: "$199.00",
         ratings: "4.3",
-        delivery_status: "Shipping"
-    }, {
+        delivery_status: "Shipping",
+    },
+    {
         id: "12",
         order_date: "01 Jan, 2023",
         delivery_date: "11 Jan, 2023",
@@ -459,8 +559,8 @@ const orders = [
         pay_method: "Mastercard",
         price: "$99.99",
         ratings: "4.9",
-        delivery_status: "New"
-    }
+        delivery_status: "New",
+    },
 ];
 
 const sellerOverview = [
@@ -475,8 +575,9 @@ const sellerOverview = [
         discount: "25%",
         orders: "06",
         ratings: "4.9",
-        publish: "12 Oct, 2022"
-    }, {
+        publish: "12 Oct, 2022",
+    },
+    {
         id: 2,
         img: pImg2,
         img_alt: "img-2.png",
@@ -487,8 +588,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "02",
         ratings: "4.3",
-        publish: "06 Jan, 2023"
-    }, {
+        publish: "06 Jan, 2023",
+    },
+    {
         id: 3,
         img: pImg3,
         img_alt: "img-3.png",
@@ -499,8 +601,9 @@ const sellerOverview = [
         discount: "42%",
         orders: "21",
         ratings: "4.3",
-        publish: "26 Mar, 2021"
-    }, {
+        publish: "26 Mar, 2021",
+    },
+    {
         id: 4,
         img: pImg4,
         img_alt: "img-4.png",
@@ -511,8 +614,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "19",
         ratings: "4.1",
-        publish: "19 Apr, 2021"
-    }, {
+        publish: "19 Apr, 2021",
+    },
+    {
         id: 5,
         img: pImg5,
         img_alt: "img-5.png",
@@ -523,8 +627,9 @@ const sellerOverview = [
         discount: "10%",
         orders: "21",
         ratings: "4.0",
-        publish: "30 Mar, 2021"
-    }, {
+        publish: "30 Mar, 2021",
+    },
+    {
         id: 6,
         img: pImg6,
         img_alt: "img-6.png",
@@ -535,8 +640,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "02",
         ratings: "3.8",
-        publish: "12 Oct, 2021"
-    }, {
+        publish: "12 Oct, 2021",
+    },
+    {
         id: 7,
         img: pImg7,
         img_alt: "img-7.png",
@@ -547,8 +653,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "10",
         ratings: "4.0",
-        publish: "15 May, 2021"
-    }, {
+        publish: "15 May, 2021",
+    },
+    {
         id: 8,
         img: pImg8,
         img_alt: "img-8.png",
@@ -559,8 +666,9 @@ const sellerOverview = [
         discount: "12%",
         orders: "20",
         ratings: "4.1",
-        publish: "21 Jun, 2021"
-    }, {
+        publish: "21 Jun, 2021",
+    },
+    {
         id: 9,
         img: pImg10,
         img_alt: "img-10.png",
@@ -571,8 +679,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "08",
         ratings: "4.4",
-        publish: "15 Jan, 2021"
-    }, {
+        publish: "15 Jan, 2021",
+    },
+    {
         id: 10,
         img: pImg9,
         img_alt: "img-9.png",
@@ -583,8 +692,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "10",
         ratings: "4.2",
-        publish: "06 Jan, 2023"
-    }, {
+        publish: "06 Jan, 2023",
+    },
+    {
         id: 11,
         img: pImg11,
         img_alt: "img-11.png",
@@ -595,8 +705,9 @@ const sellerOverview = [
         discount: "25%",
         orders: "51",
         ratings: "3.9",
-        publish: "12 Oct, 2021"
-    }, {
+        publish: "12 Oct, 2021",
+    },
+    {
         id: 12,
         img: pImg12,
         img_alt: "img-12.png",
@@ -607,8 +718,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "06",
         ratings: "4.2",
-        publish: "06 Jan, 2021"
-    }, {
+        publish: "06 Jan, 2021",
+    },
+    {
         id: 13,
         img: pImg4,
         img_alt: "img-4.png",
@@ -619,8 +731,9 @@ const sellerOverview = [
         discount: "0%",
         orders: "19",
         ratings: "4.1",
-        publish: "19 Apr, 2021"
-    }, {
+        publish: "19 Apr, 2021",
+    },
+    {
         id: 14,
         img: pImg7,
         img_alt: "img-7.png",
@@ -631,8 +744,8 @@ const sellerOverview = [
         discount: "0%",
         orders: "10",
         ratings: "4.0",
-        publish: "15 May, 2021"
-    }
+        publish: "15 May, 2021",
+    },
 ];
 
 const sellers = [
@@ -647,10 +760,13 @@ const sellers = [
         stock: "451",
         revenue: "$253.32",
         chartColor: ["#ff6c6c"],
-        series: [{
-            data: [12, 14, 2, 47, 42, 15, 47, 75, 65, 19, 14],
-        }]
-    }, {
+        series: [
+            {
+                data: [12, 14, 2, 47, 42, 15, 47, 75, 65, 19, 14],
+            },
+        ],
+    },
+    {
         id: 2,
         img: cImg5,
         img_alt: "img-5.png",
@@ -661,10 +777,13 @@ const sellers = [
         stock: "1163",
         revenue: "$992.14",
         chartColor: ["#2dcb73"],
-        series: [{
-            data: [12, 14, 2, 47, 42, 15, 35, 75, 20, 67, 89],
-        }]
-    }, {
+        series: [
+            {
+                data: [12, 14, 2, 47, 42, 15, 35, 75, 20, 67, 89],
+            },
+        ],
+    },
+    {
         id: 3,
 
         img: cImg2,
@@ -676,10 +795,13 @@ const sellers = [
         stock: "1023",
         revenue: "$954.08",
         chartColor: ["#2dcb73"],
-        series: [{
-            data: [45, 20, 8, 42, 30, 5, 35, 79, 22, 54, 64],
-        }]
-    }, {
+        series: [
+            {
+                data: [45, 20, 8, 42, 30, 5, 35, 79, 22, 54, 64],
+            },
+        ],
+    },
+    {
         id: 4,
 
         img: cImg6,
@@ -691,10 +813,13 @@ const sellers = [
         stock: "357",
         revenue: "$346.35",
         chartColor: ["#2dcb73"],
-        series: [{
-            data: [26, 15, 48, 12, 47, 19, 35, 19, 85, 68, 50],
-        }]
-    }, {
+        series: [
+            {
+                data: [26, 15, 48, 12, 47, 19, 35, 19, 85, 68, 50],
+            },
+        ],
+    },
+    {
         id: 5,
 
         img: cImg3,
@@ -706,10 +831,13 @@ const sellers = [
         stock: "841",
         revenue: "$654.78",
         chartColor: ["#ff6c6c"],
-        series: [{
-            data: [60, 67, 12, 49, 6, 78, 63, 51, 33, 8, 16],
-        }]
-    }, {
+        series: [
+            {
+                data: [60, 67, 12, 49, 6, 78, 63, 51, 33, 8, 16],
+            },
+        ],
+    },
+    {
         id: 6,
 
         img: cImg2,
@@ -721,10 +849,13 @@ const sellers = [
         stock: "395",
         revenue: "$153.84",
         chartColor: ["#2dcb73"],
-        series: [{
-            data: [78, 63, 51, 33, 8, 16, 60, 67, 12, 49],
-        }]
-    }, {
+        series: [
+            {
+                data: [78, 63, 51, 33, 8, 16, 60, 67, 12, 49],
+            },
+        ],
+    },
+    {
         id: 7,
 
         img: cImg7,
@@ -736,10 +867,13 @@ const sellers = [
         stock: "792",
         revenue: "$357.44",
         chartColor: ["#2dcb73"],
-        series: [{
-            data: [15, 35, 75, 20, 67, 8, 42, 30, 5, 35],
-        }]
-    }, {
+        series: [
+            {
+                data: [15, 35, 75, 20, 67, 8, 42, 30, 5, 35],
+            },
+        ],
+    },
+    {
         id: 8,
 
         img: cImg1,
@@ -751,10 +885,12 @@ const sellers = [
         stock: "451",
         revenue: "$253.32",
         chartColor: ["#ff6c6c"],
-        series: [{
-            data: [45, 32, 68, 55, 36, 10, 48, 25, 74, 54],
-        }]
-    }
+        series: [
+            {
+                data: [45, 32, 68, 55, 36, 10, 48, 25, 74, 54],
+            },
+        ],
+    },
 ];
 
 const productsGrid = [
@@ -769,8 +905,9 @@ const productsGrid = [
         discount: "25%",
         orders: "06",
         ratings: "4.9",
-        publish: "12 Oct, 2022"
-    }, {
+        publish: "12 Oct, 2022",
+    },
+    {
         id: 2,
         img: pImg2,
         img_alt: "img-2.png",
@@ -781,8 +918,9 @@ const productsGrid = [
         discount: "0%",
         orders: "02",
         ratings: "4.3",
-        publish: "06 Jan, 2023"
-    }, {
+        publish: "06 Jan, 2023",
+    },
+    {
         id: 3,
         img: pImg3,
         img_alt: "img-3.png",
@@ -793,8 +931,9 @@ const productsGrid = [
         discount: "42%",
         orders: "21",
         ratings: "4.3",
-        publish: "26 Mar, 2021"
-    }, {
+        publish: "26 Mar, 2021",
+    },
+    {
         id: 4,
         img: pImg4,
         img_alt: "img-4.png",
@@ -805,8 +944,9 @@ const productsGrid = [
         discount: "0%",
         orders: "19",
         ratings: "4.1",
-        publish: "19 Apr, 2021"
-    }, {
+        publish: "19 Apr, 2021",
+    },
+    {
         id: 5,
         img: pImg5,
         img_alt: "img-5.png",
@@ -817,8 +957,9 @@ const productsGrid = [
         discount: "10%",
         orders: "21",
         ratings: "4.0",
-        publish: "30 Mar, 2021"
-    }, {
+        publish: "30 Mar, 2021",
+    },
+    {
         id: 6,
         img: pImg6,
         img_alt: "img-6.png",
@@ -829,8 +970,9 @@ const productsGrid = [
         discount: "0%",
         orders: "02",
         ratings: "3.8",
-        publish: "12 Oct, 2021"
-    }, {
+        publish: "12 Oct, 2021",
+    },
+    {
         id: 7,
         img: pImg7,
         img_alt: "img-7.png",
@@ -841,8 +983,9 @@ const productsGrid = [
         discount: "0%",
         orders: "10",
         ratings: "4.0",
-        publish: "15 May, 2021"
-    }, {
+        publish: "15 May, 2021",
+    },
+    {
         id: 8,
         img: pImg8,
         img_alt: "img-8.png",
@@ -853,8 +996,9 @@ const productsGrid = [
         discount: "12%",
         orders: "20",
         ratings: "4.1",
-        publish: "21 Jun, 2021"
-    }, {
+        publish: "21 Jun, 2021",
+    },
+    {
         id: 9,
         img: pImg10,
         img_alt: "img-10.png",
@@ -865,8 +1009,9 @@ const productsGrid = [
         discount: "0%",
         orders: "08",
         ratings: "4.4",
-        publish: "15 Jan, 2021"
-    }, {
+        publish: "15 Jan, 2021",
+    },
+    {
         id: 10,
         img: pImg9,
         img_alt: "img-9.png",
@@ -877,8 +1022,9 @@ const productsGrid = [
         discount: "0%",
         orders: "10",
         ratings: "4.2",
-        publish: "06 Jan, 2023"
-    }, {
+        publish: "06 Jan, 2023",
+    },
+    {
         id: 11,
         img: pImg11,
         img_alt: "img-11.png",
@@ -889,8 +1035,9 @@ const productsGrid = [
         discount: "25%",
         orders: "51",
         ratings: "3.9",
-        publish: "12 Oct, 2021"
-    }, {
+        publish: "12 Oct, 2021",
+    },
+    {
         id: 12,
         img: pImg12,
         img_alt: "img-12.png",
@@ -901,8 +1048,9 @@ const productsGrid = [
         discount: "0%",
         orders: "06",
         ratings: "4.2",
-        publish: "06 Jan, 2021"
-    }, {
+        publish: "06 Jan, 2021",
+    },
+    {
         id: 13,
         img: pImg4,
         img_alt: "img-4.png",
@@ -913,8 +1061,9 @@ const productsGrid = [
         discount: "0%",
         orders: "19",
         ratings: "4.1",
-        publish: "19 Apr, 2021"
-    }, {
+        publish: "19 Apr, 2021",
+    },
+    {
         id: 14,
         img: pImg7,
         img_alt: "img-7.png",
@@ -925,8 +1074,8 @@ const productsGrid = [
         discount: "0%",
         orders: "10",
         ratings: "4.0",
-        publish: "15 May, 2021"
-    }
+        publish: "15 May, 2021",
+    },
 ];
 
 const reviews = [
@@ -935,20 +1084,38 @@ const reviews = [
         rating: 4.5,
         name: "Jansh Brown",
         date: "08 Mar, 2023",
-        title: 'Product Quality',
+        title: "Product Quality",
         decs: 'This is an incredible framework worth so much in the right hands! Nowhere else are you going to get so much flexibility and great code for a few dollars. Highly recommend purchasing today! Like right now! "',
         img: [
-            { id: 1, priview: pImg1, formattedSize: "7.87 KB", path: "img-1.png", size: '6000' },
-            { id: 2, priview: pImg6, formattedSize: "5.87 KB", path: "img-6.png", size: '3000' },
-            { id: 3, priview: pImg7, formattedSize: "7.00 KB", path: "img-7.png", size: '6800' },
-        ]
+            {
+                id: 1,
+                priview: pImg1,
+                formattedSize: "7.87 KB",
+                path: "img-1.png",
+                size: "6000",
+            },
+            {
+                id: 2,
+                priview: pImg6,
+                formattedSize: "5.87 KB",
+                path: "img-6.png",
+                size: "3000",
+            },
+            {
+                id: 3,
+                priview: pImg7,
+                formattedSize: "7.00 KB",
+                path: "img-7.png",
+                size: "6800",
+            },
+        ],
     },
     {
         id: 2,
         rating: 4.0,
         name: "Camilla Harber",
         date: "03 Mar, 2023",
-        title: 'Product Quality',
+        title: "Product Quality",
         decs: " We have used your other templates as well and seems it's amazing with the design and code quality. Wish you best for the future updates. Keep updated you will be #1 in near future. ",
     },
     {
@@ -956,7 +1123,7 @@ const reviews = [
         rating: 5.0,
         name: "Kaylin Bechtelar",
         date: "28 Feb, 2023",
-        title: 'Design Quality',
+        title: "Design Quality",
         decs: " This template is incredibly comprehensive considering how new and modern it is! I bought 8 different admin templates recently and all of them had some good features, but were always missing stuff that you only realise after purchase. I've migrated my site to this template and have yet to find anything missing or lacking! Plus, the online documentation is really easy to use and access and very comprehensive! Well done guys and thank you! ",
     },
     {
@@ -964,10 +1131,17 @@ const reviews = [
         rating: 3.5,
         name: "Dedrick Shields",
         date: "24 Feb, 2023",
-        title: 'Feature Availability',
+        title: "Feature Availability",
         decs: " Hello everyone, I would like to suggest here two contents that you could create. Course pages and blog pages. In them you could insert the listing and management of courses and listing and management of blog. The theme is perfect, one of the best purchases I've ever made. ",
     },
 ];
 
-
-export { products, customers, orders, sellerOverview, sellers, productsGrid, reviews }; 
+export {
+    products,
+    customers,
+    orders,
+    sellerOverview,
+    sellers,
+    productsGrid,
+    reviews,
+};

@@ -1,59 +1,66 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from "vue-router";
 
 const routes = [
     // authentication routes
     {
-        path: '/login',
-        name: 'login',
-        meta: { title: 'Login' },
-        component: () => import('../views/account/login.vue')
+        path: "/login",
+        name: "login",
+        meta: { title: "Login" },
+        component: () => import("../views/account/login.vue"),
     },
     {
-        path: '/auth/register',
-        name: 'register',
-        meta: { title: 'Register' },
-        component: () => import('../views/account/register.vue')
+        path: "/auth/register",
+        name: "register",
+        meta: { title: "Register" },
+        component: () => import("../views/account/register.vue"),
     },
     {
-        path: '/forget-password',
-        meta: { title: 'Forget Password' },
-        component: () => import('../views/account/forgot-password.vue')
+        path: "/forget-password",
+        meta: { title: "Forget Password" },
+        component: () => import("../views/account/forgot-password.vue"),
     },
     {
-        path: '/reset-password/:token',
-        meta: { title: 'Reset Password' },
-        component: () => import('../views/account/reset-password.vue')
+        path: "/reset-password/:token",
+        meta: { title: "Reset Password" },
+        component: () => import("../views/account/reset-password.vue"),
     },
 
     {
-        path: '/',
+        path: "/customers",
+        name: "Customers",
+        meta: { title: "Customers", authRequired: true },
+        component: () => import("../views/customers/index.vue"),
+    },
+
+    {
+        path: "/",
         name: "default",
-        meta: { title: 'Dashboard', authRequire: true },
-        component: () => import('../views/dashboards/ecommerce/index.vue'),
+        meta: { title: "Dashboard", authRequire: true },
+        component: () => import("../views/dashboards/ecommerce/index.vue"),
     },
     {
-        path: '/dashboard/analytics',
+        path: "/dashboard/analytics",
         name: "Analytics",
-        meta: { title: 'Analytics', authRequire: true },
-        component: () => import('../views/dashboards/analytics/index.vue'),
+        meta: { title: "Analytics", authRequire: true },
+        component: () => import("../views/dashboards/analytics/index.vue"),
     },
     {
-        path: '/dashboard/crm',
+        path: "/dashboard/crm",
         name: "CRM",
-        meta: { title: 'CRM', authRequire: true },
-        component: () => import('../views/dashboards/crm/index.vue'),
+        meta: { title: "CRM", authRequire: true },
+        component: () => import("../views/dashboards/crm/index.vue"),
     },
     {
-        path: '/dashboard/learning',
+        path: "/dashboard/learning",
         name: "Learning",
-        meta: { title: 'Learning', authRequire: true },
-        component: () => import('../views/dashboards/learning/index.vue'),
+        meta: { title: "Learning", authRequire: true },
+        component: () => import("../views/dashboards/learning/index.vue"),
     },
     {
-        path: '/dashboard/real-estate',
+        path: "/dashboard/real-estate",
         name: "Real Estate",
-        meta: { title: 'Real Estate', authRequire: true },
-        component: () => import('../views/dashboards/realEstate/index.vue'),
+        meta: { title: "Real Estate", authRequire: true },
+        component: () => import("../views/dashboards/realEstate/index.vue"),
     },
 
     // Apps
@@ -82,7 +89,7 @@ const routes = [
     },
 
     // Ecommerce
-    
+
     {
         path: "/ecommerce/products",
         name: "products",
@@ -160,7 +167,7 @@ const routes = [
 
     // Learning
 
-    // Courses 
+    // Courses
     {
         path: "/learning/list",
         name: "courses-list-view",
@@ -388,7 +395,8 @@ const routes = [
         path: "/auth/twostep",
         name: "twostep",
         meta: { title: "Two Step Verification", authRequired: true },
-        component: () => import("../views/authentication/twoStepVerification.vue"),
+        component: () =>
+            import("../views/authentication/twoStepVerification.vue"),
     },
     {
         path: "/auth/404",
@@ -412,7 +420,8 @@ const routes = [
         path: "/auth/offline",
         name: "offline",
         meta: { title: "Offline Page", authRequired: true },
-        component: () => import("../views/authentication/Errors/offlinePage.vue"),
+        component: () =>
+            import("../views/authentication/Errors/offlinePage.vue"),
     },
 
     // Pages
@@ -909,29 +918,32 @@ const routes = [
         meta: { title: "Amchart Maps", authRequired: true },
         component: () => import("../views/maps/amcharts/index.vue"),
     },
-]
+];
 
 const router = createRouter({
     history: createWebHistory(),
-    routes
-})
+    routes,
+});
 
 // Before each route evaluates...
 router.beforeEach(async (routeTo, routeFrom, next) => {
     // set title name
     if (routeTo.meta.title != undefined) {
-        document.title = routeTo.meta.title + " | Steex Laravel 10 + Vue 3 Admin & Dashboard";
+        document.title =
+            routeTo.meta.title +
+            " | Steex Laravel 10 + Vue 3 Admin & Dashboard";
     }
 
-    const authRequired = routeTo.matched.some((route) => route.meta.authRequire);
+    const authRequired = routeTo.matched.some(
+        (route) => route.meta.authRequire
+    );
     if (!authRequired) return next();
 
-    if (sessionStorage.getItem('user')) {
+    if (sessionStorage.getItem("user")) {
         next();
     } else {
-        next({ name: 'login', query: { redirectFrom: routeTo.fullPath } });
+        next({ name: "login", query: { redirectFrom: routeTo.fullPath } });
     }
-
 });
 
 export default router;

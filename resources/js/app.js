@@ -4,18 +4,18 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-import { createApp } from 'vue';
-import routes from './routes/index'
-import App from '../js/App.vue'
-import BootstrapVueNext from 'bootstrap-vue-next'
-import i18n from './i18n'
+import { createApp } from "vue";
+import routes from "./routes/index";
+// import store from "./store/index";
+import App from "../js/App.vue";
+import BootstrapVueNext from "bootstrap-vue-next";
+import i18n from "./i18n";
 import layout from "./mixins/layouts.mixin";
 import VueApexCharts from "vue3-apexcharts";
 import { vMaska } from "maska";
 
-import 'bootstrap-vue-next/dist/bootstrap-vue-next.css'
-import 'bootstrap/dist/js/bootstrap'
-
+import "bootstrap-vue-next/dist/bootstrap-vue-next.css";
+import "bootstrap/dist/js/bootstrap";
 
 /**
  * Next, we will create a fresh Vue application instance. You may then begin
@@ -29,6 +29,7 @@ app.component("example-component", App);
 app.use(routes);
 app.use(VueApexCharts);
 app.use(i18n);
+// app.use(store);
 app.directive("maska", vMaska);
 app.use(BootstrapVueNext);
 /**
@@ -49,5 +50,5 @@ app.use(BootstrapVueNext);
  * scaffolding. Otherwise, you will need to add an element yourself.
  */
 
-app.mount('#app');
+app.mount("#app");
 app.mixin(layout);
