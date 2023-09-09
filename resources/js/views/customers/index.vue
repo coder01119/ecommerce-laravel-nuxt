@@ -528,33 +528,37 @@ export default {
                                                 )
                                             }}
                                         </td>
-                                        <td class="d-flex">
-                                            <b-link
-                                                class="dropdown-item view-item-btn"
-                                                href="javascript: void(0);"
-                                                @click="viewDetails(data)"
-                                            >
-                                                <i
-                                                    class="ri-eye-fill align-bottom me-2 text-muted"
-                                                ></i>
-                                            </b-link>
-                                            <b-link
-                                                class="dropdown-item edit-item-btn"
-                                                href="javascript: void(0);"
-                                                @click="editDetails(data)"
-                                            >
-                                                <i
-                                                    class="ri-pencil-fill align-bottom me-2 text-muted"
-                                                ></i>
-                                            </b-link>
-                                            <b-link
-                                                class="dropdown-item remove-item-btn"
-                                                @click="deleteModalToggle(data)"
-                                                href="javascript: void(0);"
-                                                ><i
-                                                    class="ri-delete-bin-fill align-bottom me-2 text-muted"
-                                                ></i>
-                                            </b-link>
+                                        <td>
+                                            <div class="d-flex">
+                                                <b-link
+                                                    class="dropdown-item view-item-btn"
+                                                    href="javascript: void(0);"
+                                                    @click="viewDetails(data)"
+                                                >
+                                                    <i
+                                                        class="ri-eye-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                </b-link>
+                                                <b-link
+                                                    class="dropdown-item edit-item-btn"
+                                                    href="javascript: void(0);"
+                                                    @click="editDetails(data)"
+                                                >
+                                                    <i
+                                                        class="ri-pencil-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                </b-link>
+                                                <b-link
+                                                    class="dropdown-item remove-item-btn"
+                                                    @click="
+                                                        deleteModalToggle(data)
+                                                    "
+                                                    href="javascript: void(0);"
+                                                    ><i
+                                                        class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                </b-link>
+                                            </div>
                                         </td>
                                     </tr>
                                 </tbody>
