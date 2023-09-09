@@ -188,11 +188,7 @@ export default {
             await axios
                 .get("/api/customers")
                 .then(({ data }) => {
-<<<<<<< HEAD
-                    console.log(data);
-=======
                     this.customers = data;
->>>>>>> 69dafff0be88d0d2d522918d1be04f4ab9621a5e
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
@@ -253,7 +249,18 @@ export default {
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
-                            toast.error(data.message);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                // If there are multiple error messages for the current key
+                                if (values.length > 1) {
+                                    for (let i = 0; i < values.length; i++) {
+                                        alert(`[${key}] ${values[i]}`);
+                                    }
+                                } else {
+                                    alert(`[${key}] ${values[0]}`);
+                                }
+                            }
                         })
                         .finally(() => {
                             //
@@ -288,7 +295,13 @@ export default {
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
-                            toast.error(data.message);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
+                            }
                         })
                         .finally(() => {
                             //
