@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\APIController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,4 +35,14 @@ Route::middleware('auth:sanctum')->group( function() {
     Route::post("/customers", [CustomerController::class, 'store']);
     Route::put("/customers/{customer}", [CustomerController::class, 'update']);
     Route::delete("/customers/{customer}", [CustomerController::class, 'destroy']);
+
+    Route::controller(CategoryController::class)->group(function() {
+        Route::prefix('categories')->group(function () {
+            Route::get("/", "index");
+            Route::get("/{category}", "show");
+            Route::post("/", "store");
+            Route::put("/{category}", "update");
+            Route::delete("/{category}", "destroy");
+        });
+    });
 });
