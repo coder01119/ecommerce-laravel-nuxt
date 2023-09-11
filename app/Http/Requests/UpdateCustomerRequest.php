@@ -2,20 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\Exceptions\HttpResponseException;
-use Illuminate\Support\Facades\Auth;
-
-class UpdateCustomerRequest extends FormRequest
+class UpdateCustomerRequest extends BaseRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return Auth::check();
-    }
 
     /**
      * Get the validation rules that apply to the request.
@@ -42,14 +30,5 @@ class UpdateCustomerRequest extends FormRequest
             'email.unique' => "This email is already used",
             'phone.unique' => "This phone is already used",
         ];
-    }
-
-    protected function failedValidation(Validator $validator)
-    {
-        $errors = $validator->errors();
-
-        $response = response()->json($errors->messages(), 500);
-
-        throw new HttpResponseException($response);
     }
 }
