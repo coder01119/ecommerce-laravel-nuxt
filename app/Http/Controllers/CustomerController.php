@@ -11,12 +11,12 @@ class CustomerController extends Controller
 {
     public function index(){
         $customers = Customer::all();
-        return response()->json($customers);
+        return response()->json($customers, 200);
     }
 
     public function show(Customer $customer){
 
-        return response()->json($customer);
+        return response()->json($customer, 200);
     }
 
     public function store(StoreCustomerRequest $request){
