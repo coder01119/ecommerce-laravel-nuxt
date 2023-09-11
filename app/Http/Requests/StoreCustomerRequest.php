@@ -62,7 +62,7 @@ class StoreCustomerRequest extends FormRequest
     {
         $errors = $validator->errors();
 
-        $response = response()->json($errors->messages(), 400);
+        $response = response()->json($errors->messages(), 500);
 
         throw new HttpResponseException($response);
     }
