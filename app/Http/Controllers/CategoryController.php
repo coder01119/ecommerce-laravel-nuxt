@@ -66,7 +66,7 @@ class CategoryController extends Controller
         $category->delete();
 
         return response()->json([
-            "message" => "Category Deleted"
+            "message" => "Category is deleted"
         ], 201);
     }
     

@@ -35,7 +35,7 @@ class CustomerController extends Controller
         $customer->delete();
 
         return response()->json([
-            "message" => "Customer Deleted"
+            "message" => "Customer is deleted"
         ], 201);
     }
 }
