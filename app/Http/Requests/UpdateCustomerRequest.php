@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
+
 class UpdateCustomerRequest extends BaseRequest
 {
 
@@ -12,9 +14,20 @@ class UpdateCustomerRequest extends BaseRequest
      */
     public function rules(): array
     {
+        $customer_id = null;
+
+        if($this->route("customer")){
+            $customer_id = $this->route("customer")->id;
+        }
+
         return [
-            'email' => 'email|unique:customers,email',
-            'phone' => 'unique:customers,phone',
+            'email' => [
+                'email',
+                Rule::unique("customers", "email")->ignore($customer_id),
+            ],
+            'phone' => [
+                Rule::unique("customers", "phone")->ignore($customer_id),
+            ]
         ];
     }
 
