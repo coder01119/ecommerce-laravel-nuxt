@@ -16,6 +16,7 @@ class StoreCustomerRequest extends BaseRequest
             'last_name' => "required|string",
             'email' => "required|email|unique:customers,email",
             'address_1' => "required|string",
+            'address_2' => "string",
             'city' => "required|string",
             'zipcode' => "required|string",
             'state' => "required|string",

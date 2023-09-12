@@ -20,9 +20,7 @@ class CustomerController extends Controller
     }
 
     public function store(StoreCustomerRequest $request){
-        $validated = $request->validated();
-
-        $customer = Customer::create($validated);
+        $customer = Customer::create($request->all());
 
         return response()->json($customer, 201);
     }
