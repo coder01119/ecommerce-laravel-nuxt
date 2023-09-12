@@ -247,19 +247,29 @@ export default {
                             );
                             this.customerModal = false;
                         })
-                        .catch(({ response: { data } }) => {
+                        .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
-                            for (let key in data) {
-                                let values = data[key];
+                            if (status == 400) {
+                                for (let key in data) {
+                                    let values = data[key];
 
-                                // If there are multiple error messages for the current key
-                                if (values.length > 1) {
-                                    for (let i = 0; i < values.length; i++) {
-                                        alert(`[${key}] ${values[i]}`);
+                                    // If there are multiple error messages for the current key
+                                    if (values.length > 1) {
+                                        for (
+                                            let i = 0;
+                                            i < values.length;
+                                            i++
+                                        ) {
+                                            toast.error(
+                                                `[${key}] ${values[i]}`
+                                            );
+                                        }
+                                    } else {
+                                        toast.error(`[${key}] ${values[0]}`);
                                     }
-                                } else {
-                                    alert(`[${key}] ${values[0]}`);
                                 }
+                            } else {
+                                toast.error("Server Error");
                             }
                         })
                         .finally(() => {
@@ -327,6 +337,53 @@ export default {
         deleteModalToggle(data) {
             this.deleteModal = true;
             this.event.id = data.id;
+        },
+
+        updateNote() {
+            const customer = {
+                ...this.overviewDetails,
+                note: this.editData,
+            };
+
+            console.log("update note of customer", customer);
+
+            // Update customer data
+            axios
+                .put("/api/customers/" + customer.id, customer)
+                .then(async ({ data }) => {
+                    toast.success("Success.", {
+                        autoClose: 3000,
+                    });
+
+                    this.customers = this.customers.map((item) =>
+                        item.id.toString() == this.event.id.toString()
+                            ? { ...item, ...this.event }
+                            : item
+                    );
+                    this.customerModal = false;
+                })
+                .catch(({ response: { data } }) => {
+                    console.log("Error", data);
+                    if (response.status == 400) {
+                        for (let key in data) {
+                            let values = data[key];
+
+                            // If there are multiple error messages for the current key
+                            if (values.length > 1) {
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`[${key}] ${values[i]}`);
+                                }
+                            } else {
+                                toast.error(`[${key}] ${values[0]}`);
+                            }
+                        }
+                    } else {
+                        toast.error(data.message);
+                    }
+                })
+                .finally(() => {
+                    //
+                });
         },
 
         deleteData() {
@@ -744,6 +801,7 @@ export default {
                                     variant="success"
                                     id="add-btn"
                                     class="mr-0"
+                                    @click="updateNote"
                                 >
                                     Save
                                 </b-button>
