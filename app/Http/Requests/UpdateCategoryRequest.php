@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
+
 class UpdateCategoryRequest extends BaseRequest
 {
     /**
@@ -11,9 +13,18 @@ class UpdateCategoryRequest extends BaseRequest
      */
     public function rules(): array
     {
+        $category_id = null;
+
+        if($this->route("category")){
+            $category_id = $this->route("category")->id;
+        }
+
         return [
             "parent_id" => "integer",
-            "slug" => "string|unique:categories,slug",
+            "slug" => [
+                "string",
+                Rule::unique("categories", "slug")->ignore($category_id)
+            ],
             "name" => "string",
             "thumbnail" => "file|image"
         ];
