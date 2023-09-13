@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -18,12 +19,18 @@ class Product extends Model
         'parent_id'
     ];
 
-    protected $with = [
-        'category'
-    ];
-
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, "category_id");
+    }
+
+    public function parentProduct(): BelongsTo
+    {   
+        return $this->belongsTo(Product::class, "parent_id");
+    }
+
+    public function childrenProducts(): HasMany
+    {
+        return $this->hasMany(Product::class, "parent_id");
     }
 }
