@@ -75,6 +75,12 @@ const routes = [
         component: () => import("../views/dashboards/realEstate/index.vue"),
     },
 
+    {
+        path: "/categories",
+        name: "Categories",
+        meta: { title: "Categories", authRequired: true },
+        component: () => import("../views/categories/index.vue"),
+    },
     // Apps
     // Calendar
     {
