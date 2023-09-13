@@ -15,7 +15,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product, 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts"]), 201);
     }
 
     public function store(StoreProductRequest $request){

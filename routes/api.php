@@ -37,4 +37,10 @@ Route::middleware('auth:sanctum')->group( function() {
         "products" => ProductController::class,
     ]);
     
+
+    Route::prefix("categories")->group(function (){
+        Route::controller(CategoryController::class)->group(function() {
+            Route::get("{category}/products", "showProducts");
+        }); 
+    });
 });

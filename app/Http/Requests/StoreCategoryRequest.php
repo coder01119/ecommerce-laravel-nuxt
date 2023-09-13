@@ -12,7 +12,7 @@ class StoreCategoryRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "parent_id" => "integer",
+            "parent_id" => "integer|nullable",
             "slug" => "required|string|unique:categories,slug",
             "name" => "required|string",
             "thumbnail" => "file|image"

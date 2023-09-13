@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Traits\ImageTrait;
 
 class CategoryController extends Controller
 {
+    use ImageTrait;
+
     public function index(){
         $categories = Category::all();
 
@@ -21,15 +24,7 @@ class CategoryController extends Controller
     public function store(StoreCategoryRequest $request){
         $validated = $request->validated();
 
-        if($request->file('thumbnail')){
-            $thumbnail = $request->file('thumbnail');
-            $thumbnail_path = public_path("images/categories");
-            $thumbnail_name = $validated['slug'].'.'.$thumbnail->extension();
-
-            $thumbnail->move($thumbnail_path, $thumbnail_name);
-
-            $validated['thumbnail'] = $thumbnail_path . "/" . $thumbnail_name;
-        }
+        $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $validated['slug']);
 
         $category = Category::create($validated);
 
@@ -44,13 +39,7 @@ class CategoryController extends Controller
                 unlink($category->thumbnail);
             }
 
-            $thumbnail = $request->file('thumbnail');
-            $thumbnail_path = public_path("images/categories");
-            $thumbnail_name = $request->input("slug", $category->slug).'.'.$thumbnail->extension();
-
-            $thumbnail->move($thumbnail_path, $thumbnail_name);
-
-            $validated['thumbnail'] = $thumbnail_path . "/" . $thumbnail_name;
+            $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $request->input("slug", $category->slug));
         }
 
         $category->fill($validated)->save();
@@ -70,5 +59,7 @@ class CategoryController extends Controller
         ], 201);
     }
     
-    // Create function for getting all category products
+    public function showProducts(Category $category){
+        return response()->json($category->products, 201);
+    }
 }
