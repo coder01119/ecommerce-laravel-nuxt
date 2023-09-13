@@ -24,6 +24,12 @@ class CategoryController extends Controller
     public function store(StoreCategoryRequest $request){
         $validated = $request->validated();
 
+        if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Category::where('id', '=', $request->input("parent_id"))->exists()){
+            $validated['parent_id'] = $request->input("parent_id");
+        }else{ 
+            $validated['parent_id'] = null;
+        }
+
         $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $validated['slug']);
 
         $category = Category::create($validated);
@@ -40,6 +46,12 @@ class CategoryController extends Controller
             }
 
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $request->input("slug", $category->slug));
+        }
+
+        if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Category::where('id', '=', $request->input("parent_id"))->exists()){
+            $validated['parent_id'] = $request->input("parent_id");
+        }else{ 
+            $validated['parent_id'] = null;
         }
 
         $category->fill($validated)->save();

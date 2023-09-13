@@ -12,7 +12,6 @@ class StoreCategoryRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "parent_id" => "integer|nullable",
             "slug" => "required|string|unique:categories,slug",
             "name" => "required|string",
             "thumbnail" => "file|image"
@@ -22,7 +21,6 @@ class StoreCategoryRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            "parent_id.integer" => "Parent id has to be a integer",
             "slug.required" => "You forgot to write category`s slug",
             'slug.unique' => "This slug is already used",
             "name.required" => "You forgot to write category`s name",
