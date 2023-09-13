@@ -36,6 +36,12 @@ const horMenu = [
         link: "/customers",
     },
     {
+        id: "apps-categories",
+        label: "t-categories",
+        icon: "ph-users-three",
+        link: "/categories",
+    },
+    {
         label: "t-menu",
         isHeader: true,
     },
