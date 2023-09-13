@@ -1,53 +1,121 @@
 <script>
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
+import { SimpleBar } from "simplebar-vue3";
+import flatPickr from "vue-flatpickr-component";
+import "flatpickr/dist/flatpickr.css";
 
-import { productsGrid } from "../../common/data";
-import Multiselect from "@vueform/multiselect";
 import axios from "axios";
+import { toast } from "vue3-toastify";
 
-import Slider from "@vueform/slider";
-import "@vueform/slider/themes/default.css";
+// Editors
+import { reactive } from "vue";
+import CKEditor from "@ckeditor/ckeditor5-vue";
 
-import { categories } from "./../../common/data/ecommerce";
+import avatar5 from "../../../images/users/32/avatar-5.jpg";
+import dummyImg from "../../../images/users/32/user-dummy-img.jpg";
 
 export default {
+    setup() {
+        const state = reactive({
+            content:
+                "<h3><span class='ql-size-large;'>Hello World!</span></h3><p><br></p><h3>This is an simple editable area.</h3><p><br></p><ul><li>Select a text to reveal the toolbar.</li><li>Edit rich document on-the-fly, so elastic!</li></ul><p><br></p><p>End of simple area</p>",
+            _content: "",
+            disabled: false,
+        });
+
+        return { state };
+    },
     data() {
         return {
-            title: "Categories",
+            title: "Category",
             items: [
                 {
-                    text: "Categories",
+                    text: "Category",
                     href: "/",
                 },
             ],
+            avatar5,
+            dummyImg,
+            customers: [],
+            date: null,
+            config: {
+                mode: "range",
+                dateFormat: "d M, Y",
+            },
+
+            overviewDetails: null,
+            categories: [],
+
+            //
             submitted: false,
-            showEdit: false,
+            categoryModal: false,
             dataEdit: false,
+            deleteModal: false,
+            searchQuery: null,
+            editData: "",
             event: {
                 id: null,
-                thumbnail: null,
-                slug: "",
                 name: "",
+                slug: "",
                 parent_id: null,
+                thunbnail: "",
             },
             selectedImage: null,
-            categories: [],
         };
     },
     async mounted() {
         this.getCategories();
     },
-    computed: {},
+    computed: {
+        displayedPosts() {
+            return this.categories;
+        },
+        resultQuery() {
+            if (this.searchQuery) {
+                const search = this.searchQuery.toLowerCase();
+                return this.displayedPosts.filter((data) => {
+                    return (
+                        data.name.toLowerCase().includes(search) ||
+                        data.slug.toLowerCase().includes(search) ||
+                        data.id.toLowerCase().includes(search) ||
+                        data.parent_id.toLowerCase().includes(search)
+                    );
+                });
+            } else if (
+                this.searchStatus != null &&
+                this.searchStatus != "all"
+            ) {
+                return this.displayedPosts.filter((data) => {
+                    return data.status == this.searchStatus;
+                });
+            } else if (this.date !== null) {
+                if (this.date !== null) {
+                    var date1 = this.date.split(" to ")[0];
+                    var date2 = this.date.split(" to ")[1];
+                }
+                return this.displayedPosts.filter((data) => {
+                    if (
+                        new Date(data.create_date.slice(0, 12)) >=
+                            new Date(date1) &&
+                        new Date(data.create_date.slice(0, 12)) <=
+                            new Date(date2)
+                    ) {
+                        return data;
+                    } else {
+                        return null;
+                    }
+                });
+            } else {
+                return this.displayedPosts;
+            }
+        },
+    },
     watch: {},
     created() {},
     methods: {
-        showAdd() {
-            this.showEdit = !this.showEdit;
-            this.event = {};
-        },
-        getCategories() {
-            axios
+        async getCategories() {
+            await axios
                 .get("/api/categories")
                 .then(({ data }) => {
                     this.categories = data;
@@ -55,44 +123,38 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
+
+        // overview-card
+        viewDetails(data) {
+            this.overviewDetails = data;
+        },
+        handleImageChange(e) {
+            this.selectedImage = e.target.files[0];
+        },
+
+        //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.first_name &&
-                    this.event.last_name &&
-                    this.event.email &&
-                    this.event.address_1 &&
-                    this.event.city &&
-                    this.event.state &&
-                    this.event.zipcode &&
-                    this.event.phone
-                ) {
-                    const customer = {
+                if (this.submitted && this.event.name && this.event.slug) {
+                    const category = {
                         ...this.event,
                     };
 
-                    // Create a FormData object
-                    const formData = new FormData();
-
-                    // Append the image file to the form data
-                    formData.append("image", this.selectedImage);
-
-                    // Add customer data
+                    // Update category data
                     axios
-                        .put("/api/customers/" + customer.id, customer)
+                        .put("/api/categories/" + category.id, category)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
 
-                            this.customers = this.customers.map((item) =>
+                            this.categories = this.categories.map((item) =>
                                 item.id.toString() == this.event.id.toString()
                                     ? { ...item, ...this.event }
                                     : item
                             );
-                            this.customerModal = false;
+                            this.categoryModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
@@ -125,27 +187,20 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.slug &&
-                    this.event.name &&
-                    this.selectedImage
-                ) {
-                    const formData = new FormData();
-                    formData.append("thumbnail", this.selectedImage);
-                    formData.append("slug", this.event.slug);
-                    formData.append("name", this.event.name);
-                    formData.append("parent_id", this.event.parent_id);
+                if (this.submitted && this.event.name && this.event.slug) {
+                    const category = {
+                        ...this.event,
+                    };
 
                     // Add customer data
                     axios
-                        .post("/api/categories", formData)
+                        .post("/api/categories", category)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
-                            this.customers.unshift(data);
-                            this.customerModal = false;
+                            this.categories.shift(data);
+                            this.categoryModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
@@ -163,182 +218,413 @@ export default {
                 }
             }
         },
-        handleImageChange(e) {
-            this.selectedImage = e.target.files[0];
+
+        editDetails(data) {
+            this.dataEdit = true;
+            this.categoryModal = true;
+            this.event = { ...data };
+            this.submitted = false;
+        },
+
+        toggleModal() {
+            this.categoryModal = true;
+            this.dataEdit = false;
+            this.event = {};
+            this.submitted = false;
+        },
+
+        deleteModalToggle(data) {
+            this.deleteModal = true;
+            this.event.id = data.id;
+        },
+        deleteData() {
+            if (this.event.id) {
+                // Delete category data
+                axios
+                    .delete("/api/categories/" + this.event.id)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        this.categories = this.categories.filter((item) => {
+                            return item.id != this.event.id;
+                        });
+                        this.deleteModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
+            }
+        },
+
+        formatDate(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            console.log(formattedDate);
+            return formattedDate;
+            // Do something with the formatted date
         },
     },
     components: {
         Layout,
         PageHeader,
-        Multiselect,
-        Slider,
+        SimpleBar,
+        flatPickr,
     },
 };
 </script>
 
 <template>
     <Layout>
+        <!-- <PageHeader :title="title" :items="items" /> -->
         <b-row>
-            <b-row class="align-items-center mb-4 g-3">
-                <b-col xxl="2" lg="4" sm="6" class="me-auto">
-                    <h5 class="mb-0">Category</h5>
-                </b-col>
-                <b-col lg="auto">
-                    <button class="btn btn-primary" @click="showAdd">
-                        <i class="bi bi-plus-circle align-baseline me-1"> </i>
-                        Add Product
-                    </button>
-                </b-col>
-            </b-row>
-            <b-row class="justify-content-center mt-3">
-                <b-col xxl="3">
-                    <b-card no-body>
-                        <b-card-body>
-                            <div
-                                class="accordion accordion-flush filter-panel"
-                                id="accordionExample"
-                            >
-                                <ul class="list-unstyled mb-0 filter-list p-1">
-                                    <li
-                                        v-for="category in categories.filter(
-                                            (cat) => {
-                                                return cat.parent_id == null;
-                                            }
-                                        )"
-                                        :key="category.id"
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-body>
+                        <div class="d-flex align-items-center flex-wrap gap-3">
+                            <div class="flex-grow-1">
+                                <b-card-title title-tag="h3" class="mb-0"
+                                    >Category</b-card-title
+                                >
+                            </div>
+                            <div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <b-button
+                                        type="button"
+                                        variant="primary"
+                                        class="add-btn"
+                                        @click="toggleModal"
+                                        ><i
+                                            class="bi bi-plus-circle align-baseline me-1"
+                                        ></i>
+                                        Add Category</b-button
                                     >
-                                        <b-link
-                                            href="#"
-                                            class="d-flex justify-content-between py-2 align-items-center"
-                                        >
-                                            <h5 class="fs-sm m-0 p-0">
+                                </div>
+                            </div>
+                        </div>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
+
+        <b-row class="justify-content-start">
+            <b-col :xxl="6" class="m-auto">
+                <b-card no-body>
+                    <b-card-body>
+                        <b-row class="gy-3">
+                            <b-col xl="4">
+                                <div class="search-box">
+                                    <input
+                                        type="text"
+                                        class="form-control search"
+                                        placeholder="Search Category, Slug, Name etc..."
+                                        v-model="searchQuery"
+                                    />
+                                    <i class="ri-search-line search-icon"></i>
+                                </div>
+                            </b-col>
+                            <b-col xl="2" md="4">
+                                <b-button variant="subtle-primary" class="w-100"
+                                    ><i
+                                        class="bi bi-funnel align-baseline me-1"
+                                    ></i>
+                                    Filter</b-button
+                                >
+                            </b-col>
+                        </b-row>
+                    </b-card-body>
+                </b-card>
+                <b-card no-body>
+                    <b-card-body>
+                        <ul class="list-unstyled mb-0 filter-list p-1">
+                            <li
+                                v-for="category in resultQuery.filter((cat) => {
+                                    return cat.parent_id == null;
+                                })"
+                                :key="category.id"
+                                class="border py-1 px-3"
+                            >
+                                <b-link
+                                    href="#"
+                                    class="d-flex justify-content-between py-2 align-items-center shadow-2"
+                                >
+                                    <div
+                                        class="d-flex justify-content-between align-items-center gap-3"
+                                    >
+                                        <p class="p-0 m-0">
+                                            {{ category.id }}
+                                        </p>
+
+                                        <img
+                                            :src="category.thumbnail"
+                                            alt=""
+                                            class=""
+                                            width="60"
+                                        />
+                                        <div>
+                                            <h5 class="m-0 p-0">
                                                 {{ category.name }}
                                             </h5>
+                                            <h5 class="fs-sm m-0 mt-1 p-0">
+                                                {{ category.slug }}
+                                            </h5>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex">
+                                        <b-link
+                                            class="dropdown-item edit-item-btn"
+                                            href="javascript: void(0);"
+                                            @click="editDetails(category)"
+                                        >
+                                            <i
+                                                class="ri-pencil-fill align-bottom me-2 text-muted"
+                                            ></i>
                                         </b-link>
+                                        <b-link
+                                            class="dropdown-item remove-item-btn"
+                                            @click="deleteModalToggle(category)"
+                                            href="javascript: void(0);"
+                                            ><i
+                                                class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                            ></i>
+                                        </b-link>
+                                    </div>
+                                </b-link>
 
-                                        <ul>
-                                            <li
-                                                v-for="subCategroy in categories.filter(
-                                                    (subCat) => {
-                                                        return (
-                                                            subCat.parent_id ==
-                                                            category.id
-                                                        );
-                                                    }
-                                                )"
-                                                :key="subCategroy.id"
+                                <div class="pl-3">
+                                    <ul
+                                        class="list-unstyled"
+                                        style="padding-left: 30px"
+                                    >
+                                        <li
+                                            v-for="subCategroy in categories.filter(
+                                                (subCat) => {
+                                                    return (
+                                                        subCat.parent_id ==
+                                                        category.id
+                                                    );
+                                                }
+                                            )"
+                                            :key="subCategroy.id"
+                                        >
+                                            <b-link
+                                                href="#"
+                                                class="d-flex justify-content-between py-2 align-items-center shadow-2"
                                             >
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex justify-content-between py-2 align-items-center"
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center gap-3"
                                                 >
-                                                    <h5 class="fs-sm m-0 p-0">
-                                                        {{ subCategroy.name }}
-                                                    </h5>
-                                                </b-link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </div>
-                        </b-card-body>
-                    </b-card>
-                </b-col>
+                                                    <p class="p-0 m-0">
+                                                        {{ subCategroy.id }}
+                                                    </p>
 
-                <b-col xxl="6" v-if="showEdit">
-                    <b-form
-                        class="tablelist-form"
-                        autocomplete="off"
-                        novalidate
-                        @submit.prevent="handleSubmit"
-                    >
-                        <div class="mb-3" v-if="dataEdit">
-                            <label for="id-field" class="form-label">ID</label>
-                            <input
-                                type="text"
-                                id="id-field"
-                                class="form-control"
-                                v-model="event.id"
-                                disabled
-                            />
-                        </div>
-                        <div class="mb-3">
-                            <label for="email-field" class="form-label"
-                                >Thumbnail</label
-                            >
-                            <input
-                                type="file"
-                                id="email-field"
-                                class="form-control"
-                                placeholder="Enter email"
-                                @change="handleImageChange"
-                            />
-                        </div>
-                        <div class="mb-3">
-                            <label for="slug-field" class="form-label"
-                                >Slug</label
-                            >
-                            <input
-                                type="text"
-                                id="slug-field"
-                                class="form-control"
-                                placeholder="Enter slug"
-                                v-model="event.slug"
-                                :class="{
-                                    'is-invalid': submitted && !event.slug,
-                                }"
-                            />
-                        </div>
-                        <div class="mb-3">
-                            <label for="slug-field" class="form-label"
-                                >Name</label
-                            >
-                            <input
-                                type="text"
-                                id="name-field"
-                                class="form-control"
-                                placeholder="Enter name"
-                                v-model="event.name"
-                                :class="{
-                                    'is-invalid': submitted && !event.name,
-                                }"
-                            />
-                        </div>
-                        <div class="mb-3">
-                            <label for="parent-id-field" class="form-label"
-                                >Parent ID</label
-                            >
-                            <input
-                                type="text"
-                                id="parent-id-field"
-                                class="form-control"
-                                placeholder="Enter Parent ID"
-                                v-model="event.parent_id"
-                            />
-                        </div>
-                        <div>
-                            <div class="hstack gap-2 justify-content-end">
-                                <b-button
-                                    type="button"
-                                    variant="light"
-                                    @click="customerModal = false"
-                                >
-                                    Close
-                                </b-button>
-                                <b-button
-                                    type="submit"
-                                    variant="success"
-                                    id="add-btn"
-                                >
-                                    {{ dataEdit ? "Update" : "Add Category" }}
-                                </b-button>
+                                                    <img
+                                                        :src="
+                                                            subCategroy.thumbnail
+                                                        "
+                                                        alt=""
+                                                        class=""
+                                                        width="60"
+                                                    />
+                                                    <div>
+                                                        <h5 class="m-0 p-0">
+                                                            {{
+                                                                subCategroy.name
+                                                            }}
+                                                        </h5>
+                                                        <h5
+                                                            class="fs-sm m-0 mt-1 p-0"
+                                                        >
+                                                            {{
+                                                                subCategroy.slug
+                                                            }}
+                                                        </h5>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex">
+                                                    <b-link
+                                                        class="dropdown-item edit-item-btn"
+                                                        href="javascript: void(0);"
+                                                        @click="
+                                                            editDetails(
+                                                                subCategroy
+                                                            )
+                                                        "
+                                                    >
+                                                        <i
+                                                            class="ri-pencil-fill align-bottom me-2 text-muted"
+                                                        ></i>
+                                                    </b-link>
+                                                    <b-link
+                                                        class="dropdown-item remove-item-btn"
+                                                        @click="
+                                                            deleteModalToggle(
+                                                                subCategroy
+                                                            )
+                                                        "
+                                                        href="javascript: void(0);"
+                                                        ><i
+                                                            class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                                        ></i>
+                                                    </b-link>
+                                                </div>
+                                            </b-link>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="noresult" v-if="resultQuery.length < 1">
+                            <div class="text-center py-4">
+                                <i
+                                    class="ph-magnifying-glass fs-1 text-primary"
+                                ></i>
+                                <h5 class="mt-2">Sorry! No Result Found</h5>
                             </div>
                         </div>
-                    </b-form>
-                </b-col>
-            </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
         </b-row>
     </Layout>
-</template>
 
-<style scoped></style>
+    <!-- modal Show -->
+    <b-modal
+        class="fade"
+        v-model="categoryModal"
+        hide-footer
+        header-class="bg-light p-3"
+        :title="dataEdit ? 'Edit Category' : 'Add Category'"
+        id="categoryModal"
+        centered
+    >
+        <b-form
+            class="tablelist-form"
+            autocomplete="off"
+            novalidate
+            @submit.prevent="handleSubmit"
+        >
+            <div class="mb-3" v-if="dataEdit">
+                <label for="id-field" class="form-label">ID</label>
+                <input
+                    type="text"
+                    id="id-field"
+                    class="form-control"
+                    v-model="event.id"
+                    disabled
+                />
+            </div>
+            <div class="mb-3">
+                <label for="email-field" class="form-label">Thumbnail</label>
+                <input
+                    type="file"
+                    id="email-field"
+                    class="form-control"
+                    placeholder="Enter email"
+                    @change="handleImageChange"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="slug-field" class="form-label">Slug</label>
+                <input
+                    type="text"
+                    id="slug-field"
+                    class="form-control"
+                    placeholder="Enter slug"
+                    v-model="event.slug"
+                    :class="{
+                        'is-invalid': submitted && !event.slug,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="slug-field" class="form-label">Name</label>
+                <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter name"
+                    v-model="event.name"
+                    :class="{
+                        'is-invalid': submitted && !event.name,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="parent-id-field" class="form-label"
+                    >Parent ID</label
+                >
+                <input
+                    type="text"
+                    id="parent-id-field"
+                    class="form-control"
+                    placeholder="Enter Parent ID"
+                    v-model="event.parent_id"
+                />
+            </div>
+            <div>
+                <div class="hstack gap-2 justify-content-end">
+                    <b-button
+                        type="button"
+                        variant="light"
+                        @click="customerModal = false"
+                    >
+                        Close
+                    </b-button>
+                    <b-button type="submit" variant="success" id="add-btn">
+                        {{ dataEdit ? "Update" : "Add Category" }}
+                    </b-button>
+                </div>
+            </div>
+        </b-form>
+    </b-modal>
+
+    <!-- delete modal -->
+    <b-modal
+        v-model="deleteModal"
+        body-class="p-md-5"
+        modal-class="zoomIn"
+        hide-footer
+        no-close-on-backdrop
+        centered
+    >
+        <div class="text-center">
+            <div class="text-danger">
+                <i class="bi bi-trash display-4"></i>
+            </div>
+            <div class="mt-4">
+                <h3 class="mb-2">Are you sure ?</h3>
+                <p class="text-muted fs-lg mx-3 mb-0">
+                    Are you sure you want to remove this record ?
+                </p>
+            </div>
+        </div>
+        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+            <b-button
+                type="button"
+                variant="light"
+                class="w-sm btn-hover"
+                @click="deleteModal = false"
+                >Close</b-button
+            >
+            <b-button
+                type="button"
+                variant="danger"
+                class="w-sm btn-hover"
+                id="delete-record"
+                @click="deleteData"
+                >Yes,Delete It!</b-button
+            >
+        </div>
+    </b-modal>
+</template>

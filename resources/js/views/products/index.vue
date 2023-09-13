@@ -8,7 +8,7 @@ import Multiselect from "@vueform/multiselect";
 import Slider from "@vueform/slider";
 import "@vueform/slider/themes/default.css";
 
-import { categories } from "./../../common/data/ecommerce";
+import axios from "axios";
 
 export default {
     data() {
@@ -44,10 +44,13 @@ export default {
             },
             minCost: 0,
             maxCost: 1000,
-            categories: categories,
+            categories: [],
             // Slider
             value: [0, 1000],
         };
+    },
+    async mounted() {
+        this.getCategories();
     },
     computed: {
         displayedPosts() {
@@ -80,6 +83,16 @@ export default {
         this.setPages();
     },
     methods: {
+        async getCategories() {
+            await axios
+                .get("/api/categories")
+                .then(({ data }) => {
+                    this.categories = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+
         filterCat(category) {
             this.products = productsGrid.filter((data) => {
                 return data.category == category;
@@ -204,7 +217,17 @@ export default {
                                                     href="#"
                                                     class="d-flex py-1 align-items-center"
                                                 >
-                                                    <div class="flex-grow-1">
+                                                    <div
+                                                        class="d-flex align-items-center gap-2"
+                                                    >
+                                                        <img
+                                                            :src="
+                                                                category.thumbnail
+                                                            "
+                                                            alt=""
+                                                            class=""
+                                                            width="40"
+                                                        />
                                                         <h5
                                                             class="fs-sm mb-0 listname"
                                                         >
@@ -213,7 +236,10 @@ export default {
                                                     </div>
                                                 </b-link>
 
-                                                <ul>
+                                                <ul
+                                                    class="list-unstyled mb-0 filter-list"
+                                                    style="padding-left: 30px"
+                                                >
                                                     <li
                                                         v-for="subCategroy in categories.filter(
                                                             (subCat) => {
@@ -235,8 +261,16 @@ export default {
                                                             "
                                                         >
                                                             <div
-                                                                class="flex-grow-1"
+                                                                class="d-flex align-items-center gap-2"
                                                             >
+                                                                <img
+                                                                    :src="
+                                                                        subCategroy.thumbnail
+                                                                    "
+                                                                    alt=""
+                                                                    class=""
+                                                                    width="36"
+                                                                />
                                                                 <h5
                                                                     class="fs-sm mb-0 listname"
                                                                 >
@@ -251,193 +285,6 @@ export default {
                                                     </li>
                                                 </ul>
                                             </li>
-                                            <!--
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat(
-                                                            'Automotive Accessories'
-                                                        )
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Automotive
-                                                            Accessories
-                                                        </h5>
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Electronics')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Electronics
-                                                        </h5>
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Fashion')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Fashion
-                                                        </h5>
-                                                    </div>
-                                                    <div
-                                                        class="flex-shrink-0 ms-2"
-                                                    >
-                                                        <span
-                                                            class="badge bg-light text-muted"
-                                                            >7</span
-                                                        >
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Furniture')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Furniture
-                                                        </h5>
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Grocery')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Grocery
-                                                        </h5>
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Headphones')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Headphones
-                                                        </h5>
-                                                    </div>
-                                                    <div
-                                                        class="flex-shrink-0 ms-2"
-                                                    >
-                                                        <span
-                                                            class="badge bg-light text-muted"
-                                                            >2</span
-                                                        >
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Luggage')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Luggage
-                                                        </h5>
-                                                    </div>
-                                                    <div
-                                                        class="flex-shrink-0 ms-2"
-                                                    >
-                                                        <span
-                                                            class="badge bg-light text-muted"
-                                                            >1</span
-                                                        >
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="filterCat('Sports')"
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Sports
-                                                        </h5>
-                                                    </div>
-                                                    <div
-                                                        class="flex-shrink-0 ms-2"
-                                                    >
-                                                        <span
-                                                            class="badge bg-light text-muted"
-                                                            >1</span
-                                                        >
-                                                    </div>
-                                                </b-link>
-                                            </li>
-                                            <li>
-                                                <b-link
-                                                    href="#"
-                                                    class="d-flex py-1 align-items-center"
-                                                    @click="
-                                                        filterCat('Watches')
-                                                    "
-                                                >
-                                                    <div class="flex-grow-1">
-                                                        <h5
-                                                            class="fs-sm mb-0 listname"
-                                                        >
-                                                            Watches
-                                                        </h5>
-                                                    </div>
-                                                </b-link>
-                                            </li> -->
                                         </ul>
                                     </div>
                                 </div>
