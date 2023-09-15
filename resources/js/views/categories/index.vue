@@ -149,7 +149,7 @@ export default {
 
                     // Update category data
                     axios
-                        .put("/api/categories/" + this.event.id, formData)
+                        .post("/api/categories/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,

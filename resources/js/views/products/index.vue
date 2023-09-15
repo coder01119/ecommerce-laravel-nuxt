@@ -227,6 +227,7 @@ export default {
                                                             alt=""
                                                             class=""
                                                             width="40"
+                                                            height="40"
                                                         />
                                                         <h5
                                                             class="fs-sm mb-0 listname"
@@ -253,7 +254,7 @@ export default {
                                                     >
                                                         <b-link
                                                             href="#"
-                                                            class="d-flex py-1 align-items-center"
+                                                            class="d-flex py-1 align-items-center h-6"
                                                             @click="
                                                                 filterCat(
                                                                     subCategroy.slug
@@ -270,6 +271,7 @@ export default {
                                                                     alt=""
                                                                     class=""
                                                                     width="36"
+                                                                    height="36"
                                                                 />
                                                                 <h5
                                                                     class="fs-sm mb-0 listname"
@@ -668,9 +670,7 @@ export default {
                         />
                     </b-col>
                     <b-col lg="auto">
-                        <router-link
-                            to="/ecommerce/add-product"
-                            class="btn btn-primary"
+                        <router-link to="/product/add" class="btn btn-primary"
                             ><i
                                 class="bi bi-plus-circle align-baseline me-1"
                             ></i>
