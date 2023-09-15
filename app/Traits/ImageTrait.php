@@ -9,7 +9,7 @@ trait ImageTrait{
 
         if($request->file($filename)){
 
-            $path = $request->file($filename)->storeAs("images/categories", $newFilename);
+            $path = $request->file($filename)->storeAs("images/categories", $newFilename . "." . $request->file($filename)->extension());
 
             return $path;
             
