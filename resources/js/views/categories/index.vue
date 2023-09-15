@@ -68,13 +68,10 @@ export default {
         this.getCategories();
     },
     computed: {
-        displayedPosts() {
-            return this.categories;
-        },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
+                return this.categories.filter((data) => {
                     return (
                         data.name.toLowerCase().includes(search) ||
                         data.slug.toLowerCase().includes(search) ||
@@ -86,7 +83,7 @@ export default {
                 this.searchStatus != null &&
                 this.searchStatus != "all"
             ) {
-                return this.displayedPosts.filter((data) => {
+                return this.categories.filter((data) => {
                     return data.status == this.searchStatus;
                 });
             } else if (this.date !== null) {
@@ -94,7 +91,7 @@ export default {
                     var date1 = this.date.split(" to ")[0];
                     var date2 = this.date.split(" to ")[1];
                 }
-                return this.displayedPosts.filter((data) => {
+                return this.categories.filter((data) => {
                     if (
                         new Date(data.create_date.slice(0, 12)) >=
                             new Date(date1) &&
@@ -107,11 +104,13 @@ export default {
                     }
                 });
             } else {
-                return this.displayedPosts;
+                return this.categories;
             }
         },
     },
-    watch: {},
+    watch: {
+        categories: {},
+    },
     created() {},
     methods: {
         async getCategories() {
@@ -137,13 +136,20 @@ export default {
             if (this.dataEdit) {
                 this.submitted = true;
                 if (this.submitted && this.event.name && this.event.slug) {
-                    const category = {
-                        ...this.event,
-                    };
+                    const formData = new FormData();
+
+                    if (this.selectedImage) {
+                        formData.append("thumbnail", this.selectedImage);
+                    }
+                    formData.append("name", this.event.name);
+                    formData.append("slug", this.event.slug);
+                    if (this.event.parent_id) {
+                        formData.append("parent_id", this.event.parent_id);
+                    }
 
                     // Update category data
                     axios
-                        .put("/api/categories/" + category.id, category)
+                        .put("/api/categories/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
@@ -188,18 +194,24 @@ export default {
             } else {
                 this.submitted = true;
                 if (this.submitted && this.event.name && this.event.slug) {
-                    const category = {
-                        ...this.event,
-                    };
+                    const formData = new FormData();
+
+                    formData.append("thumbnail", this.selectedImage);
+                    formData.append("name", this.event.name);
+                    formData.append("slug", this.event.slug);
+                    if (this.event.parent_id) {
+                        formData.append("parent_id", this.event.parent_id);
+                    }
 
                     // Add customer data
                     axios
-                        .post("/api/categories", category)
+                        .post("/api/categories", formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
-                            this.categories.shift(data);
+                            console.log("data", data);
+                            this.categories.unshift(data);
                             this.categoryModal = false;
                         })
                         .catch(({ response: { data } }) => {
