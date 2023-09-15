@@ -41,9 +41,9 @@ class CategoryController extends Controller
         $validated = $request->validated();
 
         if($request->file('thumbnail')){
-            if(file_exists($category->thumbnail)){
-                unlink($category->thumbnail);
-            }
+            $current_thumbnail = $category->getAttributes()["thumbnail"];
+
+            $this->deleteFile($current_thumbnail);
 
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $request->input("slug", $category->slug));
         }
@@ -60,9 +60,9 @@ class CategoryController extends Controller
     }
 
     public function destroy(Category $category){
-        if(file_exists($category->thumbnail)){
-            unlink($category->thumbnail);
-        }
+        $current_thumbnail = $category->getAttributes()["thumbnail"];
+
+        $this->deleteFile($current_thumbnail);
 
         $category->delete();
 

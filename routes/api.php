@@ -3,10 +3,11 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\APIController;
+use App\Http\Controllers\AttributeController;
+use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProductController;
-use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,12 +36,22 @@ Route::middleware('auth:sanctum')->group( function() {
         "customers" => CustomerController::class,
         "categories" => CategoryController::class,
         "products" => ProductController::class,
+        "attributes" => AttributeController::class,
     ]);
-    
 
     Route::prefix("categories")->group(function (){
         Route::controller(CategoryController::class)->group(function() {
             Route::get("{category}/products", "showProducts");
         }); 
+    });
+
+    Route::prefix("attributes")->group(function (){
+        Route::controller(AttributeValueController::class)->group(function() {
+            Route::get("{attribute}/values", "index");
+            Route::post('{attribute}/values', "store");
+            Route::get("{attribute}/values/{attribute_value}", "show");
+            Route::put("{attribute}/values/{attribute_value}", "update");
+            Route::delete("{attribute}/values/{attribute_value}", "destroy");
+        });
     });
 });

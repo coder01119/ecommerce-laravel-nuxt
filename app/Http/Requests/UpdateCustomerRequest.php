@@ -21,6 +21,14 @@ class UpdateCustomerRequest extends BaseRequest
         }
 
         return [
+            "first_name" => "",
+            "last_name" => "",
+            "address_1" => "",
+            "address_2" => "",
+            "city" => "",
+            "state" => "",
+            "zipcode" => "",
+            "note" => "",
             'email' => [
                 'email',
                 Rule::unique("customers", "email")->ignore($customer_id),
