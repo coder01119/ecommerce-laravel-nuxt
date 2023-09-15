@@ -143,6 +143,7 @@ export default {
                     }
                     formData.append("name", this.event.name);
                     formData.append("slug", this.event.slug);
+                    formData.append("_method", "PUT");
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
                     }
@@ -155,11 +156,7 @@ export default {
                                 autoClose: 3000,
                             });
 
-                            this.categories = this.categories.map((item) =>
-                                item.id.toString() == this.event.id.toString()
-                                    ? { ...item, ...this.event }
-                                    : item
-                            );
+                            this.getCategories();
                             this.categoryModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
@@ -211,7 +208,7 @@ export default {
                                 autoClose: 3000,
                             });
                             console.log("data", data);
-                            this.categories.unshift(data);
+                            this.getCategories();
                             this.categoryModal = false;
                         })
                         .catch(({ response: { data } }) => {
