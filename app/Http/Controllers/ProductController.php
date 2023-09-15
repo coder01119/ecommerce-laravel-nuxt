@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AddProductAttributeRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
+use App\Models\ProductAttribute;
+use Illuminate\Http\Client\Request;
 
 class ProductController extends Controller
 {
@@ -36,5 +39,21 @@ class ProductController extends Controller
         return response()->json([
             "message" => "Product is deleted"
         ], 201);
+    }
+
+    public function addAttribute(AddProductAttributeRequest $request, Product $product){
+        $validated = $request->validated();
+
+        $validated['product_id'] = $product->id;
+
+        ProductAttribute::create($validated);
+
+        return response()->json([
+            "message" => "Attribute has added"
+        ], 201);
+    }
+
+    public function removeAttribute(AddProductAttributeRequest $request, Product $product){
+        // Continue here
     }
 }

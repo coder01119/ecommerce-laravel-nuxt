@@ -19,3 +19,4 @@ yarn-error.log
 /public/hot
 /public/storage
 /public/images
+/storage/app/public/images
