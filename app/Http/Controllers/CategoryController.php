@@ -40,12 +40,12 @@ class CategoryController extends Controller
     public function update(UpdateCategoryRequest $request, Category $category){
         $validated = $request->validated();
 
-        if($request->file('thumbnail')){
+        if($request->hasFile('thumbnail')){
             $current_thumbnail = $category->getAttributes()["thumbnail"];
 
             $this->deleteFile($current_thumbnail);
 
-            $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $request->input("slug", $category->slug));
+            $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail');
         }
 
         if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Category::where('id', '=', $request->input("parent_id"))->exists()){
