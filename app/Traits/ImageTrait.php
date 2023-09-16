@@ -6,11 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 trait ImageTrait{
-    public function verifyAndUpload(Request $request, $filename){
+    public function verifyAndUpload(Request $request, $filename, $path){
 
-        if($request->file($filename)){
+        if($request->hasFile($filename)){
 
-            $path = $request->file($filename)->store("images/categories", 'public');
+            $path = $request->file($filename)->store($path, 'public');
 
             return $path;
             
@@ -20,7 +20,7 @@ trait ImageTrait{
     }
 
     public function deleteFile($filepath, $disk = "public"){
-        if(Storage::disk($disk)->exists($filepath)){
+        if(!empty($filepath) && Storage::disk($disk)->exists($filepath)){
             Storage::disk($disk)->delete($filepath);
         }
     }
