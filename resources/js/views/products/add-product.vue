@@ -14,6 +14,8 @@ import DropZone from "@/common/dropZone.vue";
 import docImg from "../../../images/new-document.png";
 import axios from "axios";
 
+import { toast } from "vue3-toastify";
+
 export default {
     data() {
         return {
@@ -26,82 +28,19 @@ export default {
             ],
             docImg,
             categories: [],
-            selectedCategories: [],
-            categoryOptions: [
-                { value: "", label: "Select categories" },
-                { value: "Appliances", label: "Appliances" },
-                {
-                    value: "Automotive Accessories",
-                    label: "Automotive Accessories",
-                },
-                { value: "Electronics", label: "Electronics" },
-                { value: "Fashion", label: "Fashion" },
-                { value: "Furniture", label: "Furniture" },
-                { value: "Footwear", label: "Footwear" },
-                { value: "Sportswear", label: "Sportswear" },
-                { value: "Watches", label: "Watches" },
-                { value: "Headphones", label: "Headphones" },
-                { value: "Other Accessories", label: "Other Accessories" },
-            ],
-            selectedType: "",
-            typeOptions: [
-                { value: "", label: "Select Type" },
-                { value: "Simple", label: "Simple" },
-                { value: "Classified", label: "Classified" },
-            ],
-            tags: ["Fashion", "Style", "Brands", "Puma"],
-            tagOption: ["Fashion", "Style", "Brands", "Puma"],
-            selectedStatus: "",
-            statusOptions: [
-                { value: "Published", label: "Published" },
-                { value: "Scheduled", label: "Scheduled" },
-                { value: "Draft", label: "Draft" },
-            ],
-            selectedVisibility: "",
-            visibilityOptions: [
-                { value: "Public", label: "Public" },
-                { value: "Hidden", label: "Hidden" },
-            ],
-            selectedUnit: "",
-            unitOptions: [
-                { value: "", label: "Select Unit" },
-                { value: "Kilogram", label: "Kilogram" },
-                { value: "Pieces", label: "Pieces" },
-            ],
             editor: ClassicEditor,
-            editorData: "",
             content: "<h1>Some initial content</h1>",
-            plugins: [
-                "advlist autolink link image lists charmap print preview hr anchor pagebreak spellchecker",
-                "searchreplace wordcount visualblocks visualchars code fullscreen insertdatetime media nonbreaking",
-                "save table contextmenu directionality emoticons template paste textcolor",
-            ],
-            toolbar:
-                "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | print preview media fullpage | forecolor backcolor emoticons",
-            options: {
-                height: 300,
-                style_formats: [
-                    { title: "Bold text", inline: "b" },
-                    {
-                        title: "Red text",
-                        inline: "span",
-                        styles: { color: "#ff0000" },
-                    },
-                    {
-                        title: "Red header",
-                        block: "h1",
-                        styles: { color: "#ff0000" },
-                    },
-                    { title: "Example 1", inline: "span", classes: "example1" },
-                    { title: "Example 2", inline: "span", classes: "example2" },
-                    { title: "Table styles" },
-                    {
-                        title: "Table row 1",
-                        selector: "tr",
-                        classes: "tablerow1",
-                    },
-                ],
+            event: {
+                name: null,
+                category_id: null,
+                stock: null,
+                price: null,
+                description: null,
+                thumbnail: null,
+                parent_id: null,
             },
+            submitted: false,
+            dataEdit: false,
         };
     },
     async mounted() {
@@ -109,39 +48,14 @@ export default {
     },
     setup() {
         // product dropzone
-        let files = ref([]);
         let dropzoneFile = ref("");
         const drop = (e) => {
             dropzoneFile.value = e.dataTransfer.files[0];
-            files.value.push(dropzoneFile.value);
         };
         const selectedFile = () => {
             dropzoneFile.value =
                 document.querySelector(".dropzoneFile").files[0];
-            files.value.push(dropzoneFile.value);
         };
-        watch(
-            () => [...files.value],
-            () => [...galleryFiles.value],
-            (currentValue) => {
-                return currentValue;
-            }
-        );
-
-        // gallery dropzone
-        let galleryFiles = ref([]);
-        let galleryDropzoneFile = ref("");
-        const galleryDrop = (e) => {
-            galleryDropzoneFile.value = e.dataTransfer.files[0];
-            galleryFiles.value.push(galleryDropzoneFile.value);
-        };
-        const gallerySelectedFile = () => {
-            galleryDropzoneFile.value = document.querySelector(
-                ".galleryDropzoneFile"
-            ).files[0];
-            galleryFiles.value.push(galleryDropzoneFile.value);
-        };
-        //
 
         const state = reactive({
             content:
@@ -150,15 +64,14 @@ export default {
             disabled: false,
         });
 
+        watch((currentValue) => {
+            return currentValue;
+        });
+
         return {
             dropzoneFile,
-            files,
             drop,
             selectedFile,
-            galleryDropzoneFile,
-            galleryFiles,
-            galleryDrop,
-            gallerySelectedFile,
             v$: useVuelidate(),
             state,
         };
@@ -170,19 +83,16 @@ export default {
             const topLevelCategories = this.categories.filter(
                 (category) => category.parent_id === null
             );
-            console.log("topLevelCategories", topLevelCategories);
             // Loop through each top-level category
             topLevelCategories.forEach((topLevelCategory) => {
                 // Add the top-level category to the sorted array
                 sorted.push(topLevelCategory);
-                console.log("topLevelCategory", topLevelCategory);
                 // Find all the sub-categories of the current top-level category
                 const subCategories = this.categories.filter(
                     (category) => category.parent_id === topLevelCategory.id
                 );
                 // Sort the sub-categories by name
                 subCategories.sort((a, b) => a.name.localeCompare(b.name));
-                console.log("subCategories", subCategories);
                 // Add the sub-categories to the sorted array
                 sorted.push(...subCategories);
             });
@@ -191,7 +101,8 @@ export default {
     },
     methods: {
         deleteRecord(ele) {
-            ele.target.parentElement.parentElement.parentElement.remove();
+            // ele.target.parentElement.parentElement.parentElement.remove();
+            this.dropzoneFile = "";
         },
         async getCategories() {
             await axios
@@ -201,6 +112,119 @@ export default {
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
+        },
+
+        //
+        handleSubmit() {
+            if (this.dataEdit) {
+                this.submitted = true;
+                if (
+                    this.submitted &&
+                    this.event.first_name &&
+                    this.event.last_name &&
+                    this.event.email &&
+                    this.event.address_1 &&
+                    this.event.city &&
+                    this.event.state &&
+                    this.event.zipcode &&
+                    this.event.phone
+                ) {
+                    const customer = {
+                        ...this.event,
+                    };
+
+                    // Add customer data
+                    axios
+                        .put("/api/customers/" + customer.id, customer)
+                        .then(async ({ data }) => {
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+
+                            this.customers = this.customers.map((item) =>
+                                item.id.toString() == this.event.id.toString()
+                                    ? { ...item, ...this.event }
+                                    : item
+                            );
+                            this.customerModal = false;
+                        })
+                        .catch(({ response: { data, status } }) => {
+                            console.log("Error", data);
+                            if (status == 400) {
+                                for (let key in data) {
+                                    let values = data[key];
+
+                                    // If there are multiple error messages for the current key
+                                    if (values.length > 1) {
+                                        for (
+                                            let i = 0;
+                                            i < values.length;
+                                            i++
+                                        ) {
+                                            toast.error(
+                                                `[${key}] ${values[i]}`
+                                            );
+                                        }
+                                    } else {
+                                        toast.error(`[${key}] ${values[0]}`);
+                                    }
+                                }
+                            } else {
+                                toast.error("Server Error");
+                            }
+                        })
+                        .finally(() => {
+                            //
+                        });
+                }
+            } else {
+                this.submitted = true;
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.category_id &&
+                    this.event.stock &&
+                    this.event.price &&
+                    this.event.description &&
+                    this.dropzoneFile
+                ) {
+                    const formData = new FormData();
+
+                    formData.append("name", this.event.name);
+                    formData.append("category_id", this.event.category_id);
+                    formData.append("stock", this.event.stock);
+                    formData.append("price", this.event.price);
+                    formData.append("dropzoneFile", this.dropzoneFile);
+                    if (this.event.parent_id) {
+                        formData.append("parent_id", this.event.parent_id);
+                    }
+
+                    // Add customer data
+                    axios
+                        .post("/api/products", formData)
+                        .then(async ({ data }) => {
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+                            setTimeout(() => {
+                                this.$router.push({ name: "Products" });
+                            }, [500]);
+                        })
+                        .catch(({ response: { data } }) => {
+                            console.log("Error", data);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
+                            }
+                        })
+                        .finally(() => {
+                            //
+                        });
+                }
+            }
         },
     },
     components: {
@@ -216,26 +240,32 @@ export default {
 <template>
     <Layout>
         <PageHeader :title="title" :items="items" />
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body>
-                        <b-row>
-                            <b-col xxl="4">
-                                <b-card-title
-                                    title-tag
-                                    class="b-card-title mb-3"
-                                    >Product Information</b-card-title
-                                >
-                                <p class="text-muted">
-                                    Product Information refers to any
-                                    information held by an organisation about
-                                    the products it produces, buys, sells or
-                                    distributes.
-                                </p>
-                            </b-col>
-                            <b-col xxl="8">
-                                <form action="#!">
+
+        <b-form
+            class="tablelist-form"
+            autocomplete="off"
+            novalidate
+            @submit.prevent="handleSubmit"
+        >
+            <b-row>
+                <b-col lg="12">
+                    <b-card no-body>
+                        <b-card-body>
+                            <b-row>
+                                <b-col xxl="4">
+                                    <b-card-title
+                                        title-tag
+                                        class="b-card-title mb-3"
+                                        >Product Information</b-card-title
+                                    >
+                                    <p class="text-muted">
+                                        Product Information refers to any
+                                        information held by an organisation
+                                        about the products it produces, buys,
+                                        sells or distributes.
+                                    </p>
+                                </b-col>
+                                <b-col xxl="8">
                                     <div class="mb-3">
                                         <label
                                             for="productName"
@@ -248,7 +278,11 @@ export default {
                                             class="form-control"
                                             id="productName"
                                             placeholder="Enter product name"
-                                            required
+                                            v-model="event.name"
+                                            :class="{
+                                                'is-invalid':
+                                                    submitted && !event.name,
+                                            }"
                                         />
                                     </div>
                                     <div class="mb-3">
@@ -262,14 +296,19 @@ export default {
                                         >
 
                                         <b-form-select
-                                            v-model="selectedSm"
                                             class="form-select"
                                             aria-label=".form-select-sm example"
+                                            v-model="event.category_id"
+                                            :class="{
+                                                'is-invalid':
+                                                    submitted &&
+                                                    !event.category_id,
+                                            }"
                                         >
                                             <option
                                                 v-for="category of sortedCategories"
                                                 :key="category.id"
-                                                :value="category.slug"
+                                                :value="category.id"
                                                 :disabled="
                                                     category.parent_id == null
                                                 "
@@ -286,10 +325,10 @@ export default {
                                         <b-col lg="6">
                                             <div class="mb-3">
                                                 <label
-                                                    for="productStocks"
+                                                    for="productStock"
                                                     class="form-label"
                                                 >
-                                                    Stocks
+                                                    Stock
                                                     <span class="text-danger">
                                                         *
                                                     </span>
@@ -297,9 +336,14 @@ export default {
                                                 <input
                                                     type="number"
                                                     class="form-control"
-                                                    id="productStocks"
-                                                    placeholder="Enter stocks"
-                                                    required
+                                                    id="productStock"
+                                                    placeholder="Enter stock"
+                                                    v-model="event.stock"
+                                                    :class="{
+                                                        'is-invalid':
+                                                            submitted &&
+                                                            !event.stock,
+                                                    }"
                                                 />
                                             </div>
                                         </b-col>
@@ -313,176 +357,205 @@ export default {
                                                         >*</span
                                                     ></label
                                                 >
-                                                <input
-                                                    type="text"
-                                                    class="form-control"
-                                                    id="productPrice"
-                                                    placeholder="Enter price"
-                                                    required
-                                                />
+                                                <div class="input-group">
+                                                    <b-form-input
+                                                        type="text"
+                                                        id="productPrice"
+                                                        placeholder="Enter price"
+                                                        v-model="event.price"
+                                                        :class="{
+                                                            'is-invalid':
+                                                                submitted &&
+                                                                !event.price,
+                                                        }"
+                                                    ></b-form-input>
+                                                    <span
+                                                        class="input-group-text"
+                                                        id="basic-addon2"
+                                                    >
+                                                        €
+                                                    </span>
+                                                </div>
                                             </div>
                                         </b-col>
                                     </b-row>
-                                </form>
-                            </b-col>
-                        </b-row>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
+                                </b-col>
+                            </b-row>
+                        </b-card-body>
+                    </b-card>
+                </b-col>
+            </b-row>
 
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body>
-                        <b-row>
-                            <b-col xxl="4">
-                                <b-card-title
-                                    title-tag
-                                    class="b-card-title mb-3"
-                                    >Description</b-card-title
-                                >
-                                <p class="text-muted">
-                                    Product Information refers to any
-                                    information held by an organization about
-                                    the products it produces, buys, sells or
-                                    distributes.
-                                </p>
-                            </b-col>
-                            <b-col xxl="8">
-                                <div>
-                                    <label class="form-label"
-                                        >Product Description
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
+            <b-row>
+                <b-col lg="12">
+                    <b-card no-body>
+                        <b-card-body>
+                            <b-row>
+                                <b-col xxl="4">
+                                    <b-card-title
+                                        title-tag
+                                        class="b-card-title mb-3"
+                                        >Description</b-card-title
                                     >
-                                    <div class="ckeditor-classic">
-                                        <ckeditor
-                                            v-model="editorData"
-                                            :editor="editor"
-                                        ></ckeditor>
-                                    </div>
-                                </div>
-                            </b-col>
-                        </b-row>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
-
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body>
-                        <b-row>
-                            <b-col xxl="4">
-                                <b-card-title
-                                    title-tag
-                                    class="b-card-title mb-3"
-                                    >Images</b-card-title
-                                >
-                                <p class="text-muted">
-                                    Product Information refers to any
-                                    information held by an organization about
-                                    the products it produces, buys, sells or
-                                    distributes.
-                                </p>
-                            </b-col>
-                            <b-col xxl="8">
-                                <div class="mb-4">
-                                    <label class="form-label"
-                                        >Product Images
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <DropZone
-                                        @drop.prevent="drop"
-                                        @change="selectedFile"
-                                        files="product images"
-                                        cloudIcon="remix"
-                                        :isMultiple="false"
-                                    />
-
-                                    <ul
-                                        class="list-unstyled mb-0"
-                                        id="dropzone-preview"
-                                    >
-                                        <li
-                                            class="mt-2"
-                                            id="dropzone-preview-list"
+                                    <p class="text-muted">
+                                        Product Information refers to any
+                                        information held by an organization
+                                        about the products it produces, buys,
+                                        sells or distributes.
+                                    </p>
+                                </b-col>
+                                <b-col xxl="8">
+                                    <div>
+                                        <label class="form-label"
+                                            >Product Description
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div
+                                            class="form-control ckeditor-classic"
+                                            :class="{
+                                                'is-invalid':
+                                                    submitted &&
+                                                    !event.description,
+                                            }"
                                         >
-                                            <div
-                                                class="border rounded"
-                                                v-for="(file, index) of files"
-                                                :key="index"
+                                            <ckeditor
+                                                :editor="editor"
+                                                v-model="event.description"
+                                            ></ckeditor>
+                                        </div>
+                                    </div>
+                                </b-col>
+                            </b-row>
+                        </b-card-body>
+                    </b-card>
+                </b-col>
+            </b-row>
+
+            <b-row>
+                <b-col lg="12">
+                    <b-card no-body>
+                        <b-card-body>
+                            <b-row>
+                                <b-col xxl="4">
+                                    <b-card-title
+                                        title-tag
+                                        class="b-card-title mb-3"
+                                        >Thumbnail</b-card-title
+                                    >
+                                    <p class="text-muted">
+                                        Product Information refers to any
+                                        information held by an organization
+                                        about the products it produces, buys,
+                                        sells or distributes.
+                                    </p>
+                                </b-col>
+                                <b-col xxl="8">
+                                    <div class="mb-4">
+                                        <label class="form-label"
+                                            >Product Thumbnail
+                                            <span class="text-danger"
+                                                >*</span
+                                            ></label
+                                        >
+                                        <div
+                                            class="form-control"
+                                            :class="{
+                                                'is-invalid':
+                                                    submitted && !dropzoneFile,
+                                            }"
+                                        >
+                                            <DropZone
+                                                @drop.prevent="drop"
+                                                @change="selectedFile"
+                                                files="product images"
+                                                cloudIcon="remix"
+                                            />
+                                        </div>
+
+                                        <ul
+                                            class="list-unstyled mb-0"
+                                            id="dropzone-preview"
+                                        >
+                                            <li
+                                                class="mt-2"
+                                                id="dropzone-preview-list"
                                             >
-                                                <div class="d-flex p-2">
-                                                    <div
-                                                        class="flex-shrink-0 me-3"
-                                                    >
+                                                <div
+                                                    class="border rounded"
+                                                    v-if="dropzoneFile"
+                                                >
+                                                    <div class="d-flex p-2">
                                                         <div
-                                                            class="avatar-sm bg-light rounded"
+                                                            class="flex-shrink-0 me-3"
                                                         >
-                                                            <img
-                                                                class="img-fluid rounded d-block"
-                                                                :src="docImg"
-                                                                alt="Dropzone-Image"
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <div class="flex-grow-1">
-                                                        <div class="pt-1">
-                                                            <h5
-                                                                class="fs-md mb-1"
+                                                            <div
+                                                                class="avatar-sm bg-light rounded"
                                                             >
-                                                                &nbsp;
-                                                                {{ file.name }}
-                                                            </h5>
-                                                            <p
-                                                                class="fs-sm text-muted mb-0"
-                                                            >
-                                                                <strong>{{
-                                                                    file.size /
-                                                                    1024
-                                                                }}</strong>
-                                                                KB
-                                                            </p>
-                                                            <strong
-                                                                class="error text-danger"
-                                                            ></strong>
+                                                                <img
+                                                                    class="img-fluid rounded d-block"
+                                                                    :src="
+                                                                        docImg
+                                                                    "
+                                                                    alt="Dropzone-Image"
+                                                                />
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div
-                                                        class="flex-shrink-0 ms-3"
-                                                    >
-                                                        <b-button
-                                                            variant="danger"
-                                                            class="sm"
-                                                            @click="
-                                                                deleteRecord
-                                                            "
-                                                            >Delete</b-button
+                                                        <div
+                                                            class="flex-grow-1"
                                                         >
+                                                            <div class="pt-1">
+                                                                <h5
+                                                                    class="fs-md mb-1"
+                                                                >
+                                                                    &nbsp;
+                                                                    {{
+                                                                        dropzoneFile.name
+                                                                    }}
+                                                                </h5>
+                                                                <p
+                                                                    class="fs-sm text-muted mb-0"
+                                                                >
+                                                                    <strong>{{
+                                                                        dropzoneFile.size /
+                                                                        1024
+                                                                    }}</strong>
+                                                                    KB
+                                                                </p>
+                                                                <strong
+                                                                    class="error text-danger"
+                                                                ></strong>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="flex-shrink-0 ms-3"
+                                                        >
+                                                            <b-button
+                                                                variant="danger"
+                                                                class="sm"
+                                                                @click="
+                                                                    deleteRecord
+                                                                "
+                                                                >Delete</b-button
+                                                            >
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </b-col>
-                        </b-row>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </b-col>
+                            </b-row>
+                        </b-card-body>
+                    </b-card>
+                </b-col>
+            </b-row>
 
-        <div class="hstack gap-2 justify-content-end mb-3">
-            <b-button variant="danger"
-                ><i class="ph-x align-middle"></i> Cancel</b-button
-            >
-            <b-button variant="primary">Submit</b-button>
-        </div>
+            <div class="hstack gap-2 justify-content-end mb-3">
+                <b-button variant="danger"
+                    ><i class="ph-x align-middle"></i> Cancel</b-button
+                >
+                <b-button type="submit" variant="primary">Submit</b-button>
+            </div>
+        </b-form>
     </Layout>
 </template>

@@ -2,7 +2,6 @@
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
-import { productsGrid } from "../../common/data";
 import Multiselect from "@vueform/multiselect";
 
 import Slider from "@vueform/slider";
@@ -36,7 +35,7 @@ export default {
             page: 1,
             perPage: 12,
             pages: [],
-            products: productsGrid,
+            products: [],
             removeModal: false,
             searchQuery: null,
             event: {
@@ -47,14 +46,21 @@ export default {
             categories: [],
             // Slider
             value: [0, 1000],
+            filteredProducts: [],
+            filterCat: "",
         };
     },
     async mounted() {
         this.getCategories();
+        this.getProducts();
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.products);
+            return this.paginate(
+                this.products.filter((data) => {
+                    return data.category == category;
+                })
+            );
         },
         resultQuery() {
             if (this.searchQuery) {
@@ -93,13 +99,23 @@ export default {
                 .finally(() => {});
         },
 
+        async getProducts() {
+            await axios
+                .get("/api/products")
+                .then(({ data }) => {
+                    this.products = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+
         filterCat(category) {
-            this.products = productsGrid.filter((data) => {
+            this.filteredProducts = this.products.filter((data) => {
                 return data.category == category;
             });
         },
         resetFilter() {
-            this.products = productsGrid;
+            this.filterCat = null;
         },
         setPages() {
             let numberOfPages = Math.ceil(this.products.length / this.perPage);
@@ -225,7 +241,7 @@ export default {
                                                                 category.thumbnail
                                                             "
                                                             alt=""
-                                                            class=""
+                                                            class="rounded-circle"
                                                             width="40"
                                                             height="40"
                                                         />
@@ -269,7 +285,7 @@ export default {
                                                                         subCategroy.thumbnail
                                                                     "
                                                                     alt=""
-                                                                    class=""
+                                                                    class="rounded-circle"
                                                                     width="36"
                                                                     height="36"
                                                                 />
