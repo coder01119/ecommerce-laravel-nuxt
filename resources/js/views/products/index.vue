@@ -56,11 +56,7 @@ export default {
     },
     computed: {
         displayedPosts() {
-            return this.paginate(
-                this.products.filter((data) => {
-                    return data.category == category;
-                })
-            );
+            return this.paginate(this.products);
         },
         resultQuery() {
             if (this.searchQuery) {
@@ -109,9 +105,9 @@ export default {
                 .finally(() => {});
         },
 
-        filterCat(category) {
+        filterCat(categor_idy) {
             this.filteredProducts = this.products.filter((data) => {
-                return data.category == category;
+                return data.id == categor_idy;
             });
         },
         resetFilter() {
@@ -138,10 +134,24 @@ export default {
 
         deleteData() {
             if (this.event.id) {
-                this.products = this.products.filter((item) => {
-                    return item.id != this.event.id;
-                });
-                this.removeModal = false;
+                // Add customer data
+                axios
+                    .delete("/api/products/" + this.event.id)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        this.products = this.products.filter((item) => {
+                            return item.id != this.event.id;
+                        });
+                        this.removeModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
     },
@@ -273,7 +283,7 @@ export default {
                                                             class="d-flex py-1 align-items-center h-6"
                                                             @click="
                                                                 filterCat(
-                                                                    subCategroy.slug
+                                                                    subCategroy.id
                                                                 )
                                                             "
                                                         >

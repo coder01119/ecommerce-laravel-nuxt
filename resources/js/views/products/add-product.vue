@@ -357,17 +357,19 @@ export default {
                                                         >*</span
                                                     ></label
                                                 >
-                                                <div class="input-group">
+                                                <div
+                                                    class="input-group"
+                                                    :class="{
+                                                        'is-invalid form-control p-0':
+                                                            submitted &&
+                                                            !event.price,
+                                                    }"
+                                                >
                                                     <b-form-input
                                                         type="text"
                                                         id="productPrice"
                                                         placeholder="Enter price"
                                                         v-model="event.price"
-                                                        :class="{
-                                                            'is-invalid':
-                                                                submitted &&
-                                                                !event.price,
-                                                        }"
                                                     ></b-form-input>
                                                     <span
                                                         class="input-group-text"
@@ -411,9 +413,9 @@ export default {
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div
-                                            class="form-control ckeditor-classic"
+                                            class="ckeditor-classic"
                                             :class="{
-                                                'is-invalid':
+                                                'is-invalid form-control p-0':
                                                     submitted &&
                                                     !event.description,
                                             }"
@@ -458,9 +460,9 @@ export default {
                                             ></label
                                         >
                                         <div
-                                            class="form-control"
+                                            class=""
                                             :class="{
-                                                'is-invalid':
+                                                'is-invalid form-control p-0':
                                                     submitted && !dropzoneFile,
                                             }"
                                         >
@@ -551,9 +553,12 @@ export default {
             </b-row>
 
             <div class="hstack gap-2 justify-content-end mb-3">
-                <b-button variant="danger"
-                    ><i class="ph-x align-middle"></i> Cancel</b-button
-                >
+                <router-link to="/products">
+                    <b-button variant="danger">
+                        <i class="ph-x align-middle"></i>
+                        Cancel
+                    </b-button>
+                </router-link>
                 <b-button type="submit" variant="primary">Submit</b-button>
             </div>
         </b-form>
