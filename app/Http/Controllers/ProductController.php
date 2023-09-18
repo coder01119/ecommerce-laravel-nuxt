@@ -7,10 +7,12 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
 use App\Models\ProductAttribute;
-use Illuminate\Http\Client\Request;
+use App\Traits\ImageTrait;
 
 class ProductController extends Controller
 {
+    use ImageTrait;
+
     public function index(){
         $products = Product::all();
 
@@ -22,18 +24,48 @@ class ProductController extends Controller
     }
 
     public function store(StoreProductRequest $request){
-        $product = Product::create($request->validated());
+        $validated = $request->validated();
+
+        if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Product::where('id', '=', $request->input("parent_id"))->exists()){
+            $validated['parent_id'] = $request->input("parent_id");
+        }else{ 
+            $validated['parent_id'] = null;
+        }
+
+        $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
+
+        $product = Product::create($validated);
 
         return response()->json($product, 201);
     }
 
     public function update(UpdateProductRequest $request, Product $product){
-        $product->fill($request->validated())->save();
+        $validated = $request->validated();
+
+        if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Product::where('id', '=', $request->input("parent_id"))->exists() && $request->input("parent_id") != $product->id){
+            $validated['parent_id'] = $request->input("parent_id");
+        }else{ 
+            $validated['parent_id'] = null;
+        }
+
+        if($request->hasFile('thumbnail')){
+            $current_thumbnail = $product->getAttributes()["thumbnail"];
+
+            $this->deleteFile($current_thumbnail);
+
+            $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
+        }
+
+        $product->fill($validated)->save();
         
         return response()->json($product, 201);
     }
 
     public function destroy(Product $product){
+        $current_thumbnail = $product->getAttributes()["thumbnail"];
+
+        $this->deleteFile($current_thumbnail);
+
         $product->delete();
 
         return response()->json([

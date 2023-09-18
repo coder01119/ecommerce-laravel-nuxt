@@ -20,7 +20,7 @@ class UpdateCategoryRequest extends BaseRequest
         }
 
         return [
-            "parent_id" => "integer",
+            "parent_id" => "",
             "slug" => [
                 "string",
                 Rule::unique("categories", "slug")->ignore($category_id)
@@ -33,7 +33,6 @@ class UpdateCategoryRequest extends BaseRequest
     public function messages():array
     {
         return [
-            "parent_id.integer" => "Parent id has to be a integer",
             'slug.unique' => "This slug is already used",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",

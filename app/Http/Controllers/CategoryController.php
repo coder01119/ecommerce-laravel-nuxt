@@ -30,7 +30,7 @@ class CategoryController extends Controller
             $validated['parent_id'] = null;
         }
 
-        $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', $validated['slug']);
+        $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/categories");
 
         $category = Category::create($validated);
 
@@ -45,7 +45,7 @@ class CategoryController extends Controller
 
             $this->deleteFile($current_thumbnail);
 
-            $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail');
+            $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/categories");
         }
 
         if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Category::where('id', '=', $request->input("parent_id"))->exists()){
