@@ -13,8 +13,9 @@ jobs:
     steps:
       - name: Get the latest code
         uses: actions/checkout@v2.3.2
-      - uses: actions/setup-node@master
-        name: Refresh public folder
+      - name: Use Node
+        uses: actions/setup-node@master
+      - name: Refresh public folder
         with:
           node-version: ${{ matrix.node-version }}
         run:   |
