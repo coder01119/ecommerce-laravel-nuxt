@@ -1,10 +1,12 @@
 <script>
+import { toast } from "vue3-toastify";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
 import Multiselect from "@vueform/multiselect";
-
 import Slider from "@vueform/slider";
+
 import "@vueform/slider/themes/default.css";
 
 import axios from "axios";
@@ -45,9 +47,8 @@ export default {
             maxCost: 1000,
             categories: [],
             // Slider
-            value: [0, 1000],
-            filteredProducts: [],
-            filterCat: "",
+            value: [0, 800],
+            filterCategoryId: null,
         };
     },
     async mounted() {
@@ -55,25 +56,36 @@ export default {
         this.getProducts();
     },
     computed: {
-        displayedPosts() {
-            return this.paginate(this.products);
-        },
-        resultQuery() {
+        filteredProducts() {
+            var tempProducts = this.products;
+            if (this.filterCategoryId) {
+                tempProducts = tempProducts.filter((data) => {
+                    return data.category_id == this.filterCategoryId;
+                });
+            }
+
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
-                    return data.title.toLowerCase().includes(search);
+                tempProducts = tempProducts.filter((data) => {
+                    return data.name.toLowerCase().includes(search);
                 });
-            } else if (this.minCost || this.maxCost) {
-                return this.displayedPosts.filter((data) => {
+            }
+
+            if (this.minCost || this.maxCost) {
+                console.log("value d", this.value);
+                tempProducts = tempProducts.filter((data) => {
                     return (
-                        parseInt(data.price) >= this.minCost &&
-                        parseInt(data.price) <= this.maxCost
+                        parseInt(data.price) >= this.value[0] &&
+                        parseInt(data.price) <= this.value[1]
                     );
                 });
-            } else {
-                return this.displayedPosts;
+                console.log("tempProducts", tempProducts);
             }
+
+            return tempProducts;
+        },
+        resultQuery() {
+            return this.paginate(this.filteredProducts);
         },
     },
     watch: {
@@ -104,14 +116,11 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
-
-        filterCat(categor_idy) {
-            this.filteredProducts = this.products.filter((data) => {
-                return data.id == categor_idy;
-            });
+        filterCat(category_id) {
+            this.filterCategoryId = category_id;
         },
         resetFilter() {
-            this.filterCat = null;
+            this.filterCategoryId = null;
         },
         setPages() {
             let numberOfPages = Math.ceil(this.products.length / this.perPage);
@@ -145,9 +154,9 @@ export default {
                         });
                         this.removeModal = false;
                     })
-                    .catch(({ response: { data } }) => {
-                        console.log("Error", data);
-                        toast.error(data.message);
+                    .catch((error) => {
+                        console.log("Error", error);
+                        // toast.error(data.message);
                     })
                     .finally(() => {
                         //
@@ -280,12 +289,17 @@ export default {
                                                     >
                                                         <b-link
                                                             href="#"
-                                                            class="d-flex py-1 align-items-center h-6"
+                                                            class="d-flex align-items-center p-2"
                                                             @click="
                                                                 filterCat(
                                                                     subCategroy.id
                                                                 )
                                                             "
+                                                            :class="{
+                                                                selected_category:
+                                                                    filterCategoryId ==
+                                                                    subCategroy.id,
+                                                            }"
                                                         >
                                                             <div
                                                                 class="d-flex align-items-center gap-2"
@@ -353,7 +367,7 @@ export default {
                                         >
                                             <input
                                                 class="form-control form-control-sm"
-                                                v-model="minCost"
+                                                v-model="value[0]"
                                                 type="number"
                                                 id="minCost"
                                             />
@@ -362,7 +376,7 @@ export default {
                                             >
                                             <input
                                                 class="form-control form-control-sm"
-                                                v-model="maxCost"
+                                                v-model="value[1]"
                                                 type="number"
                                                 id="maxCost"
                                             />
@@ -747,14 +761,7 @@ export default {
                                 </span>
                                 <h5 class="fs-lg mb-3">
                                     $
-                                    {{
-                                        (
-                                            parseFloat(data.price) -
-                                            (parseFloat(data.price) *
-                                                parseFloat(data.discount)) /
-                                                100
-                                        ).toFixed(2)
-                                    }}
+                                    {{ parseFloat(data.price).toFixed(2) }}
                                     <small
                                         class="fs-sm fw-normal text-decoration-line-through text-muted"
                                         v-if="parseFloat(data.discount) > 1"
@@ -763,7 +770,7 @@ export default {
                                 </h5>
                                 <router-link to="/ecommerce/product-details">
                                     <h6 class="fs-md text-truncate">
-                                        {{ data.title }}
+                                        {{ data.name }}
                                     </h6>
                                 </router-link>
                                 <b-link
@@ -803,7 +810,7 @@ export default {
                         <div class="text-muted">
                             Showing
                             <span class="fw-semibold">{{
-                                displayedPosts.length
+                                resultQuery.length
                             }}</span>
                             of
                             <span class="fw-semibold">{{
@@ -917,3 +924,9 @@ export default {
         </b-modal>
     </Layout>
 </template>
+
+<style>
+.selected_category {
+    background-color: lightsteelblue;
+}
+</style>
