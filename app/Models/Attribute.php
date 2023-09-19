@@ -15,7 +15,6 @@ class Attribute extends Model
     protected $fillable = [
         'slug',
         'name',
-        'thumbnail'
     ];
 
     public function values(): HasMany

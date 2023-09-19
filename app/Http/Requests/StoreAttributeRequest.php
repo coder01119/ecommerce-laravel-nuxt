@@ -14,7 +14,6 @@ class StoreAttributeRequest extends BaseRequest
         return [
             'slug' => "required|unique:attributes,slug",
             'name' => "required|string",
-            'thumbnail' => "file|image"
         ];
     }
 
@@ -24,8 +23,6 @@ class StoreAttributeRequest extends BaseRequest
             "slug.required" => "You forgot to write attribute`s slug",
             "slug.unique" => "This slug has already use",
             "name.required" => "You forgot to write attribute`s name",
-            "thumbnail.file" => "Your thumbnail must be a file",
-            "thumbnail.image" => "Your thumbnail must be a image"
         ];
     }
 }

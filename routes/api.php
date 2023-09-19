@@ -45,6 +45,14 @@ Route::middleware('auth:sanctum')->group( function() {
         }); 
     });
 
+    Route::prefix("products")->group(function (){
+        Route::controller(ProductController::class)->group(function() {
+            Route::get("{product}/attributes", "indexAttribute");
+            Route::post("{product}/attributes", "addAttribute");
+            Route::delete("{product}/attributes/{attribute}", "removeAttribute");
+        }); 
+    });
+
     Route::prefix("attributes")->group(function (){
         Route::controller(AttributeValueController::class)->group(function() {
             Route::get("{attribute}/values", "index");
