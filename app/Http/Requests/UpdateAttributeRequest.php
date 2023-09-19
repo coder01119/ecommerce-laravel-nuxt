@@ -24,7 +24,6 @@ class UpdateAttributeRequest extends BaseRequest
                 Rule::unique("attributes", "slug")->ignore($attribute_id),
             ],
             "name" => "",
-            'thumbnail' => "file|image"
         ];
     }
 
@@ -32,8 +31,6 @@ class UpdateAttributeRequest extends BaseRequest
     {
         return [
             "slug.unique" => "This slug has already use",
-            "thumbnail.file" => "Your thumbnail must be a file",
-            "thumbnail.image" => "Your thumbnail must be a image"
         ];
     }
 }
