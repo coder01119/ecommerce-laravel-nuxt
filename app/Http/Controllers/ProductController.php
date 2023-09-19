@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AddProductAttributeRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
+use App\Models\Attribute;
 use App\Models\Product;
 use App\Models\ProductAttribute;
 use App\Traits\ImageTrait;
@@ -20,7 +21,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "attributes"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -73,6 +74,10 @@ class ProductController extends Controller
         ], 201);
     }
 
+    public function indexAttribute(Product $product){
+        return response()->json($product->attributes, 201);
+    }
+
     public function addAttribute(AddProductAttributeRequest $request, Product $product){
         $validated = $request->validated();
 
@@ -85,7 +90,11 @@ class ProductController extends Controller
         ], 201);
     }
 
-    public function removeAttribute(AddProductAttributeRequest $request, Product $product){
-        // Continue here
+    public function removeAttribute(Product $product, Attribute $attribute){
+        $product->attributes()->detach($attribute->id);
+
+        return response()->json([
+            "message" => "Attribute has been detached"
+        ], 201);
     }
 }
