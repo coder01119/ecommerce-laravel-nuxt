@@ -269,19 +269,56 @@ export default {
             </li>
 
             <li class="nav-item">
-                <router-link to="/categories" class="nav-link menu-link">
-                    <i class="ph-t-shirt"></i>
-                    <span data-key="t-categories">{{
-                        $t("t-categories")
-                    }}</span>
-                </router-link>
-            </li>
-
-            <li class="nav-item">
-                <router-link to="/products" class="nav-link menu-link">
-                    <i class="ph-t-shirt"></i>
-                    <span data-key="t-products">{{ $t("t-products") }}</span>
-                </router-link>
+                <b-link
+                    href="#sidebarProduct"
+                    class="nav-link menu-link collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    aria-expanded="false"
+                    aria-controls="sidebarProduct"
+                >
+                    <i class="ph-storefront"></i>
+                    <span data-key="t-product">{{ $t("t-product") }}</span>
+                </b-link>
+                <div class="collapse menu-dropdown" id="sidebarProduct">
+                    <ul class="nav nav-sm flex-column">
+                        <li class="nav-item">
+                            <router-link
+                                to="/categories"
+                                class="nav-link"
+                                data-key="t-categories"
+                            >
+                                {{ $t("t-categories") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/attributes"
+                                class="nav-link"
+                                data-key="t-attributes"
+                            >
+                                {{ $t("t-attributes") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/products"
+                                class="nav-link"
+                                data-key="t-products"
+                                >{{ $t("t-products") }}</router-link
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/product/add"
+                                class="nav-link"
+                                data-key="t-products-grid"
+                            >
+                                {{ $t("t-product-add") }}
+                            </router-link>
+                        </li>
+                    </ul>
+                </div>
             </li>
 
             <hr />
