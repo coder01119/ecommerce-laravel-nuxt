@@ -7,6 +7,8 @@ use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\ProductController;
 
 /*
@@ -37,6 +39,8 @@ Route::middleware('auth:sanctum')->group( function() {
         "categories" => CategoryController::class,
         "products" => ProductController::class,
         "attributes" => AttributeController::class,
+        "order_statuses" => OrderStatusController::class,
+        "orders" => OrderController::class,
     ]);
 
     Route::prefix("categories")->group(function (){
@@ -47,9 +51,15 @@ Route::middleware('auth:sanctum')->group( function() {
 
     Route::prefix("products")->group(function (){
         Route::controller(ProductController::class)->group(function() {
+            // Product Attributes
             Route::get("{product}/attributes", "indexAttribute");
             Route::post("{product}/attributes", "addAttribute");
             Route::delete("{product}/attributes/{attribute}", "removeAttribute");
+
+            // Product Images
+            Route::get("{product}/images", "indexImages");
+            Route::post("{product}/images", "addImages");
+            Route::delete("{product}/images/{product_image}", "removeImage");
         }); 
     });
 
