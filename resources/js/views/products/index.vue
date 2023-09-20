@@ -1,11 +1,12 @@
 <script>
+import { toast } from "vue3-toastify";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
-import { productsGrid } from "../../common/data";
 import Multiselect from "@vueform/multiselect";
-
 import Slider from "@vueform/slider";
+
 import "@vueform/slider/themes/default.css";
 
 import axios from "axios";
@@ -13,14 +14,14 @@ import axios from "axios";
 export default {
     data() {
         return {
-            title: "Products Grid",
+            title: "Product",
             items: [
                 {
-                    text: "Ecommerce",
+                    text: "Product",
                     href: "/",
                 },
                 {
-                    text: "Products Grid",
+                    text: "Products",
                     active: true,
                 },
             ],
@@ -36,7 +37,7 @@ export default {
             page: 1,
             perPage: 12,
             pages: [],
-            products: productsGrid,
+            products: [],
             removeModal: false,
             searchQuery: null,
             event: {
@@ -46,32 +47,45 @@ export default {
             maxCost: 1000,
             categories: [],
             // Slider
-            value: [0, 1000],
+            value: [0, 800],
+            filterCategoryId: null,
         };
     },
     async mounted() {
+        this.getProducts();
         this.getCategories();
     },
     computed: {
-        displayedPosts() {
-            return this.paginate(this.products);
-        },
-        resultQuery() {
+        filteredProducts() {
+            var tempProducts = this.products;
+            if (this.filterCategoryId) {
+                tempProducts = tempProducts.filter((data) => {
+                    return data.category_id == this.filterCategoryId;
+                });
+            }
+
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
-                    return data.title.toLowerCase().includes(search);
+                tempProducts = tempProducts.filter((data) => {
+                    return data.name.toLowerCase().includes(search);
                 });
-            } else if (this.minCost || this.maxCost) {
-                return this.displayedPosts.filter((data) => {
+            }
+
+            if (this.minCost || this.maxCost) {
+                console.log("value d", this.value);
+                tempProducts = tempProducts.filter((data) => {
                     return (
-                        parseInt(data.price) >= this.minCost &&
-                        parseInt(data.price) <= this.maxCost
+                        parseInt(data.price) >= this.value[0] &&
+                        parseInt(data.price) <= this.value[1]
                     );
                 });
-            } else {
-                return this.displayedPosts;
+                console.log("tempProducts", tempProducts);
             }
+
+            return tempProducts;
+        },
+        resultQuery() {
+            return this.paginate(this.filteredProducts);
         },
     },
     watch: {
@@ -93,13 +107,20 @@ export default {
                 .finally(() => {});
         },
 
-        filterCat(category) {
-            this.products = productsGrid.filter((data) => {
-                return data.category == category;
-            });
+        async getProducts() {
+            await axios
+                .get("/api/products")
+                .then(({ data }) => {
+                    this.products = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        filterCat(category_id) {
+            this.filterCategoryId = category_id;
         },
         resetFilter() {
-            this.products = productsGrid;
+            this.filterCategoryId = null;
         },
         setPages() {
             let numberOfPages = Math.ceil(this.products.length / this.perPage);
@@ -122,10 +143,24 @@ export default {
 
         deleteData() {
             if (this.event.id) {
-                this.products = this.products.filter((item) => {
-                    return item.id != this.event.id;
-                });
-                this.removeModal = false;
+                // Add customer data
+                axios
+                    .delete("/api/products/" + this.event.id)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        this.products = this.products.filter((item) => {
+                            return item.id != this.event.id;
+                        });
+                        this.removeModal = false;
+                    })
+                    .catch((error) => {
+                        console.log("Error", error);
+                        // toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
     },
@@ -225,8 +260,9 @@ export default {
                                                                 category.thumbnail
                                                             "
                                                             alt=""
-                                                            class=""
+                                                            class="rounded-circle"
                                                             width="40"
+                                                            height="40"
                                                         />
                                                         <h5
                                                             class="fs-sm mb-0 listname"
@@ -253,12 +289,17 @@ export default {
                                                     >
                                                         <b-link
                                                             href="#"
-                                                            class="d-flex py-1 align-items-center"
+                                                            class="d-flex align-items-center p-2"
                                                             @click="
                                                                 filterCat(
-                                                                    subCategroy.slug
+                                                                    subCategroy.id
                                                                 )
                                                             "
+                                                            :class="{
+                                                                selected_category:
+                                                                    filterCategoryId ==
+                                                                    subCategroy.id,
+                                                            }"
                                                         >
                                                             <div
                                                                 class="d-flex align-items-center gap-2"
@@ -268,8 +309,9 @@ export default {
                                                                         subCategroy.thumbnail
                                                                     "
                                                                     alt=""
-                                                                    class=""
+                                                                    class="rounded-circle"
                                                                     width="36"
+                                                                    height="36"
                                                                 />
                                                                 <h5
                                                                     class="fs-sm mb-0 listname"
@@ -325,7 +367,7 @@ export default {
                                         >
                                             <input
                                                 class="form-control form-control-sm"
-                                                v-model="minCost"
+                                                v-model="value[0]"
                                                 type="number"
                                                 id="minCost"
                                             />
@@ -334,7 +376,7 @@ export default {
                                             >
                                             <input
                                                 class="form-control form-control-sm"
-                                                v-model="maxCost"
+                                                v-model="value[1]"
                                                 type="number"
                                                 id="maxCost"
                                             />
@@ -656,21 +698,12 @@ export default {
                             Products
                             <span
                                 class="badge bg-secondary-subtle text-secondary align-middle ms-1"
-                                >254</span
+                                >{{ products.length }}</span
                             >
                         </h5>
                     </b-col>
-                    <b-col xxl="2" lg="4" sm="6">
-                        <Multiselect
-                            placeholder="Select Filter"
-                            v-model="filterSelectValue"
-                            :options="filterOptions"
-                        />
-                    </b-col>
                     <b-col lg="auto">
-                        <router-link
-                            to="/ecommerce/add-product"
-                            class="btn btn-primary"
+                        <router-link to="/product/add" class="btn btn-primary"
                             ><i
                                 class="bi bi-plus-circle align-baseline me-1"
                             ></i>
@@ -688,13 +721,7 @@ export default {
                         :key="index"
                     >
                         <b-card no-body class="ribbon-box ribbon-fill">
-                            <div
-                                class="ribbon ribbon-danger"
-                                v-if="parseFloat(data.discount) > 1"
-                            >
-                                Sale
-                            </div>
-                            <b-card-body class="p-4 m-4">
+                            <b-card-body class="">
                                 <b-button
                                     type="button"
                                     size="sm"
@@ -705,8 +732,8 @@ export default {
                                     <i class="ph-trash"></i>
                                 </b-button>
                                 <img
-                                    :src="data.img"
-                                    :alt="data.img_alt"
+                                    :src="data.thumbnail"
+                                    :alt="data.name"
                                     class="img-fluid"
                                 />
                             </b-card-body>
@@ -721,14 +748,7 @@ export default {
                                 </span>
                                 <h5 class="fs-lg mb-3">
                                     $
-                                    {{
-                                        (
-                                            parseFloat(data.price) -
-                                            (parseFloat(data.price) *
-                                                parseFloat(data.discount)) /
-                                                100
-                                        ).toFixed(2)
-                                    }}
+                                    {{ parseFloat(data.price).toFixed(2) }}
                                     <small
                                         class="fs-sm fw-normal text-decoration-line-through text-muted"
                                         v-if="parseFloat(data.discount) > 1"
@@ -737,7 +757,7 @@ export default {
                                 </h5>
                                 <router-link to="/ecommerce/product-details">
                                     <h6 class="fs-md text-truncate">
-                                        {{ data.title }}
+                                        {{ data.name }}
                                     </h6>
                                 </router-link>
                                 <b-link
@@ -747,7 +767,7 @@ export default {
                                 >
                                 <div class="mt-3 hstack gap-2">
                                     <router-link
-                                        to="/ecommerce/add-product"
+                                        :to="`/product/edit/` + data.id"
                                         class="btn btn-primary w-100"
                                     >
                                         <i
@@ -777,7 +797,7 @@ export default {
                         <div class="text-muted">
                             Showing
                             <span class="fw-semibold">{{
-                                displayedPosts.length
+                                resultQuery.length
                             }}</span>
                             of
                             <span class="fw-semibold">{{
@@ -891,3 +911,9 @@ export default {
         </b-modal>
     </Layout>
 </template>
+
+<style>
+.selected_category {
+    background-color: lightsteelblue;
+}
+</style>
