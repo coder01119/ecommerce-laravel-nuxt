@@ -14,10 +14,10 @@ class UpdateProductRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "category_id" => "integer",
+            "category_id" => "exists:categories,id",
             "name" => "string",
             "stock" => "integer",
-            "price" => "decimal:2",
+            "price" => "decimal:0,2",
             "parent_id" => "",
             "description" => "",
             "thumbnail" => "file|image"
@@ -27,7 +27,7 @@ class UpdateProductRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            "category_id.integer" => "The category id has to be integer",
+            "category_id.exists" => "The category id is not exists",
             "stock.integer" => "The stock has to be integer",
             "price.decimal" => "The price has to be in decimal with 2 digits after the decimal point",
             "thumbnail.file" => "Thumbnail has to be a file",
