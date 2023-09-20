@@ -50,4 +50,9 @@ class Product extends Model
     {
         return $this->belongsToMany(ModelsAttribute::class, "products_attributes", "product_id", "attribute_id");
     }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class, "product_id");
+    }
 }

@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddProductAttributeRequest;
+use App\Http\Requests\AddProductImagesRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Attribute;
 use App\Models\Product;
 use App\Models\ProductAttribute;
+use App\Models\ProductImage;
 use App\Traits\ImageTrait;
 
 class ProductController extends Controller
@@ -95,6 +97,41 @@ class ProductController extends Controller
 
         return response()->json([
             "message" => "Attribute has been detached"
+        ], 201);
+    }
+
+    public function indexImages(Product $product){
+        return response()->json($product->images, 200);
+    }
+
+    public function addImages(AddProductImagesRequest $request, Product $product){
+        
+        if($request->hasFile("images")){
+            foreach($request->images as $image_index => $image){
+                $product->images()->save(new ProductImage([
+                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
+                ]));
+            }
+        }
+
+        return response()->json($product->load(["images"]), 200);
+    }
+
+    public function removeImage(Product $product, ProductImage $product_image){
+        if($product->id != $product_image->product_id){
+            return response()->json([
+                "message" => "The product " . $product->name . " do not have this image"
+            ], 404);
+        }
+
+        $image_path = $product_image->getAttributes()["path"];
+
+        $this->deleteFile($image_path);
+
+        $product_image->delete();
+
+        return response()->json([
+            "message" => "The image has been deleted"
         ], 201);
     }
 }
