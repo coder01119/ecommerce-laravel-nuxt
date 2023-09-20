@@ -308,15 +308,6 @@ export default {
                                 >{{ $t("t-products") }}</router-link
                             >
                         </li>
-                        <li class="nav-item">
-                            <router-link
-                                to="/product/add"
-                                class="nav-link"
-                                data-key="t-products-grid"
-                            >
-                                {{ $t("t-product-add") }}
-                            </router-link>
-                        </li>
                     </ul>
                 </div>
             </li>

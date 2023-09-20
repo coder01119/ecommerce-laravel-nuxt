@@ -27,6 +27,10 @@ export default {
             title: "Attributes",
             items: [
                 {
+                    text: "Product",
+                    href: "/",
+                },
+                {
                     text: "Attributes",
                     href: "/",
                 },
@@ -237,67 +241,57 @@ export default {
 
 <template>
     <Layout>
-        <!-- <PageHeader :title="title" :items="items" /> -->
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body>
-                        <div class="d-flex align-items-center flex-wrap gap-3">
-                            <div class="flex-grow-1">
-                                <b-card-title title-tag="h3" class="mb-0"
-                                    >Attributes</b-card-title
-                                >
-                            </div>
-                            <div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <b-button
-                                        type="button"
-                                        variant="primary"
-                                        class="add-btn"
-                                        @click="toggleModal"
-                                    >
-                                        <i
-                                            class="bi bi-plus-circle align-baseline me-1"
-                                        >
-                                        </i>
-                                        Add Attributes
-                                    </b-button>
-                                </div>
-                            </div>
-                        </div>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
+        <PageHeader :title="title" :items="items" />
 
         <b-row id="attributes-list">
             <b-col :xxl="6" class="m-auto">
                 <b-card no-body>
                     <b-card-body>
-                        <b-row class="gy-3">
-                            <b-col xl="4">
-                                <div class="search-box">
-                                    <input
-                                        type="text"
-                                        class="form-control search"
-                                        placeholder="Search name and slug"
-                                        v-model="searchQuery"
-                                    />
-                                    <i class="ri-search-line search-icon"></i>
-                                </div>
+                        <b-row>
+                            <b-col lg="8">
+                                <b-row>
+                                    <b-col xl="9" lg="7" md="5">
+                                        <div class="search-box">
+                                            <input
+                                                type="text"
+                                                class="form-control search"
+                                                placeholder="Search Slug and Name"
+                                                v-model="searchQuery"
+                                            />
+                                            <i
+                                                class="ri-search-line search-icon"
+                                            ></i>
+                                        </div>
+                                    </b-col>
+                                    <b-col xl="3" lg="5" md="6">
+                                        <b-button
+                                            variant="subtle-primary"
+                                            class="w-100"
+                                            ><i
+                                                class="bi bi-funnel align-baseline me-1"
+                                            ></i>
+                                            Filter</b-button
+                                        >
+                                    </b-col>
+                                </b-row>
                             </b-col>
-                            <b-col xl="2" md="4">
-                                <b-button variant="subtle-primary" class="w-100"
+                            <b-col lg="4" class="d-flex justify-content-end">
+                                <b-button
+                                    type="button"
+                                    variant="primary"
+                                    class="add-btn"
+                                    @click="toggleModal"
                                     ><i
-                                        class="bi bi-funnel align-baseline me-1"
+                                        class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Filter</b-button
-                                >
+                                    Add Attributes
+                                </b-button>
                             </b-col>
                         </b-row>
                     </b-card-body>
                 </b-card>
-                <b-card no-body>
+
+                <b-card no-body class="p-4">
                     <b-card-body>
                         <div class="table-responsive table-card">
                             <table class="table align-middle table-nowrap">

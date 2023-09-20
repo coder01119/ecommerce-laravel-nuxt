@@ -42,12 +42,8 @@ export default {
             title: "Customers",
             items: [
                 {
-                    text: "Ecommerce",
-                    href: "/",
-                },
-                {
                     text: "Customers",
-                    active: true,
+                    href: "/",
                 },
             ],
             avatar5,
@@ -436,57 +432,14 @@ export default {
 
 <template>
     <Layout>
-        <!-- <PageHeader :title="title" :items="items" /> -->
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body>
-                        <div class="d-flex align-items-center flex-wrap gap-3">
-                            <div class="flex-grow-1">
-                                <b-card-title title-tag="h3" class="mb-0"
-                                    >Customers</b-card-title
-                                >
-                            </div>
-                            <div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <b-button
-                                        type="button"
-                                        variant="primary"
-                                        class="add-btn"
-                                        @click="toggleModal"
-                                        ><i
-                                            class="bi bi-plus-circle align-baseline me-1"
-                                        ></i>
-                                        Add Customer</b-button
-                                    >
-                                    <b-button type="button" variant="secondary"
-                                        ><i
-                                            class="ph-cloud-arrow-down align-middle me-1"
-                                        ></i>
-                                        Import</b-button
-                                    >
-                                    <b-button
-                                        type="button"
-                                        variant="subtle-info"
-                                        ><i
-                                            class="ph-cloud-arrow-up align-middle me-1"
-                                        ></i>
-                                        Export</b-button
-                                    >
-                                </div>
-                            </div>
-                        </div>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
+        <PageHeader :title="title" :items="items" />
 
-        <b-row id="customer-list">
-            <b-col :xxl="overviewDetails ? 8 : 12">
-                <b-card no-body>
-                    <b-card-body>
-                        <b-row class="gy-3">
-                            <b-col xl="4">
+        <b-card no-body>
+            <b-card-body>
+                <b-row>
+                    <b-col lg="8">
+                        <b-row>
+                            <b-col xl="5" lg="7" md="5">
                                 <div class="search-box">
                                     <input
                                         type="text"
@@ -497,32 +450,7 @@ export default {
                                     <i class="ri-search-line search-icon"></i>
                                 </div>
                             </b-col>
-                            <!-- <b-col xl="3" md="4">
-                                <div>
-                                    <select
-                                        class="form-control"
-                                        id="idStatus"
-                                        v-model="searchStatus"
-                                    >
-                                        <option value="all">All Select</option>
-                                        <option value="Active">Active</option>
-                                        <option value="Unactive">
-                                            Unactive
-                                        </option>
-                                        <option value="Block">Block</option>
-                                    </select>
-                                </div>
-                            </b-col> -->
-                            <!-- <b-col xl="3" md="4">
-                                <flat-pickr
-                                    v-model="date"
-                                    :config="config"
-                                    class="form-control"
-                                    id="datepicker-range"
-                                    placeholder="Select date"
-                                ></flat-pickr>
-                            </b-col> -->
-                            <b-col xl="2" md="4">
+                            <b-col xl="3" lg="5" md="6">
                                 <b-button variant="subtle-primary" class="w-100"
                                     ><i
                                         class="bi bi-funnel align-baseline me-1"
@@ -531,9 +459,26 @@ export default {
                                 >
                             </b-col>
                         </b-row>
-                    </b-card-body>
-                </b-card>
-                <b-card no-body>
+                    </b-col>
+                    <b-col lg="4" class="d-flex justify-content-end">
+                        <b-button
+                            type="button"
+                            variant="primary"
+                            class="add-btn"
+                            @click="toggleModal"
+                            ><i
+                                class="bi bi-plus-circle align-baseline me-1"
+                            ></i>
+                            Add Customer</b-button
+                        >
+                    </b-col>
+                </b-row>
+            </b-card-body>
+        </b-card>
+
+        <b-row id="customer-list">
+            <b-col :xxl="overviewDetails ? 8 : 12">
+                <b-card no-body class="p-4">
                     <b-card-body>
                         <div class="table-responsive table-card">
                             <table class="table align-middle table-nowrap">
@@ -582,7 +527,9 @@ export default {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="email">{{ data.email }}</td>
+                                        <td class="email">
+                                            {{ data.email }}
+                                        </td>
                                         <td class="contact">
                                             <p class="p-0 m-0">
                                                 {{ data.address_1 }}
@@ -594,7 +541,9 @@ export default {
                                         <td>{{ data.city }}</td>
                                         <td>{{ data.state }}</td>
                                         <td>{{ data.zipcode }}</td>
-                                        <td class="phone">{{ data.phone }}</td>
+                                        <td class="phone">
+                                            {{ data.phone }}
+                                        </td>
                                         <td class="date">
                                             {{
                                                 formatDate(

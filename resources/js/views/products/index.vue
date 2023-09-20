@@ -14,14 +14,14 @@ import axios from "axios";
 export default {
     data() {
         return {
-            title: "Products Grid",
+            title: "Product",
             items: [
                 {
-                    text: "Ecommerce",
+                    text: "Product",
                     href: "/",
                 },
                 {
-                    text: "Products Grid",
+                    text: "Products",
                     active: true,
                 },
             ],
@@ -52,8 +52,8 @@ export default {
         };
     },
     async mounted() {
-        this.getCategories();
         this.getProducts();
+        this.getCategories();
     },
     computed: {
         filteredProducts() {
@@ -698,16 +698,9 @@ export default {
                             Products
                             <span
                                 class="badge bg-secondary-subtle text-secondary align-middle ms-1"
-                                >254</span
+                                >{{ products.length }}</span
                             >
                         </h5>
-                    </b-col>
-                    <b-col xxl="2" lg="4" sm="6">
-                        <Multiselect
-                            placeholder="Select Filter"
-                            v-model="filterSelectValue"
-                            :options="filterOptions"
-                        />
                     </b-col>
                     <b-col lg="auto">
                         <router-link to="/product/add" class="btn btn-primary"
@@ -728,13 +721,7 @@ export default {
                         :key="index"
                     >
                         <b-card no-body class="ribbon-box ribbon-fill">
-                            <div
-                                class="ribbon ribbon-danger"
-                                v-if="parseFloat(data.discount) > 1"
-                            >
-                                Sale
-                            </div>
-                            <b-card-body class="p-4 m-4">
+                            <b-card-body class="">
                                 <b-button
                                     type="button"
                                     size="sm"
@@ -745,8 +732,8 @@ export default {
                                     <i class="ph-trash"></i>
                                 </b-button>
                                 <img
-                                    :src="data.img"
-                                    :alt="data.img_alt"
+                                    :src="data.thumbnail"
+                                    :alt="data.name"
                                     class="img-fluid"
                                 />
                             </b-card-body>
@@ -780,7 +767,7 @@ export default {
                                 >
                                 <div class="mt-3 hstack gap-2">
                                     <router-link
-                                        to="/ecommerce/add-product"
+                                        :to="`/product/edit/` + data.id"
                                         class="btn btn-primary w-100"
                                     >
                                         <i

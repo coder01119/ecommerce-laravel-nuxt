@@ -19,13 +19,7 @@ import { toast } from "vue3-toastify";
 export default {
     data() {
         return {
-            title: "Add Product",
-            items: [
-                {
-                    text: "Add Product",
-                    active: true,
-                },
-            ],
+            product_id: null,
             docImg,
             categories: [],
             editor: ClassicEditor,
@@ -41,20 +35,33 @@ export default {
             },
             submitted: false,
             dataEdit: false,
+            products: [],
         };
     },
     async mounted() {
         this.getCategories();
+        this.getProducts();
+        this.product_id = this.$route.params.product_id;
     },
     setup() {
+        const imageSrc = ref("");
         // product dropzone
         let dropzoneFile = ref("");
         const drop = (e) => {
             dropzoneFile.value = e.dataTransfer.files[0];
         };
         const selectedFile = () => {
-            dropzoneFile.value =
-                document.querySelector(".dropzoneFile").files[0];
+            const file = document.querySelector(".dropzoneFile").files[0];
+            dropzoneFile.value = file;
+
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                imageSrc.value = reader.result;
+            };
+            if (file) {
+                reader.readAsDataURL(file);
+            }
         };
 
         const state = reactive({
@@ -74,6 +81,7 @@ export default {
             selectedFile,
             v$: useVuelidate(),
             state,
+            imageSrc,
         };
     },
     computed: {
@@ -98,11 +106,30 @@ export default {
             });
             return sorted;
         },
+        parentProducts() {
+            const topProducts = this.products.filter((product) => {
+                return product.parent_id == null;
+            });
+
+            console.log("topProducts", topProducts);
+
+            return topProducts;
+        },
+    },
+    watch: {
+        product_id() {
+            if (this.product_id) {
+                console.log("Get product");
+                this.dataEdit = true;
+                this.getProduct(this.product_id);
+            }
+        },
     },
     methods: {
         deleteRecord(ele) {
             // ele.target.parentElement.parentElement.parentElement.remove();
             this.dropzoneFile = "";
+            this.imageSrc = "";
         },
         async getCategories() {
             await axios
@@ -114,64 +141,62 @@ export default {
                 .finally(() => {});
         },
 
+        async getProduct(product_id) {
+            await axios
+                .get("/api/products/" + product_id)
+                .then(({ data }) => {
+                    this.event = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        async getProducts() {
+            await axios
+                .get("/api/products")
+                .then(({ data }) => {
+                    this.products = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+
         //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.first_name &&
-                    this.event.last_name &&
-                    this.event.email &&
-                    this.event.address_1 &&
-                    this.event.city &&
-                    this.event.state &&
-                    this.event.zipcode &&
-                    this.event.phone
+                    this.event.name &&
+                    this.event.category_id &&
+                    this.event.stock &&
+                    this.event.price &&
+                    this.event.description
                 ) {
-                    const customer = {
-                        ...this.event,
-                    };
+                    const formData = new FormData();
+
+                    console.log("this.event.name", this.event.name);
+
+                    formData.append("name", this.event.name);
+                    formData.append("category_id", this.event.category_id);
+                    formData.append("stock", this.event.stock);
+                    formData.append("price", this.event.price);
+                    formData.append("description", this.event.description);
+                    formData.append("_method", "PUT");
+
+                    if (this.dropzoneFile) {
+                        formData.append("thumbnail", this.dropzoneFile);
+                    }
 
                     // Add customer data
                     axios
-                        .put("/api/customers/" + customer.id, customer)
+                        .put("/api/products/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
-
-                            this.customers = this.customers.map((item) =>
-                                item.id.toString() == this.event.id.toString()
-                                    ? { ...item, ...this.event }
-                                    : item
-                            );
-                            this.customerModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
-                            if (status == 400) {
-                                for (let key in data) {
-                                    let values = data[key];
-
-                                    // If there are multiple error messages for the current key
-                                    if (values.length > 1) {
-                                        for (
-                                            let i = 0;
-                                            i < values.length;
-                                            i++
-                                        ) {
-                                            toast.error(
-                                                `[${key}] ${values[i]}`
-                                            );
-                                        }
-                                    } else {
-                                        toast.error(`[${key}] ${values[0]}`);
-                                    }
-                                }
-                            } else {
-                                toast.error("Server Error");
-                            }
                         })
                         .finally(() => {
                             //
@@ -194,7 +219,9 @@ export default {
                     formData.append("category_id", this.event.category_id);
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
-                    formData.append("dropzoneFile", this.dropzoneFile);
+                    formData.append("thumbnail", this.dropzoneFile);
+                    formData.append("description", this.event.description);
+
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
                     }
@@ -208,7 +235,7 @@ export default {
                             });
                             setTimeout(() => {
                                 this.$router.push({ name: "Products" });
-                            }, [500]);
+                            }, [1000]);
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
@@ -239,7 +266,15 @@ export default {
 
 <template>
     <Layout>
-        <PageHeader :title="title" :items="items" />
+        <PageHeader
+            :title="this.product_id ? 'Edit Product' : 'Add Product'"
+            :items="[
+                {
+                    text: this.product_id ? 'Edit Product' : 'Add Product',
+                    active: true,
+                },
+            ]"
+        />
 
         <b-form
             class="tablelist-form"
@@ -266,6 +301,30 @@ export default {
                                     </p>
                                 </b-col>
                                 <b-col xxl="8">
+                                    <div class="mb-3">
+                                        <label
+                                            for="productCategories"
+                                            class="form-label"
+                                        >
+                                            Parent Product
+                                            <span class="text-danger"> * </span>
+                                        </label>
+
+                                        <b-form-select
+                                            class="form-select"
+                                            aria-label=".form-select-sm example"
+                                            v-model="event.parent_id"
+                                        >
+                                            <option></option>
+                                            <option
+                                                v-for="product of parentProducts"
+                                                :key="product.id"
+                                                :value="product.id"
+                                            >
+                                                {{ product.name }}
+                                            </option>
+                                        </b-form-select>
+                                    </div>
                                     <div class="mb-3">
                                         <label
                                             for="productName"
@@ -412,19 +471,18 @@ export default {
                                             >Product Description
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <div
-                                            class="ckeditor-classic"
+                                        <textarea
+                                            class="form-control"
+                                            id="description"
+                                            placeholder="Enter description"
+                                            rows="6"
+                                            v-model="event.description"
                                             :class="{
-                                                'is-invalid form-control p-0':
+                                                'is-invalid ':
                                                     submitted &&
                                                     !event.description,
                                             }"
-                                        >
-                                            <ckeditor
-                                                :editor="editor"
-                                                v-model="event.description"
-                                            ></ckeditor>
-                                        </div>
+                                        ></textarea>
                                     </div>
                                 </b-col>
                             </b-row>
@@ -459,20 +517,53 @@ export default {
                                                 >*</span
                                             ></label
                                         >
-                                        <div
-                                            class=""
-                                            :class="{
-                                                'is-invalid form-control p-0':
-                                                    submitted && !dropzoneFile,
-                                            }"
+                                        <b-row
+                                            class="d-flex justify-content-between align-items-center"
                                         >
-                                            <DropZone
-                                                @drop.prevent="drop"
-                                                @change="selectedFile"
-                                                files="product images"
-                                                cloudIcon="remix"
-                                            />
-                                        </div>
+                                            <b-col
+                                                :xl="4"
+                                                v-if="
+                                                    imageSrc ||
+                                                    this.event.thumbnail
+                                                "
+                                            >
+                                                <img
+                                                    :src="
+                                                        imageSrc ||
+                                                        this.event.thumbnail
+                                                    "
+                                                    alt=""
+                                                    class="w-100"
+                                                />
+                                            </b-col>
+                                            <b-col
+                                                :xl="
+                                                    imageSrc ||
+                                                    this.event.thumbnail
+                                                        ? 8
+                                                        : 12
+                                                "
+                                            >
+                                                <div
+                                                    class=""
+                                                    :class="{
+                                                        'is-invalid form-control p-0':
+                                                            submitted &&
+                                                            !(
+                                                                imageSrc ||
+                                                                this.event
+                                                                    .thumbnail
+                                                            ),
+                                                    }"
+                                                >
+                                                    <DropZone
+                                                        @drop.prevent="drop"
+                                                        @change="selectedFile"
+                                                        files="product images"
+                                                        cloudIcon="remix"
+                                                    /></div
+                                            ></b-col>
+                                        </b-row>
 
                                         <ul
                                             class="list-unstyled mb-0"

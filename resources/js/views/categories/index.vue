@@ -28,11 +28,15 @@ export default {
     },
     data() {
         return {
-            title: "Category",
+            title: "Categories",
             items: [
                 {
-                    text: "Category",
-                    href: "/",
+                    text: "Product",
+                    href: "/prodcuts",
+                },
+                {
+                    text: "Categories",
+                    active: true,
                 },
             ],
             avatar5,
@@ -68,6 +72,12 @@ export default {
         this.getCategories();
     },
     computed: {
+        parentCategories() {
+            return this.categories.filter((data) => {
+                return data.parent_id == null;
+            });
+        },
+
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
@@ -295,64 +305,56 @@ export default {
 
 <template>
     <Layout>
-        <!-- <PageHeader :title="title" :items="items" /> -->
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body>
-                        <div class="d-flex align-items-center flex-wrap gap-3">
-                            <div class="flex-grow-1">
-                                <b-card-title title-tag="h3" class="mb-0"
-                                    >Category</b-card-title
-                                >
-                            </div>
-                            <div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <b-button
-                                        type="button"
-                                        variant="primary"
-                                        class="add-btn"
-                                        @click="toggleModal"
-                                        ><i
-                                            class="bi bi-plus-circle align-baseline me-1"
-                                        ></i>
-                                        Add Category</b-button
-                                    >
-                                </div>
-                            </div>
-                        </div>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
+        <PageHeader :title="title" :items="items" />
 
         <b-row class="justify-content-start">
             <b-col :xxl="6" class="m-auto">
                 <b-card no-body>
                     <b-card-body>
-                        <b-row class="gy-3">
-                            <b-col xl="4">
-                                <div class="search-box">
-                                    <input
-                                        type="text"
-                                        class="form-control search"
-                                        placeholder="Search Category, Slug, Name etc..."
-                                        v-model="searchQuery"
-                                    />
-                                    <i class="ri-search-line search-icon"></i>
-                                </div>
+                        <b-row>
+                            <b-col lg="8">
+                                <b-row>
+                                    <b-col xl="9" lg="7" md="5">
+                                        <div class="search-box">
+                                            <input
+                                                type="text"
+                                                class="form-control search"
+                                                placeholder="Search Category, Slug, Name etc..."
+                                                v-model="searchQuery"
+                                            />
+                                            <i
+                                                class="ri-search-line search-icon"
+                                            ></i>
+                                        </div>
+                                    </b-col>
+                                    <b-col xl="3" lg="5" md="6">
+                                        <b-button
+                                            variant="subtle-primary"
+                                            class="w-100"
+                                            ><i
+                                                class="bi bi-funnel align-baseline me-1"
+                                            ></i>
+                                            Filter</b-button
+                                        >
+                                    </b-col>
+                                </b-row>
                             </b-col>
-                            <b-col xl="2" md="4">
-                                <b-button variant="subtle-primary" class="w-100"
+                            <b-col lg="4" class="d-flex justify-content-end">
+                                <b-button
+                                    type="button"
+                                    variant="primary"
+                                    class="add-btn"
+                                    @click="toggleModal"
                                     ><i
-                                        class="bi bi-funnel align-baseline me-1"
+                                        class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Filter</b-button
+                                    Add Category</b-button
                                 >
                             </b-col>
                         </b-row>
                     </b-card-body>
                 </b-card>
+
                 <b-card no-body>
                     <b-card-body>
                         <ul class="list-unstyled mb-0 filter-list p-1">
@@ -363,8 +365,7 @@ export default {
                                 :key="category.id"
                                 class="border py-1 px-3"
                             >
-                                <b-link
-                                    href="#"
+                                <div
                                     class="d-flex justify-content-between py-2 align-items-center shadow-2"
                                 >
                                     <div
@@ -377,8 +378,9 @@ export default {
                                         <img
                                             :src="category.thumbnail"
                                             alt=""
-                                            class=""
-                                            width="60"
+                                            class="rounded-circle"
+                                            width="50"
+                                            height="50"
                                         />
                                         <div>
                                             <h5 class="m-0 p-0">
@@ -408,7 +410,7 @@ export default {
                                             ></i>
                                         </b-link>
                                     </div>
-                                </b-link>
+                                </div>
 
                                 <div class="pl-3">
                                     <ul
@@ -426,8 +428,7 @@ export default {
                                             )"
                                             :key="subCategroy.id"
                                         >
-                                            <b-link
-                                                href="#"
+                                            <div
                                                 class="d-flex justify-content-between py-2 align-items-center shadow-2"
                                             >
                                                 <div
@@ -442,8 +443,9 @@ export default {
                                                             subCategroy.thumbnail
                                                         "
                                                         alt=""
-                                                        class=""
-                                                        width="60"
+                                                        class="rounded-circle"
+                                                        width="50"
+                                                        height="50"
                                                     />
                                                     <div>
                                                         <h5 class="m-0 p-0">
@@ -487,7 +489,7 @@ export default {
                                                         ></i>
                                                     </b-link>
                                                 </div>
-                                            </b-link>
+                                            </div>
                                         </li>
                                     </ul>
                                 </div>
@@ -571,22 +573,30 @@ export default {
             </div>
             <div class="mb-3">
                 <label for="parent-id-field" class="form-label"
-                    >Parent ID</label
+                    >Parent Category</label
                 >
-                <input
-                    type="text"
-                    id="parent-id-field"
-                    class="form-control"
-                    placeholder="Enter Parent ID"
+
+                <b-form-select
+                    class="form-select"
+                    aria-label=".form-select-sm example"
                     v-model="event.parent_id"
-                />
+                >
+                    <option :value="null"></option>
+                    <option
+                        v-for="category of parentCategories"
+                        :key="category.id"
+                        :value="category.id"
+                    >
+                        {{ category.name }}
+                    </option>
+                </b-form-select>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
                         type="button"
                         variant="light"
-                        @click="customerModal = false"
+                        @click="categoryModal = false"
                     >
                         Close
                     </b-button>
