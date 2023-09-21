@@ -776,11 +776,11 @@ export default {
                                         Edit
                                     </router-link>
                                     <router-link
-                                        to="/ecommerce/product-details"
+                                        :to="`/product/view/` + data.id"
                                         class="btn btn-secondary w-100"
                                     >
-                                        <i class="ph-eye me-1 align-middle"></i
-                                        >Overview
+                                        <i class="ph-eye me-1 align-middle"></i>
+                                        Overview
                                     </router-link>
                                 </div>
                             </b-card-body>
