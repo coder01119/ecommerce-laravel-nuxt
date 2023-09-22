@@ -4,6 +4,8 @@ import PageHeader from "../../components/page-header.vue";
 import { ref, watch } from "vue";
 import useVuelidate from "@vuelidate/core";
 import Multiselect from "@vueform/multiselect";
+import axios from "axios";
+import { toast } from "vue3-toastify";
 
 // Editors
 import { reactive } from "vue";
@@ -12,9 +14,6 @@ import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 
 import DropZone from "@/common/dropZone.vue";
 import docImg from "../../../images/new-document.png";
-import axios from "axios";
-
-import { toast } from "vue3-toastify";
 
 export default {
     data() {
@@ -111,15 +110,12 @@ export default {
                 return product.parent_id == null;
             });
 
-            console.log("topProducts", topProducts);
-
             return topProducts;
         },
     },
     watch: {
         product_id() {
             if (this.product_id) {
-                console.log("Get product");
                 this.dataEdit = true;
                 this.getProduct(this.product_id);
             }
@@ -189,7 +185,7 @@ export default {
 
                     // Add customer data
                     axios
-                        .put("/api/products/" + this.event.id, formData)
+                        .post("/api/products/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
@@ -307,7 +303,6 @@ export default {
                                             class="form-label"
                                         >
                                             Parent Product
-                                            <span class="text-danger"> * </span>
                                         </label>
 
                                         <b-form-select
@@ -368,13 +363,10 @@ export default {
                                                 v-for="category of sortedCategories"
                                                 :key="category.id"
                                                 :value="category.id"
-                                                :disabled="
-                                                    category.parent_id == null
-                                                "
                                             >
                                                 {{
-                                                    category.parent_id !=
-                                                        null && " &nbsp;&nbsp; "
+                                                    category.parent_id &&
+                                                    " &nbsp;&nbsp; "
                                                 }}
                                                 {{ category.name }}
                                             </option>

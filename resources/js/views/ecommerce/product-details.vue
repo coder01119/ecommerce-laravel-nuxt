@@ -90,7 +90,7 @@ export default {
             pImg8,
             pImg10,
             docImg,
-            // 
+            //
             submitted: false,
             addReviewModal: false,
             dataEdit: false,
@@ -113,7 +113,7 @@ export default {
             ele.target.parentElement.parentElement.parentElement.remove();
         },
 
-        // 
+        //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
@@ -222,7 +222,7 @@ export default {
                         </swiper>
                         <swiper :modules="[Thumbs]" class="product-nav-slider mt-2" :loop="false" :spaceBetween="10"
                             :slidesPerView="4" :freeMode="true" watch-slides-progress @swiper="setThumbsSwiper">
-                            
+
                             <swiper-slide>
                                 <div class="nav-slide-item">
                                     <img :src="pImg1" alt="" class="img-fluid d-block" />
@@ -675,7 +675,7 @@ export default {
                             </div>
                         </li>
                     </ul>
-                    
+
                 </div>
                 <div class="text-end">
                     <b-button type="button" variant="ghost-danger" class="me-1" @click="addReviewModal = false"><i
