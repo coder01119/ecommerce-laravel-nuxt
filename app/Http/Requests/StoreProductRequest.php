@@ -20,7 +20,9 @@ class StoreProductRequest extends BaseRequest
             "description" => "",
             "thumbnail" => "file|image",
             'images' => "array",
-            'iamges.*' => "file|image"
+            'iamges.*' => "file|image",
+            'attributes_values' => "array",
+            'attributes_values.*' => "exists:attributes_values,id"
         ];
     }
 
@@ -36,6 +38,8 @@ class StoreProductRequest extends BaseRequest
             "images.array" => "Images has to be array of files",
             "images.*.file" => "Files has to be a file",
             "images.*.image" => "Files has to be a image",
+            "attributes_values.array" => "The attributes_values has to be array of ids",
+            "attributes_values.*.exists" => "Some of values is not exists",
         ];
     }
 }

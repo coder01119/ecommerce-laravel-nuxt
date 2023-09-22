@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Attribute as ModelsAttribute;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -48,7 +47,7 @@ class Product extends Model
 
     public function attributes(): BelongsToMany
     {
-        return $this->belongsToMany(ModelsAttribute::class, "products_attributes", "product_id", "attribute_id");
+        return $this->belongsToMany(AttributeValue::class, "products_attributes", "product_id", "value_id");
     }
 
     public function images(): HasMany
