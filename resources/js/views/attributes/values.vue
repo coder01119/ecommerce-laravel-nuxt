@@ -105,7 +105,7 @@ export default {
                     // Add customer data
                     axios
                         .post(
-                            `/api/attributes/${this.selectAttribute.id}/values/${value.id}`,
+                            `/api/attributes/${this.selectedAttribute.id}/values/${value.id}`,
                             {
                                 ...value,
                                 _method: "PUT",
@@ -346,7 +346,7 @@ export default {
                                         }}</span>
                                         of
                                         <span class="fw-semibold">{{
-                                            attributes.length
+                                            values.length
                                         }}</span>
                                         Results
                                     </div>
