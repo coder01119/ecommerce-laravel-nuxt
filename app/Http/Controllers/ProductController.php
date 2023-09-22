@@ -23,7 +23,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "attributes", "images"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -44,6 +44,15 @@ class ProductController extends Controller
                 $product->images()->save(new ProductImage([
                     "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
                 ]));
+            }
+        }
+
+        if(!empty($request->attributes_values)){
+            foreach($request->attributes_values as $value){
+                ProductAttribute::create([
+                    'product_id' => $product->id,
+                    'value_id' => $value,
+                ]);
             }
         }
 
@@ -75,6 +84,17 @@ class ProductController extends Controller
             }
         }
 
+        if($request->exists('attributes_values')){
+            foreach($request->attributes_values as $value_id){
+                if(is_numeric($value_id) && !ProductAttribute::where('product_id', $product->id)->where('value_id', $value_id)->exists()){
+                    ProductAttribute::create([
+                        'product_id' => $product->id,
+                        'value_id' => $value_id,
+                    ]);
+                }
+            }
+        }
+        
         $product->fill($validated)->save();
         
         return response()->json($product, 201);
