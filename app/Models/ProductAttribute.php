@@ -13,6 +13,6 @@ class ProductAttribute extends Model
     
     protected $fillable = [
         'product_id',
-        'attribute_id'
+        'value_id'
     ];
 }

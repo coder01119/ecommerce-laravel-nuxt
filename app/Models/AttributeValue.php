@@ -14,8 +14,7 @@ class AttributeValue extends Model
 
     protected $fillable = [
         "attribute_id",
-        "slug",
-        "name"
+        "value",
     ];
 
     protected function attribute(): BelongsTo {

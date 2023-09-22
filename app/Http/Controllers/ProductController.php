@@ -23,7 +23,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "attributes"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -38,6 +38,23 @@ class ProductController extends Controller
         $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
 
         $product = Product::create($validated);
+
+        if($request->hasFile("images")){
+            foreach($request->images as $image_index => $image){
+                $product->images()->save(new ProductImage([
+                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
+                ]));
+            }
+        }
+
+        if(!empty($request->attributes_values)){
+            foreach($request->attributes_values as $value){
+                ProductAttribute::create([
+                    'product_id' => $product->id,
+                    'value_id' => $value,
+                ]);
+            }
+        }
 
         return response()->json($product, 201);
     }
@@ -59,6 +76,25 @@ class ProductController extends Controller
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
         }
 
+        if($request->hasFile("images")){
+            foreach($request->images as $image_index => $image){
+                $product->images()->save(new ProductImage([
+                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
+                ]));
+            }
+        }
+
+        if($request->exists('attributes_values')){
+            foreach($request->attributes_values as $value_id){
+                if(is_numeric($value_id) && !ProductAttribute::where('product_id', $product->id)->where('value_id', $value_id)->exists()){
+                    ProductAttribute::create([
+                        'product_id' => $product->id,
+                        'value_id' => $value_id,
+                    ]);
+                }
+            }
+        }
+        
         $product->fill($validated)->save();
         
         return response()->json($product, 201);
@@ -68,6 +104,14 @@ class ProductController extends Controller
         $current_thumbnail = $product->getAttributes()["thumbnail"];
 
         $this->deleteFile($current_thumbnail);
+
+        foreach($product->images as $product_image){
+            $image_path = $product_image->getAttributes()["path"];
+
+            $this->deleteFile($image_path);
+
+            $product_image->delete();
+        }
 
         $product->delete();
 

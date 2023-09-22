@@ -12,7 +12,7 @@ class AddProductAttributeRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "attribute_id" => "required|numeric|exists:attributes,id",
+            "value_id" => "required|numeric|exists:attributes,id",
         ];
     }
 
