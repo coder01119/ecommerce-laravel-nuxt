@@ -50,6 +50,12 @@ const routes = [
         component: () => import("../views/products/add-product.vue"),
     },
     {
+        path: "/product/view/:product_id",
+        name: "Product Details",
+        meta: { title: "Product Details", authRequired: true },
+        component: () => import("../views/products/product-details.vue"),
+    },
+    {
         path: "/product/add",
         name: "",
         meta: { title: "Add Product", authRequired: true },
