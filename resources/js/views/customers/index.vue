@@ -66,14 +66,15 @@ export default {
 
             overviewDetails: null,
 
+            editorData: "",
+
             //
             submitted: false,
             customerModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
-            searchStatus: "all",
-            editData: "",
+
             event: {
                 id: "",
                 img: "",
@@ -86,39 +87,6 @@ export default {
 
             // Editors
             editor: ClassicEditor,
-            editorData: "",
-            content: "<h1>Some initial content</h1>",
-            plugins: [
-                "advlist autolink link image lists charmap print preview hr anchor pagebreak spellchecker",
-                "searchreplace wordcount visualblocks visualchars code fullscreen insertdatetime media nonbreaking",
-                "save table contextmenu directionality emoticons template paste textcolor",
-            ],
-            toolbar:
-                "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | print preview media fullpage | forecolor backcolor emoticons",
-            options: {
-                height: 300,
-                style_formats: [
-                    { title: "Bold text", inline: "b" },
-                    {
-                        title: "Red text",
-                        inline: "span",
-                        styles: { color: "#ff0000" },
-                    },
-                    {
-                        title: "Red header",
-                        block: "h1",
-                        styles: { color: "#ff0000" },
-                    },
-                    { title: "Example 1", inline: "span", classes: "example1" },
-                    { title: "Example 2", inline: "span", classes: "example2" },
-                    { title: "Table styles" },
-                    {
-                        title: "Table row 1",
-                        selector: "tr",
-                        classes: "tablerow1",
-                    },
-                ],
-            },
         };
     },
     async mounted() {
@@ -141,13 +109,6 @@ export default {
                         data.email.toLowerCase().includes(search) ||
                         data.phone.toString().includes(search)
                     );
-                });
-            } else if (
-                this.searchStatus != null &&
-                this.searchStatus != "all"
-            ) {
-                return this.displayedPosts.filter((data) => {
-                    return data.status == this.searchStatus;
                 });
             } else if (this.date !== null) {
                 if (this.date !== null) {
@@ -206,6 +167,7 @@ export default {
 
         // overview-card
         viewDetails(data) {
+            this.editorData = data?.note || "";
             this.overviewDetails = data;
         },
 
@@ -337,45 +299,26 @@ export default {
 
         updateNote() {
             const customer = {
-                ...this.overviewDetails,
-                note: this.editData,
+                note: this.editorData,
             };
 
             console.log("update note of customer", customer);
-
             // Update customer data
             axios
-                .put("/api/customers/" + customer.id, customer)
+                .put("/api/customers/" + this.overviewDetails.id, customer)
                 .then(async ({ data }) => {
                     toast.success("Success.", {
                         autoClose: 3000,
                     });
 
                     this.customers = this.customers.map((item) =>
-                        item.id.toString() == this.event.id.toString()
-                            ? { ...item, ...this.event }
+                        item.id.toString() == this.overviewDetails.id.toString()
+                            ? { ...item, ...this.overviewDetails, ...data }
                             : item
                     );
-                    this.customerModal = false;
                 })
                 .catch(({ response: { data } }) => {
                     console.log("Error", data);
-                    if (response.status == 400) {
-                        for (let key in data) {
-                            let values = data[key];
-
-                            // If there are multiple error messages for the current key
-                            if (values.length > 1) {
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`[${key}] ${values[i]}`);
-                                }
-                            } else {
-                                toast.error(`[${key}] ${values[0]}`);
-                            }
-                        }
-                    } else {
-                        toast.error(data.message);
-                    }
                 })
                 .finally(() => {
                     //
@@ -756,335 +699,6 @@ export default {
                                 </b-button>
                             </div>
                         </div>
-                    </b-card-body>
-                    <b-card-body class="px-0 pt-0">
-                        <h6 class="fs-md px-4 mb-3">Order History</h6>
-                        <SimpleBar
-                            data-simplebar
-                            class="px-4"
-                            style="max-height: 333px"
-                        >
-                            <div class="vstack gap-2">
-                                <div class="p-2 border border-dashed">
-                                    <div
-                                        class="d-flex align-items-center gap-2"
-                                    >
-                                        <div class="avatar-sm flex-shrink-0">
-                                            <div
-                                                class="avatar-title bg-light rounded"
-                                            >
-                                                <img
-                                                    :src="pImg1"
-                                                    alt=""
-                                                    class="avatar-xs"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div class="flex-grow-1">
-                                            <b-link href="#!">
-                                                <h6 class="fs-md mb-2">
-                                                    Craft Women Black Sling Bag
-                                                </h6>
-                                            </b-link>
-                                            <ul
-                                                class="hstack list-unstyled gap-2 mb-0 fs-sm fw-medium text-muted"
-                                            >
-                                                <li>
-                                                    <i
-                                                        class="ph-star align-baseline"
-                                                    ></i>
-                                                    487
-                                                </li>
-                                                <li>
-                                                    <i
-                                                        class="ph-shopping-cart align-baseline"
-                                                    ></i>
-                                                    936
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="text-end">
-                                            <h5 class="fs-md text-primary mb-0">
-                                                $15.99
-                                            </h5>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <b-button
-                                                variant="secondary"
-                                                size="sm"
-                                                class="btn-icon"
-                                                ><i class="ph-arrow-right"></i
-                                            ></b-button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-2 border border-dashed">
-                                    <div
-                                        class="d-flex align-items-center gap-2"
-                                    >
-                                        <div class="avatar-sm flex-shrink-0">
-                                            <div
-                                                class="avatar-title bg-light rounded"
-                                            >
-                                                <img
-                                                    :src="pImg2"
-                                                    alt=""
-                                                    class="avatar-xs"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div class="flex-grow-1">
-                                            <b-link href="#!">
-                                                <h6 class="fs-md mb-2">
-                                                    Unique Men's Wrist Watch
-                                                </h6>
-                                            </b-link>
-                                            <ul
-                                                class="hstack list-unstyled gap-2 mb-0 fs-sm fw-medium text-muted"
-                                            >
-                                                <li>
-                                                    <i
-                                                        class="ph-star align-baseline"
-                                                    ></i>
-                                                    452
-                                                </li>
-                                                <li>
-                                                    <i
-                                                        class="ph-shopping-cart align-baseline"
-                                                    ></i>
-                                                    1420
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="text-end">
-                                            <h5 class="fs-md text-primary mb-0">
-                                                $84.99
-                                            </h5>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <b-button
-                                                variant="secondary"
-                                                size="sm"
-                                                class="btn-icon"
-                                                ><i class="ph-arrow-right"></i
-                                            ></b-button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-2 border border-dashed">
-                                    <div
-                                        class="d-flex align-items-center gap-2"
-                                    >
-                                        <div class="avatar-sm flex-shrink-0">
-                                            <div
-                                                class="avatar-title bg-light rounded"
-                                            >
-                                                <img
-                                                    :src="pImg3"
-                                                    alt=""
-                                                    class="avatar-xs"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div class="flex-grow-1">
-                                            <b-link href="#!">
-                                                <h6 class="fs-md mb-2">
-                                                    Twiala Floral Dress
-                                                </h6>
-                                            </b-link>
-                                            <ul
-                                                class="hstack list-unstyled gap-2 mb-0 fs-sm fw-medium text-muted"
-                                            >
-                                                <li>
-                                                    <i
-                                                        class="ph-star align-baseline"
-                                                    ></i>
-                                                    562
-                                                </li>
-                                                <li>
-                                                    <i
-                                                        class="ph-shopping-cart align-baseline"
-                                                    ></i>
-                                                    1348
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="text-end">
-                                            <h5 class="fs-md text-primary mb-0">
-                                                $149.99
-                                            </h5>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <b-button
-                                                variant="secondary"
-                                                size="sm"
-                                                class="btn-icon"
-                                                ><i class="ph-arrow-right"></i
-                                            ></b-button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-2 border border-dashed">
-                                    <div
-                                        class="d-flex align-items-center gap-2"
-                                    >
-                                        <div class="avatar-sm flex-shrink-0">
-                                            <div
-                                                class="avatar-title bg-light rounded"
-                                            >
-                                                <img
-                                                    :src="pImg4"
-                                                    alt=""
-                                                    class="avatar-xs"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div class="flex-grow-1">
-                                            <b-link href="#!">
-                                                <h6 class="fs-md mb-2">
-                                                    Tokyo Fancy Bomber Jacket
-                                                </h6>
-                                            </b-link>
-                                            <ul
-                                                class="hstack list-unstyled gap-2 mb-0 fs-sm fw-medium text-muted"
-                                            >
-                                                <li>
-                                                    <i
-                                                        class="ph-star align-baseline"
-                                                    ></i>
-                                                    644
-                                                </li>
-                                                <li>
-                                                    <i
-                                                        class="ph-shopping-cart align-baseline"
-                                                    ></i>
-                                                    1540
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="text-end">
-                                            <h5 class="fs-md text-primary mb-0">
-                                                $245.00
-                                            </h5>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <b-button
-                                                variant="secondary"
-                                                size="sm"
-                                                class="btn-icon"
-                                                ><i class="ph-arrow-right"></i
-                                            ></b-button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-2 border border-dashed">
-                                    <div
-                                        class="d-flex align-items-center gap-2"
-                                    >
-                                        <div class="avatar-sm flex-shrink-0">
-                                            <div
-                                                class="avatar-title bg-light rounded"
-                                            >
-                                                <img
-                                                    :src="pImg5"
-                                                    alt=""
-                                                    class="avatar-xs"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div class="flex-grow-1">
-                                            <b-link href="#!">
-                                                <h6 class="fs-md mb-2">
-                                                    Aster Dress 2XL / Royal Blue
-                                                </h6>
-                                            </b-link>
-                                            <ul
-                                                class="hstack list-unstyled gap-2 mb-0 fs-sm fw-medium text-muted"
-                                            >
-                                                <li>
-                                                    <i
-                                                        class="ph-star align-baseline"
-                                                    ></i>
-                                                    841
-                                                </li>
-                                                <li>
-                                                    <i
-                                                        class="ph-shopping-cart align-baseline"
-                                                    ></i>
-                                                    985
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="text-end">
-                                            <h5 class="fs-md text-primary mb-0">
-                                                $74.63
-                                            </h5>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <b-button
-                                                variant="secondary"
-                                                size="sm"
-                                                class="btn-icon"
-                                                ><i class="ph-arrow-right"></i
-                                            ></b-button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-2 border border-dashed">
-                                    <div
-                                        class="d-flex align-items-center gap-2"
-                                    >
-                                        <div class="avatar-sm flex-shrink-0">
-                                            <div
-                                                class="avatar-title bg-light rounded"
-                                            >
-                                                <img
-                                                    :src="pImg6"
-                                                    alt=""
-                                                    class="avatar-xs"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div class="flex-grow-1">
-                                            <b-link href="#!">
-                                                <h6 class="fs-md mb-2">
-                                                    Craft Women Black Sling Bag
-                                                </h6>
-                                            </b-link>
-                                            <ul
-                                                class="hstack list-unstyled gap-2 mb-0 fs-sm fw-medium text-muted"
-                                            >
-                                                <li>
-                                                    <i
-                                                        class="ph-star align-baseline"
-                                                    ></i>
-                                                    763
-                                                </li>
-                                                <li>
-                                                    <i
-                                                        class="ph-shopping-cart align-baseline"
-                                                    ></i>
-                                                    763
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="text-end">
-                                            <h5 class="fs-md text-primary mb-0">
-                                                $245.74
-                                            </h5>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <b-button
-                                                variant="secondary"
-                                                size="sm"
-                                                class="btn-icon"
-                                                ><i class="ph-arrow-right"></i
-                                            ></b-button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </SimpleBar>
                     </b-card-body>
                 </b-card>
             </b-col>
