@@ -12,17 +12,14 @@ class StoreAttributeValueRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "slug" => "required|unique:attributes_values,slug",
-            "name" => "required"
+            "value" => "required"
         ];
     }
 
     public function messages(): array
     {
         return [
-            "slug.required" => "You forgot to write slug",
-            "slug.unique" => "This slug has already used",
-            "name.required" => "You forgot to write name",
+            "value.required" => "You forgot to write name",
         ];
     }
 }
