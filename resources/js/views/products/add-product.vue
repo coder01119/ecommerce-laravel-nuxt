@@ -363,9 +363,6 @@ export default {
                                                 v-for="category of sortedCategories"
                                                 :key="category.id"
                                                 :value="category.id"
-                                                :disabled="
-                                                    category.parent_id == null
-                                                "
                                             >
                                                 {{
                                                     category.parent_id &&

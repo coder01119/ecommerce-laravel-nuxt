@@ -48,7 +48,9 @@ export default {
             categories: [],
             // Slider
             value: [0, 800],
-            filterCategoryId: null,
+            filterCategory: {
+                id: null,
+            },
         };
     },
     async mounted() {
@@ -58,9 +60,18 @@ export default {
     computed: {
         filteredProducts() {
             var tempProducts = this.products;
-            if (this.filterCategoryId) {
+            if (this.filterCategory?.id) {
+                const availableCategories = this.categories.filter((cat) => {
+                    return this.filterCategory.parent_id
+                        ? cat.id == this.filterCategory.id
+                        : cat.id == this.filterCategory.id ||
+                              cat.parent_id == this.filterCategory.id;
+                });
+
                 tempProducts = tempProducts.filter((data) => {
-                    return data.category_id == this.filterCategoryId;
+                    return availableCategories.some(
+                        (category) => category.id === data.category_id
+                    );
                 });
             }
 
@@ -72,14 +83,12 @@ export default {
             }
 
             if (this.minCost || this.maxCost) {
-                console.log("value d", this.value);
                 tempProducts = tempProducts.filter((data) => {
                     return (
                         parseInt(data.price) >= this.value[0] &&
                         parseInt(data.price) <= this.value[1]
                     );
                 });
-                console.log("tempProducts", tempProducts);
             }
 
             return tempProducts;
@@ -116,11 +125,11 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
-        filterCat(category_id) {
-            this.filterCategoryId = category_id;
+        filterCat(category) {
+            this.filterCategory = category;
         },
         resetFilter() {
-            this.filterCategoryId = null;
+            this.filterCategory = null;
         },
         setPages() {
             let numberOfPages = Math.ceil(this.products.length / this.perPage);
@@ -251,6 +260,12 @@ export default {
                                                 <b-link
                                                     href="#"
                                                     class="d-flex py-1 align-items-center"
+                                                    @click="filterCat(category)"
+                                                    :class="{
+                                                        selected_category:
+                                                            filterCategory.id ==
+                                                            category.id,
+                                                    }"
                                                 >
                                                     <div
                                                         class="d-flex align-items-center gap-2"
@@ -292,12 +307,12 @@ export default {
                                                             class="d-flex align-items-center p-2"
                                                             @click="
                                                                 filterCat(
-                                                                    subCategroy.id
+                                                                    subCategroy
                                                                 )
                                                             "
                                                             :class="{
                                                                 selected_category:
-                                                                    filterCategoryId ==
+                                                                    filterCategory.id ==
                                                                     subCategroy.id,
                                                             }"
                                                         >
