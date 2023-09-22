@@ -23,7 +23,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "attributes"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "attributes", "images"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -38,6 +38,14 @@ class ProductController extends Controller
         $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
 
         $product = Product::create($validated);
+
+        if($request->hasFile("images")){
+            foreach($request->images as $image_index => $image){
+                $product->images()->save(new ProductImage([
+                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
+                ]));
+            }
+        }
 
         return response()->json($product, 201);
     }
@@ -59,6 +67,14 @@ class ProductController extends Controller
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
         }
 
+        if($request->hasFile("images")){
+            foreach($request->images as $image_index => $image){
+                $product->images()->save(new ProductImage([
+                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
+                ]));
+            }
+        }
+
         $product->fill($validated)->save();
         
         return response()->json($product, 201);
@@ -68,6 +84,14 @@ class ProductController extends Controller
         $current_thumbnail = $product->getAttributes()["thumbnail"];
 
         $this->deleteFile($current_thumbnail);
+
+        foreach($product->images as $product_image){
+            $image_path = $product_image->getAttributes()["path"];
+
+            $this->deleteFile($image_path);
+
+            $product_image->delete();
+        }
 
         $product->delete();
 

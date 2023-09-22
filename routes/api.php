@@ -72,4 +72,10 @@ Route::middleware('auth:sanctum')->group( function() {
             Route::delete("{attribute}/values/{attribute_value}", "destroy");
         });
     });
+
+    Route::prefix("orders")->group(function (){
+        Route::controller(OrderController::class)->group(function() {
+            Route::get("{order}/restore", "restore");
+        });
+    });
 });

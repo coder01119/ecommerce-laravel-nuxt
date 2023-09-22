@@ -18,7 +18,9 @@ class StoreProductRequest extends BaseRequest
             "price" => "decimal:0,2",
             "parent_id" => "",
             "description" => "",
-            "thumbnail" => "file|image"
+            "thumbnail" => "file|image",
+            'images' => "array",
+            'iamges.*' => "file|image"
         ];
     }
 
@@ -31,6 +33,9 @@ class StoreProductRequest extends BaseRequest
             "price.decimal" => "The price has to be in decimal with 2 digits after the decimal point",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
+            "images.array" => "Images has to be array of files",
+            "images.*.file" => "Files has to be a file",
+            "images.*.image" => "Files has to be a image",
         ];
     }
 }
