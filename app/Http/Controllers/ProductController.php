@@ -23,7 +23,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -56,7 +56,7 @@ class ProductController extends Controller
             }
         }
 
-        return response()->json($product, 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
     }
 
     public function update(UpdateProductRequest $request, Product $product){
@@ -97,7 +97,7 @@ class ProductController extends Controller
         
         $product->fill($validated)->save();
         
-        return response()->json($product, 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
     }
 
     public function destroy(Product $product){
