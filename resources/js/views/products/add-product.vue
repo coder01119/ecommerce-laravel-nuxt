@@ -7,6 +7,8 @@ import Multiselect from "@vueform/multiselect";
 import axios from "axios";
 import { toast } from "vue3-toastify";
 
+import attributes from "../../components/sections/product/add-product/attributes.vue";
+
 // Editors
 import { reactive } from "vue";
 import CKEditor from "@ckeditor/ckeditor5-vue";
@@ -31,6 +33,7 @@ export default {
                 description: null,
                 thumbnail: null,
                 parent_id: null,
+                attributes_values: [],
             },
             submitted: false,
             dataEdit: false,
@@ -63,6 +66,24 @@ export default {
             }
         };
 
+        // gallery dropzone
+        let galleryFiles = ref([]);
+        let galleryDropzoneFile = ref("");
+        const galleryDrop = (e) => {
+            galleryDropzoneFile.value = e.dataTransfer.files[0];
+            galleryFiles.value.push(galleryDropzoneFile.value);
+        };
+        const gallerySelectedFile = () => {
+            galleryDropzoneFile.value = document.querySelector(
+                ".galleryDropzoneFile"
+            ).files[0];
+            galleryFiles.value.push(galleryDropzoneFile.value);
+        };
+
+        const removeGalleryFile = (index) => {
+            galleryFiles.value.splice(index, 1);
+        };
+
         const state = reactive({
             content:
                 "<h3><span class='ql-size-large;'>Hello World!</span></h3><p><br></p><h3>This is an simple editable area.</h3><p><br></p><ul><li>Select a text to reveal the toolbar.</li><li>Edit rich document on-the-fly, so elastic!</li></ul><p><br></p><p>End of simple area</p>",
@@ -78,6 +99,11 @@ export default {
             dropzoneFile,
             drop,
             selectedFile,
+            galleryDropzoneFile,
+            galleryFiles,
+            removeGalleryFile,
+            galleryDrop,
+            gallerySelectedFile,
             v$: useVuelidate(),
             state,
             imageSrc,
@@ -122,6 +148,9 @@ export default {
         },
     },
     methods: {
+        galleryFileUrl(file) {
+            return URL.createObjectURL(file);
+        },
         deleteRecord(ele) {
             // ele.target.parentElement.parentElement.parentElement.remove();
             this.dropzoneFile = "";
@@ -155,7 +184,6 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
-
         //
         handleSubmit() {
             if (this.dataEdit) {
@@ -179,8 +207,23 @@ export default {
                     formData.append("description", this.event.description);
                     formData.append("_method", "PUT");
 
+                    console.log(
+                        "attributes_values",
+                        this.event.attributes_values
+                    );
+                    formData.append(
+                        "attributes_values",
+                        this.event.attributes_values
+                    );
+
                     if (this.dropzoneFile) {
                         formData.append("thumbnail", this.dropzoneFile);
+                    }
+
+                    if (this.galleryFiles) {
+                        this.galleryFiles.forEach((file, index) => {
+                            formData.append("images[]", file);
+                        });
                     }
 
                     // Add customer data
@@ -217,9 +260,20 @@ export default {
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
                     formData.append("description", this.event.description);
+                    console.log(
+                        "attributes_values",
+                        this.event.attributes_values
+                    );
+                    formData.append("attributes_values", [6, 1, 4]);
 
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
+                    }
+
+                    if (this.galleryFiles) {
+                        this.galleryFiles.forEach((file, index) => {
+                            formData.append("images[]", file);
+                        });
                     }
 
                     // Add customer data
@@ -249,6 +303,10 @@ export default {
                 }
             }
         },
+
+        updateAttributeValues(values) {
+            this.event.attributes_values = values;
+        },
     },
     components: {
         Layout,
@@ -256,6 +314,7 @@ export default {
         DropZone,
         ckeditor: CKEditor.component,
         Multiselect,
+        attributes,
     },
 };
 </script>
@@ -483,6 +542,11 @@ export default {
                 </b-col>
             </b-row>
 
+            <attributes
+                :selectedValueIds="event.attributes_values"
+                :updateAttributeValues="updateAttributeValues"
+            />
+
             <b-row>
                 <b-col lg="12">
                     <b-card no-body>
@@ -551,10 +615,11 @@ export default {
                                                     <DropZone
                                                         @drop.prevent="drop"
                                                         @change="selectedFile"
-                                                        files="product images"
+                                                        files="product image"
                                                         cloudIcon="remix"
-                                                    /></div
-                                            ></b-col>
+                                                    />
+                                                </div>
+                                            </b-col>
                                         </b-row>
 
                                         <ul
@@ -627,6 +692,101 @@ export default {
                                                 </div>
                                             </li>
                                         </ul>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label"
+                                            >Gallery Images
+                                            <span class="text-danger"
+                                                >*</span
+                                            ></label
+                                        >
+                                        <DropZone
+                                            @drop.prevent="galleryDrop"
+                                            @change="gallerySelectedFile"
+                                            files="gallery images"
+                                            cloudIcon="remix"
+                                            dropzoneFile="galleryDropzoneFile"
+                                        />
+                                        <ul
+                                            class="list-unstyled mb-0"
+                                            id="dropzone-preview2"
+                                        >
+                                            <li
+                                                class="mt-2"
+                                                id="dropzone-preview-list2"
+                                            >
+                                                <!-- This is used as the file preview template -->
+                                                <div
+                                                    class="border rounded mb-1"
+                                                    v-for="(
+                                                        file, index
+                                                    ) of galleryFiles"
+                                                    :key="index"
+                                                >
+                                                    <div class="d-flex p-2">
+                                                        <div
+                                                            class="flex-shrink-0 me-3"
+                                                        >
+                                                            <div
+                                                                class="avatar-sm bg-light rounded"
+                                                            >
+                                                                <img
+                                                                    class="img-fluid rounded d-block"
+                                                                    :src="
+                                                                        galleryFileUrl(
+                                                                            file
+                                                                        )
+                                                                    "
+                                                                    alt="Dropzone-Image"
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="flex-grow-1"
+                                                        >
+                                                            <div class="pt-1">
+                                                                <h5
+                                                                    class="fs-md mb-1"
+                                                                >
+                                                                    &nbsp;
+                                                                    {{
+                                                                        file.name
+                                                                    }}
+                                                                </h5>
+                                                                <p
+                                                                    class="fs-sm text-muted mb-0"
+                                                                >
+                                                                    <strong>{{
+                                                                        file.size /
+                                                                        1024
+                                                                    }}</strong>
+                                                                    KB
+                                                                </p>
+                                                                <strong
+                                                                    class="error text-danger"
+                                                                ></strong>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="flex-shrink-0 ms-3"
+                                                        >
+                                                            <b-button
+                                                                variant="danger"
+                                                                class="sm"
+                                                                @click="
+                                                                    removeGalleryFile(
+                                                                        index
+                                                                    )
+                                                                "
+                                                                >Delete</b-button
+                                                            >
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                        <!-- end dropzon-preview -->
                                     </div>
                                 </b-col>
                             </b-row>
