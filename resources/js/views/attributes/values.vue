@@ -57,19 +57,26 @@ export default {
         values() {
             this.setPages();
         },
+        selectedAttribute() {
+            this.getValues();
+        },
     },
     created() {
         this.setPages();
     },
     methods: {
         async getValues() {
-            await axios
-                .get(`/api/attributes/${selectAttribute.id}/values`)
-                .then(({ data }) => {
-                    this.values = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+            if (this.selectedAttribute?.id) {
+                await axios
+                    .get(`/api/attributes/${this.selectedAttribute.id}/values`)
+                    .then(({ data }) => {
+                        this.values = data;
+                    })
+                    .catch(({ response: { data } }) => {})
+                    .finally(() => {});
+            } else {
+                this.values = [];
+            }
         },
         setPages() {
             let numberOfPages = Math.ceil(this.values.length / this.perPage);
@@ -98,7 +105,7 @@ export default {
                     // Add customer data
                     axios
                         .post(
-                            `/api/attributes/${this.selectAttribute.id}/values/${value.id}`,
+                            `/api/attributes/${this.selectedAttribute.id}/values/${value.id}`,
                             {
                                 ...value,
                                 _method: "PUT",
@@ -339,7 +346,7 @@ export default {
                                         }}</span>
                                         of
                                         <span class="fw-semibold">{{
-                                            attributes.length
+                                            values.length
                                         }}</span>
                                         Results
                                     </div>
