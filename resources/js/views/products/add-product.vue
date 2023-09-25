@@ -260,11 +260,12 @@ export default {
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
                     formData.append("description", this.event.description);
-                    console.log(
-                        "attributes_values",
-                        this.event.attributes_values
-                    );
-                    formData.append("attributes_values", [6, 1, 4]);
+
+                    if (this.event.attributes_values) {
+                        this.event.attributes_values.forEach((value, index) => {
+                            formData.append("attributes_values[]", value);
+                        });
+                    }
 
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
@@ -283,9 +284,9 @@ export default {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
-                            setTimeout(() => {
-                                this.$router.push({ name: "Products" });
-                            }, [1000]);
+                            // setTimeout(() => {
+                            //     this.$router.push({ name: "Products" });
+                            // }, [1000]);
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
