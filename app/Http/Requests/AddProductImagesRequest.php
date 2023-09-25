@@ -13,7 +13,7 @@ class AddProductImagesRequest extends BaseRequest
     {
         return [
             'images' => "required|array",
-            'iamges.*' => "file|image"
+            'images.*' => "file|image"
         ];
     }
 

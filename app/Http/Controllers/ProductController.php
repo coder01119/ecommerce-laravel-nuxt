@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AddProductAttributeRequest;
 use App\Http\Requests\AddProductImagesRequest;
 use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductImageRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Attribute;
 use App\Models\Product;
@@ -23,7 +24,7 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -56,7 +57,7 @@ class ProductController extends Controller
             }
         }
 
-        return response()->json($product, 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
     }
 
     public function update(UpdateProductRequest $request, Product $product){
@@ -97,7 +98,7 @@ class ProductController extends Controller
         
         $product->fill($validated)->save();
         
-        return response()->json($product, 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
     }
 
     public function destroy(Product $product){
@@ -120,6 +121,7 @@ class ProductController extends Controller
         ], 201);
     }
 
+    // Methods for working with product
     public function indexAttribute(Product $product){
         return response()->json($product->attributes, 201);
     }
@@ -144,12 +146,12 @@ class ProductController extends Controller
         ], 201);
     }
 
+    // Methods for working with product images
     public function indexImages(Product $product){
         return response()->json($product->images, 200);
     }
 
     public function addImages(AddProductImagesRequest $request, Product $product){
-        
         if($request->hasFile("images")){
             foreach($request->images as $image_index => $image){
                 $product->images()->save(new ProductImage([
@@ -161,13 +163,7 @@ class ProductController extends Controller
         return response()->json($product->load(["images"]), 200);
     }
 
-    public function removeImage(Product $product, ProductImage $product_image){
-        if($product->id != $product_image->product_id){
-            return response()->json([
-                "message" => "The product " . $product->name . " do not have this image"
-            ], 404);
-        }
-
+    public function removeImage(ProductImage $product_image){
         $image_path = $product_image->getAttributes()["path"];
 
         $this->deleteFile($image_path);
@@ -177,5 +173,19 @@ class ProductController extends Controller
         return response()->json([
             "message" => "The image has been deleted"
         ], 201);
+    }
+
+    public function updateImage(UpdateProductImageRequest $request, ProductImage $product_image){
+        $image_path = $product_image->getAttributes()["path"];
+
+        $this->deleteFile($image_path);
+
+        if($request->hasFile("image")){
+            $product_image->fill([
+                "path" => $this->verifyAndUpload($request, "image", "images/products")
+            ])->save();
+        }
+
+        return response()->json($product_image, 201);
     }
 }
