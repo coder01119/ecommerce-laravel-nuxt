@@ -8,8 +8,9 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductImageRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Attribute;
+use App\Models\AttributeValue;
 use App\Models\Product;
-use App\Models\ProductAttribute;
+use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Traits\ImageTrait;
 
@@ -24,7 +25,16 @@ class ProductController extends Controller
     }
 
     public function show(Product $product){
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
+
+        $attributes = collect();
+        
+        foreach($product->attributeValues as $attribute_value){
+            $attributes->push(AttributeValue::find($attribute_value->id)->attribute()->get());
+        }
+
+        $product->setAttribute("attributes", $attributes->unique());
+
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
     public function store(StoreProductRequest $request){
@@ -40,24 +50,7 @@ class ProductController extends Controller
 
         $product = Product::create($validated);
 
-        if($request->hasFile("images")){
-            foreach($request->images as $image_index => $image){
-                $product->images()->save(new ProductImage([
-                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
-                ]));
-            }
-        }
-
-        if(!empty($request->attributes_values)){
-            foreach($request->attributes_values as $value){
-                ProductAttribute::create([
-                    'product_id' => $product->id,
-                    'value_id' => $value,
-                ]);
-            }
-        }
-
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
     public function update(UpdateProductRequest $request, Product $product){
@@ -76,29 +69,10 @@ class ProductController extends Controller
 
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
         }
-
-        if($request->hasFile("images")){
-            foreach($request->images as $image_index => $image){
-                $product->images()->save(new ProductImage([
-                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
-                ]));
-            }
-        }
-
-        if($request->exists('attributes_values')){
-            foreach($request->attributes_values as $value_id){
-                if(is_numeric($value_id) && !ProductAttribute::where('product_id', $product->id)->where('value_id', $value_id)->exists()){
-                    ProductAttribute::create([
-                        'product_id' => $product->id,
-                        'value_id' => $value_id,
-                    ]);
-                }
-            }
-        }
         
         $product->fill($validated)->save();
         
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributes"]), 201);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
     public function destroy(Product $product){
@@ -121,28 +95,28 @@ class ProductController extends Controller
         ], 201);
     }
 
-    // Methods for working with product
-    public function indexAttribute(Product $product){
-        return response()->json($product->attributes, 201);
+    // Methods for working with attribute value
+    public function indexAttributeValues(Product $product){
+        return response()->json($product->attributeValues()->get(), 201);
     }
 
-    public function addAttribute(AddProductAttributeRequest $request, Product $product){
+    public function addAttributeValue(AddProductAttributeRequest $request, Product $product){
         $validated = $request->validated();
 
         $validated['product_id'] = $product->id;
 
-        ProductAttribute::create($validated);
+        ProductAttributeValue::create($validated);
 
         return response()->json([
-            "message" => "Attribute has added"
+            "message" => "Attribute value has added"
         ], 201);
     }
 
-    public function removeAttribute(Product $product, Attribute $attribute){
-        $product->attributes()->detach($attribute->id);
+    public function removeAttributeValue(Product $product, AttributeValue $attribute_value){
+        $product->attributeValues()->detach($attribute_value->id);
 
         return response()->json([
-            "message" => "Attribute has been detached"
+            "message" => "Attribute value has been detached"
         ], 201);
     }
 
@@ -151,13 +125,11 @@ class ProductController extends Controller
         return response()->json($product->images, 200);
     }
 
-    public function addImages(AddProductImagesRequest $request, Product $product){
-        if($request->hasFile("images")){
-            foreach($request->images as $image_index => $image){
-                $product->images()->save(new ProductImage([
-                    "path" => $this->verifyAndUpload($request, "images." . $image_index, "images/products")
-                ]));
-            }
+    public function addImage(AddProductImagesRequest $request, Product $product){
+        if($request->hasFile("image")){
+            $product->images()->save(new ProductImage([
+                "path" => $this->verifyAndUpload($request, "image", "images/products")
+            ]));
         }
 
         return response()->json($product->load(["images"]), 200);

@@ -54,13 +54,13 @@ Route::middleware('auth:sanctum')->group( function() {
     Route::prefix("products")->group(function (){
         Route::controller(ProductController::class)->group(function() {
             // Product Attributes
-            Route::get("{product}/attributes", "indexAttribute");
-            Route::post("{product}/attributes", "addAttribute");
-            Route::delete("{product}/attributes/{attribute}", "removeAttribute");
+            Route::get("{product}/attributes_values", "indexAttributeValues");
+            Route::post("{product}/attributes_values", "addAttributeValue");
+            Route::delete("{product}/attributes_values/{attribute_value}", "removeAttributeValue");
 
             // Product Images
             Route::get("{product}/images", "indexImages");
-            Route::post("{product}/images", "addImages");
+            Route::post("{product}/images", "addImage");
             Route::delete("images/{product_image}", "removeImage");
             Route::put("images/{product_image}", "updateImage");
         }); 

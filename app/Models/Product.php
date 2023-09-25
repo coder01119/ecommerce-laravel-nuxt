@@ -45,7 +45,7 @@ class Product extends Model
         return $this->hasMany(Product::class, "parent_id");
     }
 
-    public function attributes(): BelongsToMany
+    public function attributeValues(): BelongsToMany
     {
         return $this->belongsToMany(AttributeValue::class, "products_attributes", "product_id", "value_id");
     }
