@@ -17,7 +17,7 @@ class AttributeValueController extends Controller
 
     public function show(Attribute $attribute, AttributeValue $attribute_value){
         if(Attribute::where('id', "=", $attribute->id)->exists()){
-            return response()->json($attribute_value, 201);
+            return response()->json($attribute_value->load(['attribute']), 201);
         }else{
             return response()->json("This product attribute was not found", 400);
         }

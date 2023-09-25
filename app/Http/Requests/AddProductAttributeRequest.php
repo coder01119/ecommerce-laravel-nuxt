@@ -12,15 +12,15 @@ class AddProductAttributeRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "value_id" => "required|numeric|exists:attributes,id",
+            "value_id" => "required|exists:attributes_values,id",
         ];
     }
 
     public function messages(): array
     {
         return [
-            "arttribute_id.required" => "You forgot to write attribute`s id",
-            "arttribute_id.numeric" => "Attribute id must be integer",
+            "value_id.required" => "You forgot to write attribute value`s id",
+            "value_id.exists" => "This id is not exists",
         ];
     }
 }
