@@ -8,8 +8,10 @@ use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\ProductController;
+use App\Models\OrderItem;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,7 +61,8 @@ Route::middleware('auth:sanctum')->group( function() {
             // Product Images
             Route::get("{product}/images", "indexImages");
             Route::post("{product}/images", "addImages");
-            Route::delete("{product}/images/{product_image}", "removeImage");
+            Route::delete("images/{product_image}", "removeImage");
+            Route::put("images/{product_image}", "updateImage");
         }); 
     });
 
@@ -76,6 +79,14 @@ Route::middleware('auth:sanctum')->group( function() {
     Route::prefix("orders")->group(function (){
         Route::controller(OrderController::class)->group(function() {
             Route::get("{order}/restore", "restore");
+        });
+
+        Route::controller(OrderItemController::class)->group(function(){
+            Route::get("{order}/items", "index");
+            Route::get("items", "show");
+            Route::post("{order}/items", "store");
+            Route::put("{order}/items/{order_item}", "store");
+            Route::delete("{order}/items/{order_item}", "destroy");
         });
     });
 });
