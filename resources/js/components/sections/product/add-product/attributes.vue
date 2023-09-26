@@ -63,7 +63,10 @@ export default {
 
                     await axios
                         .post(
-                            `/api/products/${this.product.id}/attributes/${this.selectedValue.id}`
+                            `/api/products/${this.product.id}/attributes_values`,
+                            {
+                                value_id: this.selectedValue.id,
+                            }
                         )
                         .then(({ data }) => {
                             console.log("asdfasdfasdf", data);
@@ -80,7 +83,7 @@ export default {
             });
         },
         save() {
-            // Add customer data
+            // Add Attribute Data
             axios
                 .post("/api/products", formData)
                 .then(async ({ data }) => {

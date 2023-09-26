@@ -12,7 +12,6 @@ export default {
     props: ["switchTab", "product", "setProduct"],
     data() {
         return {
-            product_id: null,
             docImg,
             categories: [],
             event: {
@@ -37,7 +36,6 @@ export default {
             this.dataEdit = true;
             this.event = this.product;
         }
-        this.product_id = this.$route.params.product_id;
     },
     setup() {
         const imageSrc = ref("");
@@ -102,14 +100,7 @@ export default {
             return topProducts;
         },
     },
-    watch: {
-        product_id() {
-            if (this.product_id) {
-                this.dataEdit = true;
-                this.getProduct(this.product_id);
-            }
-        },
-    },
+    watch: {},
     methods: {
         deleteRecord(ele) {
             this.dropzoneFile = "";
@@ -164,6 +155,10 @@ export default {
                     formData.append("price", this.event.price);
                     formData.append("description", this.event.description);
                     formData.append("_method", "PUT");
+
+                    if (this.event.parent_id) {
+                        formData.append("parent_id", this.event.parent_id);
+                    }
 
                     if (this.dropzoneFile) {
                         formData.append("thumbnail", this.dropzoneFile);
@@ -600,13 +595,9 @@ export default {
         </b-row>
 
         <div class="hstack gap-2 justify-content-end mb-3">
-            <router-link to="/products">
-                <b-button variant="danger">
-                    <i class="ph-x align-middle"></i>
-                    Cancel
-                </b-button>
-            </router-link>
-            <b-button type="submit" variant="primary">Submit</b-button>
+            <b-button type="submit" variant="primary">
+                {{ this.dataEdit ? "Update" : "Submit" }}
+            </b-button>
         </div>
     </b-form>
 </template>

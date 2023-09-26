@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddProductAttributeRequest;
-use App\Http\Requests\AddProductImagesRequest;
+use App\Http\Requests\AddProductImageRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductImageRequest;
 use App\Http\Requests\UpdateProductRequest;
@@ -13,22 +13,24 @@ use App\Models\Product;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Traits\ImageTrait;
+use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
     use ImageTrait;
 
-    public function index(){
+    public function index()
+    {
         $products = Product::all();
 
         return response()->json($products, 201);
     }
 
-    public function show(Product $product){
-
+    public function show(Product $product)
+    {
         $attributes = collect();
-        
-        foreach($product->attributeValues as $attribute_value){
+
+        foreach ($product->attributeValues as $attribute_value) {
             $attributes->push(AttributeValue::find($attribute_value->id)->attribute()->get());
         }
 
@@ -37,12 +39,13 @@ class ProductController extends Controller
         return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
-    public function store(StoreProductRequest $request){
+    public function store(StoreProductRequest $request)
+    {
         $validated = $request->validated();
 
-        if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Product::where('id', '=', $request->input("parent_id"))->exists()){
+        if ($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Product::where('id', '=', $request->input("parent_id"))->exists()) {
             $validated['parent_id'] = $request->input("parent_id");
-        }else{ 
+        } else {
             $validated['parent_id'] = null;
         }
 
@@ -53,34 +56,36 @@ class ProductController extends Controller
         return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
-    public function update(UpdateProductRequest $request, Product $product){
+    public function update(UpdateProductRequest $request, Product $product)
+    {
         $validated = $request->validated();
 
-        if($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Product::where('id', '=', $request->input("parent_id"))->exists() && $request->input("parent_id") != $product->id){
+        if ($request->exists("parent_id") && is_numeric($request->input("parent_id")) && Product::where('id', '=', $request->input("parent_id"))->exists() && $request->input("parent_id") != $product->id) {
             $validated['parent_id'] = $request->input("parent_id");
-        }else{ 
+        } else {
             $validated['parent_id'] = null;
         }
 
-        if($request->hasFile('thumbnail')){
+        if ($request->hasFile('thumbnail')) {
             $current_thumbnail = $product->getAttributes()["thumbnail"];
 
             $this->deleteFile($current_thumbnail);
 
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
         }
-        
+
         $product->fill($validated)->save();
-        
+
         return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
-    public function destroy(Product $product){
+    public function destroy(Product $product)
+    {
         $current_thumbnail = $product->getAttributes()["thumbnail"];
 
         $this->deleteFile($current_thumbnail);
 
-        foreach($product->images as $product_image){
+        foreach ($product->images as $product_image) {
             $image_path = $product_image->getAttributes()["path"];
 
             $this->deleteFile($image_path);
@@ -96,11 +101,13 @@ class ProductController extends Controller
     }
 
     // Methods for working with attribute value
-    public function indexAttributeValues(Product $product){
+    public function indexAttributeValues(Product $product)
+    {
         return response()->json($product->attributeValues()->get(), 201);
     }
 
-    public function addAttributeValue(AddProductAttributeRequest $request, Product $product){
+    public function addAttributeValue(AddProductAttributeRequest $request, Product $product)
+    {
         $validated = $request->validated();
 
         $validated['product_id'] = $product->id;
@@ -112,7 +119,8 @@ class ProductController extends Controller
         ], 201);
     }
 
-    public function removeAttributeValue(Product $product, AttributeValue $attribute_value){
+    public function removeAttributeValue(Product $product, AttributeValue $attribute_value)
+    {
         $product->attributeValues()->detach($attribute_value->id);
 
         return response()->json([
@@ -121,12 +129,14 @@ class ProductController extends Controller
     }
 
     // Methods for working with product images
-    public function indexImages(Product $product){
+    public function indexImages(Product $product)
+    {
         return response()->json($product->images, 200);
     }
 
-    public function addImage(AddProductImagesRequest $request, Product $product){
-        if($request->hasFile("image")){
+    public function addImage(AddProductImageRequest $request, Product $product)
+    {
+        if ($request->hasFile("image")) {
             $product->images()->save(new ProductImage([
                 "path" => $this->verifyAndUpload($request, "image", "images/products")
             ]));
@@ -135,7 +145,8 @@ class ProductController extends Controller
         return response()->json($product->load(["images"]), 200);
     }
 
-    public function removeImage(ProductImage $product_image){
+    public function removeImage(ProductImage $product_image)
+    {
         $image_path = $product_image->getAttributes()["path"];
 
         $this->deleteFile($image_path);
@@ -147,12 +158,13 @@ class ProductController extends Controller
         ], 201);
     }
 
-    public function updateImage(UpdateProductImageRequest $request, ProductImage $product_image){
+    public function updateImage(UpdateProductImageRequest $request, ProductImage $product_image)
+    {
         $image_path = $product_image->getAttributes()["path"];
 
         $this->deleteFile($image_path);
 
-        if($request->hasFile("image")){
+        if ($request->hasFile("image")) {
             $product_image->fill([
                 "path" => $this->verifyAndUpload($request, "image", "images/products")
             ])->save();

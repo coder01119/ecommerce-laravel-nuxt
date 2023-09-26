@@ -12,33 +12,11 @@ export default {
     props: ["switchTab", "product", "setProduct"],
     data() {
         return {
-            product_id: null,
             docImg,
-            categories: [],
-            event: {
-                name: null,
-                category_id: null,
-                stock: null,
-                price: null,
-                description: null,
-                thumbnail: null,
-                parent_id: null,
-                attributes_values: [],
-            },
             submitted: false,
-            dataEdit: false,
-            products: [],
         };
     },
-    async mounted() {
-        this.getCategories();
-        this.getProducts();
-        if (this.product) {
-            this.dataEdit = true;
-            this.event = this.product;
-        }
-        this.product_id = this.$route.params.product_id;
-    },
+    async mounted() {},
     setup() {
         const imageSrc = ref("");
         // product dropzone
@@ -72,169 +50,41 @@ export default {
             imageSrc,
         };
     },
-    computed: {
-        sortedCategories() {
-            const sorted = [];
-            // First, get all the top-level categories (parent_id is null)
-            const topLevelCategories = this.categories.filter(
-                (category) => category.parent_id === null
-            );
-            // Loop through each top-level category
-            topLevelCategories.forEach((topLevelCategory) => {
-                // Add the top-level category to the sorted array
-                sorted.push(topLevelCategory);
-                // Find all the sub-categories of the current top-level category
-                const subCategories = this.categories.filter(
-                    (category) => category.parent_id === topLevelCategory.id
-                );
-                // Sort the sub-categories by name
-                subCategories.sort((a, b) => a.name.localeCompare(b.name));
-                // Add the sub-categories to the sorted array
-                sorted.push(...subCategories);
-            });
-            return sorted;
-        },
-        parentProducts() {
-            const topProducts = this.products.filter((product) => {
-                return product.parent_id == null;
-            });
-
-            return topProducts;
-        },
-    },
-    watch: {
-        product_id() {
-            if (this.product_id) {
-                this.dataEdit = true;
-                this.getProduct(this.product_id);
-            }
-        },
-    },
+    computed: {},
+    watch: {},
     methods: {
         deleteRecord(ele) {
             this.dropzoneFile = "";
             this.imageSrc = "";
         },
-        async getCategories() {
-            await axios
-                .get("/api/categories")
-                .then(({ data }) => {
-                    this.categories = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
-
-        async getProduct(product_id) {
-            await axios
-                .get("/api/products/" + product_id)
-                .then(({ data }) => {
-                    this.event = data;
-                    this.setProduct(data);
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
-        async getProducts() {
-            await axios
-                .get("/api/products")
-                .then(({ data }) => {
-                    this.products = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
         //
         handleSubmit() {
-            if (this.dataEdit) {
-                this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.category_id &&
-                    this.event.stock &&
-                    this.event.price &&
-                    this.event.description
-                ) {
-                    const formData = new FormData();
+            this.submitted = true;
+            if (this.submitted && this.dropzoneFile) {
+                const formData = new FormData();
+                formData.append("image", this.dropzoneFile);
 
-                    formData.append("name", this.event.name);
-                    formData.append("category_id", this.event.category_id);
-                    formData.append("stock", this.event.stock);
-                    formData.append("price", this.event.price);
-                    formData.append("description", this.event.description);
-                    formData.append("_method", "PUT");
-
-                    if (this.dropzoneFile) {
-                        formData.append("thumbnail", this.dropzoneFile);
-                    }
-
-                    // Add customer data
-                    axios
-                        .post("/api/products/" + this.event.id, formData)
-                        .then(async ({ data }) => {
-                            toast.success("Updated product successfully.", {
-                                autoClose: 3000,
-                            });
-                            this.setProduct(data);
-                        })
-                        .catch(({ response: { data, status } }) => {
-                            console.log("Error", data);
-                        })
-                        .finally(() => {
-                            //
+                // Add customer data
+                axios
+                    .post(`/api/products/${this.product.id}/image`, formData)
+                    .then(async ({ data }) => {
+                        toast.success("Image uploaded successfully.", {
+                            autoClose: 3000,
                         });
-                }
-            } else {
-                this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.category_id &&
-                    this.event.stock &&
-                    this.event.price &&
-                    this.event.description &&
-                    this.dropzoneFile
-                ) {
-                    const formData = new FormData();
+                    })
+                    .catch((error) => {
+                        console.log("Error", error);
+                        // for (let key in data) {
+                        //     let values = data[key];
 
-                    formData.append("name", this.event.name);
-                    formData.append("category_id", this.event.category_id);
-                    formData.append("stock", this.event.stock);
-                    formData.append("price", this.event.price);
-                    formData.append("thumbnail", this.dropzoneFile);
-                    formData.append("description", this.event.description);
-
-                    if (this.event.parent_id) {
-                        formData.append("parent_id", this.event.parent_id);
-                    }
-
-                    // Add customer data
-                    axios
-                        .post("/api/products", formData)
-                        .then(async ({ data }) => {
-                            toast.success("Created product successfully.", {
-                                autoClose: 3000,
-                            });
-                            this.setProduct(data);
-                            setTimeout(() => {
-                                this.switchTab("attributes");
-                            }, 500);
-                        })
-                        .catch((error) => {
-                            console.log("Error", error);
-                            // for (let key in data) {
-                            //     let values = data[key];
-
-                            //     for (let i = 0; i < values.length; i++) {
-                            //         toast.error(`${values[i]}`);
-                            //     }
-                            // }
-                        })
-                        .finally(() => {
-                            //
-                        });
-                }
+                        //     for (let i = 0; i < values.length; i++) {
+                        //         toast.error(`${values[i]}`);
+                        //     }
+                        // }
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
     },
@@ -261,7 +111,7 @@ export default {
                                 <b-card-title
                                     title-tag
                                     class="b-card-title mb-3"
-                                    >Thumbnail</b-card-title
+                                    >Images</b-card-title
                                 >
                                 <p class="text-muted">
                                     Product Information refers to any
@@ -273,7 +123,7 @@ export default {
                             <b-col xxl="8">
                                 <div class="mb-4">
                                     <label class="form-label"
-                                        >Product Thumbnail
+                                        >Product Images
                                         <span class="text-danger"
                                             >*</span
                                         ></label
@@ -281,37 +131,19 @@ export default {
                                     <b-row
                                         class="d-flex justify-content-between align-items-center"
                                     >
-                                        <b-col
-                                            :xl="4"
-                                            v-if="
-                                                imageSrc || this.event.thumbnail
-                                            "
-                                        >
+                                        <b-col :xl="4" v-if="imageSrc">
                                             <img
-                                                :src="
-                                                    imageSrc ||
-                                                    this.event.thumbnail
-                                                "
+                                                :src="imageSrc"
                                                 alt=""
                                                 class="w-100"
                                             />
                                         </b-col>
-                                        <b-col
-                                            :xl="
-                                                imageSrc || this.event.thumbnail
-                                                    ? 8
-                                                    : 12
-                                            "
-                                        >
+                                        <b-col :xl="imageSrc ? 8 : 12">
                                             <div
                                                 class=""
                                                 :class="{
                                                     'is-invalid form-control p-0':
-                                                        submitted &&
-                                                        !(
-                                                            imageSrc ||
-                                                            this.event.thumbnail
-                                                        ),
+                                                        submitted && !imageSrc,
                                                 }"
                                             >
                                                 <DropZone
@@ -329,8 +161,9 @@ export default {
                                         <b-button
                                             type="submit"
                                             variant="primary"
-                                            >Upload</b-button
                                         >
+                                            Upload
+                                        </b-button>
                                     </div>
                                 </div>
                             </b-col>
