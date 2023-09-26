@@ -34,7 +34,7 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
-Route::middleware('auth:sanctum')->group( function() {
+Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResources([
         "customers" => CustomerController::class,
@@ -45,14 +45,14 @@ Route::middleware('auth:sanctum')->group( function() {
         "orders" => OrderController::class,
     ]);
 
-    Route::prefix("categories")->group(function (){
-        Route::controller(CategoryController::class)->group(function() {
+    Route::prefix("categories")->group(function () {
+        Route::controller(CategoryController::class)->group(function () {
             Route::get("{category}/products", "showProducts");
-        }); 
+        });
     });
 
-    Route::prefix("products")->group(function (){
-        Route::controller(ProductController::class)->group(function() {
+    Route::prefix("products")->group(function () {
+        Route::controller(ProductController::class)->group(function () {
             // Product Attributes
             Route::get("{product}/attributes_values", "indexAttributeValues");
             Route::post("{product}/attributes_values", "addAttributeValue");
@@ -60,14 +60,14 @@ Route::middleware('auth:sanctum')->group( function() {
 
             // Product Images
             Route::get("{product}/images", "indexImages");
-            Route::post("{product}/images", "addImage");
+            Route::post("{product}/image", "addImage");
             Route::delete("images/{product_image}", "removeImage");
             Route::put("images/{product_image}", "updateImage");
-        }); 
+        });
     });
 
-    Route::prefix("attributes")->group(function (){
-        Route::controller(AttributeValueController::class)->group(function() {
+    Route::prefix("attributes")->group(function () {
+        Route::controller(AttributeValueController::class)->group(function () {
             Route::get("{attribute}/values", "index");
             Route::post('{attribute}/values', "store");
             Route::get("{attribute}/values/{attribute_value}", "show");
@@ -76,12 +76,12 @@ Route::middleware('auth:sanctum')->group( function() {
         });
     });
 
-    Route::prefix("orders")->group(function (){
-        Route::controller(OrderController::class)->group(function() {
+    Route::prefix("orders")->group(function () {
+        Route::controller(OrderController::class)->group(function () {
             Route::get("{order}/restore", "restore");
         });
 
-        Route::controller(OrderItemController::class)->group(function(){
+        Route::controller(OrderItemController::class)->group(function () {
             Route::get("{order}/items", "index");
             Route::get("items", "show");
             Route::post("{order}/items", "store");

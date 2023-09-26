@@ -2,7 +2,7 @@
 import axios from "axios";
 
 export default {
-    props: ["selectedValueIds", "updateAttributeValues"],
+    props: ["product"],
     data() {
         return {
             attributes: [],
@@ -17,20 +17,13 @@ export default {
         this.getAttributes();
     },
     setup() {},
-    computed: {
-        watchedSelectedValues() {
-            return this.selectedValues.slice(); // create a shallow copy of the array
-        },
-    },
+    computed: {},
     watch: {
+        product() {
+            console.log("product", product);
+        },
         selectedAttribute() {
             this.getValues();
-        },
-        watchedSelectedValues() {
-            const temp = this.selectedValues.map((item) => {
-                return item.id;
-            });
-            this.updateAttributeValues(temp);
         },
     },
     methods: {
@@ -56,7 +49,7 @@ export default {
                 this.values = [];
             }
         },
-        addValue() {
+        async addValue() {
             this.submitted = true;
             if (
                 this.submitted &&
@@ -66,7 +59,21 @@ export default {
                 if (this.selectedValues.includes(this.selectedValue)) {
                     console.log("Already existed");
                 } else {
-                    this.selectedValues.push(this.selectedValue);
+                    console.log("this.selectedValue", this.selectedValue);
+
+                    await axios
+                        .post(
+                            `/api/products/${this.product.id}/attributes_values`,
+                            {
+                                value_id: this.selectedValue.id,
+                            }
+                        )
+                        .then(({ data }) => {
+                            console.log("asdfasdfasdf", data);
+                            this.selectedValues.push(this.selectedValue);
+                        })
+                        .catch(({ response: { data } }) => {})
+                        .finally(() => {});
                 }
             }
         },
@@ -74,6 +81,33 @@ export default {
             this.selectedValues = this.selectedValues.filter((item) => {
                 return item.id != value.id;
             });
+        },
+        save() {
+            // Add Attribute Data
+            axios
+                .post("/api/products", formData)
+                .then(async ({ data }) => {
+                    toast.success("Success.", {
+                        autoClose: 3000,
+                    });
+                    this.setProduct(data);
+                    setTimeout(() => {
+                        this.switchTab("attributes");
+                    }, 500);
+                })
+                .catch((error) => {
+                    console.log("Error", error);
+                    // for (let key in data) {
+                    //     let values = data[key];
+
+                    //     for (let i = 0; i < values.length; i++) {
+                    //         toast.error(`${values[i]}`);
+                    //     }
+                    // }
+                })
+                .finally(() => {
+                    //
+                });
         },
     },
     components: {},
@@ -154,7 +188,7 @@ export default {
                                 <b-col lg="2">
                                     <div class="mb-3">
                                         <b-button
-                                            variant="primary"
+                                            variant="primary w-100"
                                             @click="addValue"
                                         >
                                             Add
@@ -179,9 +213,23 @@ export default {
                                         </span>
                                     </span>
                                 </span>
+                                <span
+                                    class="p-4"
+                                    v-if="selectedValues.length == 0"
+                                >
+                                    There is no attribute for this product.
+                                </span>
                             </div>
                         </b-col>
                     </b-row>
+                    <div class="d-flex justify-content-end gap-3 mt-4">
+                        <router-link to="/products">
+                            <b-button variant="danger"> Cancel </b-button>
+                        </router-link>
+                        <b-button type="submit" variant="primary" @click="save">
+                            Save
+                        </b-button>
+                    </div>
                 </b-card-body>
             </b-card>
         </b-col>
