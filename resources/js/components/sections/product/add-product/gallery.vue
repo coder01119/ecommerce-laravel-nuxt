@@ -14,6 +14,10 @@ export default {
         return {
             docImg,
             submitted: false,
+            event: {
+                id: null,
+            },
+            removeModal: false,
         };
     },
     async mounted() {},
@@ -71,6 +75,8 @@ export default {
                         toast.success("Image uploaded successfully.", {
                             autoClose: 3000,
                         });
+                        this.setProduct(data);
+                        this.deleteRecord();
                     })
                     .catch((error) => {
                         console.log("Error", error);
@@ -81,6 +87,37 @@ export default {
                         //         toast.error(`${values[i]}`);
                         //     }
                         // }
+                    })
+                    .finally(() => {
+                        //
+                    });
+            }
+        },
+        deleteModalToggle(data) {
+            this.removeModal = true;
+            this.event.id = data.id;
+        },
+        deleteData() {
+            if (this.event.id) {
+                // Add customer data
+                axios
+                    .delete(`/api/products/images/${this.event.id}`)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        var tempProduct = this.product;
+                        console.log("tempProduct", tempProduct);
+                        tempProduct.images = tempProduct.images.filter(
+                            (item) => {
+                                return item.id != this.event.id;
+                            }
+                        );
+                        this.setProduct(tempProduct);
+                        this.removeModal = false;
+                    })
+                    .catch((error) => {
+                        console.log("Error", error);
+                        // toast.error(data.message);
                     })
                     .finally(() => {
                         //
@@ -156,7 +193,7 @@ export default {
                                         </b-col>
                                     </b-row>
                                     <div
-                                        class="hstack gap-2 justify-content-end mb-3"
+                                        class="hstack gap-2 justify-content-end mt-3"
                                     >
                                         <b-button
                                             type="submit"
@@ -173,4 +210,62 @@ export default {
             </b-col>
         </b-row>
     </b-form>
+    <b-row>
+        <b-col lg="3" v-for="image of product.images">
+            <b-card no-body>
+                <b-card-body>
+                    <div>
+                        <b-button
+                            type="button"
+                            size="sm"
+                            variant="subtle-danger"
+                            class="btn-icon position-absolute top-0 end-0 m-3"
+                            @click="deleteModalToggle(image)"
+                        >
+                            <i class="ph-trash"></i>
+                        </b-button>
+                        <img :src="image.path" alt="" class="w-100" />
+                    </div>
+                </b-card-body>
+            </b-card>
+        </b-col>
+    </b-row>
+
+    <b-modal
+        v-model="removeModal"
+        hide-footer
+        centered
+        class="zoomIn"
+        body-class="p-md-5"
+    >
+        <div class="text-center">
+            <div class="text-danger">
+                <i class="bi bi-trash display-5"></i>
+            </div>
+            <div class="mt-4">
+                <h4>Are you sure ?</h4>
+                <p class="text-muted mx-4 mb-0">
+                    Are you sure you want to remove this record ?
+                </p>
+            </div>
+        </div>
+        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+            <b-button
+                type="button"
+                variant="light"
+                class="w-sm"
+                @click="removeModal = false"
+            >
+                Close
+            </b-button>
+            <b-button
+                type="button"
+                variant="danger"
+                class="w-sm"
+                id="remove-cartproduct"
+                @click="deleteData"
+                >Yes, Delete It!</b-button
+            >
+        </div>
+    </b-modal>
 </template>
