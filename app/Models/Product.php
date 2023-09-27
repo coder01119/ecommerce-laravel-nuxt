@@ -26,7 +26,7 @@ class Product extends Model
     protected function thumbnail(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => (!empty($value))?asset("storage/" . $value):null,
+            get: fn ($value) => (!empty($value)) ? asset("storage/" . $value) : null,
         );
     }
 
@@ -36,7 +36,7 @@ class Product extends Model
     }
 
     public function parentProduct(): BelongsTo
-    {   
+    {
         return $this->belongsTo(Product::class, "parent_id");
     }
 
@@ -47,7 +47,7 @@ class Product extends Model
 
     public function attributeValues(): BelongsToMany
     {
-        return $this->belongsToMany(AttributeValue::class, "products_attributes", "product_id", "value_id");
+        return $this->belongsToMany(AttributeValue::class, "products_attribute_values", "product_id", "value_id");
     }
 
     public function images(): HasMany

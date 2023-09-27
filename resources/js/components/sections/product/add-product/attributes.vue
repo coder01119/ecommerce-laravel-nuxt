@@ -1,8 +1,9 @@
 <script>
 import axios from "axios";
+import Delete_modal from "../../../delete_modal.vue";
 
 export default {
-    props: ["selectedValueIds", "updateAttributeValues"],
+    props: ["product"],
     data() {
         return {
             attributes: [],
@@ -11,26 +12,23 @@ export default {
             selectedValue: null,
             submitted: false,
             selectedValues: [],
+            deleteModal: false,
+            event: {
+                id: null,
+            },
         };
     },
     async mounted() {
         this.getAttributes();
     },
     setup() {},
-    computed: {
-        watchedSelectedValues() {
-            return this.selectedValues.slice(); // create a shallow copy of the array
-        },
-    },
+    computed: {},
     watch: {
+        product() {
+            console.log("product", product);
+        },
         selectedAttribute() {
             this.getValues();
-        },
-        watchedSelectedValues() {
-            const temp = this.selectedValues.map((item) => {
-                return item.id;
-            });
-            this.updateAttributeValues(temp);
         },
     },
     methods: {
@@ -56,7 +54,7 @@ export default {
                 this.values = [];
             }
         },
-        addValue() {
+        async addValue() {
             this.submitted = true;
             if (
                 this.submitted &&
@@ -66,17 +64,69 @@ export default {
                 if (this.selectedValues.includes(this.selectedValue)) {
                     console.log("Already existed");
                 } else {
-                    this.selectedValues.push(this.selectedValue);
+                    console.log("this.selectedValue", this.selectedValue);
+
+                    await axios
+                        .post(
+                            `/api/products/${this.product.id}/attributes_values`,
+                            {
+                                value_id: this.selectedValue.id,
+                            }
+                        )
+                        .then(({ data }) => {
+                            toast.success("Attributes added successfully.");
+                            var tempProduct = this.product;
+                            tempProduct;
+
+                            this.setProduct(data);
+                        })
+                        .catch(({ response: { data } }) => {})
+                        .finally(() => {});
                 }
             }
         },
-        removeValue(value) {
-            this.selectedValues = this.selectedValues.filter((item) => {
-                return item.id != value.id;
-            });
+        deleteData() {
+            console.log("this.event.id", this.event.id);
+            if (this.event.id) {
+                this.selectedValues = this.selectedValues.filter((item) => {
+                    return item.id != this.event.id;
+                });
+                this.deleteModal = false;
+            }
+        },
+        deleteModalToggle(data) {
+            this.deleteModal = true;
+            this.event.id = data.id;
+        },
+        save() {
+            // Add Attribute Data
+            axios
+                .post("/api/products", formData)
+                .then(async ({ data }) => {
+                    toast.success("Success.", {
+                        autoClose: 3000,
+                    });
+                    this.setProduct(data);
+                    setTimeout(() => {
+                        this.switchTab("attributes");
+                    }, 500);
+                })
+                .catch((error) => {
+                    console.log("Error", error);
+                    // for (let key in data) {
+                    //     let values = data[key];
+
+                    //     for (let i = 0; i < values.length; i++) {
+                    //         toast.error(`${values[i]}`);
+                    //     }
+                    // }
+                })
+                .finally(() => {
+                    //
+                });
         },
     },
-    components: {},
+    components: { Delete_modal },
 };
 </script>
 
@@ -87,9 +137,9 @@ export default {
                 <b-card-body>
                     <b-row>
                         <b-col xxl="4">
-                            <b-card-title title-tag class="b-card-title mb-3"
-                                >Attributes</b-card-title
-                            >
+                            <b-card-title title-tag class="b-card-title mb-3">
+                                Attributes
+                            </b-card-title>
                             <p class="text-muted">Choose the attributes</p>
                         </b-col>
                         <b-col xxl="8">
@@ -154,7 +204,7 @@ export default {
                                 <b-col lg="2">
                                     <div class="mb-3">
                                         <b-button
-                                            variant="primary"
+                                            variant="primary w-100"
                                             @click="addValue"
                                         >
                                             Add
@@ -162,16 +212,18 @@ export default {
                                     </div>
                                 </b-col>
                             </b-row>
-                            <div class="d-flex justify-content-start gap-1">
+                            <div
+                                class="d-flex justify-content-start flex-wrap gap-1"
+                            >
                                 <span
-                                    v-for="sav of selectedValues"
+                                    v-for="sav of this.product.attribute_values"
                                     :key="sav.id"
                                     class="multiselect-tag fs-6"
                                 >
                                     {{ sav.value }}
                                     <span
                                         class="multiselect-tag-remove cursor-pointer"
-                                        @click="removeValue(sav)"
+                                        @click="deleteModalToggle(sav)"
                                     >
                                         <span
                                             class="multiselect-tag-remove-icon"
@@ -179,11 +231,34 @@ export default {
                                         </span>
                                     </span>
                                 </span>
+                                <span
+                                    class="p-4"
+                                    v-if="
+                                        this.product.attribute_values.length ==
+                                        0
+                                    "
+                                >
+                                    There is no attribute for this product.
+                                </span>
                             </div>
                         </b-col>
                     </b-row>
+                    <div class="d-flex justify-content-end gap-3 mt-4">
+                        <router-link to="/products">
+                            <b-button variant="danger"> Cancel </b-button>
+                        </router-link>
+                        <b-button type="submit" variant="primary" @click="save">
+                            Save
+                        </b-button>
+                    </div>
                 </b-card-body>
             </b-card>
         </b-col>
     </b-row>
+
+    <delete_modal
+        :delete-data="deleteData"
+        :delete-modal="deleteModal"
+        :set-delete-modal="setDeleteModal"
+    />
 </template>
