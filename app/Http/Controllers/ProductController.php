@@ -7,13 +7,11 @@ use App\Http\Requests\AddProductImageRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductImageRequest;
 use App\Http\Requests\UpdateProductRequest;
-use App\Models\Attribute;
 use App\Models\AttributeValue;
 use App\Models\Product;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Traits\ImageTrait;
-use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {

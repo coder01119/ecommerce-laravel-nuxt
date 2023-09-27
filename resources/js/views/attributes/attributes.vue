@@ -494,16 +494,18 @@ export default {
                 variant="light"
                 class="w-sm btn-hover"
                 @click="deleteModal = false"
-                >Close</b-button
             >
+                Close
+            </b-button>
             <b-button
                 type="button"
                 variant="danger"
                 class="w-sm btn-hover"
                 id="delete-record"
                 @click="deleteData"
-                >Yes,Delete It!</b-button
             >
+                Yes,Delete It!
+            </b-button>
         </div>
     </b-modal>
 </template>

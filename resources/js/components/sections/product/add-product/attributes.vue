@@ -1,5 +1,6 @@
 <script>
 import axios from "axios";
+import Delete_modal from "../../../delete_modal.vue";
 
 export default {
     props: ["product"],
@@ -11,6 +12,10 @@ export default {
             selectedValue: null,
             submitted: false,
             selectedValues: [],
+            deleteModal: false,
+            event: {
+                id: null,
+            },
         };
     },
     async mounted() {
@@ -69,18 +74,29 @@ export default {
                             }
                         )
                         .then(({ data }) => {
-                            console.log("asdfasdfasdf", data);
-                            this.selectedValues.push(this.selectedValue);
+                            toast.success("Attributes added successfully.");
+                            var tempProduct = this.product;
+                            tempProduct;
+
+                            this.setProduct(data);
                         })
                         .catch(({ response: { data } }) => {})
                         .finally(() => {});
                 }
             }
         },
-        removeValue(value) {
-            this.selectedValues = this.selectedValues.filter((item) => {
-                return item.id != value.id;
-            });
+        deleteData() {
+            console.log("this.event.id", this.event.id);
+            if (this.event.id) {
+                this.selectedValues = this.selectedValues.filter((item) => {
+                    return item.id != this.event.id;
+                });
+                this.deleteModal = false;
+            }
+        },
+        deleteModalToggle(data) {
+            this.deleteModal = true;
+            this.event.id = data.id;
         },
         save() {
             // Add Attribute Data
@@ -110,7 +126,7 @@ export default {
                 });
         },
     },
-    components: {},
+    components: { Delete_modal },
 };
 </script>
 
@@ -121,9 +137,9 @@ export default {
                 <b-card-body>
                     <b-row>
                         <b-col xxl="4">
-                            <b-card-title title-tag class="b-card-title mb-3"
-                                >Attributes</b-card-title
-                            >
+                            <b-card-title title-tag class="b-card-title mb-3">
+                                Attributes
+                            </b-card-title>
                             <p class="text-muted">Choose the attributes</p>
                         </b-col>
                         <b-col xxl="8">
@@ -196,16 +212,18 @@ export default {
                                     </div>
                                 </b-col>
                             </b-row>
-                            <div class="d-flex justify-content-start gap-1">
+                            <div
+                                class="d-flex justify-content-start flex-wrap gap-1"
+                            >
                                 <span
-                                    v-for="sav of selectedValues"
+                                    v-for="sav of this.product.attribute_values"
                                     :key="sav.id"
                                     class="multiselect-tag fs-6"
                                 >
                                     {{ sav.value }}
                                     <span
                                         class="multiselect-tag-remove cursor-pointer"
-                                        @click="removeValue(sav)"
+                                        @click="deleteModalToggle(sav)"
                                     >
                                         <span
                                             class="multiselect-tag-remove-icon"
@@ -215,7 +233,10 @@ export default {
                                 </span>
                                 <span
                                     class="p-4"
-                                    v-if="selectedValues.length == 0"
+                                    v-if="
+                                        this.product.attribute_values.length ==
+                                        0
+                                    "
                                 >
                                     There is no attribute for this product.
                                 </span>
@@ -234,4 +255,10 @@ export default {
             </b-card>
         </b-col>
     </b-row>
+
+    <delete_modal
+        :delete-data="deleteData"
+        :delete-modal="deleteModal"
+        :set-delete-modal="setDeleteModal"
+    />
 </template>
