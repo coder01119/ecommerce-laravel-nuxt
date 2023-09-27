@@ -9,8 +9,8 @@ class ProductAttributeValue extends Model
 {
     use HasFactory;
 
-    protected $table = "products_attributes";
-    
+    protected $table = "products_attribute_values";
+
     protected $fillable = [
         'product_id',
         'value_id'

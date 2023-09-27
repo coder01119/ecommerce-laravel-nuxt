@@ -47,7 +47,7 @@ class Product extends Model
 
     public function attributeValues(): BelongsToMany
     {
-        return $this->belongsToMany(AttributeValue::class, "products_attributes", "product_id", "value_id");
+        return $this->belongsToMany(AttributeValue::class, "products_attribute_values", "product_id", "value_id");
     }
 
     public function images(): HasMany
