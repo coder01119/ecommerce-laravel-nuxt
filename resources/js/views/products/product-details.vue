@@ -8,8 +8,6 @@ import { Thumbs } from "swiper";
 import SwiperCore, { Pagination, Navigation } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import "swiper/swiper-bundle.css";
-import axios from "axios";
-import { toast } from "vue3-toastify";
 
 import StarRating from "vue-star-rating";
 
@@ -24,6 +22,7 @@ import pImg7 from "../../../images/products/img-7.png";
 import pImg8 from "../../../images/products/img-8.png";
 import pImg10 from "../../../images/products/img-10.png";
 import docImg from "../../../images/new-document.png";
+import axios from "axios";
 
 export default {
     setup() {
@@ -59,17 +58,6 @@ export default {
             selectedFile,
         };
     },
-
-    async mounted() {
-        this.product_id = this.$route.params.product_id;
-    },
-    watch: {
-        product_id() {
-            if (this.product_id) {
-                this.getProduct(this.product_id);
-            }
-        },
-    },
     data() {
         return {
             title: "Product Overview",
@@ -84,6 +72,7 @@ export default {
                 },
             ],
             product_id: null,
+            product: null,
             reviews: reviews,
             pImg1,
             pImg6,
@@ -105,32 +94,37 @@ export default {
                 title: "",
                 decs: "",
                 img: [],
-
-                name: null,
-                category_id: null,
-                stock: null,
-                price: null,
-                description: null,
-                thumbnail: null,
-                parent_id: null,
             },
         };
     },
-    methods: {
-        async getProduct(product_id) {
-            await axios
-                .get("/api/products/" + product_id)
-                .then(({ data }) => {
-                    this.event = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+    async mounted() {
+        this.product_id = this.$route.params.product_id;
+    },
+    watch: {
+        product_id() {
+            console.log("this product_id", this.product_id);
+            if (this.product_id) {
+                this.getProduct(this.product_id);
+            }
         },
-
+    },
+    methods: {
         deleteRecord(ele) {
             ele.target.parentElement.parentElement.parentElement.remove();
         },
 
+        async getProduct(product_id) {
+            this.loading = true;
+            await axios
+                .get("/api/products/" + product_id)
+                .then(({ data }) => {
+                    this.product = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
         //
         handleSubmit() {
             if (this.dataEdit) {
@@ -238,43 +232,16 @@ export default {
                             <swiper-slide>
                                 <div class="p-5 mx-4">
                                     <img
-                                        :src="pImg1"
+                                        :src="product?.thumbnail"
                                         alt=""
                                         class="img-fluid d-block"
                                     />
                                 </div>
                             </swiper-slide>
-                            <swiper-slide>
+                            <swiper-slide v-for="image of product?.images">
                                 <div class="p-5 mx-4">
                                     <img
-                                        :src="pImg7"
-                                        alt=""
-                                        class="img-fluid d-block"
-                                    />
-                                </div>
-                            </swiper-slide>
-                            <swiper-slide>
-                                <div class="p-5 mx-4">
-                                    <img
-                                        :src="pImg8"
-                                        alt=""
-                                        class="img-fluid d-block"
-                                    />
-                                </div>
-                            </swiper-slide>
-                            <swiper-slide>
-                                <div class="p-5 mx-4">
-                                    <img
-                                        :src="pImg10"
-                                        alt=""
-                                        class="img-fluid d-block"
-                                    />
-                                </div>
-                            </swiper-slide>
-                            <swiper-slide>
-                                <div class="p-5 mx-4">
-                                    <img
-                                        :src="pImg6"
+                                        :src="image.path"
                                         alt=""
                                         class="img-fluid d-block"
                                     />
@@ -296,43 +263,16 @@ export default {
                             <swiper-slide>
                                 <div class="nav-slide-item">
                                     <img
-                                        :src="pImg1"
+                                        :src="product?.thumbnail"
                                         alt=""
                                         class="img-fluid d-block"
                                     />
                                 </div>
                             </swiper-slide>
-                            <swiper-slide>
+                            <swiper-slide v-for="image of product?.images">
                                 <div class="nav-slide-item">
                                     <img
-                                        :src="pImg7"
-                                        alt=""
-                                        class="img-fluid d-block"
-                                    />
-                                </div>
-                            </swiper-slide>
-                            <swiper-slide>
-                                <div class="nav-slide-item">
-                                    <img
-                                        :src="pImg8"
-                                        alt=""
-                                        class="img-fluid d-block"
-                                    />
-                                </div>
-                            </swiper-slide>
-                            <swiper-slide>
-                                <div class="nav-slide-item">
-                                    <img
-                                        :src="pImg10"
-                                        alt=""
-                                        class="img-fluid d-block"
-                                    />
-                                </div>
-                            </swiper-slide>
-                            <swiper-slide>
-                                <div class="nav-slide-item">
-                                    <img
-                                        :src="pImg6"
+                                        :src="image.path"
                                         alt=""
                                         class="img-fluid d-block"
                                     />
@@ -348,217 +288,63 @@ export default {
                         <b-card no-body class="rounded-end-0">
                             <b-card-body class="p-4">
                                 <p class="text-muted float-md-end mb-md-0">
-                                    <b-link href="#!"
-                                        ><i
+                                    <b-link href="#!">
+                                        <i
                                             class="ph-storefront align-middle me-1"
                                         ></i>
-                                        Visit Store</b-link
-                                    >
+                                        Visit Store
+                                    </b-link>
                                 </p>
                                 <h4 class="text-capitalize mb-3">
-                                    {{ this.event.name }}
+                                    {{ product?.name }}
                                 </h4>
                                 <div class="hstack gap-3 flex-wrap mb-4">
                                     <div class="text-muted">
-                                        Stock:
-                                        <b class="text-body fw-medium">{{
-                                            this.event.stock || 0
-                                        }}</b>
+                                        Sold
+                                        <b class="text-body fw-medium">3.7k</b>
                                     </div>
                                     <div class="vr"></div>
                                     <div class="text-muted">
-                                        Category :
-                                        <b class="text-body fw-medium">{{
-                                            this.event.category.name
-                                        }}</b>
+                                        Category:
+                                        <b class="text-body fw-medium">
+                                            {{ product?.category?.name }}
+                                        </b>
                                     </div>
                                     <div class="vr"></div>
                                     <div class="text-muted">
                                         Published :
                                         <span class="text-body fw-medium">
                                             {{
-                                                this.event.created_at &&
-                                                this.formatDate(
-                                                    this.event.created_at
-                                                )
+                                                formatDate(product?.created_at)
                                             }}
                                         </span>
                                     </div>
                                 </div>
 
-                                <h6 class="fs-md mb-3">Choose Size:</h6>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio1"
-                                            disabled
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio1"
-                                            >S</label
-                                        >
-                                    </div>
-
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio2"
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio2"
-                                            >M</label
-                                        >
-                                    </div>
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio3"
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio3"
-                                            >L</label
-                                        >
-                                    </div>
-
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio4"
-                                            disabled
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio4"
-                                            >XL</label
-                                        >
-                                    </div>
-
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio5"
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio5"
-                                            >2xl</label
-                                        >
-                                    </div>
-                                </div>
-
                                 <div class="mt-4">
-                                    <h5 class="fs-md mb-3">Colors :</h5>
+                                    <h5 class="fs-md mb-3">Attributes :</h5>
                                     <div class="d-flex flex-wrap gap-2">
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-primary"
-                                                disabled=""
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-secondary"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-success"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-info"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-warning"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-danger"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-light"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-dark"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
+                                        <p
+                                            v-for="value of product?.attribute_values"
+                                            class="btn btn-secondary p-0 px-1"
+                                        >
+                                            {{ value.value }}
+                                        </p>
+                                        <p
+                                            v-if="
+                                                product?.attribute_values
+                                                    .length == 0
+                                            "
+                                        >
+                                            No attribute
+                                        </p>
                                     </div>
                                 </div>
 
                                 <div class="mt-4">
-                                    <h5 class="fs-md mb-3">
-                                        Shipping Information:
-                                    </h5>
-                                    <p class="text-muted mb-2">
-                                        <b>Delivery Location</b>
-                                    </p>
+                                    <h5 class="fs-md mb-3">Description:</h5>
                                     <p class="text-muted mb-0">
-                                        A thicker knit T-Shirt with a rag cut
-                                        edge and sleeves and a printed muscle
-                                        man on the back, you will feel #ULTRA in
-                                        one of these.
+                                        {{ product?.description }}
                                     </p>
                                 </div>
                             </b-card-body>
@@ -616,7 +402,10 @@ export default {
                                                                 PRICE
                                                             </p>
                                                             <h6 class="fs-lg">
-                                                                $245.99
+                                                                €
+                                                                {{
+                                                                    product?.price
+                                                                }}
                                                             </h6>
                                                         </div>
                                                     </b-card-body>
@@ -658,7 +447,9 @@ export default {
                                                                 Available Stocks
                                                             </p>
                                                             <h6 class="fs-lg">
-                                                                764
+                                                                {{
+                                                                    product?.stock
+                                                                }}
                                                             </h6>
                                                         </div>
                                                     </b-card-body>
@@ -688,482 +479,98 @@ export default {
                                         </b-row>
                                     </b-col>
                                 </b-row>
-                                <div class="mt-4 d-flex gap-2">
-                                    <b-button
-                                        type="button"
-                                        variant="primary"
-                                        class="w-100"
-                                        >Edit</b-button
+                                <div class="mt-3">
+                                    <router-link
+                                        :to="`/product/edit/${product?.id}`"
                                     >
-                                    <b-button
-                                        type="button"
-                                        variant="danger"
-                                        class="w-100"
-                                        ><i
-                                            class="ph-trash align-middle me-1"
-                                        ></i>
-                                        Delete</b-button
-                                    >
+                                        <b-button
+                                            type="button"
+                                            variant="primary"
+                                            class="w-100"
+                                        >
+                                            Edit
+                                        </b-button>
+                                    </router-link>
                                 </div>
                             </b-card-body>
                         </b-card>
                     </b-col>
                 </b-row>
-                <b-card no-body>
-                    <b-card-body class="p-4">
-                        <div>
-                            <h5 class="fs-md mb-3">Description:</h5>
-                            <p class="text-muted mb-2">
-                                {{ this.event.description }}
-                            </p>
-                            <p class="text-muted">
-                                A thicker knit T-Shirt with a rag cut edge and
-                                sleeves and a printed muscle man on the back,
-                                you will feel #ULTRA in one of these.
-                            </p>
-                        </div>
-
-                        <div class="mt-4">
-                            <h5 class="fs-md mb-3">Product Details:</h5>
-                            <div class="table-responsive">
-                                <table
-                                    class="table table-sm table-borderless align-middle description-table mb-0"
+                <b-row
+                    v-if="
+                        product?.parent_product ||
+                        product?.children_products.length > 0
+                    "
+                >
+                    <b-card no-body class="rounded-end-0">
+                        <b-card-body class="p-4">
+                            <div v-if="product?.parent_product">
+                                <h4 class="text-capitalize mb-3">
+                                    Parent Product
+                                </h4>
+                                <router-link
+                                    :to="`/product/view/${product?.id}`"
+                                    class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                                 >
-                                    <tbody>
-                                        <tr>
-                                            <th>Type</th>
-                                            <td>Stripped shirts</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Sleeve</th>
-                                            <td>Full Sleeve</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Country of Origin</th>
-                                            <td>California</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Pack of</th>
-                                            <td>1</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Style</th>
-                                            <td>Modern</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Style Code</th>
-                                            <td>TBS037</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Generic Name</th>
-                                            <td>Formal Shirt</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Ideal For</th>
-                                            <td>Men</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Size</th>
-                                            <td>All Available</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Suitable For</th>
-                                            <td>Formal Wear,Party Wear</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Seller</th>
-                                            <td>Zibra Fashion</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Fabric</th>
-                                            <td>Cotton</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
-
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-header
-                        class="d-flex flex-wrap align-items-center gap-3 mb-2"
-                    >
-                        <b-card-title title-tag="h6" class="flex-grow-1 mb-0"
-                            >Ratings & Reviews</b-card-title
-                        >
-                        <div class="flex-shrink-0">
-                            <div class="dropdown card-header-dropdown">
-                                <b-link
-                                    class="text-muted dropdown-btn"
-                                    href="#"
-                                    data-bs-toggle="dropdown"
-                                    aria-haspopup="true"
-                                    aria-expanded="false"
-                                >
-                                    This Month
-                                    <i class="mdi mdi-chevron-down ms-1"></i>
-                                </b-link>
-                                <div class="dropdown-menu dropdown-menu-end">
-                                    <b-link class="dropdown-item" href="#"
-                                        >Today</b-link
-                                    >
-                                    <b-link class="dropdown-item" href="#"
-                                        >Yesterday</b-link
-                                    >
-                                    <b-link class="dropdown-item" href="#"
-                                        >Last 7 Days</b-link
-                                    >
-                                    <b-link class="dropdown-item" href="#"
-                                        >Last 30 Days</b-link
-                                    >
-                                    <b-link class="dropdown-item" href="#"
-                                        >This Month</b-link
-                                    >
-                                    <b-link class="dropdown-item" href="#"
-                                        >Last Month</b-link
-                                    >
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex-shrink-0">
-                            <b-button
-                                type="button"
-                                variant="primary"
-                                @click="toggleModal"
-                            >
-                                <i class="ph-plus-circle align-middle me-1"></i>
-                                Add Review</b-button
-                            >
-                        </div>
-                    </b-card-header>
-                    <b-card-body>
-                        <b-row class="gy-3">
-                            <b-col lg="2">
-                                <div class="text-center mt-3 mt-lg-5">
-                                    <h1 class="mb-3">
-                                        4.9
-                                        <small
-                                            class="fs-sm text-muted fw-normal"
-                                            >/ 5.0</small
-                                        >
-                                    </h1>
-                                    <div
-                                        class="text-warning hstack gap-2 justify-content-center mb-2"
-                                    >
-                                        <i
-                                            class="bi bi-star-fill align-baseline"
-                                        ></i>
-                                        <i
-                                            class="bi bi-star-fill align-baseline"
-                                        ></i>
-                                        <i
-                                            class="bi bi-star-fill align-baseline"
-                                        ></i>
-                                        <i
-                                            class="bi bi-star-fill align-baseline"
-                                        ></i>
-                                        <i
-                                            class="bi bi-star-fill align-baseline"
-                                        ></i>
+                                    <div style="width: 100px">
+                                        <img
+                                            :src="
+                                                product?.parent_product
+                                                    ?.thumbnail
+                                            "
+                                            alt=""
+                                            class="w-100"
+                                        />
                                     </div>
-                                    <p class="mb-0"><b>3.5k</b> Reviews</p>
-                                </div>
-                            </b-col>
-                            <b-col lg="10">
-                                <div>
-                                    <SimpleBar
-                                        class="me-lg-n3 pe-lg-4"
-                                        style="max-height: 500px"
-                                    >
-                                        <ul
-                                            class="list-unstyled mb-0"
-                                            id="review-list"
-                                        >
-                                            <li
-                                                class="review-list py-2"
-                                                v-for="(data, index) of reviews"
-                                                :key="index"
-                                            >
-                                                <div
-                                                    class="border border-dashed rounded p-3"
-                                                >
-                                                    <div
-                                                        class="hstack flex-wrap gap-3 mb-4"
-                                                    >
-                                                        <div
-                                                            class="badge rounded-pill bg-danger-subtle text-danger mb-0"
-                                                        >
-                                                            <i
-                                                                class="mdi mdi-star"
-                                                            ></i>
-                                                            <span
-                                                                class="rate-num"
-                                                                >{{
-                                                                    data.rating
-                                                                }}</span
-                                                            >
-                                                        </div>
-                                                        <div class="vr"></div>
-                                                        <div
-                                                            class="flex-grow-1"
-                                                        >
-                                                            <p class="mb-0">
-                                                                <b-link
-                                                                    href="#!"
-                                                                    >{{
-                                                                        data.name
-                                                                    }}</b-link
-                                                                >
-                                                            </p>
-                                                        </div>
-                                                        <div
-                                                            class="flex-shrink-0"
-                                                        >
-                                                            <span
-                                                                class="text-muted fs-13 mb-0"
-                                                                >{{
-                                                                    data.date
-                                                                }}</span
-                                                            >
-                                                        </div>
-                                                        <div
-                                                            class="flex-shrink-0"
-                                                        >
-                                                            <b-link
-                                                                href="javascript: void(0);"
-                                                                class="badge bg-secondary-subtle text-secondary edit-item-list me-1"
-                                                                @click="
-                                                                    editDetails(
-                                                                        data
-                                                                    )
-                                                                "
-                                                            >
-                                                                <i
-                                                                    class="ph-pencil align-baseline me-1"
-                                                                ></i>
-                                                                Edit
-                                                            </b-link>
-                                                            <b-link
-                                                                href="javascript: void(0);"
-                                                                class="badge bg-danger-subtle text-danger"
-                                                                @click="
-                                                                    deleteModalToggle(
-                                                                        data
-                                                                    )
-                                                                "
-                                                            >
-                                                                <i
-                                                                    class="ph-trash align-baseline"
-                                                                ></i>
-                                                            </b-link>
-                                                        </div>
-                                                    </div>
-
-                                                    <h6
-                                                        class="review-title fs-md"
-                                                    >
-                                                        {{ data.title }}
-                                                    </h6>
-                                                    <p class="review-desc mb-0">
-                                                        {{ data.decs }}
-                                                    </p>
-
-                                                    <div
-                                                        class="d-flex flex-grow-1 gap-2 mt-3"
-                                                        v-if="
-                                                            data.img &&
-                                                            data.img.length
-                                                        "
-                                                    >
-                                                        <b-link
-                                                            href="javascript: void(0);"
-                                                            class="avatar-md"
-                                                            v-for="(
-                                                                data, index
-                                                            ) of data.img"
-                                                            :key="index"
-                                                        >
-                                                            <div
-                                                                class="avatar-title bg-light rounded"
-                                                            >
-                                                                <img
-                                                                    :src="
-                                                                        data.priview
-                                                                    "
-                                                                    :alt="
-                                                                        data.path
-                                                                    "
-                                                                    class="product-img avatar-sm"
-                                                                />
-                                                            </div>
-                                                        </b-link>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </SimpleBar>
-                                </div>
-                            </b-col>
-                        </b-row>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
-
-        <!-- addReview Modal -->
-        <b-modal
-            class="fade"
-            v-model="addReviewModal"
-            id="addReview"
-            size="lg"
-            hide-footer
-            title="Add Review"
-            title-class="fs-5"
-        >
-            <form
-                class="tablelist-form"
-                novalidate
-                autocomplete="off"
-                @submit.prevent="handleSubmit"
-            >
-                <div class="mb-3">
-                    <label for="reviewTitle-input" class="form-label"
-                        >Review Title <span class="text-danger">*</span></label
-                    >
-                    <b-form-input
-                        type="text"
-                        id="reviewTitle-input"
-                        placeholder="Title"
-                        v-model="event.title"
-                        :class="{ 'is-invalid': submitted && !event.title }"
-                    ></b-form-input>
-                </div>
-                <div class="mb-3">
-                    <label for="reviewDesc-input" class="form-label"
-                        >Review <span class="text-danger">*</span></label
-                    >
-                    <b-form-textarea
-                        id="reviewDesc-input"
-                        rows="4"
-                        placeholder="Enter review"
-                        v-model="event.decs"
-                        :class="{ 'is-invalid': submitted && !event.decs }"
-                    ></b-form-textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Product Images</label>
-                    <DropZone
-                        @drop.prevent="drop"
-                        @change="selectedFile"
-                        files="files"
-                        cloudIcon="remix"
-                        dropzoneFile="dropzoneFile"
-                    />
-                    <ul class="list-unstyled mb-0" id="dropzone-preview">
-                        <li class="mt-2" id="dropzone-preview-list">
+                                    <div>
+                                        <h5 class="fs-md mb-1">
+                                            {{ product?.parent_product?.name }}
+                                        </h5>
+                                        <p class="p-0 m-0">
+                                            {{
+                                                product?.parent_product
+                                                    ?.description
+                                            }}
+                                        </p>
+                                    </div>
+                                </router-link>
+                            </div>
                             <div
-                                class="border rounded"
-                                v-for="(file, index) of files"
-                                :key="index"
+                                class=""
+                                v-if="product?.children_products.length > 0"
                             >
-                                <div class="d-flex flex-wrap gap-2 p-2">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div
-                                            class="avatar-sm bg-light rounded p-2"
-                                        >
+                                <h4 class="text-capitalize mb-3">
+                                    Children Products
+                                </h4>
+                                <div
+                                    v-for="childProduct of product?.children_products"
+                                >
+                                    <router-link
+                                        :to="`/product/view/${childProduct?.id}`"
+                                        class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
+                                    >
+                                        <div style="width: 100px">
                                             <img
-                                                class="img-fluid rounded d-block"
-                                                :src="docImg"
-                                                alt="Dropzone-Image"
+                                                :src="childProduct?.thumbnail"
+                                                alt=""
+                                                class="w-100"
                                             />
                                         </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <div class="pt-1">
+                                        <div>
                                             <h5 class="fs-md mb-1">
-                                                &nbsp;
-                                                {{ file.name }}
+                                                {{ childProduct?.name }}
                                             </h5>
-                                            <p class="fs-sm text-muted mb-0">
-                                                <strong>{{
-                                                    file.size / 1024
-                                                }}</strong>
-                                                KB
+                                            <p class="p-0 m-0">
+                                                {{ childProduct?.description }}
                                             </p>
-                                            <strong
-                                                class="error text-danger"
-                                            ></strong>
                                         </div>
-                                    </div>
-                                    <div class="flex-shrink-0 ms-3">
-                                        <b-button
-                                            size="sm"
-                                            variant="danger"
-                                            @click="deleteRecord"
-                                            >Delete</b-button
-                                        >
-                                    </div>
+                                    </router-link>
                                 </div>
                             </div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="text-end">
-                    <b-button
-                        type="button"
-                        variant="ghost-danger"
-                        class="me-1"
-                        @click="addReviewModal = false"
-                        ><i class="ph-x align-middle me-1"></i> Close</b-button
-                    >
-                    <b-button type="submit" variant="primary"
-                        >Add Review</b-button
-                    >
-                </div>
-            </form>
-        </b-modal>
-
-        <!-- review delete modal -->
-        <b-modal
-            v-model="deleteModal"
-            hide-footer
-            centered
-            class="zoomIn"
-            body-class="p-md-5"
-        >
-            <div class="text-center">
-                <div class="text-danger">
-                    <i class="bi bi-trash display-4"></i>
-                </div>
-                <div class="mt-4">
-                    <h3 class="mb-2">Are you sure ?</h3>
-                    <p class="text-muted fs-lg mx-3 mb-0">
-                        Are you sure you want to remove this record ?
-                    </p>
-                </div>
-            </div>
-            <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
-                <b-button
-                    type="button"
-                    variant="light"
-                    class="w-sm"
-                    @click="deleteModal = false"
-                    >Close</b-button
-                >
-                <b-button
-                    type="button"
-                    variant="danger"
-                    class="w-sm"
-                    id="remove-cartproduct"
-                    @click="deleteData"
-                    >Yes, Delete It!</b-button
-                >
-            </div>
-        </b-modal>
+                        </b-card-body>
+                    </b-card>
+                </b-row>
+            </b-col>
+        </b-row>
     </Layout>
 </template>

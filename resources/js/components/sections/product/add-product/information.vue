@@ -370,10 +370,10 @@ export default {
                                                 for="productPrice"
                                                 class="form-label"
                                                 >Price
-                                                <span class="text-danger"
-                                                    >*</span
-                                                ></label
-                                            >
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
                                             <div
                                                 class="input-group"
                                                 :class="{
