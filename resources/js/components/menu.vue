@@ -255,13 +255,6 @@ export default {
             </li>
 
             <li class="nav-item">
-                <router-link to="/orders" class="nav-link menu-link">
-                    <i class="ph-list"></i>
-                    <span data-key="t-orders">{{ $t("t-orders") }}</span>
-                </router-link>
-            </li>
-
-            <li class="nav-item">
                 <router-link to="/customers" class="nav-link menu-link">
                     <i class="ph-users-three"></i>
                     <span data-key="t-customers">{{ $t("t-customers") }}</span>
@@ -307,6 +300,42 @@ export default {
                                 data-key="t-products"
                                 >{{ $t("t-products") }}</router-link
                             >
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <b-link
+                    href="#sidebarOrder"
+                    class="nav-link menu-link collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    aria-expanded="false"
+                    aria-controls="sidebarOrder"
+                >
+                    <i class="ph-list"></i>
+                    <span data-key="t-order">{{ $t("t-order") }}</span>
+                </b-link>
+                <div class="collapse menu-dropdown" id="sidebarOrder">
+                    <ul class="nav nav-sm flex-column">
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders"
+                                class="nav-link"
+                                data-key="t-orders"
+                            >
+                                {{ $t("t-orders") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/order/statuses"
+                                class="nav-link"
+                                data-key="t-order-statuses"
+                            >
+                                {{ $t("t-order-statuses") }}
+                            </router-link>
                         </li>
                     </ul>
                 </div>

@@ -31,7 +31,7 @@ export default {
             page: 1,
             perPage: 10,
             pages: [],
-            orders: orders,
+            orders: [],
             deleteRecordModal: false,
 
             date: "01 Feb 2023 to 28 Feb 2023",
@@ -62,6 +62,9 @@ export default {
             },
             currentTab: "total",
         };
+    },
+    async mounted() {
+        this.getOrders();
     },
     computed: {
         displayedPosts() {
@@ -112,8 +115,15 @@ export default {
             let to = page * perPage;
             return orders.slice(from, to);
         },
-
-        //
+        async getOrders() {
+            await axios
+                .get("/api/orders")
+                .then(({ data }) => {
+                    this.orders = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
