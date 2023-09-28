@@ -321,164 +321,23 @@ export default {
                                     </div>
                                 </div>
 
-                                <h6 class="fs-md mb-3">Choose Size:</h6>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio1"
-                                            disabled
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio1"
-                                            >S</label
-                                        >
-                                    </div>
-
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio2"
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio2"
-                                            >M</label
-                                        >
-                                    </div>
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio3"
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio3"
-                                            >L</label
-                                        >
-                                    </div>
-
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio4"
-                                            disabled
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio4"
-                                            >XL</label
-                                        >
-                                    </div>
-
-                                    <div>
-                                        <input
-                                            type="radio"
-                                            class="btn-check"
-                                            name="productsize-radio"
-                                            id="productsize-radio5"
-                                        />
-                                        <label
-                                            class="btn btn-subtle-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                            for="productsize-radio5"
-                                            >2xl</label
-                                        >
-                                    </div>
-                                </div>
-
                                 <div class="mt-4">
-                                    <h5 class="fs-md mb-3">Colors :</h5>
+                                    <h5 class="fs-md mb-3">Attributes :</h5>
                                     <div class="d-flex flex-wrap gap-2">
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-primary"
-                                                disabled=""
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-secondary"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-success"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-info"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-warning"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-danger"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-light"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
-                                        <div>
-                                            <button
-                                                type="button"
-                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-5xl text-dark"
-                                            >
-                                                <i
-                                                    class="ri-checkbox-blank-circle-fill"
-                                                ></i>
-                                            </button>
-                                        </div>
+                                        <p
+                                            v-for="value of product?.attribute_values"
+                                            class="btn btn-secondary p-0 px-1"
+                                        >
+                                            {{ value.value }}
+                                        </p>
+                                        <p
+                                            v-if="
+                                                product?.attribute_values
+                                                    .length == 0
+                                            "
+                                        >
+                                            No attribute
+                                        </p>
                                     </div>
                                 </div>
 
@@ -637,7 +496,12 @@ export default {
                         </b-card>
                     </b-col>
                 </b-row>
-                <b-row>
+                <b-row
+                    v-if="
+                        product?.parent_product ||
+                        product?.children_products.length > 0
+                    "
+                >
                     <b-card no-body class="rounded-end-0">
                         <b-card-body class="p-4">
                             <div v-if="product?.parent_product">
@@ -645,7 +509,7 @@ export default {
                                     Parent Product
                                 </h4>
                                 <router-link
-                                    :to="`/product/edit/${product?.id}`"
+                                    :to="`/product/view/${product?.id}`"
                                     class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                                 >
                                     <div style="width: 100px">
@@ -682,7 +546,7 @@ export default {
                                     v-for="childProduct of product?.children_products"
                                 >
                                     <router-link
-                                        :to="`/product/edit/${childProduct?.id}`"
+                                        :to="`/product/view/${childProduct?.id}`"
                                         class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                                     >
                                         <div style="width: 100px">
