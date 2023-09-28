@@ -29,10 +29,10 @@ class ProductController extends Controller
         $attributes = collect();
 
         foreach ($product->attributeValues as $attribute_value) {
-            $attributes->push(AttributeValue::find($attribute_value->id)->attribute()->get());
+            $attributes->push(AttributeValue::find($attribute_value->id)->attribute()->first());
         }
 
-        $product->setAttribute("attributes", $attributes->unique());
+        $product->setAttribute("attributes", $attributes->unique()->values());
 
         return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
