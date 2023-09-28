@@ -107,23 +107,25 @@ class ProductController extends Controller
     public function addAttributeValue(AddProductAttributeRequest $request, Product $product)
     {
         $validated = $request->validated();
+        
+        if(ProductAttributeValue::where('product_id', $product->id)->where("value_id", $validated['value_id'])->exists()){
+            return response()->json([
+                "message" => "This value has been already added"
+            ], 201);
+        }
 
         $validated['product_id'] = $product->id;
 
         ProductAttributeValue::create($validated);
 
-        return response()->json([
-            "message" => "Attribute value has added"
-        ], 201);
+        return response()->json($product->load(["attributeValues"]), 201);
     }
 
     public function removeAttributeValue(Product $product, AttributeValue $attribute_value)
     {
         $product->attributeValues()->detach($attribute_value->id);
 
-        return response()->json([
-            "message" => "Attribute value has been detached"
-        ], 201);
+        return response()->json($product->load(["attributeValues"]), 201);
     }
 
     // Methods for working with product images
@@ -143,21 +145,31 @@ class ProductController extends Controller
         return response()->json($product->load(["images"]), 200);
     }
 
-    public function removeImage(ProductImage $product_image)
+    public function removeImage(Product $product, ProductImage $product_image)
     {
+        if($product_image->product_id != $product->id){
+            return response()->json([
+                "message" => "The image is not found"
+            ], 404);
+        }
+
         $image_path = $product_image->getAttributes()["path"];
 
         $this->deleteFile($image_path);
 
         $product_image->delete();
 
-        return response()->json([
-            "message" => "The image has been deleted"
-        ], 201);
+        return response()->json($product->load(["images"]), 201);
     }
 
-    public function updateImage(UpdateProductImageRequest $request, ProductImage $product_image)
+    public function updateImage(UpdateProductImageRequest $request, Product $product, ProductImage $product_image)
     {
+        if($product_image->product_id != $product->id){
+            return response()->json([
+                "message" => "The image is not found"
+            ], 404);
+        }
+
         $image_path = $product_image->getAttributes()["path"];
 
         $this->deleteFile($image_path);
@@ -168,6 +180,6 @@ class ProductController extends Controller
             ])->save();
         }
 
-        return response()->json($product_image, 201);
+        return response()->json($product->load(["images"]), 201);
     }
 }
