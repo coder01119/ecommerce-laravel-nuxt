@@ -100,6 +100,12 @@ export default {
     async mounted() {
         this.product_id = this.$route.params.product_id;
     },
+    async beforeRouteUpdate(to, from, next) {
+        if (to.params.product_id !== from.params.product_id) {
+            this.product_id = to.params.product_id;
+        }
+        next();
+    },
     watch: {
         product_id() {
             console.log("this product_id", this.product_id);
@@ -509,7 +515,7 @@ export default {
                                     Parent Product
                                 </h4>
                                 <router-link
-                                    :to="`/product/view/${product?.id}`"
+                                    :to="`/product/view/${product?.parent_product?.id}`"
                                     class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                                 >
                                     <div style="width: 100px">

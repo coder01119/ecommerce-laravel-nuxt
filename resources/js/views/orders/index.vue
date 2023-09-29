@@ -10,6 +10,8 @@ import { orders } from "../../common/data";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
+import axios from "axios";
+
 import multiUser from "../../../images/users/multi-user.jpg";
 
 export default {
@@ -651,14 +653,15 @@ export default {
                                             <router-link
                                                 to="/ecommerce/order-overview"
                                                 class="fw-medium link-primary"
-                                                >#TBS25000{{ data.id }}
+                                            >
+                                                {{ data.id }}
                                             </router-link>
                                         </td>
                                         <td class="order_date">
-                                            {{ data.order_date }}
+                                            {{ data.date_start }}
                                         </td>
                                         <td class="delivery_date">
-                                            {{ data.delivery_date }}
+                                            {{ data.date_end }}
                                         </td>
                                         <td class="products">
                                             {{ data.product }}
