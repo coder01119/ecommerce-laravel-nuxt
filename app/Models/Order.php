@@ -20,6 +20,12 @@ class Order extends Model
       "total"
     ];
 
+    protected $with = [
+        'status',
+        'billing_customer',
+        'shipping_customer'
+    ];
+
     public function prev_status() : BelongsTo
     {
         return $this->belongsTo(OrderStatus::class, "prev_status_id");

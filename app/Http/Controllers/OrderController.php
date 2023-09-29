@@ -24,7 +24,7 @@ class OrderController extends Controller
 
         $order = Order::create($validated);
 
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status"]), 201);
+        return response()->json($order, 201);
     }
 
     public function update(UpdateOrderRequest $request, Order $order){
