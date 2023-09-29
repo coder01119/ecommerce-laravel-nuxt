@@ -60,9 +60,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
             // Product Images
             Route::get("{product}/images", "indexImages");
-            Route::post("{product}/image", "addImage");
-            Route::delete("images/{product_image}", "removeImage");
-            Route::put("images/{product_image}", "updateImage");
+            Route::post("{product}/images", "addImage");
+            Route::delete("{product}/images/{product_image}", "removeImage");
+            Route::put("{product}/images/{product_image}", "updateImage");
         });
     });
 
