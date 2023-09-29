@@ -676,7 +676,6 @@ export default {
                                         <td class="customer">
                                             <router-link
                                                 :to="`/customers/view/${data.billing_customer.id}`"
-                                                class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                                             >
                                                 {{
                                                     data.billing_customer
@@ -690,7 +689,6 @@ export default {
                                         <td class="customer">
                                             <router-link
                                                 :to="`/customers/view/${data.shipping_customer.id}`"
-                                                class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                                             >
                                                 {{
                                                     data.shipping_customer
@@ -742,7 +740,7 @@ export default {
                                             >
                                                 <li>
                                                     <router-link
-                                                        to="/ecommerce/order-overview"
+                                                        :to="`/orders/view/${data.id}`"
                                                         class="btn btn-subtle-primary btn-icon btn-sm"
                                                         ><i class="ph-eye"></i>
                                                     </router-link>
