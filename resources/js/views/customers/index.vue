@@ -15,17 +15,6 @@ import { reactive } from "vue";
 import CKEditor from "@ckeditor/ckeditor5-vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 
-import avatar5 from "../../../images/users/32/avatar-5.jpg";
-import dummyImg from "../../../images/users/32/user-dummy-img.jpg";
-
-// product imgs
-import pImg1 from "../../../images/products/img-1.png";
-import pImg2 from "../../../images/products/img-2.png";
-import pImg3 from "../../../images/products/img-3.png";
-import pImg4 from "../../../images/products/img-4.png";
-import pImg5 from "../../../images/products/img-5.png";
-import pImg6 from "../../../images/products/img-6.png";
-
 export default {
     setup() {
         const state = reactive({
@@ -46,14 +35,6 @@ export default {
                     href: "/",
                 },
             ],
-            avatar5,
-            dummyImg,
-            pImg1,
-            pImg2,
-            pImg3,
-            pImg4,
-            pImg5,
-            pImg6,
             page: 1,
             perPage: 10,
             pages: [],
@@ -63,7 +44,7 @@ export default {
                 mode: "range",
                 dateFormat: "d M, Y",
             },
-
+            customer_id: null,
             overviewDetails: null,
 
             editorData: "",
@@ -90,6 +71,7 @@ export default {
         };
     },
     async mounted() {
+        this.customer_id = this.$route?.params?.customer_id;
         this.getCustomers();
     },
     computed: {
@@ -110,22 +92,9 @@ export default {
                         data.phone.toString().includes(search)
                     );
                 });
-            } else if (this.date !== null) {
-                if (this.date !== null) {
-                    var date1 = this.date.split(" to ")[0];
-                    var date2 = this.date.split(" to ")[1];
-                }
+            } else if (this.customer_id) {
                 return this.displayedPosts.filter((data) => {
-                    if (
-                        new Date(data.create_date.slice(0, 12)) >=
-                            new Date(date1) &&
-                        new Date(data.create_date.slice(0, 12)) <=
-                            new Date(date2)
-                    ) {
-                        return data;
-                    } else {
-                        return null;
-                    }
+                    return data.id == this.customer_id;
                 });
             } else {
                 return this.displayedPosts;
@@ -136,11 +105,25 @@ export default {
         customers() {
             this.setPages();
         },
+        customer_id() {
+            if (this.customer_id) {
+                this.getCustomer(this.customer_id);
+            }
+        },
     },
     created() {
         this.setPages();
     },
     methods: {
+        async getCustomer(id) {
+            await axios
+                .get(`/api/customers/${id}`)
+                .then(({ data }) => {
+                    this.overviewDetails = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
         async getCustomers() {
             await axios
                 .get("/api/customers")
@@ -360,6 +343,10 @@ export default {
             console.log(formattedDate);
             return formattedDate;
             // Do something with the formatted date
+        },
+        closeOverviewDetail() {
+            this.viewDetails(null);
+            this.customer_id = null;
         },
         //
     },
@@ -618,7 +605,7 @@ export default {
                             </h6>
                             <p
                                 class="m-0 p-0 cursor-pointer"
-                                @click="viewDetails(null)"
+                                @click="closeOverviewDetail"
                             >
                                 Close
                             </p>
