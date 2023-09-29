@@ -32,6 +32,12 @@ const routes = [
         component: () => import("../views/orders/index.vue"),
     },
     {
+        path: "/orders/view/:order_id",
+        name: "Order Overview",
+        meta: { title: "Order Overview", authRequired: true },
+        component: () => import("../views/orders/order-overview.vue"),
+    },
+    {
         path: "/order/statuses",
         name: "Order Statuses",
         meta: { title: "Order Statuses", authRequired: true },
@@ -41,6 +47,12 @@ const routes = [
         path: "/customers",
         name: "Customers",
         meta: { title: "Customers", authRequired: true },
+        component: () => import("../views/customers/index.vue"),
+    },
+    {
+        path: "/customers/view/:customer_id",
+        name: "Customer Detail",
+        meta: { title: "Customer Detail", authRequired: true },
         component: () => import("../views/customers/index.vue"),
     },
     {

@@ -592,7 +592,14 @@ export default {
                                             class="sort cursor-pointer"
                                             data-sort="customer"
                                         >
-                                            Customers
+                                            From
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="customer"
+                                        >
+                                            To
                                         </th>
                                         <th
                                             scope="col"
@@ -667,7 +674,30 @@ export default {
                                             {{ data.product }}
                                         </td>
                                         <td class="customer">
-                                            {{ data.customer }}
+                                            <router-link
+                                                :to="`/customers/view/${data.billing_customer.id}`"
+                                            >
+                                                {{
+                                                    data.billing_customer
+                                                        .first_name +
+                                                    " " +
+                                                    data.billing_customer
+                                                        .last_name
+                                                }}
+                                            </router-link>
+                                        </td>
+                                        <td class="customer">
+                                            <router-link
+                                                :to="`/customers/view/${data.shipping_customer.id}`"
+                                            >
+                                                {{
+                                                    data.shipping_customer
+                                                        .first_name +
+                                                    " " +
+                                                    data.shipping_customer
+                                                        .last_name
+                                                }}
+                                            </router-link>
                                         </td>
                                         <td class="shop">
                                             <b-link
@@ -697,72 +727,12 @@ export default {
                                                 {{ data.ratings }}
                                             </h5>
                                         </td>
-                                        <td
-                                            class="status"
-                                            v-if="data.delivery_status == 'New'"
-                                        >
+                                        <td class="status">
                                             <span
                                                 class="badge bg-primary-subtle text-primary"
-                                                >{{
-                                                    data.delivery_status
-                                                }}</span
                                             >
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="
-                                                data.delivery_status ==
-                                                'Pending'
-                                            "
-                                        >
-                                            <span
-                                                class="badge bg-warning-subtle text-warning"
-                                                >{{
-                                                    data.delivery_status
-                                                }}</span
-                                            >
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="
-                                                data.delivery_status ==
-                                                'Out of Delivered'
-                                            "
-                                        >
-                                            <span
-                                                class="badge bg-danger-subtle text-danger"
-                                                >{{
-                                                    data.delivery_status
-                                                }}</span
-                                            >
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="
-                                                data.delivery_status ==
-                                                'Shipping'
-                                            "
-                                        >
-                                            <span
-                                                class="badge bg-info-subtle text-info"
-                                                >{{
-                                                    data.delivery_status
-                                                }}</span
-                                            >
-                                        </td>
-                                        <td
-                                            class="status"
-                                            v-if="
-                                                data.delivery_status ==
-                                                'Delivered'
-                                            "
-                                        >
-                                            <span
-                                                class="badge bg-success-subtle text-success"
-                                                >{{
-                                                    data.delivery_status
-                                                }}</span
-                                            >
+                                                {{ data.status.name }}
+                                            </span>
                                         </td>
                                         <td>
                                             <ul
@@ -770,7 +740,7 @@ export default {
                                             >
                                                 <li>
                                                     <router-link
-                                                        to="/ecommerce/order-overview"
+                                                        :to="`/orders/view/${data.id}`"
                                                         class="btn btn-subtle-primary btn-icon btn-sm"
                                                         ><i class="ph-eye"></i>
                                                     </router-link>
