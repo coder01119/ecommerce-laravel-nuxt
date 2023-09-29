@@ -42,7 +42,7 @@ export default {
                 type="button"
                 variant="light"
                 class="w-sm btn-hover"
-                @click="deleteModal = false"
+                @click="setDeleteModal(false)"
                 >Close</b-button
             >
             <b-button
