@@ -15,7 +15,8 @@ class StoreOrderItemRequest extends BaseRequest
             'product_id' => "required|exists:products,id|nullable",
             'quantity' => "required|integer",
             'type' => "required",
-            'total' => "decimal:0,2"
+            'parent_id' => "exists:order_items,id|nullable",
+            'total' => ""
         ];
     }
 
@@ -25,7 +26,9 @@ class StoreOrderItemRequest extends BaseRequest
             'product_id.required' => "The product id is required",
             'quantity.required' => "The quantity is required",
             'type.required' => "The type of order item is required",
-            'total.decimal' => "The total has to be in decimal"
+            'total.decimal' => "The total has to be in decimal",
+            'product_id.exists' => "This product id is not exists",
+            'parent_id.exists' => "This order item id is not exists",
         ];
     }
 }
