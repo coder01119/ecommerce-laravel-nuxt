@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\Client\Request;
 
 class Product extends Model
 {
@@ -53,5 +54,10 @@ class Product extends Model
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class, "product_id");
+    }
+
+    public function prices(): HasMany
+    {
+        return $this->hasMany(ProductPrice::class, "product_id")->orderBy("price", "DESC");
     }
 }

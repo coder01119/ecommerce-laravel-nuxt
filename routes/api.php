@@ -11,6 +11,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductPriceController;
 use App\Models\OrderItem;
 
 /*
@@ -64,6 +65,13 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete("{product}/images/{product_image}", "removeImage");
             Route::put("{product}/images/{product_image}", "updateImage");
         });
+
+        Route::controller(ProductPriceController::class)->group(function () {
+            Route::get("{product}/prices", "index");
+            Route::post("{product}/prices", "store");
+            Route::put("{product}/prices/{product_price}", "update");
+            Route::delete("{product}/prices/{product_price}", "destroy");
+        });
     });
 
     Route::prefix("attributes")->group(function () {
@@ -83,9 +91,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::controller(OrderItemController::class)->group(function () {
             Route::get("{order}/items", "index");
-            Route::get("items", "show");
+            Route::get("items/{order_item}", "show");
             Route::post("{order}/items", "store");
-            Route::put("{order}/items/{order_item}", "store");
+            Route::put("{order}/items/{order_item}", "update");
             Route::delete("{order}/items/{order_item}", "destroy");
         });
     });
