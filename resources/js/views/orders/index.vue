@@ -192,10 +192,24 @@ export default {
 
         deleteData() {
             if (this.event.id) {
-                this.orders = this.orders.filter((item) => {
-                    return item.id != this.event.id;
-                });
-                this.deleteModal = false;
+                // Add customer data
+                axios
+                    .delete("/api/orders/" + this.event.id)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+
+                        this.orders = this.orders.filter((item) => {
+                            return item.id != this.event.id;
+                        });
+                        this.deleteModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
         setCurrentTab(tabname) {
@@ -604,30 +618,9 @@ export default {
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
-                                            data-sort="shop"
-                                        >
-                                            Shop
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="payment_method"
-                                        >
-                                            Payment Method
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
                                             data-sort="amount"
                                         >
                                             Amount
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="rating"
-                                        >
-                                            Rating
                                         </th>
                                         <th
                                             scope="col"
@@ -671,7 +664,9 @@ export default {
                                             {{ data.date_end }}
                                         </td>
                                         <td class="products">
-                                            {{ data.product }}
+                                            <p v-for="product of data.items">
+                                                {{ product.id }}
+                                            </p>
                                         </td>
                                         <td class="customer">
                                             <router-link
@@ -699,33 +694,10 @@ export default {
                                                 }}
                                             </router-link>
                                         </td>
-                                        <td class="shop">
-                                            <b-link
-                                                href="#!"
-                                                class="text-reset"
-                                            >
-                                                <img
-                                                    :src="data.img"
-                                                    alt=""
-                                                    class="avatar-xxs rounded-circle me-1 shop-logo"
-                                                />
-                                                <span class="shop-name">{{
-                                                    data.name
-                                                }}</span>
-                                            </b-link>
-                                        </td>
-                                        <td class="payment_method">
-                                            {{ data.pay_method }}
-                                        </td>
                                         <td class="amount">
                                             <span class="fw-medium">{{
-                                                data.price
+                                                data.total
                                             }}</span>
-                                        </td>
-                                        <td class="rating">
-                                            <h5 class="fs-md fw-medium mb-0">
-                                                {{ data.ratings }}
-                                            </h5>
                                         </td>
                                         <td class="status">
                                             <span
@@ -745,7 +717,7 @@ export default {
                                                         ><i class="ph-eye"></i>
                                                     </router-link>
                                                 </li>
-                                                <li>
+                                                <!-- <li>
                                                     <b-link
                                                         href="javascript: void(0);"
                                                         class="btn btn-subtle-secondary btn-icon btn-sm edit-item-btn"
@@ -757,7 +729,7 @@ export default {
                                                             class="ph-pencil"
                                                         ></i>
                                                     </b-link>
-                                                </li>
+                                                </li> -->
                                                 <li>
                                                     <b-link
                                                         href="javascript: void(0);"

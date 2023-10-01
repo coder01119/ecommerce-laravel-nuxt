@@ -254,186 +254,22 @@ export default {
                             >
                                 <thead class="table-active">
                                     <tr>
-                                        <th>Product Items</th>
-                                        <th>Item Price</th>
+                                        <th>Product ID</th>
+                                        <th>Product Name</th>
+                                        <th>Amount</th>
+                                        <th>Tax</th>
                                         <th>Quantity</th>
-                                        <th class="text-end">Amount</th>
+                                        <th>Type</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>
-                                            <div
-                                                class="product-item d-flex align-items-center gap-2"
-                                            >
-                                                <div
-                                                    class="avatar-sm flex-shrink-0"
-                                                >
-                                                    <div
-                                                        class="avatar-title bg-light rounded"
-                                                    >
-                                                        <img
-                                                            :src="pImg1"
-                                                            alt=""
-                                                            class="avatar-xs"
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div class="flex-grow-1">
-                                                    <h6 class="fs-md">
-                                                        <router-link
-                                                            to="/ecommerce/product-details"
-                                                            class="text-reset"
-                                                            >Branded
-                                                            T-Shirts</router-link
-                                                        >
-                                                    </h6>
-                                                    <p class="text-muted mb-0">
-                                                        <b-link
-                                                            href="#!"
-                                                            class="text-reset"
-                                                            >Fashion</b-link
-                                                        >
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>$161.25</td>
-                                        <td>03</td>
-                                        <td class="fw-medium text-end">
-                                            $483.75
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div
-                                                class="product-item d-flex align-items-center gap-2"
-                                            >
-                                                <div
-                                                    class="avatar-sm flex-shrink-0"
-                                                >
-                                                    <div
-                                                        class="avatar-title bg-light rounded"
-                                                    >
-                                                        <img
-                                                            :src="pImg3"
-                                                            alt=""
-                                                            class="avatar-xs"
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div class="flex-grow-1">
-                                                    <h6 class="fs-md">
-                                                        <router-link
-                                                            to="/ecommerce/product-details"
-                                                            class="text-reset"
-                                                            >Fossil gen 5E smart
-                                                            watch</router-link
-                                                        >
-                                                    </h6>
-                                                    <p class="text-muted mb-0">
-                                                        <b-link
-                                                            href="#!"
-                                                            class="text-reset"
-                                                            >Watch</b-link
-                                                        >
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>$69.60</td>
-                                        <td>02</td>
-                                        <td class="fw-medium text-end">
-                                            $139.20
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div
-                                                class="product-item d-flex align-items-center gap-2"
-                                            >
-                                                <div
-                                                    class="avatar-sm flex-shrink-0"
-                                                >
-                                                    <div
-                                                        class="avatar-title bg-light rounded"
-                                                    >
-                                                        <img
-                                                            :src="pImg6"
-                                                            alt=""
-                                                            class="avatar-xs"
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div class="flex-grow-1">
-                                                    <h6 class="fs-md">
-                                                        <router-link
-                                                            to="/ecommerce/product-details"
-                                                            class="text-reset"
-                                                            >Blive Printed Men
-                                                            Round
-                                                            Neck</router-link
-                                                        >
-                                                    </h6>
-                                                    <p class="text-muted mb-0">
-                                                        <b-link
-                                                            href="#!"
-                                                            class="text-reset"
-                                                            >Fashion</b-link
-                                                        >
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>$250.00</td>
-                                        <td>06</td>
-                                        <td class="fw-medium text-end">
-                                            $1,500.00
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div
-                                                class="product-item d-flex align-items-center gap-2"
-                                            >
-                                                <div
-                                                    class="avatar-sm flex-shrink-0"
-                                                >
-                                                    <div
-                                                        class="avatar-title bg-light rounded"
-                                                    >
-                                                        <img
-                                                            :src="pImg9"
-                                                            alt=""
-                                                            class="avatar-xs"
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div class="flex-grow-1">
-                                                    <h6 class="fs-md">
-                                                        <router-link
-                                                            to="/ecommerce/product-details"
-                                                            class="text-reset"
-                                                            >Flip-Flops and
-                                                            House
-                                                            Slippers</router-link
-                                                        >
-                                                    </h6>
-                                                    <p class="text-muted mb-0">
-                                                        <b-link
-                                                            href="#!"
-                                                            class="text-reset"
-                                                            >Footwear</b-link
-                                                        >
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>$150.00</td>
-                                        <td>01</td>
-                                        <td class="fw-medium text-end">
-                                            $150.00
-                                        </td>
+                                    <tr v-for="item of order.items">
+                                        <td>{{ item.id }}</td>
+                                        <td>T-shirt</td>
+                                        <td>{{ item.total }}</td>
+                                        <td>{{ item.tax_total }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td>{{ item.type }}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -464,7 +300,9 @@ export default {
                                     class="text-center border border-dashed p-3 rounded"
                                 >
                                     <p class="text-muted mb-2">Order Amount</p>
-                                    <h6 class="fs-md mb-0">$2,050.18</h6>
+                                    <h6 class="fs-md mb-0">
+                                        {{ order?.total }}
+                                    </h6>
                                 </div>
                             </b-col>
                             <b-col sm="6" lg="6" xl="3">
