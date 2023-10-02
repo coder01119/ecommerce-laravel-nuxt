@@ -21,6 +21,10 @@ class OrderItem extends Model
         'tax_total',
     ];
 
+    protected $with = [
+        'product'
+    ];
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class, "order_id");

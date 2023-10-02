@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
-use App\Models\OrderStatus;
 
 class OrderController extends Controller
 {
@@ -35,31 +34,23 @@ class OrderController extends Controller
 
     public function destroy(Order $order){
 
-        if(empty($order->status) || $order->status->slug != "trash"){
-            $status_id = OrderStatus::firstWhere("slug", "trash")->id;
-
-            $order->fill([
-                "status_id" => $status_id,
-                "prev_status_id" => $order->status_id
-            ])->save();
+        if($order->trashed()){
+            $order->forceDelete();
 
             return response()->json([
-                "message" => "The order was moved to trash"
+                "message" => "Order is deleted"
             ], 201);
         }
 
         $order->delete();
 
         return response()->json([
-            "message" => "Order is deleted"
+            "message" => "Order has added to trash"
         ], 201);
     }
 
     public function restore(Order $order){
-        $order->fill([
-            "status_id" => $order->prev_status_id,
-            "prev_status_id" => null
-        ])->save();
+        $order->restore();
 
         return response()->json([
             "message" => "Order is restored"
