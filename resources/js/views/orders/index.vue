@@ -664,8 +664,15 @@ export default {
                                             {{ data.date_end }}
                                         </td>
                                         <td class="products">
-                                            <p v-for="product of data.items">
-                                                {{ product.id }}
+                                            <p
+                                                class="p-0 m-0"
+                                                v-for="product of data.items"
+                                            >
+                                                <router-link
+                                                    :to="`/product/view/${product.id}`"
+                                                >
+                                                    {{ product.product.name }}
+                                                </router-link>
                                             </p>
                                         </td>
                                         <td class="customer">

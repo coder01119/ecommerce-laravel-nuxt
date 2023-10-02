@@ -70,7 +70,7 @@ export default {
 
                 // Add customer data
                 axios
-                    .post(`/api/products/${this.product.id}/image`, formData)
+                    .post(`/api/products/${this.product.id}/images`, formData)
                     .then(async ({ data }) => {
                         toast.success("Image uploaded successfully.", {
                             autoClose: 3000,
@@ -101,9 +101,11 @@ export default {
             if (this.event.id) {
                 // Add customer data
                 axios
-                    .delete(`/api/products/images/${this.event.id}`)
+                    .delete(
+                        `/api/products/${this.product.id}/images/${this.event.id}`
+                    )
                     .then(async ({ data }) => {
-                        toast.success(data.message);
+                        toast.success("Deleted Successfully.");
 
                         var tempProduct = this.product;
                         console.log("tempProduct", tempProduct);

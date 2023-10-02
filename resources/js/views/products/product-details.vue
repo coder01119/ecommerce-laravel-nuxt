@@ -236,20 +236,26 @@ export default {
                             :thumbs="{ swiper: thumbsSwiper }"
                         >
                             <swiper-slide>
-                                <div class="p-5 mx-4">
+                                <div
+                                    class="p-5 w-100 d-flex justify-content-center align-items-center"
+                                >
                                     <img
                                         :src="product?.thumbnail"
                                         alt=""
-                                        class="img-fluid d-block"
+                                        class="img-fluid d-block w-100"
+                                        style="max-height: 300px"
                                     />
                                 </div>
                             </swiper-slide>
                             <swiper-slide v-for="image of product?.images">
-                                <div class="p-5 mx-4">
+                                <div
+                                    class="p-5 w-100 d-flex justify-content-center align-items-center"
+                                >
                                     <img
                                         :src="image.path"
                                         alt=""
-                                        class="img-fluid d-block"
+                                        class="img-fluid d-block w-100"
+                                        style="max-height: 300px"
                                     />
                                 </div>
                             </swiper-slide>
@@ -302,7 +308,7 @@ export default {
                                     </b-link>
                                 </p>
                                 <h4 class="text-capitalize mb-3">
-                                    {{ product?.name }}
+                                    #{{ product?.id }} - {{ product?.name }}
                                 </h4>
                                 <div class="hstack gap-3 flex-wrap mb-4">
                                     <div class="text-muted">

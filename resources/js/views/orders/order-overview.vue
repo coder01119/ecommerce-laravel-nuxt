@@ -93,7 +93,7 @@ export default {
                         </div>
                         <div class="flex-shrink-0 text-end">
                             <h6 class="fs-md mb-2">
-                                15 Feb, 2023
+                                {{ order?.created_at }}
                                 <i
                                     class="bi bi-calendar4-event align-baseline ms-1"
                                 ></i>
@@ -254,7 +254,7 @@ export default {
                             >
                                 <thead class="table-active">
                                     <tr>
-                                        <th>Product ID</th>
+                                        <th>ID</th>
                                         <th>Product Name</th>
                                         <th>Amount</th>
                                         <th>Tax</th>
@@ -263,9 +263,32 @@ export default {
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    <tr v-if="order.items.length == 0">
+                                        <td colspan="6" class="text-center">
+                                            There is no item for this order.
+                                        </td>
+                                    </tr>
                                     <tr v-for="item of order.items">
                                         <td>{{ item.id }}</td>
-                                        <td>T-shirt</td>
+                                        <td>
+                                            <router-link
+                                                :to="`/product/view/${item.product.id}`"
+                                                class="d-flex align-items-center gap-2"
+                                            >
+                                                <img
+                                                    :src="
+                                                        item.product.thumbnail
+                                                    "
+                                                    alt=""
+                                                    style="
+                                                        height: 40px;
+                                                        width: 40px;
+                                                        overflow: hidden;
+                                                    "
+                                                />
+                                                {{ item.product.name }}
+                                            </router-link>
+                                        </td>
                                         <td>{{ item.total }}</td>
                                         <td>{{ item.tax_total }}</td>
                                         <td>{{ item.quantity }}</td>

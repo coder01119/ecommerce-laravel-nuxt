@@ -736,7 +736,7 @@ export default {
                         :key="index"
                     >
                         <b-card no-body class="ribbon-box ribbon-fill">
-                            <b-card-body class="">
+                            <b-card-body class="d-flex justify-content-center align-items-center">
                                 <b-button
                                     type="button"
                                     size="sm"
