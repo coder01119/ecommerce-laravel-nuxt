@@ -118,7 +118,15 @@ class ProductController extends Controller
 
         ProductAttributeValue::create($validated);
 
-        return response()->json($product->load(["attributeValues"]), 201);
+        $attributes = collect();
+
+        foreach ($product->attributeValues()->get() as $attribute_value) {
+            $attributes->push(AttributeValue::find($attribute_value->id)->attribute()->first());
+        }
+
+        $product->setAttribute("attributes", $attributes->unique()->values());
+
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
     public function removeAttributeValue(Product $product, AttributeValue $attribute_value)

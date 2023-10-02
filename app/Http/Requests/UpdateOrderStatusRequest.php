@@ -24,6 +24,7 @@ class UpdateOrderStatusRequest extends BaseRequest
                 Rule::unique("orders_statuses", "slug")->ignore($order_status_id),
             ],
             "name" => "",
+            "color" => ""
         ];
     }
 
