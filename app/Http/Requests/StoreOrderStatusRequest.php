@@ -15,7 +15,8 @@ class StoreOrderStatusRequest extends BaseRequest
     {
         return [
             "slug" => "required|unique:orders_statuses,slug",
-            "name" => "required"
+            "name" => "required",
+            "color" => ""
         ];
     }
 

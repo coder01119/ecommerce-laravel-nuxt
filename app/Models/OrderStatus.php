@@ -14,7 +14,8 @@ class OrderStatus extends Model
 
     protected $fillable = [
         'slug',
-        'name'
+        'name',
+        'color'
     ];
 
     protected $appends = [
