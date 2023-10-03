@@ -1,16 +1,16 @@
 <script>
-import Layout from "../../layouts/main.vue";
-import PageHeader from "../../components/page-header.vue";
 import { CountTo } from "vue3-count-to";
-
-import { ecommerceOrdersChart } from "./chartsData";
-
-import { orders } from "../../common/data";
 
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
 import axios from "axios";
+import { toast } from "vue3-toastify";
+
+import Layout from "../../layouts/main.vue";
+import PageHeader from "../../components/page-header.vue";
+
+import { ecommerceOrdersChart } from "./chartsData";
 
 import multiUser from "../../../images/users/multi-user.jpg";
 
@@ -708,7 +708,10 @@ export default {
                                         </td>
                                         <td class="status">
                                             <span
-                                                class="badge bg-primary-subtle text-primary"
+                                                class="badge"
+                                                :style="{
+                                                    color: data.status.color,
+                                                }"
                                             >
                                                 {{ data.status.name }}
                                             </span>
@@ -724,19 +727,6 @@ export default {
                                                         ><i class="ph-eye"></i>
                                                     </router-link>
                                                 </li>
-                                                <!-- <li>
-                                                    <b-link
-                                                        href="javascript: void(0);"
-                                                        class="btn btn-subtle-secondary btn-icon btn-sm edit-item-btn"
-                                                        @click="
-                                                            editDetails(data)
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="ph-pencil"
-                                                        ></i>
-                                                    </b-link>
-                                                </li> -->
                                                 <li>
                                                     <b-link
                                                         href="javascript: void(0);"
