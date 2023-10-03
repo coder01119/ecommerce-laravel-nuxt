@@ -111,7 +111,7 @@ class ProductController extends Controller
         if(ProductAttributeValue::where('product_id', $product->id)->where("value_id", $validated['value_id'])->exists()){
             return response()->json([
                 "message" => "This value has been already added"
-            ], 201);
+            ], 409);
         }
 
         $validated['product_id'] = $product->id;
