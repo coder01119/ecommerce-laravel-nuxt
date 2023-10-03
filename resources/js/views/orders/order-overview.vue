@@ -43,10 +43,12 @@ export default {
             barcode,
             order_id: null,
             order: {},
+            order_statuses: [],
         };
     },
     async mounted() {
         this.order_id = this.$route.params.order_id;
+        this.getOrderStatuses();
     },
     watch: {
         order_id() {
@@ -68,6 +70,42 @@ export default {
                 .finally(() => {
                     this.loading = false;
                 });
+        },
+        async getOrderStatuses() {
+            await axios
+                .get("/api/order_statuses")
+                .then(({ data }) => {
+                    this.order_statuses = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        formatDateYMD(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            console.log(formattedDate);
+            return formattedDate;
+            // Do something with the formatted date
+        },
+        formatDateHM(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true,
+            };
+
+            const formattedDate = newDate.toLocaleTimeString("en-US", options);
+            console.log(formattedDate);
+            return formattedDate;
         },
     },
     components: {
@@ -94,13 +132,13 @@ export default {
                         </div>
                         <div class="flex-shrink-0 text-end">
                             <h6 class="fs-md mb-2">
-                                {{ order?.created_at }}
+                                {{ formatDateYMD(order?.created_at) }}
                                 <i
                                     class="bi bi-calendar4-event align-baseline ms-1"
                                 ></i>
                             </h6>
                             <p class="text-muted mb-0">
-                                08:54 AM
+                                {{ formatDateHM(order?.created_at) }}
                                 <i class="bi bi-clock align-baseline ms-1"></i>
                             </p>
                         </div>
@@ -480,69 +518,20 @@ export default {
                         <div
                             class="progress progress-step-arrow progress-info mb-4"
                         >
-                            <b-link
-                                href="#"
-                                class="progress-bar active"
+                            <div
+                                class="progress-bar"
+                                :class="{
+                                    active: order?.status.id >= status.id,
+                                }"
                                 role="progressbar"
                                 style="width: 100%"
                                 aria-valuenow="100"
                                 aria-valuemin="0"
                                 aria-valuemax="100"
-                                ><i
-                                    class="ph-bag align-baseline me-1 d-none d-lg-inline-block"
-                                ></i>
-                                Order Placed</b-link
+                                v-for="status of order_statuses"
                             >
-                            <b-link
-                                href="#"
-                                class="progress-bar active d-none d-xxl-inline-block"
-                                role="progressbar"
-                                style="width: 100%"
-                                aria-valuenow="30"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                                ><i class="ph-package align-middle me-1"></i>
-                                Packed</b-link
-                            >
-                            <b-link
-                                href="#"
-                                class="progress-bar pending d-none d-md-inline-block"
-                                role="progressbar"
-                                style="width: 100%"
-                                aria-valuenow="30"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                                ><i
-                                    class="ph-truck align-baseline me-1 d-none d-lg-inline-block"
-                                ></i>
-                                Shipping</b-link
-                            >
-                            <b-link
-                                href="#"
-                                class="progress-bar d-none d-md-inline-block"
-                                role="progressbar"
-                                style="width: 100%"
-                                aria-valuenow="20"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                                ><i
-                                    class="ph-bicycle align-baseline me-1 d-none d-lg-inline-block"
-                                ></i>
-                                Out For Delivery</b-link
-                            >
-                            <b-link
-                                href="#"
-                                class="progress-bar"
-                                role="progressbar"
-                                style="width: 100%"
-                                aria-valuenow="20"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                                ><i
-                                    class="ph-house-line align-baseline me-1 d-none d-lg-inline-block"
-                                ></i>
-                                Delivered</b-link
-                            >
+                                {{ status?.name }}
+                            </div>
                         </div>
                     </b-card-body>
                 </b-card>
