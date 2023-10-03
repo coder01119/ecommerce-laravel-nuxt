@@ -1,4 +1,7 @@
 <script>
+import axios from "axios";
+import { toast } from "vue3-toastify";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
@@ -6,7 +9,6 @@ import attributes from "../../components/sections/product/add-product/attributes
 import information from "../../components/sections/product/add-product/information.vue";
 import tabs from "../../components/sections/product/add-product/tabs.vue";
 import gallery from "../../components/sections/product/add-product/gallery.vue";
-import axios from "axios";
 
 export default {
     data() {

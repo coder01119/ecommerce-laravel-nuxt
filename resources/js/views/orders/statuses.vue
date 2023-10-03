@@ -48,6 +48,7 @@ export default {
                 id: null,
                 name: "",
                 slug: "",
+                color: "",
             },
             selectedImage: null,
         };
@@ -112,11 +113,17 @@ export default {
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (this.submitted && this.event.name && this.event.slug) {
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.slug &&
+                    this.event.color
+                ) {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
                     formData.append("slug", this.event.slug);
+                    formData.append("color", this.event.color);
                     formData.append("_method", "PUT");
 
                     // Update category data
@@ -161,10 +168,16 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (this.submitted && this.event.name && this.event.slug) {
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.slug &&
+                    this.event.color
+                ) {
                     const formData = new FormData();
                     formData.append("name", this.event.name);
                     formData.append("slug", this.event.slug);
+                    formData.append("color", this.event.color);
 
                     // Add customer data
                     axios
@@ -323,6 +336,7 @@ export default {
                                         <tr>
                                             <th>Slug</th>
                                             <th>Name</th>
+                                            <th>Color</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -340,6 +354,18 @@ export default {
                                             </td>
                                             <td>{{ data.slug }}</td>
                                             <td>{{ data.name }}</td>
+                                            <td
+                                                class="d-flex gap-2 align-items-center"
+                                            >
+                                                <div
+                                                    :style="{
+                                                        background: data.color,
+                                                        height: '20px',
+                                                        width: '20px',
+                                                    }"
+                                                ></div>
+                                                {{ data.color }}
+                                            </td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link
@@ -502,6 +528,28 @@ export default {
                         'is-invalid': submitted && !event.name,
                     }"
                 />
+            </div>
+            <div class="mb-3">
+                <label for="slug-field" class="form-label">Color</label>
+                <!-- <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter name"
+                    v-model="event.name"
+                    :class="{
+                        'is-invalid': submitted && !event.name,
+                    }"
+                /> -->
+                <b-form-input
+                    type="color"
+                    class="w-100"
+                    v-model="event.color"
+                    :class="{
+                        'is-invalid': submitted && !event.color,
+                    }"
+                    id="colorPicker"
+                ></b-form-input>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">

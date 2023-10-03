@@ -1,5 +1,7 @@
 <script>
 import axios from "axios";
+import { toast } from "vue3-toastify";
+
 import Delete_modal from "../../../delete_modal.vue";
 
 export default {
@@ -74,13 +76,13 @@ export default {
                             }
                         )
                         .then(({ data }) => {
+                            console.log("data", data);
                             toast.success("Attributes added successfully.");
-                            var tempProduct = this.product;
-                            tempProduct;
-
                             this.setProduct(data);
                         })
-                        .catch(({ response: { data } }) => {})
+                        .catch(({ response: { data } }) => {
+                            toast.error(data.message);
+                        })
                         .finally(() => {});
                 }
             }
@@ -97,33 +99,6 @@ export default {
         deleteModalToggle(data) {
             this.deleteModal = true;
             this.event.id = data.id;
-        },
-        save() {
-            // Add Attribute Data
-            axios
-                .post("/api/products", formData)
-                .then(async ({ data }) => {
-                    toast.success("Success.", {
-                        autoClose: 3000,
-                    });
-                    this.setProduct(data);
-                    setTimeout(() => {
-                        this.switchTab("attributes");
-                    }, 500);
-                })
-                .catch((error) => {
-                    console.log("Error", error);
-                    // for (let key in data) {
-                    //     let values = data[key];
-
-                    //     for (let i = 0; i < values.length; i++) {
-                    //         toast.error(`${values[i]}`);
-                    //     }
-                    // }
-                })
-                .finally(() => {
-                    //
-                });
         },
     },
     components: { Delete_modal },
@@ -243,14 +218,6 @@ export default {
                             </div>
                         </b-col>
                     </b-row>
-                    <div class="d-flex justify-content-end gap-3 mt-4">
-                        <router-link to="/products">
-                            <b-button variant="danger"> Cancel </b-button>
-                        </router-link>
-                        <b-button type="submit" variant="primary" @click="save">
-                            Save
-                        </b-button>
-                    </div>
                 </b-card-body>
             </b-card>
         </b-col>

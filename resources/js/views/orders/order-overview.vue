@@ -1,5 +1,7 @@
 <script>
 import { GoogleMap, Marker as Markers } from "vue3-google-map";
+import axios from "axios";
+import { toast } from "vue3-toastify";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
@@ -11,7 +13,6 @@ import pImg3 from "../../../images/products/img-3.png";
 import pImg6 from "../../../images/products/img-6.png";
 import pImg9 from "../../../images/products/img-9.png";
 import barcode from "../../../images/barcode.svg";
-import axios from "axios";
 
 export default {
     setup() {
@@ -263,7 +264,7 @@ export default {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-if="order.items.length == 0">
+                                    <tr v-if="order?.items?.length == 0">
                                         <td colspan="6" class="text-center">
                                             There is no item for this order.
                                         </td>
@@ -334,7 +335,10 @@ export default {
                                 >
                                     <p class="text-muted mb-2">Order Status</p>
                                     <span
-                                        class="badge bg-danger-subtle text-danger mb-0"
+                                        class="badge mb-0"
+                                        :style="{
+                                            color: order?.status?.color,
+                                        }"
                                     >
                                         {{ order?.status?.name }}
                                     </span>
@@ -453,22 +457,23 @@ export default {
                     <b-card-header
                         class="d-flex align-items-center flex-wrap gap-2"
                     >
-                        <b-card-title title-tag="h6" class="flex-grow-1 mb-0"
-                            >Order Status</b-card-title
-                        >
+                        <b-card-title title-tag="h6" class="flex-grow-1 mb-0">
+                            Order Status
+                        </b-card-title>
                         <div class="flex-shrink-0">
-                            <b-button type="button" size="sm" class="danger"
-                                ><i class="ph-x align-middle"></i> Cancel
-                                Order</b-button
-                            >
+                            <b-button type="button" size="sm" class="danger">
+                                <i class="ph-x align-middle"></i>
+                                Cancel Order
+                            </b-button>
                             <router-link
                                 to="/invoices/overview"
                                 class="btn btn-primary btn-sm ms-1"
-                                ><i
+                            >
+                                <i
                                     class="ph-download-simple align-middle me-1"
                                 ></i>
-                                Invoice</router-link
-                            >
+                                Invoice
+                            </router-link>
                         </div>
                     </b-card-header>
                     <b-card-body>
@@ -539,19 +544,6 @@ export default {
                                 Delivered</b-link
                             >
                         </div>
-
-                        <!-- google map -->
-                        <GoogleMap
-                            api-key="AIzaSyAbvyBxmMbFhrzP9Z8moyYr6dCr-pzjhBE"
-                            style="width: 100%; height: 300px"
-                            :center="{ lat: -12.043333, lng: -77.028333 }"
-                            :zoom="15"
-                        >
-                            <Markers
-                                :options="markerOptions"
-                                @click="markerClick"
-                            />
-                        </GoogleMap>
                     </b-card-body>
                 </b-card>
             </b-col>
