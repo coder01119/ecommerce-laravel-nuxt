@@ -32,10 +32,22 @@ const routes = [
         component: () => import("../views/orders/index.vue"),
     },
     {
+        path: "/order/new",
+        name: "New Order",
+        meta: { title: "Mew Order", authRequired: true },
+        component: () => import("../views/orders/add-order.vue"),
+    },
+    {
         path: "/orders/view/:order_id",
         name: "Order Overview",
         meta: { title: "Order Overview", authRequired: true },
         component: () => import("../views/orders/order-overview.vue"),
+    },
+    {
+        path: "/orders/edit/:order_id",
+        name: "Edit Order",
+        meta: { title: "Edit Order", authRequired: true },
+        component: () => import("../views/orders/add-order.vue"),
     },
     {
         path: "/order/statuses",

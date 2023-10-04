@@ -220,7 +220,7 @@ export default {
             </li>
             <li class="nav-item">
                 <b-link
-                    class="nav-link menu-link collapsed"
+                    class="nav-link menu-link"
                     href="#sidebarHome"
                     data-bs-toggle="collapse"
                     role="button"
@@ -230,7 +230,7 @@ export default {
                     <i class="ph-gauge"></i>
                     <span data-key="t-home">{{ $t("t-home") }}</span>
                 </b-link>
-                <div class="collapse menu-dropdown" id="sidebarHome">
+                <div class="menu-dropdown" id="sidebarHome">
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
                             <router-link
@@ -264,7 +264,7 @@ export default {
             <li class="nav-item">
                 <b-link
                     href="#sidebarProduct"
-                    class="nav-link menu-link collapsed"
+                    class="nav-link menu-link"
                     data-bs-toggle="collapse"
                     role="button"
                     aria-expanded="false"
@@ -273,7 +273,7 @@ export default {
                     <i class="ph-storefront"></i>
                     <span data-key="t-product">{{ $t("t-product") }}</span>
                 </b-link>
-                <div class="collapse menu-dropdown" id="sidebarProduct">
+                <div class="menu-dropdown" id="sidebarProduct">
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
                             <router-link
@@ -308,7 +308,7 @@ export default {
             <li class="nav-item">
                 <b-link
                     href="#sidebarOrder"
-                    class="nav-link menu-link collapsed"
+                    class="nav-link menu-link"
                     data-bs-toggle="collapse"
                     role="button"
                     aria-expanded="false"
@@ -317,7 +317,7 @@ export default {
                     <i class="ph-list"></i>
                     <span data-key="t-order">{{ $t("t-order") }}</span>
                 </b-link>
-                <div class="collapse menu-dropdown" id="sidebarOrder">
+                <div class="menu-dropdown" id="sidebarOrder">
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
                             <router-link

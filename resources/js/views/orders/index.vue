@@ -538,16 +538,19 @@ export default {
                                         </div>
                                     </div>
 
-                                    <b-button
-                                        type="button"
-                                        variant="primary"
-                                        class="add-btn ms-auto"
-                                        @click="toggleModal"
-                                        ><i
-                                            class="bi bi-plus-circle align-baseline me-1"
-                                        ></i>
-                                        Add Order</b-button
-                                    >
+                                    <router-link :to="`/order/new`">
+                                        <b-button
+                                            type="button"
+                                            variant="primary"
+                                            class="add-btn ms-auto"
+                                            @click="toggleModal"
+                                        >
+                                            <i
+                                                class="bi bi-plus-circle align-baseline me-1"
+                                            ></i>
+                                            Add Order
+                                        </b-button>
+                                    </router-link>
                                 </div>
                             </b-col>
                         </b-row>
@@ -727,6 +730,17 @@ export default {
                                                         ><i class="ph-eye"></i>
                                                     </router-link>
                                                 </li>
+                                                <li>
+                                                    <router-link
+                                                        :to="`/orders/edit/${data.id}`"
+                                                        class="btn btn-subtle-primary btn-icon btn-sm"
+                                                    >
+                                                        <i
+                                                            class="ri-pencil-fill"
+                                                        ></i>
+                                                    </router-link>
+                                                </li>
+
                                                 <li>
                                                     <b-link
                                                         href="javascript: void(0);"
