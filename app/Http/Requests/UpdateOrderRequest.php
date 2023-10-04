@@ -2,18 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class UpdateOrderRequest extends FormRequest
+class UpdateOrderRequest extends BaseRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
     /**
      * Get the validation rules that apply to the request.
      *
@@ -22,7 +12,22 @@ class UpdateOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "billing_customer_id" => "exists:customers,id",
+            "shipping_customer_id" => "exists:customers,id",
+            "date_start" => "date",
+            "date_end" => "date",
+            "status_id" => "exists:orders_statuses,id",
+        ];
+    }
+
+    public function messages() : array
+    {
+        return [
+            "billing_customer_id.exists" => "This id is not exists",
+            "shippig_customer_id.exists" => "This id is not exists",
+            "status_id.exists" => "This id is not exists",
+            "date_start.date" => "It has to be date",
+            "date_end.date" => "It has to be date",
         ];
     }
 }
