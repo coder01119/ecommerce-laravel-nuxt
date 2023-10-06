@@ -92,6 +92,10 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete("{order}", "destroy")->withTrashed();
             Route::put("{order}", "update")->withTrashed();
             Route::post("{order}/restore", "restore")->withTrashed();
+
+            Route::post("{order}/shipping", "addShippingMethod")->withTrashed();
+            Route::put("{order}/shipping", "updateShippingMethod")->withTrashed();
+            Route::delete("{order}/shipping", "destroyShippingMethod")->withTrashed();
         });
 
         Route::controller(OrderItemController::class)->group(function () {

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AddOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use App\Http\Requests\UpdateOrderShippingMethodRequest;
 use App\Models\Order;
+use App\Models\OrderShipping;
 
 class OrderController extends Controller
 {
@@ -13,7 +16,7 @@ class OrderController extends Controller
     }
 
     public function show(Order $order){
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status"]), 201);
+        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
     }
 
     public function store(StoreOrderRequest $request){
@@ -29,7 +32,7 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order){
         $order->fill($request->validated())->save();
 
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status"]), 201);
+        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
     }
 
     public function destroy(Order $order){
@@ -55,5 +58,60 @@ class OrderController extends Controller
         return response()->json([
             "message" => "Order is restored"
         ], 201);
+    }
+
+    public function addShippingMethod(AddOrderShippingMethodRequest $request, Order $order){
+        $validated = $request->validated();
+
+        $validated["tax_total"] = $validated['total'] * 0.21;
+
+        $shipping_method = new OrderShipping($validated);
+
+        $order->shipping_method()->save($shipping_method);
+
+        $order->total += $validated['total'];
+        $order->save();
+
+        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
+    }
+
+    public function updateShippingMethod(UpdateOrderShippingMethodRequest $request, Order $order){ 
+        $shipping_method = $order->shipping_method;
+
+        if(!$shipping_method){
+            return response()->json([
+                "message" => "This order does not have a shipping method"
+            ], 201);
+        }
+
+        $validated = $request->validated();
+
+        if($request->has("total")){
+            $validated["tax_total"] = $validated['total'] * 0.21;
+            $order->total += $validated['total'] - $shipping_method->total;
+        }
+
+        $shipping_method->fill($validated)->save();
+
+        $order->save();
+
+        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
+    }
+
+    public function destroyShippingMethod(Order $order){ 
+        $shipping_method = $order->shipping_method;
+
+        if(!$shipping_method){
+            return response()->json([
+                "message" => "This order does not have a shipping method"
+            ], 201);
+        }
+        $order->total -= $shipping_method->total;
+
+        $shipping_method->delete();
+
+        $order->save();
+
+        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
     }
 }
