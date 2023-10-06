@@ -107,8 +107,8 @@ class ProductController extends Controller
     public function addAttributeValue(AddProductAttributeRequest $request, Product $product)
     {
         $validated = $request->validated();
-        
-        if(ProductAttributeValue::where('product_id', $product->id)->where("value_id", $validated['value_id'])->exists()){
+
+        if (ProductAttributeValue::where('product_id', $product->id)->where("value_id", $validated['value_id'])->exists()) {
             return response()->json([
                 "message" => "This value has been already added"
             ], 409);
@@ -150,12 +150,12 @@ class ProductController extends Controller
             ]));
         }
 
-        return response()->json($product->load(["images"]), 200);
+        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
     }
 
     public function removeImage(Product $product, ProductImage $product_image)
     {
-        if($product_image->product_id != $product->id){
+        if ($product_image->product_id != $product->id) {
             return response()->json([
                 "message" => "The image is not found"
             ], 404);
@@ -172,7 +172,7 @@ class ProductController extends Controller
 
     public function updateImage(UpdateProductImageRequest $request, Product $product, ProductImage $product_image)
     {
-        if($product_image->product_id != $product->id){
+        if ($product_image->product_id != $product->id) {
             return response()->json([
                 "message" => "The image is not found"
             ], 404);

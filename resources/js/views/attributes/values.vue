@@ -1,6 +1,6 @@
 <script>
-import axios from "axios";
 import { toast } from "vue3-toastify";
+import api from "../../utils/api";
 
 export default {
     setup() {},
@@ -67,8 +67,8 @@ export default {
     methods: {
         async getValues() {
             if (this.selectedAttribute?.id) {
-                await axios
-                    .get(`/api/attributes/${this.selectedAttribute.id}/values`)
+                await api
+                    .get(`/attributes/${this.selectedAttribute.id}/values`)
                     .then(({ data }) => {
                         this.values = data;
                     })
@@ -103,18 +103,15 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post(
-                            `/api/attributes/${this.selectedAttribute.id}/values/${value.id}`,
-                            {
-                                ...value,
-                                _method: "PUT",
-                            }
-                        )
+                    api.post(
+                        `/attributes/${this.selectedAttribute.id}/values/${value.id}`,
+                        {
+                            ...value,
+                            _method: "PUT",
+                        }
+                    )
                         .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
+                            toast.success("Success.");
 
                             this.values = this.values.map((item) =>
                                 item.id.toString() == this.event.id.toString()
@@ -138,15 +135,12 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post(
-                            `/api/attributes/${this.selectedAttribute.id}/values`,
-                            value
-                        )
+                    api.post(
+                        `/attributes/${this.selectedAttribute.id}/values`,
+                        value
+                    )
                         .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
+                            toast.success("Success.");
                             this.values.unshift(data);
                             this.editModal = false;
                         })
@@ -186,10 +180,9 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete(
-                        `/api/attributes/${this.selectedAttribute.id}/values/${this.event.id}`
-                    )
+                api.delete(
+                    `/attributes/${this.selectedAttribute.id}/values/${this.event.id}`
+                )
                     .then(async ({ data }) => {
                         toast.success(data.message);
 

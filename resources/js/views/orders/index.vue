@@ -4,7 +4,6 @@ import { CountTo } from "vue3-count-to";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
-import axios from "axios";
 import { toast } from "vue3-toastify";
 
 import Layout from "../../layouts/main.vue";
@@ -13,6 +12,7 @@ import PageHeader from "../../components/page-header.vue";
 import { ecommerceOrdersChart } from "./chartsData";
 
 import multiUser from "../../../images/users/multi-user.jpg";
+import api from "../../utils/api";
 
 export default {
     data() {
@@ -118,8 +118,8 @@ export default {
             return orders.slice(from, to);
         },
         async getOrders() {
-            await axios
-                .get("/api/orders")
+            await api
+                .get("/orders")
                 .then(({ data }) => {
                     this.orders = data;
                 })
@@ -193,8 +193,7 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete("/api/orders/" + this.event.id)
+                api.delete(`/orders/${this.event.id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
 

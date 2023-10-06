@@ -1,6 +1,6 @@
 <script>
-import axios from "axios";
 import { toast } from "vue3-toastify";
+import api from "../../utils/api";
 
 export default {
     setup() {},
@@ -77,8 +77,8 @@ export default {
     },
     methods: {
         async getAttributes() {
-            await axios
-                .get("/api/attributes")
+            await api
+                .get("/attributes")
                 .then(({ data }) => {
                     this.attributes = data;
                 })
@@ -113,15 +113,12 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post("/api/attributes/" + attribute.id, {
-                            ...attribute,
-                            _method: "PUT",
-                        })
+                    api.post("/attributes/" + attribute.id, {
+                        ...attribute,
+                        _method: "PUT",
+                    })
                         .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
+                            toast.success("Success.");
 
                             this.attributes = this.attributes.map((item) =>
                                 item.id.toString() == this.event.id.toString()
@@ -145,8 +142,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post("/api/attributes", attribute)
+                    api.post("/attributes", attribute)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
@@ -189,8 +185,7 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete("/api/attributes/" + this.event.id)
+                api.delete("/attributes/" + this.event.id)
                     .then(async ({ data }) => {
                         toast.success(data.message);
 

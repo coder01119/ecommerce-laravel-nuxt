@@ -1,7 +1,4 @@
 <script>
-import axios from "axios";
-import { toast } from "vue3-toastify";
-
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
@@ -9,6 +6,7 @@ import attributes from "../../components/sections/product/add-product/attributes
 import information from "../../components/sections/product/add-product/information.vue";
 import tabs from "../../components/sections/product/add-product/tabs.vue";
 import gallery from "../../components/sections/product/add-product/gallery.vue";
+import api from "../../utils/api";
 
 export default {
     data() {
@@ -47,8 +45,8 @@ export default {
         },
         async getProduct(product_id) {
             this.loading = true;
-            await axios
-                .get("/api/products/" + product_id)
+            await api
+                .get("/products/" + product_id)
                 .then(({ data }) => {
                     this.event = data;
                     this.setProduct(data);

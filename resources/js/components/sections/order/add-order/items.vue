@@ -394,6 +394,13 @@ export default {
         </b-col>
     </b-row>
 
+    <div class="d-flex justify-content-end mb-3">
+        <router-link :to="`/orders`">
+            <b-button type="submit" variant="success" id="add-btn">
+                Complete
+            </b-button>
+        </router-link>
+    </div>
     <!-- modal Show -->
     <b-modal
         class="fade"

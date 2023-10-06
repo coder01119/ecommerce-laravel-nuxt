@@ -1,13 +1,11 @@
 <script>
-import axios from "axios";
-import { toast } from "vue3-toastify";
-
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
 import items from "../../components/sections/order/add-order/items.vue";
 import order from "../../components/sections/order/add-order/order.vue";
 import tabs from "../../components/sections/order/add-order/tabs.vue";
+import api from "../../utils/api";
 
 export default {
     data() {
@@ -25,7 +23,6 @@ export default {
     computed: {},
     watch: {
         order_id() {
-            console.log("this order_id", this.order_id);
             if (this.order_id) {
                 this.getOrder(this.order_id);
             }
@@ -46,8 +43,8 @@ export default {
         },
         async getOrder(order_id) {
             this.loading = true;
-            await axios
-                .get("/api/orders/" + order_id)
+            await api
+                .get(`/orders/${order_id}`)
                 .then(({ data }) => {
                     this.setOrder(data);
                 })

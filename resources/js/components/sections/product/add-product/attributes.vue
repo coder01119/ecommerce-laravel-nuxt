@@ -1,11 +1,11 @@
 <script>
-import axios from "axios";
 import { toast } from "vue3-toastify";
 
 import Delete_modal from "../../../delete_modal.vue";
+import api from "../../../../utils/api";
 
 export default {
-    props: ["product"],
+    props: ["product", "setProduct"],
     data() {
         return {
             attributes: [],
@@ -27,7 +27,7 @@ export default {
     computed: {},
     watch: {
         product() {
-            console.log("product", product);
+            console.log("product", this.product);
         },
         selectedAttribute() {
             this.getValues();
@@ -35,8 +35,8 @@ export default {
     },
     methods: {
         async getAttributes() {
-            await axios
-                .get("/api/attributes")
+            await api
+                .get("/attributes")
                 .then(({ data }) => {
                     this.attributes = data;
                 })
@@ -45,8 +45,8 @@ export default {
         },
         async getValues() {
             if (this.selectedAttribute && this.selectedAttribute?.id) {
-                await axios
-                    .get(`/api/attributes/${this.selectedAttribute.id}/values`)
+                await api
+                    .get(`/attributes/${this.selectedAttribute.id}/values`)
                     .then(({ data }) => {
                         this.values = data;
                     })
@@ -68,9 +68,9 @@ export default {
                 } else {
                     console.log("this.selectedValue", this.selectedValue);
 
-                    await axios
+                    await api
                         .post(
-                            `/api/products/${this.product.id}/attributes_values`,
+                            `/products/${this.product.id}/attributes_values`,
                             {
                                 value_id: this.selectedValue.id,
                             }
@@ -209,8 +209,8 @@ export default {
                                 <span
                                     class="p-4"
                                     v-if="
-                                        this.product.attribute_values.length ==
-                                        0
+                                        this.product?.attribute_values
+                                            ?.length == 0
                                     "
                                 >
                                     There is no attribute for this product.

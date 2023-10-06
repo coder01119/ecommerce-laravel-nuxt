@@ -5,27 +5,11 @@ import { SimpleBar } from "simplebar-vue3";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
-import axios from "axios";
 import { toast } from "vue3-toastify";
-
-// Editors
-import { reactive } from "vue";
-import CKEditor from "@ckeditor/ckeditor5-vue";
-
-import avatar5 from "../../../images/users/32/avatar-5.jpg";
-import dummyImg from "../../../images/users/32/user-dummy-img.jpg";
+import api from "../../utils/api";
 
 export default {
-    setup() {
-        const state = reactive({
-            content:
-                "<h3><span class='ql-size-large;'>Hello World!</span></h3><p><br></p><h3>This is an simple editable area.</h3><p><br></p><ul><li>Select a text to reveal the toolbar.</li><li>Edit rich document on-the-fly, so elastic!</li></ul><p><br></p><p>End of simple area</p>",
-            _content: "",
-            disabled: false,
-        });
-
-        return { state };
-    },
+    setup() {},
     data() {
         return {
             title: "Categories",
@@ -39,25 +23,14 @@ export default {
                     active: true,
                 },
             ],
-            avatar5,
-            dummyImg,
             customers: [],
-            date: null,
-            config: {
-                mode: "range",
-                dateFormat: "d M, Y",
-            },
-
-            overviewDetails: null,
             categories: [],
 
-            //
             submitted: false,
             categoryModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
-            editData: "",
             event: {
                 id: null,
                 name: "",
@@ -89,59 +62,26 @@ export default {
                         data.parent_id.toLowerCase().includes(search)
                     );
                 });
-            } else if (
-                this.searchStatus != null &&
-                this.searchStatus != "all"
-            ) {
-                return this.categories.filter((data) => {
-                    return data.status == this.searchStatus;
-                });
-            } else if (this.date !== null) {
-                if (this.date !== null) {
-                    var date1 = this.date.split(" to ")[0];
-                    var date2 = this.date.split(" to ")[1];
-                }
-                return this.categories.filter((data) => {
-                    if (
-                        new Date(data.create_date.slice(0, 12)) >=
-                            new Date(date1) &&
-                        new Date(data.create_date.slice(0, 12)) <=
-                            new Date(date2)
-                    ) {
-                        return data;
-                    } else {
-                        return null;
-                    }
-                });
             } else {
                 return this.categories;
             }
         },
     },
-    watch: {
-        categories: {},
-    },
+    watch: {},
     created() {},
     methods: {
         async getCategories() {
-            await axios
-                .get("/api/categories")
+            api.get(`/categories`)
                 .then(({ data }) => {
                     this.categories = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
-
-        // overview-card
-        viewDetails(data) {
-            this.overviewDetails = data;
+                .catch((error) => {
+                    console.error(error);
+                });
         },
         handleImageChange(e) {
             this.selectedImage = e.target.files[0];
         },
-
-        //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
@@ -158,10 +98,8 @@ export default {
                         formData.append("parent_id", this.event.parent_id);
                     }
 
-                    // Update category data
-                    axios
-                        .post("/api/categories/" + this.event.id, formData)
-                        .then(async ({ data }) => {
+                    api.post(`/categories/${this.event.id}`, formData)
+                        .then(({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
@@ -170,7 +108,6 @@ export default {
                             this.categoryModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
-                            console.log("Error", data);
                             if (status == 400) {
                                 for (let key in data) {
                                     let values = data[key];
@@ -193,9 +130,6 @@ export default {
                             } else {
                                 toast.error("Server Error");
                             }
-                        })
-                        .finally(() => {
-                            //
                         });
                 }
             } else {
@@ -210,19 +144,13 @@ export default {
                         formData.append("parent_id", this.event.parent_id);
                     }
 
-                    // Add customer data
-                    axios
-                        .post("/api/categories", formData)
-                        .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
-                            console.log("data", data);
+                    api.post(`/categories`, formData)
+                        .then(({ data }) => {
+                            toast.success("Success.");
                             this.getCategories();
                             this.categoryModal = false;
                         })
-                        .catch(({ response: { data } }) => {
-                            console.log("Error", data);
+                        .catch(({ response: { data, status } }) => {
                             for (let key in data) {
                                 let values = data[key];
 
@@ -230,9 +158,6 @@ export default {
                                     toast.error(`${values[i]}`);
                                 }
                             }
-                        })
-                        .finally(() => {
-                            //
                         });
                 }
             }
@@ -259,9 +184,8 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Delete category data
-                axios
-                    .delete("/api/categories/" + this.event.id)
-                    .then(async ({ data }) => {
+                api.delete(`/categories/${this.event.id}`)
+                    .then(({ data }) => {
                         toast.success(data.message);
 
                         this.categories = this.categories.filter((item) => {
@@ -269,29 +193,11 @@ export default {
                         });
                         this.deleteModal = false;
                     })
-                    .catch(({ response: { data } }) => {
-                        console.log("Error", data);
+                    .catch((error) => {
+                        console.error(error);
                         toast.error(data.message);
-                    })
-                    .finally(() => {
-                        //
                     });
             }
-        },
-
-        formatDate(date) {
-            const newDate = new Date(date);
-            // Formatting options
-            const options = {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-            };
-
-            const formattedDate = newDate.toLocaleDateString("en-US", options);
-            console.log(formattedDate);
-            return formattedDate;
-            // Do something with the formatted date
         },
     },
     components: {

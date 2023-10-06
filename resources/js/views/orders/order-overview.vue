@@ -1,18 +1,12 @@
 <script>
 import { GoogleMap, Marker as Markers } from "vue3-google-map";
-import axios from "axios";
-import { toast } from "vue3-toastify";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
-import avatar1 from "../../../images/users/32/avatar-1.jpg";
-// product imgs
-import pImg1 from "../../../images/products/img-1.png";
-import pImg3 from "../../../images/products/img-3.png";
-import pImg6 from "../../../images/products/img-6.png";
-import pImg9 from "../../../images/products/img-9.png";
 import barcode from "../../../images/barcode.svg";
+
+import api from "../../utils/api";
 
 export default {
     setup() {
@@ -35,11 +29,6 @@ export default {
                     active: true,
                 },
             ],
-            avatar1,
-            pImg1,
-            pImg3,
-            pImg6,
-            pImg9,
             barcode,
             order_id: null,
             order: {},
@@ -52,7 +41,6 @@ export default {
     },
     watch: {
         order_id() {
-            console.log("this order_id", this.order_id);
             if (this.order_id) {
                 this.getOrder(this.order_id);
             }
@@ -61,8 +49,8 @@ export default {
     methods: {
         async getOrder(order_id) {
             this.loading = true;
-            await axios
-                .get("/api/orders/" + order_id)
+            await api
+                .get("/orders/" + order_id)
                 .then(({ data }) => {
                     this.order = data;
                 })
@@ -72,8 +60,8 @@ export default {
                 });
         },
         async getOrderStatuses() {
-            await axios
-                .get("/api/order_statuses")
+            await api
+                .get("/order_statuses")
                 .then(({ data }) => {
                     this.order_statuses = data;
                 })
