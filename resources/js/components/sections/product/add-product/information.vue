@@ -2,11 +2,11 @@
 import { ref, watch } from "vue";
 import useVuelidate from "@vuelidate/core";
 import Multiselect from "@vueform/multiselect";
-import axios from "axios";
 import { toast } from "vue3-toastify";
 
 import DropZone from "@/common/dropZone.vue";
 import docImg from "../../../../../images/new-document.png";
+import api from "../../../../utils/api";
 
 export default {
     props: ["switchTab", "product", "setProduct"],
@@ -107,8 +107,8 @@ export default {
             this.imageSrc = "";
         },
         async getCategories() {
-            await axios
-                .get("/api/categories")
+            await api
+                .get("/categories")
                 .then(({ data }) => {
                     this.categories = data;
                 })
@@ -117,8 +117,8 @@ export default {
         },
 
         async getProduct(product_id) {
-            await axios
-                .get("/api/products/" + product_id)
+            await api
+                .get("/products/" + product_id)
                 .then(({ data }) => {
                     this.event = data;
                     this.setProduct(data);
@@ -127,8 +127,8 @@ export default {
                 .finally(() => {});
         },
         async getProducts() {
-            await axios
-                .get("/api/products")
+            await api
+                .get("/products")
                 .then(({ data }) => {
                     this.products = data;
                 })
@@ -165,8 +165,7 @@ export default {
                     }
 
                     // Add customer data
-                    axios
-                        .post("/api/products/" + this.event.id, formData)
+                    api.post("/products/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Updated product successfully.", {
                                 autoClose: 3000,
@@ -205,8 +204,7 @@ export default {
                     }
 
                     // Add customer data
-                    axios
-                        .post("/api/products", formData)
+                    api.post("/products", formData)
                         .then(async ({ data }) => {
                             toast.success("Created product successfully.", {
                                 autoClose: 3000,

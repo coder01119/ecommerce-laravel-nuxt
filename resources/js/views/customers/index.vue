@@ -5,7 +5,6 @@ import { SimpleBar } from "simplebar-vue3";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
-import axios from "axios";
 import { toast } from "vue3-toastify";
 
 import { customers } from "../../common/data";
@@ -14,6 +13,7 @@ import { customers } from "../../common/data";
 import { reactive } from "vue";
 import CKEditor from "@ckeditor/ckeditor5-vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import api from "../../utils/api";
 
 export default {
     setup() {
@@ -39,17 +39,10 @@ export default {
             perPage: 10,
             pages: [],
             customers: [],
-            date: null,
-            config: {
-                mode: "range",
-                dateFormat: "d M, Y",
-            },
             customer_id: null,
             overviewDetails: null,
-
             editorData: "",
 
-            //
             submitted: false,
             customerModal: false,
             dataEdit: false,
@@ -116,22 +109,22 @@ export default {
     },
     methods: {
         async getCustomer(id) {
-            await axios
-                .get(`/api/customers/${id}`)
-                .then(({ data }) => {
-                    this.overviewDetails = data;
+            api.get(`/customers/${id}`)
+                .then((response) => {
+                    this.overviewDetails = response.data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch((error) => {
+                    console.error(error);
+                });
         },
         async getCustomers() {
-            await axios
-                .get("/api/customers")
-                .then(({ data }) => {
-                    this.customers = data;
+            api.get(`/customers`)
+                .then((response) => {
+                    this.customers = response.data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch((error) => {
+                    console.error(error);
+                });
         },
         setPages() {
             let numberOfPages = Math.ceil(this.customers.length / this.perPage);
@@ -174,12 +167,10 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .put("/api/customers/" + customer.id, customer)
-                        .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
+                    api.put(`/customers/${customer.id}`, customer)
+                        .then((response) => {
+                            toast.success("Success.");
+                            // this.getCustomers();
 
                             this.customers = this.customers.map((item) =>
                                 item.id.toString() == this.event.id.toString()
@@ -189,32 +180,19 @@ export default {
                             this.customerModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
-                            console.log("Error", data);
-                            if (status == 400) {
+                            if (status == 500) {
                                 for (let key in data) {
                                     let values = data[key];
 
-                                    // If there are multiple error messages for the current key
-                                    if (values.length > 1) {
-                                        for (
-                                            let i = 0;
-                                            i < values.length;
-                                            i++
-                                        ) {
-                                            toast.error(
-                                                `[${key}] ${values[i]}`
-                                            );
-                                        }
-                                    } else {
-                                        toast.error(`[${key}] ${values[0]}`);
+                                    if (values.length > 0) {
+                                        values.forEach((value) =>
+                                            toast.error(value)
+                                        );
                                     }
                                 }
                             } else {
                                 toast.error("Server Error");
                             }
-                        })
-                        .finally(() => {
-                            //
                         });
                 }
             } else {
@@ -235,27 +213,27 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post("/api/customers", customer)
-                        .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
-                            this.customers.unshift(data);
+                    api.post(`/customers`, customer)
+                        .then((response) => {
+                            toast.success("Success.");
+
+                            this.customers.unshift(response.data);
                             this.customerModal = false;
                         })
-                        .catch(({ response: { data } }) => {
-                            console.log("Error", data);
-                            for (let key in data) {
-                                let values = data[key];
+                        .catch(({ response: { data, status } }) => {
+                            if (status == 500) {
+                                for (let key in data) {
+                                    let values = data[key];
 
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`${values[i]}`);
+                                    if (values.length > 0) {
+                                        values.forEach((value) =>
+                                            toast.error(value)
+                                        );
+                                    }
                                 }
+                            } else {
+                                toast.error("Server Error");
                             }
-                        })
-                        .finally(() => {
-                            //
                         });
                 }
             }
@@ -285,48 +263,61 @@ export default {
                 note: this.editorData,
             };
 
-            console.log("update note of customer", customer);
-            // Update customer data
-            axios
-                .put("/api/customers/" + this.overviewDetails.id, customer)
-                .then(async ({ data }) => {
-                    toast.success("Success.", {
-                        autoClose: 3000,
-                    });
+            api.put(`/customers/${this.overviewDetails.id}`, customer)
+                .then((response) => {
+                    toast.success("Success.");
 
                     this.customers = this.customers.map((item) =>
                         item.id.toString() == this.overviewDetails.id.toString()
-                            ? { ...item, ...this.overviewDetails, ...data }
+                            ? {
+                                  ...item,
+                                  ...this.overviewDetails,
+                                  ...response.data,
+                              }
                             : item
                     );
                 })
-                .catch(({ response: { data } }) => {
-                    console.log("Error", data);
-                })
-                .finally(() => {
-                    //
+                .catch(({ response: { data, status } }) => {
+                    if (status == 500) {
+                        for (let key in data) {
+                            let values = data[key];
+
+                            if (values.length > 0) {
+                                values.forEach((value) => toast.error(value));
+                            }
+                        }
+                    } else {
+                        toast.error("Server Error");
+                    }
                 });
         },
 
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete("/api/customers/" + this.event.id)
-                    .then(async ({ data }) => {
-                        toast.success(data.message);
+                api.delete(`/customers/${this.event.id}`)
+                    .then((response) => {
+                        toast.success("Success.");
 
                         this.customers = this.customers.filter((item) => {
                             return item.id != this.event.id;
                         });
                         this.deleteModal = false;
                     })
-                    .catch(({ response: { data } }) => {
-                        console.log("Error", data);
-                        toast.error(data.message);
-                    })
-                    .finally(() => {
-                        //
+                    .catch(({ response: { data, status } }) => {
+                        if (status == 500) {
+                            for (let key in data) {
+                                let values = data[key];
+
+                                if (values.length > 0) {
+                                    values.forEach((value) =>
+                                        toast.error(value)
+                                    );
+                                }
+                            }
+                        } else {
+                            toast.error("Server Error");
+                        }
                     });
             }
         },

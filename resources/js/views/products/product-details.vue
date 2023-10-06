@@ -2,14 +2,11 @@
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 import { SimpleBar } from "simplebar-vue3";
-import DropZone from "@/common/dropZone.vue";
 import { ref, watch } from "vue";
 import { Thumbs } from "swiper";
 import SwiperCore, { Pagination, Navigation } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import "swiper/swiper-bundle.css";
-
-import StarRating from "vue-star-rating";
 
 SwiperCore.use([Pagination, Navigation]);
 
@@ -115,10 +112,6 @@ export default {
         },
     },
     methods: {
-        deleteRecord(ele) {
-            ele.target.parentElement.parentElement.parentElement.remove();
-        },
-
         async getProduct(product_id) {
             this.loading = true;
             await axios
@@ -131,64 +124,7 @@ export default {
                     this.loading = false;
                 });
         },
-        //
-        handleSubmit() {
-            if (this.dataEdit) {
-                this.submitted = true;
-                if (this.submitted && this.event.title && this.event.decs) {
-                    this.reviews = this.reviews.map((item) =>
-                        item.id.toString() == this.event.id.toString()
-                            ? {
-                                  ...item,
-                                  ...this.event,
-                              }
-                            : item
-                    );
-                    this.addReviewModal = false;
-                }
-            } else {
-                this.submitted = true;
-                if (this.submitted && this.event.title && this.event.decs) {
-                    const data = {
-                        id: Math.floor(Math.random() * 100 + 20) - 20,
-                        name: "Richard Marshall",
-                        ...this.event,
-                    };
-                    this.reviews.unshift(data);
-                    this.addReviewModal = false;
-                }
-            }
-        },
 
-        editDetails(data) {
-            this.dataEdit = true;
-            this.addReviewModal = true;
-            this.event = {
-                ...data,
-            };
-            this.submitted = false;
-        },
-
-        toggleModal() {
-            this.addReviewModal = true;
-            this.dataEdit = false;
-            this.event = {};
-            this.submitted = false;
-        },
-
-        deleteModalToggle(data) {
-            this.deleteModal = true;
-            this.event.id = data.id;
-        },
-
-        deleteData() {
-            if (this.event.id) {
-                this.reviews = this.reviews.filter((item) => {
-                    return item.id != this.event.id;
-                });
-                this.deleteModal = false;
-            }
-        },
         formatDate(date) {
             const newDate = new Date(date);
             // Formatting options
@@ -211,8 +147,6 @@ export default {
         SimpleBar,
         Swiper,
         SwiperSlide,
-        DropZone,
-        StarRating,
     },
 };
 </script>
@@ -237,7 +171,7 @@ export default {
                         >
                             <swiper-slide>
                                 <div
-                                    class="p-5 w-100 d-flex justify-content-center align-items-center"
+                                    class="p-5 mx-4 w-fu d-flex justify-content-center align-items-center"
                                 >
                                     <img
                                         :src="product?.thumbnail"
@@ -249,7 +183,7 @@ export default {
                             </swiper-slide>
                             <swiper-slide v-for="image of product?.images">
                                 <div
-                                    class="p-5 w-100 d-flex justify-content-center align-items-center"
+                                    class="p-5 mx-4 d-flex justify-content-center align-items-center"
                                 >
                                     <img
                                         :src="image.path"

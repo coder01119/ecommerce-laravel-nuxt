@@ -9,6 +9,7 @@ import axios from "axios";
 import { toast } from "vue3-toastify";
 
 import delete_modal from "../../components/delete_modal.vue";
+import api from "../../utils/api";
 
 export default {
     data() {
@@ -82,8 +83,8 @@ export default {
     },
     methods: {
         async getOrderStatuses() {
-            await axios
-                .get("/api/order_statuses")
+            await api
+                .get("/order_statuses")
                 .then(({ data }) => {
                     this.statuses = data;
                 })
@@ -127,8 +128,7 @@ export default {
                     formData.append("_method", "PUT");
 
                     // Update category data
-                    axios
-                        .post("/api/order_statuses/" + this.event.id, formData)
+                    api.post("/order_statuses/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
@@ -180,8 +180,7 @@ export default {
                     formData.append("color", this.event.color);
 
                     // Add customer data
-                    axios
-                        .post("/api/order_statuses", formData)
+                    api.post("/order_statuses", formData)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
@@ -228,8 +227,7 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Delete category data
-                axios
-                    .delete("/api/order_statuses/" + this.event.id)
+                api.delete("/order_statuses/" + this.event.id)
                     .then(async ({ data }) => {
                         toast.success(data.message);
 

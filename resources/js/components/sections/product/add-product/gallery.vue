@@ -2,11 +2,11 @@
 import { ref, watch } from "vue";
 import useVuelidate from "@vuelidate/core";
 import Multiselect from "@vueform/multiselect";
-import axios from "axios";
 import { toast } from "vue3-toastify";
 
 import DropZone from "@/common/dropZone.vue";
 import docImg from "../../../../../images/new-document.png";
+import api from "../../../../utils/api";
 
 export default {
     props: ["switchTab", "product", "setProduct"],
@@ -69,12 +69,9 @@ export default {
                 formData.append("image", this.dropzoneFile);
 
                 // Add customer data
-                axios
-                    .post(`/api/products/${this.product.id}/images`, formData)
+                api.post(`/products/${this.product.id}/images`, formData)
                     .then(async ({ data }) => {
-                        toast.success("Image uploaded successfully.", {
-                            autoClose: 3000,
-                        });
+                        toast.success("Image uploaded successfully.");
                         this.setProduct(data);
                         this.deleteRecord();
                     })
@@ -100,10 +97,9 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete(
-                        `/api/products/${this.product.id}/images/${this.event.id}`
-                    )
+                api.delete(
+                    `/products/${this.product.id}/images/${this.event.id}`
+                )
                     .then(async ({ data }) => {
                         toast.success("Deleted Successfully.");
 

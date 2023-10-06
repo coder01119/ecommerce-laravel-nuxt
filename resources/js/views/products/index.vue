@@ -9,7 +9,7 @@ import Slider from "@vueform/slider";
 
 import "@vueform/slider/themes/default.css";
 
-import axios from "axios";
+import api from "../../utils/api";
 
 export default {
     data() {
@@ -107,23 +107,23 @@ export default {
     },
     methods: {
         async getCategories() {
-            await axios
-                .get("/api/categories")
+            api.get(`/categories`)
                 .then(({ data }) => {
                     this.categories = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch((error) => {
+                    console.error(error);
+                });
         },
 
         async getProducts() {
-            await axios
-                .get("/api/products")
+            api.get(`/products`)
                 .then(({ data }) => {
                     this.products = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch((error) => {
+                    console.error(error);
+                });
         },
         filterCat(category) {
             this.filterCategory = category;
@@ -153,9 +153,8 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete("/api/products/" + this.event.id)
-                    .then(async ({ data }) => {
+                api.delete(`/products/${this.event.id}`)
+                    .then(({ data }) => {
                         toast.success(data.message);
 
                         this.products = this.products.filter((item) => {
@@ -164,11 +163,7 @@ export default {
                         this.removeModal = false;
                     })
                     .catch((error) => {
-                        console.log("Error", error);
-                        // toast.error(data.message);
-                    })
-                    .finally(() => {
-                        //
+                        console.error(error);
                     });
             }
         },
@@ -736,7 +731,9 @@ export default {
                         :key="index"
                     >
                         <b-card no-body class="ribbon-box ribbon-fill">
-                            <b-card-body class="d-flex justify-content-center align-items-center">
+                            <b-card-body
+                                class="d-flex justify-content-center align-items-center"
+                            >
                                 <b-button
                                     type="button"
                                     size="sm"

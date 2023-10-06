@@ -5,12 +5,6 @@ import PageHeader from "../../components/page-header.vue";
 import attributes from "./attributes.vue";
 import values from "./values.vue";
 
-import axios from "axios";
-import { toast } from "vue3-toastify";
-
-// Editors
-import { reactive } from "vue";
-
 export default {
     setup() {},
     data() {
@@ -37,7 +31,6 @@ export default {
     created() {},
     methods: {
         selectAttribute(attr) {
-            console.log("attr", attr);
             this.selectedAttribute = attr;
         },
     },
