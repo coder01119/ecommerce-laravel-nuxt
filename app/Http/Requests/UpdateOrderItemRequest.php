@@ -14,9 +14,7 @@ class UpdateOrderItemRequest extends BaseRequest
         return [
             'product_id' => "exists:products,id|nullable",
             'quantity' => "integer",
-            'type' => "",
             'parent_id' => "exists:order_items,id|nullable",
-            'total' => "decimal:0,2"
         ];
     }
 

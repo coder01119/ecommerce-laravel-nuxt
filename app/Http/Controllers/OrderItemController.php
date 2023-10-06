@@ -23,35 +23,20 @@ class OrderItemController extends Controller
     public function store(StoreOrderItemRequest $request, Order $order){
         $validated = $request->validated();
 
-        if($order->items()->where("product_id", $request->get("product_id"))->exists()){
-            $order_item = $order->items()->where("product_id", $request->get("product_id"))->first(); 
+        $order_item = null;
+        if($order->items()->where("product_id", $request["product_id"])->exists()){
+            $order_item = $order->items()->where("product_id", $request["product_id"])->first(); 
 
-            $request->merge([
-                "quantity" => ($order_item->quantity + $validated['quantity'])
-            ]);
-
-            $request = new UpdateOrderItemRequest(
-                    $request->query(), 
-                    $request->all(), 
-                    $request->attributes(), 
-                    [], 
-                    [], 
-                    $request->server(), 
-                    $request->content);
-
-            return $this->update(
-                $request,
-                $order, 
-                $order_item);
+            $validated["quantity"] = $order_item->quantity + $validated['quantity'];
         }
 
-        $product = Product::find($request->get("product_id"));
+        $product = Product::find($request["product_id"]);
 
         $product_price = $product->price;
         if(count($product->prices)){
             $new_price = 0;
             foreach($product->prices as $price){
-                if($request->get("quantity") >= $price->min_count){
+                if($validated["quantity"] >= $price->min_count){
                     $new_price = $price->price;
                     continue;
                 }
@@ -60,35 +45,43 @@ class OrderItemController extends Controller
             if($new_price > 0) $product_price = $new_price;
         }
 
-        if(empty($request->input("total"))){
-            $order_item_total = $request->get("quantity") * $product_price;
+        $order_item_total = $validated["quantity"] * $product_price;
 
-            $validated['total'] = $order_item_total;
-        }
-
+        $validated['total'] = $order_item_total;
         $validated['tax_total'] = $validated['total'] * 0.21;
 
-        if(!empty($request->input('parent_id'))){
-            $parent_order_item = OrderItem::find($request->input('parent_id'));
+        if(!empty($validated['parent_id'])){
+            $parent_order_item = OrderItem::find($validated['parent_id']);
 
-            $parent_order_item->total += $validated['total'];
-            $parent_order_item->tax_total += $validated['tax_total'];
+            if(!empty($order_item)){
+                $parent_order_item->total += $order_item_total - $order_item->total;
+                $parent_order_item->tax_total += $validated['tax_total'] - $order_item->tax_total;
+            }else{
+                $parent_order_item->total += $validated['total'];
+                $parent_order_item->tax_total += $validated['tax_total'];
+            }
 
             $parent_order_item->save();
         }
 
-        $order_item = new OrderItem($validated);
+        if(!empty($order_item)){
+            $order->total += $order_item_total - $order_item->total;
+            $order->save();
 
-        $order->items()->save($order_item);
+            $order_item->fill($validated)->save();
+        }else{
+            $order_item = new OrderItem($validated);
+            $order->items()->save($order_item);
 
-        $order->total += $order_item->total;
-        $order->save();
+            $order->total += $order_item->total;
+            $order->save();
+        }
 
         return response()->json($order->load("items"), 200);
     }
 
     public function update(UpdateOrderItemRequest $request, Order $order, OrderItem $order_item){
-        if(empty($request->get("total")) && ($request->get("product_id") != $order_item->product->id || $request->get("quantity") != $order_item->quantity)){
+        if($request->get("product_id") != $order_item->product->id || $request->get("quantity") != $order_item->quantity){
             // Determine the new price
             if(!empty($request->get("product_id"))) $product = Product::find($request->get("product_id"));
             else $product = $order_item->product;
@@ -114,8 +107,8 @@ class OrderItemController extends Controller
             if(!empty($order_item->parent)){
                 $parent_order_item = $order_item->parent;
 
-                $parent_order_item->total += $new_total;
-                $parent_order_item->tax_total += $new_total * 0.21;
+                $parent_order_item->total += $item_total_diff;
+                $parent_order_item->tax_total += $item_total_diff * 0.21;
 
                 $parent_order_item->save();
             }

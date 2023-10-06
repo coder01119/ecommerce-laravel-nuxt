@@ -14,9 +14,7 @@ class StoreOrderItemRequest extends BaseRequest
         return [
             'product_id' => "required|exists:products,id|nullable",
             'quantity' => "required|integer",
-            'type' => "required",
             'parent_id' => "exists:order_items,id|nullable",
-            'total' => ""
         ];
     }
 
