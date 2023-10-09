@@ -337,10 +337,25 @@ export default {
                                 {{ $t("t-order-statuses") }}
                             </router-link>
                         </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/order/shipping-methods"
+                                class="nav-link"
+                                data-key="t-shipping-methods"
+                            >
+                                {{ $t("t-shipping-methods") }}
+                            </router-link>
+                        </li>
                     </ul>
                 </div>
             </li>
 
+            <hr />
+            <hr />
+            <hr />
+            <hr />
+            <hr />
+            <hr />
             <hr />
             <hr />
             <hr />

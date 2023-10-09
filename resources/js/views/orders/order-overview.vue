@@ -1,11 +1,9 @@
 <script>
 import { GoogleMap, Marker as Markers } from "vue3-google-map";
+import QrcodeVue from "qrcode.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
-
-import barcode from "../../../images/barcode.svg";
-
 import api from "../../utils/api";
 
 export default {
@@ -29,7 +27,6 @@ export default {
                     active: true,
                 },
             ],
-            barcode,
             order_id: null,
             order: {},
             order_statuses: [],
@@ -78,7 +75,6 @@ export default {
             };
 
             const formattedDate = newDate.toLocaleDateString("en-US", options);
-            console.log(formattedDate);
             return formattedDate;
             // Do something with the formatted date
         },
@@ -101,6 +97,7 @@ export default {
         PageHeader,
         GoogleMap,
         Markers,
+        QrcodeVue,
     },
 };
 </script>
@@ -267,12 +264,6 @@ export default {
                         <b-card-title title-tag="h6" class="mb-0 flex-grow-1"
                             >Product Items</b-card-title
                         >
-                        <div class="flex-shrink-0">
-                            <b-button type="button" variant="danger" size="sm"
-                                ><i class="ph-x align-middle"></i> Cancel
-                                Order</b-button
-                            >
-                        </div>
                     </b-card-header>
                     <b-card-body>
                         <div class="table-responsive">
@@ -463,66 +454,13 @@ export default {
                                         Scan barcode to track
                                     </p>
                                     <div class="text-center p-3 pb-0">
-                                        <img
-                                            alt="Scan Me!"
-                                            :src="barcode"
-                                            class="img-fluid"
-                                        />
+                                        <qrcode-vue :value="order.id" />
                                     </div>
                                 </div>
                             </b-card-body>
                         </b-card>
                     </b-col>
                 </b-row>
-            </b-col>
-        </b-row>
-
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-header
-                        class="d-flex align-items-center flex-wrap gap-2"
-                    >
-                        <b-card-title title-tag="h6" class="flex-grow-1 mb-0">
-                            Order Status
-                        </b-card-title>
-                        <div class="flex-shrink-0">
-                            <b-button type="button" size="sm" class="danger">
-                                <i class="ph-x align-middle"></i>
-                                Cancel Order
-                            </b-button>
-                            <router-link
-                                to="/invoices/overview"
-                                class="btn btn-primary btn-sm ms-1"
-                            >
-                                <i
-                                    class="ph-download-simple align-middle me-1"
-                                ></i>
-                                Invoice
-                            </router-link>
-                        </div>
-                    </b-card-header>
-                    <b-card-body>
-                        <div
-                            class="progress progress-step-arrow progress-info mb-4"
-                        >
-                            <div
-                                class="progress-bar"
-                                :class="{
-                                    active: order?.status.id >= status.id,
-                                }"
-                                role="progressbar"
-                                style="width: 100%"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                                v-for="status of order_statuses"
-                            >
-                                {{ status?.name }}
-                            </div>
-                        </div>
-                    </b-card-body>
-                </b-card>
             </b-col>
         </b-row>
     </Layout>

@@ -18,6 +18,7 @@ import logoDark from "../../images/logo-dark.png";
 import logoLight from "../../images/logo-light.png";
 
 import avatar1 from "../../images/users/32/avatar-1.jpg";
+import admin from "../../images/admin.jpg";
 import avatar2 from "../../images/users/32/avatar-2.jpg";
 import avatar3 from "../../images/users/32/avatar-3.jpg";
 import avatar5 from "../../images/users/32/avatar-5.jpg";
@@ -46,6 +47,7 @@ export default {
             logoSm,
             logoDark,
             logoLight,
+            admin,
             avatar1,
             avatar2,
             avatar3,
@@ -111,12 +113,12 @@ export default {
             myVar: 1,
             removeCartModal: false,
             removeNotificationModal: false,
+            user: null,
         };
     },
     components: {
         SimpleBar,
     },
-
     methods: {
         logout() {
             toast.success("User logged out!", {
@@ -502,6 +504,8 @@ export default {
     },
     computed: {},
     mounted() {
+        this.user = JSON.parse(sessionStorage.getItem("user"));
+
         this.flag = this.$i18n.locale;
         this.languages.forEach((item) => {
             if (item.language == this.flag) {
@@ -2080,23 +2084,27 @@ export default {
                             <span class="d-flex align-items-center">
                                 <img
                                     class="rounded-circle header-profile-user"
-                                    :src="avatar1"
+                                    :src="admin"
                                     alt="Header Avatar"
                                 />
                                 <span class="text-start ms-xl-2">
                                     <span
                                         class="d-none d-xl-inline-block ms-1 fw-medium user-name-text"
-                                        >Richard Marshall</span
                                     >
+                                        {{ user?.name }}
+                                    </span>
                                     <span
                                         class="d-none d-xl-block ms-1 fs-sm user-name-sub-text"
-                                        >Founder</span
                                     >
+                                        Admin
+                                    </span>
                                 </span>
                             </span>
                         </b-button>
                         <div class="dropdown-menu dropdown-menu-end">
-                            <h6 class="dropdown-header">Welcome Richard!</h6>
+                            <h6 class="dropdown-header">
+                                Welcome {{ user?.name }}!
+                            </h6>
                             <router-link
                                 class="dropdown-item"
                                 to="/pages/profile"
