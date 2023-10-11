@@ -14,7 +14,7 @@ class UpdateProductRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "category_id" => "exists:categories,id",
+            "category_id" => "exists:categories,id|nullable",
             "name" => "string",
             "stock" => "integer",
             "price" => "decimal:0,2",

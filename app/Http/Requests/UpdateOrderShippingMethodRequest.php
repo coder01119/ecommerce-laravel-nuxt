@@ -12,8 +12,7 @@ class UpdateOrderShippingMethodRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name" => "",
-            "total" => "decimal:0,2",
+            "shipping_method_id" => "required|exists:shipping_methods,id",
             "data" => "json|nullable"
         ];
     }
@@ -21,7 +20,7 @@ class UpdateOrderShippingMethodRequest extends BaseRequest
     public function messages()
     {
         return [
-            "total.decimal" => "The total should be decimal",
+            "shipping_method_id.exists" => "This shipping method id is not exists",
             "data.json" => "The data should be json"
         ];
     }

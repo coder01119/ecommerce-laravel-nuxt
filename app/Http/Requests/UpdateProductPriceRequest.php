@@ -13,7 +13,6 @@ class UpdateProductPriceRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'product_id' => "exists:products,id",
             'min_count' => "numeric",
             'price' => "decimal:0,2"
         ];
@@ -22,7 +21,6 @@ class UpdateProductPriceRequest extends BaseRequest
     public function messages():array
     {
         return [
-            'product_id.exists' => "This id is not exists",
             'min_count.numeric' => "The min count has to be numeric",
             'price.decimal' => "The min count has to be decimal"
         ];

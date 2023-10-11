@@ -12,7 +12,7 @@ use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPriceController;
-use App\Models\OrderItem;
+use App\Http\Controllers\ShippingMethodController;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +44,7 @@ Route::middleware('auth:sanctum')->group(function () {
         "attributes" => AttributeController::class,
         "order_statuses" => OrderStatusController::class,
         "orders" => OrderController::class,
+        "shipping_methods" => ShippingMethodController::class
     ]);
 
     Route::prefix("categories")->group(function () {
