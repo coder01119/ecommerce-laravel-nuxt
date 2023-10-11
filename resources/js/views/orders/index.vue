@@ -42,6 +42,7 @@ export default {
                 dateFormat: "d M, Y",
                 defaultDate: "01 Feb 2023 to 28 Feb 2023",
             },
+            statuses: [],
 
             //
             submitted: false,
@@ -67,14 +68,14 @@ export default {
     },
     async mounted() {
         this.getOrders();
+        this.getOrderStatuses();
     },
     computed: {
         displayedPosts() {
             return this.paginate(this.orders).filter((data) => {
-                console.log(data.delivery_status);
                 return (
                     this.currentTab == "total" ||
-                    data.delivery_status.toLowerCase() == this.currentTab
+                    data.status.slug.toLowerCase() == this.currentTab
                 );
             });
         },
@@ -93,6 +94,18 @@ export default {
                 return this.displayedPosts;
             }
         },
+        filteredStatuses() {
+            return this.statuses
+                .map((status) => {
+                    const count = this.orders.filter(
+                        (order) => order.status_id === status.id
+                    ).length;
+                    return { ...status, count: count };
+                })
+                .filter((status) => {
+                    return status.count > 0;
+                });
+        },
     },
     watch: {
         orders() {
@@ -103,6 +116,16 @@ export default {
         this.setPages();
     },
     methods: {
+        async getOrderStatuses() {
+            await api
+                .get("/order_statuses")
+                .then(({ data }) => {
+                    this.statuses = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+
         setPages() {
             let numberOfPages = Math.ceil(this.orders.length / this.perPage);
             this.pages = [];
@@ -227,255 +250,97 @@ export default {
 <template>
     <Layout>
         <PageHeader :title="title" :items="items" />
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-body class="pb-0 mb-lg-n4">
-                        <div class="d-flex z-1 position-relative">
-                            <div class="flex-shrink-0">
-                                <flat-pickr
-                                    v-model="date"
-                                    :config="config"
-                                    class="form-select"
-                                ></flat-pickr>
-                            </div>
-                        </div>
-                    </b-card-body>
-                    <b-card-body class="pt-0">
-                        <apexchart
-                            class="apex-charts"
-                            height="350"
-                            dir="ltr"
-                            :series="ecommerceOrdersChart.series"
-                            :options="ecommerceOrdersChart.chartOptions"
-                        ></apexchart>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
-        <b-row class="row-cols-xxl-5 row-cols-lg-3 row-cols-md-2 row-cols-1">
-            <b-col>
+        <div class="d-flex gap-2 overflow-auto">
+            <b-card
+                no-body
+                class="border-bottom border-3 card-animate border-secondary cursor-pointer"
+                :class="{
+                    'bg-secondary': currentTab === 'total',
+                }"
+                @click="setCurrentTab('total')"
+                style="width: 200px"
+            >
+                <b-card-body>
+                    <h4
+                        class="mb-4"
+                        :class="{
+                            'text-white': currentTab === 'total',
+                        }"
+                    >
+                        <count-to
+                            :startVal="0"
+                            :duration="3"
+                            :endVal="resultQuery.length"
+                        ></count-to>
+                    </h4>
+                    <p
+                        class="fw-medium text-uppercase mb-0"
+                        :class="[
+                            currentTab === 'total'
+                                ? 'text-white'
+                                : 'text-muted',
+                        ]"
+                    >
+                        Total Orders
+                    </p>
+                </b-card-body>
+            </b-card>
+            <div v-for="status of filteredStatuses">
                 <b-card
                     no-body
                     class="border-bottom border-3 card-animate border-secondary cursor-pointer"
-                    :class="{
-                        'bg-secondary': currentTab === 'total',
+                    @click="setCurrentTab(status.slug)"
+                    style="width: 200px"
+                    :style="{
+                        background: status.color,
                     }"
-                    @click="setCurrentTab('total')"
                 >
                     <b-card-body>
-                        <span
-                            class="badge bg-success-subtle text-success float-end"
-                            ><i class="ph-trend-up align-middle me-1"></i>
-                            3.8%</span
-                        >
-
-                        <h4
-                            class="mb-4"
-                            :class="{
-                                'text-white': currentTab === 'total',
-                            }"
-                        >
+                        <h4 class="mb-4">
                             <count-to
                                 :startVal="0"
-                                :duration="5000"
-                                :endVal="21438"
+                                :duration="200"
+                                :endVal="status.count"
                             ></count-to>
                         </h4>
-                        <p
-                            class="fw-medium text-uppercase mb-0"
-                            :class="[
-                                currentTab === 'total'
-                                    ? 'text-white'
-                                    : 'text-muted',
-                            ]"
-                        >
-                            Total Orders
+                        <p class="fw-medium text-uppercase mb-0">
+                            {{ status.name }} Orders
                         </p>
                     </b-card-body>
                 </b-card>
-            </b-col>
-            <b-col>
-                <b-card
-                    no-body
-                    class="border-bottom border-3 card-animate border-primary cursor-pointer"
-                    :class="{
-                        'bg-primary': currentTab === 'new',
-                    }"
-                    @click="setCurrentTab('new')"
-                >
-                    <b-card-body>
-                        <span
-                            class="badge bg-success-subtle text-success float-end"
-                            ><i class="ph-trend-up align-middle me-1"></i>
-                            20.8%</span
-                        >
-                        <h4
-                            class="mb-4"
-                            :class="{
-                                'text-white': currentTab === 'new',
-                            }"
-                        >
-                            <count-to
-                                :startVal="0"
-                                :duration="5000"
-                                :endVal="5963"
-                            ></count-to>
-                        </h4>
-
-                        <p
-                            class="fw-medium text-uppercase mb-0"
-                            :class="[
-                                currentTab === 'new'
-                                    ? 'text-white'
-                                    : 'text-muted',
-                            ]"
-                        >
-                            New Orders
-                        </p>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-            <b-col>
-                <b-card
-                    no-body
-                    class="border-bottom border-3 card-animate border-warning cursor-pointer"
-                    :class="{
-                        'bg-warning': currentTab === 'pending',
-                    }"
-                    @click="setCurrentTab('pending')"
-                >
-                    <b-card-body>
-                        <span
-                            class="badge bg-success-subtle text-success float-end"
-                            ><i class="ph-trend-up align-middle me-1"></i>
-                            12.6%</span
-                        >
-                        <h4
-                            class="mb-4"
-                            :class="{
-                                'text-white': currentTab === 'pending',
-                            }"
-                        >
-                            <count-to
-                                :startVal="0"
-                                :duration="5000"
-                                :endVal="4620"
-                            ></count-to>
-                        </h4>
-
-                        <p
-                            class="fw-medium text-uppercase mb-0"
-                            :class="[
-                                currentTab === 'pending'
-                                    ? 'text-white'
-                                    : 'text-muted',
-                            ]"
-                        >
-                            Pending Orders
-                        </p>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-            <b-col>
-                <b-card
-                    no-body
-                    class="border-bottom border-3 card-animate border-success cursor-pointer"
-                    :class="{
-                        'bg-success': currentTab === 'delivered',
-                    }"
-                    @click="setCurrentTab('delivered')"
-                >
-                    <b-card-body>
-                        <span
-                            class="badge bg-success-subtle text-success float-end"
-                            ><i class="ph-trend-up align-middle me-1"></i>
-                            18.7%</span
-                        >
-                        <h4
-                            class="mb-4"
-                            :class="{
-                                'text-white': currentTab === 'delivered',
-                            }"
-                        >
-                            <count-to
-                                :startVal="0"
-                                :duration="5000"
-                                :endVal="8541"
-                            ></count-to>
-                        </h4>
-
-                        <p
-                            class="fw-medium text-uppercase mb-0"
-                            :class="[
-                                currentTab === 'delivered'
-                                    ? 'text-white'
-                                    : 'text-muted',
-                            ]"
-                        >
-                            Delivered Orders
-                        </p>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-            <b-col>
-                <b-card
-                    no-body
-                    class="border-bottom border-3 card-animate border-danger cursor-pointer"
-                    :class="{
-                        'bg-danger': currentTab === 'cancelled',
-                    }"
-                    @click="setCurrentTab('cancelled')"
-                >
-                    <b-card-body>
-                        <span
-                            class="badge bg-danger-subtle text-danger float-end"
-                            ><i class="ph-trend-down align-middle me-1"></i>
-                            7.1%</span
-                        >
-                        <h4
-                            class="mb-4"
-                            :class="{
-                                'text-white': currentTab === 'cancelled',
-                            }"
-                        >
-                            <count-to
-                                :startVal="0"
-                                :duration="5000"
-                                :endVal="2314"
-                            ></count-to>
-                        </h4>
-
-                        <p
-                            class="fw-medium text-uppercase mb-0"
-                            :class="[
-                                currentTab === 'cancelled'
-                                    ? 'text-white'
-                                    : 'text-muted',
-                            ]"
-                        >
-                            Cancelled Orders
-                        </p>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
+            </div>
+        </div>
 
         <b-row>
             <b-col lg="12">
                 <b-card no-body id="orderList">
                     <b-card-header>
                         <b-row class="align-items-center gy-3">
-                            <b-col lg="3" md="6">
-                                <div class="search-box">
-                                    <input
-                                        type="text"
-                                        class="form-control search"
-                                        placeholder="Search for order ID, customer, order status or something..."
-                                        v-model="searchQuery"
-                                    />
-                                    <i class="ri-search-line search-icon"></i>
-                                </div>
+                            <b-col lg="6" md="6">
+                                <b-row>
+                                    <b-col md="7">
+                                        <div class="search-box">
+                                            <input
+                                                type="text"
+                                                class="form-control search"
+                                                placeholder="Search for order ID, customer, order status or something..."
+                                                v-model="searchQuery"
+                                            />
+                                            <i
+                                                class="ri-search-line search-icon"
+                                            ></i>
+                                        </div>
+                                    </b-col>
+                                    <!-- <b-col md="5">
+                                        <div class="flex-shrink-0">
+                                            <flat-pickr
+                                                v-model="date"
+                                                :config="config"
+                                                class="form-select"
+                                            ></flat-pickr>
+                                        </div>
+                                    </b-col> -->
+                                </b-row>
                             </b-col>
 
                             <b-col md="auto" class="ms-md-auto">
@@ -489,53 +354,6 @@ export default {
                                         onClick="deleteMultiple()"
                                         ><i class="ri-delete-bin-2-line"></i
                                     ></b-button>
-                                    <div
-                                        class="dropdown card-header-dropdown sortble-dropdown flex-shrink-0"
-                                    >
-                                        <b-link
-                                            class="text-reset dropdown-btn"
-                                            href="#"
-                                            data-bs-toggle="dropdown"
-                                            aria-haspopup="true"
-                                            aria-expanded="false"
-                                        >
-                                            <span
-                                                class="text-muted dropdown-title"
-                                                >Order Date</span
-                                            >
-                                            <i
-                                                class="mdi mdi-chevron-down ms-1"
-                                            ></i>
-                                        </b-link>
-                                        <div
-                                            class="dropdown-menu dropdown-menu-end"
-                                        >
-                                            <b-link
-                                                href="#"
-                                                class="dropdown-item sort"
-                                                data-sort="order_date"
-                                                >Order Date</b-link
-                                            >
-                                            <b-link
-                                                href="#"
-                                                class="dropdown-item sort"
-                                                data-sort="order_id"
-                                                >Order ID</b-link
-                                            >
-                                            <b-link
-                                                href="#"
-                                                class="dropdown-item sort"
-                                                data-sort="amount"
-                                                >Amount</b-link
-                                            >
-                                            <b-link
-                                                href="#"
-                                                class="dropdown-item sort"
-                                                data-sort="status"
-                                                >Status</b-link
-                                            >
-                                        </div>
-                                    </div>
 
                                     <router-link :to="`/order/new`">
                                         <b-button
