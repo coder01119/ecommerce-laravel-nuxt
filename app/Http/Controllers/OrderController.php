@@ -8,9 +8,13 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Http\Requests\UpdateOrderShippingMethodRequest;
 use App\Models\Order;
 use App\Models\OrderShipping;
+use App\Models\ShippingMethod;
+use App\Traits\ShippingCalculationTrait;
 
 class OrderController extends Controller
 {
+    use ShippingCalculationTrait;
+
     public function index(){
         return response()->json(Order::all(), 201);
     }
@@ -63,11 +67,16 @@ class OrderController extends Controller
     public function addShippingMethod(AddOrderShippingMethodRequest $request, Order $order){
         $validated = $request->validated();
 
+        $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
+        $shipping_cost_str = $shipping_method->cost;
+
+        $validated['total'] = $this->costCalculation($shipping_cost_str, $order);
+
         $validated["tax_total"] = $validated['total'] * 0.21;
 
-        $shipping_method = new OrderShipping($validated);
+        $order_shipping_method = new OrderShipping($validated);
 
-        $order->shipping_method()->save($shipping_method);
+        $order->shipping_method()->save($order_shipping_method);
 
         $order->total += $validated['total'];
         $order->save();
@@ -76,9 +85,9 @@ class OrderController extends Controller
     }
 
     public function updateShippingMethod(UpdateOrderShippingMethodRequest $request, Order $order){ 
-        $shipping_method = $order->shipping_method;
+        $order_shipping_method = $order->shipping_method()->first();
 
-        if(!$shipping_method){
+        if(!$order_shipping_method){
             return response()->json([
                 "message" => "This order does not have a shipping method"
             ], 201);
@@ -86,12 +95,15 @@ class OrderController extends Controller
 
         $validated = $request->validated();
 
-        if($request->has("total")){
-            $validated["tax_total"] = $validated['total'] * 0.21;
-            $order->total += $validated['total'] - $shipping_method->total;
-        }
+        $shipping_method = ShippingMethod::find(!empty($validated['shipping_method_id'])?$validated['shipping_method_id']:$order_shipping_method->shipping_method_id);
+        $shipping_cost_str = $shipping_method->cost;
 
-        $shipping_method->fill($validated)->save();
+        $validated['total'] = $this->costCalculation($shipping_cost_str, $order);
+
+        $validated["tax_total"] = $validated['total'] * 0.21;
+        $order->total += $validated['total'] - $shipping_method->total;
+
+        $order_shipping_method->fill($validated)->save();
 
         $order->save();
 
@@ -99,7 +111,7 @@ class OrderController extends Controller
     }
 
     public function destroyShippingMethod(Order $order){ 
-        $shipping_method = $order->shipping_method;
+        $shipping_method = $order->shipping_method()->first();
 
         if(!$shipping_method){
             return response()->json([
