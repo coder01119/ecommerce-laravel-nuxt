@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreShippingMethodRequest;
 use App\Http\Requests\UpdateShippingMethodRequest;
 use App\Models\ShippingMethod;
+use App\Traits\ShippingCalculationTrait;
 use Illuminate\Http\Request;
 
 class ShippingMethodController extends Controller
 {
+    use ShippingCalculationTrait;
+
     public function index(){
         return response()->json(ShippingMethod::all(), 201);
     }
@@ -36,5 +39,15 @@ class ShippingMethodController extends Controller
         return response()->json([
             "message" => "The shipping method is deleted"
         ], 201);
+    }
+
+    public function calculateCost(Request $request, ShippingMethod $shipping_method){
+        $shipping_cost_str = $shipping_method->cost;
+
+        $address = (!empty($request['address'])) ? $request['address'] : "";
+
+        $total = $this->costCalculation($shipping_cost_str, $address);
+
+        return response()->json($total, 200);
     }
 }

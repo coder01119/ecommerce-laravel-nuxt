@@ -64,13 +64,17 @@ class OrderController extends Controller
         ], 201);
     }
 
+    public function indexShippingMethod(Order $order){
+        return response()->json($order->shipping_method, 201);
+    }
+
     public function addShippingMethod(AddOrderShippingMethodRequest $request, Order $order){
         $validated = $request->validated();
 
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
         $shipping_cost_str = $shipping_method->cost;
 
-        $validated['total'] = $this->costCalculation($shipping_cost_str, $order);
+        $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shipping_customer->full_address);
 
         $validated["tax_total"] = $validated['total'] * 0.21;
 
@@ -98,7 +102,7 @@ class OrderController extends Controller
         $shipping_method = ShippingMethod::find(!empty($validated['shipping_method_id'])?$validated['shipping_method_id']:$order_shipping_method->shipping_method_id);
         $shipping_cost_str = $shipping_method->cost;
 
-        $validated['total'] = $this->costCalculation($shipping_cost_str, $order);
+        $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shipping_customer->full_address);
 
         $validated["tax_total"] = $validated['total'] * 0.21;
         $order->total += $validated['total'] - $shipping_method->total;
