@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\AddOrderShippingMethodRequest;
+use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
-use App\Http\Requests\UpdateOrderShippingMethodRequest;
 use App\Models\Order;
-use App\Models\OrderShipping;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
 
@@ -68,46 +66,23 @@ class OrderController extends Controller
         return response()->json($order->shipping_method, 201);
     }
 
-    public function addShippingMethod(AddOrderShippingMethodRequest $request, Order $order){
+    public function setShippingMethod(SetOrderShippingMethodRequest $request, Order $order){
         $validated = $request->validated();
 
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
         $shipping_cost_str = $shipping_method->cost;
 
         $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shipping_customer->full_address);
-
         $validated["tax_total"] = $validated['total'] * 0.21;
 
-        $order_shipping_method = new OrderShipping($validated);
+        $order->total += $validated['total'] - ((!empty($order->shipping_method)) ? $order->shipping_method->total : 0);
 
-        $order->shipping_method()->save($order_shipping_method);
-
-        $order->total += $validated['total'];
-        $order->save();
-
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
-    }
-
-    public function updateShippingMethod(UpdateOrderShippingMethodRequest $request, Order $order){ 
-        $order_shipping_method = $order->shipping_method()->first();
-
-        if(!$order_shipping_method){
-            return response()->json([
-                "message" => "This order does not have a shipping method"
-            ], 201);
-        }
-
-        $validated = $request->validated();
-
-        $shipping_method = ShippingMethod::find(!empty($validated['shipping_method_id'])?$validated['shipping_method_id']:$order_shipping_method->shipping_method_id);
-        $shipping_cost_str = $shipping_method->cost;
-
-        $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shipping_customer->full_address);
-
-        $validated["tax_total"] = $validated['total'] * 0.21;
-        $order->total += $validated['total'] - $shipping_method->total;
-
-        $order_shipping_method->fill($validated)->save();
+        $order->shipping_method()->updateOrCreate(
+            [
+                "order_id" => $order->id
+            ],
+            $validated
+        );
 
         $order->save();
 

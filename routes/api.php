@@ -95,8 +95,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/restore", "restore")->withTrashed();
 
             Route::get("{order}/shipping", "indexShippingMethod")->withTrashed();
-            Route::post("{order}/shipping", "addShippingMethod")->withTrashed();
-            Route::put("{order}/shipping", "updateShippingMethod")->withTrashed();
+            Route::post("{order}/shipping", "setShippingMethod")->withTrashed();
             Route::delete("{order}/shipping", "destroyShippingMethod")->withTrashed();
         });
 
