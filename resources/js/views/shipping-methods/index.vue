@@ -27,26 +27,20 @@ export default {
             ],
             methods: [],
 
-            overviewDetails: null,
-            categories: [],
-
             page: 1,
             perPage: 10,
             pages: [],
             //
             submitted: false,
-            statusModal: false,
+            methodModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
             editData: "",
             event: {
-                id: null,
                 name: "",
-                slug: "",
-                color: "",
+                cost: "",
             },
-            selectedImage: null,
         };
     },
     async mounted() {
@@ -62,7 +56,7 @@ export default {
                 return this.displayedPosts.filter((data) => {
                     return (
                         data.name.toLowerCase().includes(search) ||
-                        data.slug.toLowerCase().includes(search)
+                        data.cost.toLowerCase().includes(search)
                     );
                 });
             } else {
@@ -79,7 +73,7 @@ export default {
     methods: {
         async getShippingMethods() {
             await api
-                .get("/order_statuses")
+                .get("/shipping_methods")
                 .then(({ data }) => {
                     this.methods = data;
                 })
@@ -98,60 +92,37 @@ export default {
                 this.pages.push(index);
             }
         },
-        paginate(statuses) {
+        paginate(methods) {
             let page = this.page;
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return statuses.slice(from, to);
+            return methods.slice(from, to);
         },
         //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.slug &&
-                    this.event.color
-                ) {
-                    const formData = new FormData();
-
-                    formData.append("name", this.event.name);
-                    formData.append("slug", this.event.slug);
-                    formData.append("color", this.event.color);
-                    formData.append("_method", "PUT");
+                if (this.submitted && this.event.name && this.event.cost) {
+                    const method = {
+                        ...this.event,
+                    };
 
                     // Update category data
-                    api.post("/order_statuses/" + this.event.id, formData)
+                    api.put("/shipping_methods/" + this.event.id, method)
                         .then(async ({ data }) => {
                             toast.success("Success.");
-                            this.getOrderStatuses();
-                            this.statusModal = false;
+                            this.getShippingMethods();
+                            this.methodModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
-                            if (status == 400) {
-                                for (let key in data) {
-                                    let values = data[key];
+                            for (let key in data) {
+                                let values = data[key];
 
-                                    // If there are multiple error messages for the current key
-                                    if (values.length > 1) {
-                                        for (
-                                            let i = 0;
-                                            i < values.length;
-                                            i++
-                                        ) {
-                                            toast.error(
-                                                `[${key}] ${values[i]}`
-                                            );
-                                        }
-                                    } else {
-                                        toast.error(`[${key}] ${values[0]}`);
-                                    }
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
                                 }
-                            } else {
-                                toast.error("Server Error");
                             }
                         })
                         .finally(() => {
@@ -160,23 +131,17 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.slug &&
-                    this.event.color
-                ) {
-                    const formData = new FormData();
-                    formData.append("name", this.event.name);
-                    formData.append("slug", this.event.slug);
-                    formData.append("color", this.event.color);
+                if (this.submitted && this.event.name && this.event.cost) {
+                    const method = {
+                        ...this.event,
+                    };
 
                     // Add customer data
-                    api.post("/order_statuses", formData)
+                    api.post("/shipping_methods", method)
                         .then(async ({ data }) => {
                             toast.success("Success.");
-                            this.getOrderStatuses();
-                            this.statusModal = false;
+                            this.getShippingMethods();
+                            this.methodModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
@@ -197,13 +162,13 @@ export default {
 
         editDetails(data) {
             this.dataEdit = true;
-            this.statusModal = true;
+            this.methodModal = true;
             this.event = { ...data };
             this.submitted = false;
         },
 
         toggleModal() {
-            this.statusModal = true;
+            this.methodModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
@@ -216,13 +181,10 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Delete category data
-                api.delete("/order_statuses/" + this.event.id)
+                api.delete(`/shipping_methods/${this.event.id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-
-                        this.methods = this.methods.filter((item) => {
-                            return item.id != this.event.id;
-                        });
+                        this.getShippingMethods();
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -278,7 +240,7 @@ export default {
                                             <input
                                                 type="text"
                                                 class="form-control search"
-                                                placeholder="Search Slug, Name etc..."
+                                                placeholder="Search name and cost"
                                                 v-model="searchQuery"
                                             />
                                             <i
@@ -307,7 +269,7 @@ export default {
                                     ><i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Status</b-button
+                                    Add Method</b-button
                                 >
                             </b-col>
                         </b-row>
@@ -321,9 +283,8 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
-                                            <th>Slug</th>
                                             <th>Name</th>
-                                            <th>Color</th>
+                                            <th>Cost</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -339,20 +300,8 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
-                                            <td>{{ data.slug }}</td>
                                             <td>{{ data.name }}</td>
-                                            <td
-                                                class="d-flex gap-2 align-items-center"
-                                            >
-                                                <div
-                                                    :style="{
-                                                        background: data.color,
-                                                        height: '20px',
-                                                        width: '20px',
-                                                    }"
-                                                ></div>
-                                                {{ data.color }}
-                                            </td>
+                                            <td>{{ data.cost }}</td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link
@@ -404,13 +353,13 @@ export default {
                                 <b-col cols="sm">
                                     <div class="text-muted">
                                         Showing
-                                        <span class="fw-semibold">{{
-                                            resultQuery.length
-                                        }}</span>
+                                        <span class="fw-semibold">
+                                            {{ resultQuery.length }}
+                                        </span>
                                         of
-                                        <span class="fw-semibold">{{
-                                            statuses.length
-                                        }}</span>
+                                        <span class="fw-semibold">
+                                            {{ methods.length }}
+                                        </span>
                                         Results
                                     </div>
                                 </b-col>
@@ -467,11 +416,11 @@ export default {
     <!-- modal Show -->
     <b-modal
         class="fade"
-        v-model="statusModal"
+        v-model="methodModal"
         hide-footer
         header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Status' : 'Add Status'"
-        id="statusModal"
+        :title="dataEdit ? 'Edit Shipping Mehtod' : 'Add Shipping Method'"
+        id="methodModal"
         centered
     >
         <b-form
@@ -480,31 +429,8 @@ export default {
             novalidate
             @submit.prevent="handleSubmit"
         >
-            <div class="mb-3" v-if="dataEdit">
-                <label for="id-field" class="form-label">ID</label>
-                <input
-                    type="text"
-                    id="id-field"
-                    class="form-control"
-                    v-model="event.id"
-                    disabled
-                />
-            </div>
             <div class="mb-3">
-                <label for="slug-field" class="form-label">Slug</label>
-                <input
-                    type="text"
-                    id="slug-field"
-                    class="form-control"
-                    placeholder="Enter slug"
-                    v-model="event.slug"
-                    :class="{
-                        'is-invalid': submitted && !event.slug,
-                    }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="slug-field" class="form-label">Name</label>
+                <label for="name-field" class="form-label">Name</label>
                 <input
                     type="text"
                     id="name-field"
@@ -517,38 +443,29 @@ export default {
                 />
             </div>
             <div class="mb-3">
-                <label for="slug-field" class="form-label">Color</label>
-                <!-- <input
+                <label for="cost-field" class="form-label">Cost</label>
+                <input
                     type="text"
-                    id="name-field"
+                    id="cost-field"
                     class="form-control"
-                    placeholder="Enter name"
-                    v-model="event.name"
+                    placeholder="Enter cost"
+                    v-model="event.cost"
                     :class="{
-                        'is-invalid': submitted && !event.name,
+                        'is-invalid': submitted && !event.cost,
                     }"
-                /> -->
-                <b-form-input
-                    type="color"
-                    class="w-100"
-                    v-model="event.color"
-                    :class="{
-                        'is-invalid': submitted && !event.color,
-                    }"
-                    id="colorPicker"
-                ></b-form-input>
+                />
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
                         type="button"
                         variant="light"
-                        @click="statusModal = false"
+                        @click="methodModal = false"
                     >
                         Close
                     </b-button>
                     <b-button type="submit" variant="success" id="add-btn">
-                        {{ dataEdit ? "Update" : "Add Category" }}
+                        {{ dataEdit ? "Update" : "Add Shipping Method" }}
                     </b-button>
                 </div>
             </div>

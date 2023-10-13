@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-class UpdateOrderShippingMethodRequest extends BaseRequest
+class SetOrderShippingMethodRequest extends BaseRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -20,6 +20,7 @@ class UpdateOrderShippingMethodRequest extends BaseRequest
     public function messages()
     {
         return [
+            "shipping_method_id.required" => "The shipping method id of the shipping method is required",
             "shipping_method_id.exists" => "This shipping method id is not exists",
             "data.json" => "The data should be json"
         ];
