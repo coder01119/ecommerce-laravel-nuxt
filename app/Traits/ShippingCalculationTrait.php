@@ -17,19 +17,24 @@ trait ShippingCalculationTrait{
         ->request();
 
         $rows = $response->rows();
+
+        if(empty($rows)){
+            return 0;
+        }
+
         $elements = $rows[0]->elements();
         $element = $elements[0];
 
         return $element->distance() / 1000;
     }
     
-    public function costCalculation(string $formula, Order $order){
+    public function costCalculation(string $formula, string $address = ""){
         $stringCalc = new StringCalc();
 
         $current_formula = $formula;
 
         if(str_contains($formula, "[distance]")){
-            $distance = $this->distance($order->shipping_customer->full_address);
+            $distance = $this->distance($address);
 
             $current_formula = str_replace('[distance]', $distance, $current_formula);
         }
