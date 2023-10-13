@@ -48,6 +48,7 @@
         "multiselect": "^0.9.12",
         "node-sass": "8.0.0",
         "prismjs": "^1.29.0",
+        "qrcode.vue": "^3.4.1",
         "sass-loader": "^13.2.2",
         "simplebar": "^6.2.5",
         "simplebar-vue": "^2.3.3",

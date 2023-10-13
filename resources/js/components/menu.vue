@@ -306,6 +306,15 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/shipping-methods" class="nav-link menu-link">
+                    <i class="ph-shopping-bag"></i>
+                    <span data-key="t-shipping-methods">
+                        {{ $t("t-shipping-methods") }}
+                    </span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <b-link
                     href="#sidebarOrder"
                     class="nav-link menu-link"
@@ -341,6 +350,12 @@ export default {
                 </div>
             </li>
 
+            <hr />
+            <hr />
+            <hr />
+            <hr />
+            <hr />
+            <hr />
             <hr />
             <hr />
             <hr />
