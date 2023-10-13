@@ -26,6 +26,13 @@ const routes = [
     },
 
     {
+        path: "/shipping-methods",
+        name: "Shipping Methods",
+        meta: { title: "Shipping Methods", authRequired: true },
+        component: () => import("../views/shipping-methods/index.vue"),
+    },
+
+    {
         path: "/orders",
         name: "Orders",
         meta: { title: "Orders", authRequired: true },
@@ -36,12 +43,6 @@ const routes = [
         name: "New Order",
         meta: { title: "Mew Order", authRequired: true },
         component: () => import("../views/orders/add-order.vue"),
-    },
-    {
-        path: "/order/shipping-methods",
-        name: "Shipping Methods",
-        meta: { title: "Shipping Methods", authRequired: true },
-        component: () => import("../views/orders/shipping-methods.vue"),
     },
     {
         path: "/orders/view/:order_id",
