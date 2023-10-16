@@ -5,6 +5,7 @@ import PageHeader from "../../components/page-header.vue";
 import items from "../../components/sections/order/add-order/items.vue";
 import order from "../../components/sections/order/add-order/order.vue";
 import tabs from "../../components/sections/order/add-order/tabs.vue";
+import ShippingMethod from "../../components/sections/order/add-order/shipping-method.vue";
 import api from "../../utils/api";
 
 export default {
@@ -59,6 +60,7 @@ export default {
         PageHeader,
         items,
         order,
+        ShippingMethod,
         tabs,
     },
 };
@@ -100,6 +102,12 @@ export default {
                         :order="order"
                         :setOrder="setOrder"
                         v-if="currentTab == 'Items'"
+                    />
+                    <ShippingMethod
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 'Shipping Method'"
                     />
                 </div>
             </b-col>

@@ -63,17 +63,14 @@ export default {
                 ) {
                     const order = {
                         ...this.event,
-                        method: "_put",
                     };
 
                     // Add customer data
                     axios
-                        .post("/api/orders/" + this.event.id, order)
+                        .put("/api/orders/" + this.event.id, order)
                         .then(async ({ data }) => {
-                            toast.success("Updated product successfully.", {
-                                autoClose: 3000,
-                            });
-                            this.setProduct(data);
+                            toast.success("Updated product successfully.");
+                            this.setOrder(data);
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);

@@ -35,6 +35,21 @@ export default {
         this.getProducts();
     },
     computed: {
+        // async total() {
+        //     const price = 0;
+        //     const quantity = 0;
+        //     if (this.event?.product_id) {
+        //         const product = await this.getProduct(this.event.product_id);
+        //         if (product?.price) {
+        //             price = product.price;
+        //         }
+        //     }
+        //     if (this.event?.quantity) {
+        //         quantity = this.event.quantity;
+        //     }
+        //     console.log(" quantity * price", quantity * price);
+        //     return quantity * price;
+        // },
         displayedPosts() {
             return this.paginate(this.order.items);
         },
@@ -63,6 +78,16 @@ export default {
         this.setPages();
     },
     methods: {
+        async getProduct(product_id) {
+            await axios
+                .get(`/api/products/${product_id}`)
+                .then(({ data }) => {
+                    return data;
+                })
+                .catch(({ response: { data } }) => {
+                    return null;
+                });
+        },
         async getProducts() {
             await axios
                 .get("/api/products")
@@ -141,8 +166,7 @@ export default {
                     this.submitted &&
                     this.event.product_id &&
                     this.event.quantity &&
-                    this.event.type &&
-                    this.event.total
+                    this.event.type
                 ) {
                     const item = {
                         ...this.event,
@@ -272,8 +296,8 @@ export default {
                                 <tr>
                                     <th>Product</th>
                                     <th>Quantity</th>
-                                    <th>Type</th>
                                     <th>Total</th>
+                                    <th>Tax</th>
                                     <th>Parent Item</th>
                                     <th>Action</th>
                                 </tr>
@@ -290,10 +314,10 @@ export default {
                                         {{ data.quantity }}
                                     </td>
                                     <td>
-                                        {{ data.type }}
+                                        {{ data.total }}
                                     </td>
                                     <td>
-                                        {{ data.total }}
+                                        {{ data.tax_total }}
                                     </td>
                                     <td>{{ data.parent_id }}</td>
                                     <td>
@@ -393,14 +417,6 @@ export default {
             </b-card>
         </b-col>
     </b-row>
-
-    <div class="d-flex justify-content-end mb-3">
-        <router-link :to="`/orders`">
-            <b-button type="submit" variant="success" id="add-btn">
-                Complete
-            </b-button>
-        </router-link>
-    </div>
     <!-- modal Show -->
     <b-modal
         class="fade"
@@ -475,17 +491,17 @@ export default {
                     :class="{ 'is-invalid': submitted && !event.type }"
                 />
             </div>
-            <div class="mb-3">
-                <label for="total-field" class="form-label">Total *</label>
+            <!-- <div class="mb-3">
+                <label for="total-field" class="form-label">Total</label>
                 <input
                     type="number"
                     id="total-field"
                     class="form-control"
                     placeholder="Enter total"
-                    v-model="event.total"
-                    :class="{ 'is-invalid': submitted && !event.total }"
+                    disabled
+                    v-bind:value="total"
                 />
-            </div>
+            </div> -->
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
