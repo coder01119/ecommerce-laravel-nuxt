@@ -91,6 +91,14 @@ export default {
             console.log(formattedDate);
             return formattedDate;
         },
+        formatPrice(price) {
+            if (!price) price = 0;
+            const formattedPrice = price.toLocaleString("en-US", {
+                style: "currency",
+                currency: "EUR",
+            });
+            return formattedPrice;
+        },
     },
     components: {
         Layout,
@@ -127,7 +135,7 @@ export default {
                                 <i class="bi bi-clock align-baseline ms-1"></i>
                             </p>
                         </div>
-                        <div class="flex-shrink-0">
+                        <div class="d-flex gap-2">
                             <router-link
                                 to="/invoices/overview"
                                 class="btn btn-primary"
@@ -136,6 +144,15 @@ export default {
                                 ></i>
                                 Invoice</router-link
                             >
+
+                            <router-link :to="`/orders/edit/${order.id}`">
+                                <b-button variant="secondary">
+                                    <i
+                                        class="ri-pencil-fill align-middle me-1"
+                                    ></i>
+                                    Edit
+                                </b-button>
+                            </router-link>
                         </div>
                     </b-card-body>
                 </b-card>
@@ -203,15 +220,23 @@ export default {
                 <b-card no-body class="border-bottom border-2 border-info">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
-                            <b-card-title title-tag="h6" class="mb-3"
-                                >Billing Info</b-card-title
-                            >
-                            <p class="fw-medium fs-md mb-1">Bryana Watsica</p>
+                            <b-card-title title-tag="h6" class="mb-3">
+                                Shipping Method
+                            </b-card-title>
+                            <p class="fw-medium fs-md mb-1">
+                                {{ order?.shipping_method?.method?.name }}
+                            </p>
                             <p class="text-muted mb-1">
-                                730 Madison Ave, Covington
+                                Tax:
+                                {{
+                                    formatPrice(
+                                        order?.shipping_method?.tax_total
+                                    )
+                                }}
                             </p>
                             <p class="text-muted mb-0">
-                                Kentucky, United States
+                                Total:
+                                {{ formatPrice(order?.shipping_method?.total) }}
                             </p>
                         </div>
                         <div class="flex-shrink-0">
@@ -274,10 +299,11 @@ export default {
                                     <tr>
                                         <th>ID</th>
                                         <th>Product Name</th>
-                                        <th>Amount</th>
-                                        <th>Tax</th>
-                                        <th>Quantity</th>
                                         <th>Type</th>
+                                        <th>Tax</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -307,10 +333,17 @@ export default {
                                                 {{ item.product.name }}
                                             </router-link>
                                         </td>
-                                        <td>{{ item.total }}</td>
-                                        <td>{{ item.tax_total }}</td>
-                                        <td>{{ item.quantity }}</td>
                                         <td>{{ item.type }}</td>
+                                        <td>
+                                            {{ formatPrice(item.tax_total) }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                formatPrice(item.product.price)
+                                            }}
+                                        </td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td>{{ formatPrice(item.total) }}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -322,7 +355,7 @@ export default {
                                 >
                                     <p class="text-muted mb-2">Order Date</p>
                                     <h6 class="fs-md mb-0">
-                                        {{ order?.date_start }}
+                                        {{ formatDateYMD(order?.date_start) }}
                                     </h6>
                                 </div>
                             </b-col>
@@ -332,7 +365,7 @@ export default {
                                 >
                                     <p class="text-muted mb-2">Delivery Date</p>
                                     <h6 class="fs-md mb-0">
-                                        {{ order?.date_end }}
+                                        {{ formatDateYMD(order?.date_end) }}
                                     </h6>
                                 </div>
                             </b-col>
@@ -342,7 +375,7 @@ export default {
                                 >
                                     <p class="text-muted mb-2">Order Amount</p>
                                     <h6 class="fs-md mb-0">
-                                        {{ order?.total }}
+                                        {{ formatPrice(order?.total) }}
                                     </h6>
                                 </div>
                             </b-col>
@@ -385,18 +418,6 @@ export default {
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td>
-                                                    Discount
-                                                    <span class="text-muted"
-                                                        >(STEEX30)</span
-                                                    >
-                                                    : :
-                                                </td>
-                                                <td class="text-end">
-                                                    -$681.89
-                                                </td>
-                                            </tr>
-                                            <tr>
                                                 <td>Shipping Charge :</td>
                                                 <td class="text-end">$49.99</td>
                                             </tr>
@@ -409,11 +430,13 @@ export default {
                                             <tr
                                                 class="border-top border-top-dashed"
                                             >
-                                                <th scope="row">
-                                                    Total (USD) :
-                                                </th>
+                                                <th scope="row">Total :</th>
                                                 <th class="text-end">
-                                                    $2,050.18
+                                                    {{
+                                                        formatPrice(
+                                                            order?.total
+                                                        )
+                                                    }}
                                                 </th>
                                             </tr>
                                         </tbody>
@@ -424,26 +447,10 @@ export default {
                     </b-col>
                     <b-col xxl="12" lg="6">
                         <b-card no-body>
-                            <b-card-body>
-                                <div class="d-flex align-items-center">
-                                    <b-card-title
-                                        title-tag="h5"
-                                        class="flex-grow-1 mb-0"
-                                        >Logistics Details</b-card-title
-                                    >
-                                    <div class="flex-shrink-0">
-                                        <b-link
-                                            href="#"
-                                            class="badge bg-secondary-subtle text-secondary"
-                                            >Track Order</b-link
-                                        >
-                                    </div>
-                                </div>
-                            </b-card-body>
                             <b-card-body class="border-top border-dashed">
                                 <div>
                                     <h6 class="text-muted float-end mb-0">
-                                        ID: MFDS1400457854
+                                        ID: {{ order?.id }}
                                     </h6>
                                     <h5 class="fs-lg clearfix">
                                         <b-link href="#!" class="text-reset"

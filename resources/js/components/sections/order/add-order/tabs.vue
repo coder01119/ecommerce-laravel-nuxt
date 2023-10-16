@@ -30,6 +30,14 @@ export default {
         <i class="ph-dots-nine"></i>
         <p class="m-0 p-0">Items</p>
     </div>
+    <div
+        class="tab"
+        :class="{ active: currentTab == 'Shipping Method' }"
+        @click="switchTab('Shipping Method')"
+    >
+        <i class="ph-truck"></i>
+        <p class="m-0 p-0">Shipping Method</p>
+    </div>
 </template>
 
 <style>
