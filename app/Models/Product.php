@@ -21,7 +21,8 @@ class Product extends Model
         'price',
         'parent_id',
         'thumbnail',
-        'description'
+        'description',
+        "extra_day_price"
     ];
 
     protected function thumbnail(): Attribute

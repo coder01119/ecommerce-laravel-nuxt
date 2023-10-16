@@ -19,10 +19,7 @@ class StoreProductRequest extends BaseRequest
             "parent_id" => "",
             "description" => "",
             "thumbnail" => "file|image",
-            'images' => "array",
-            'iamges.*' => "file|image",
-            'attributes_values' => "array",
-            'attributes_values.*' => "exists:attributes_values,id"
+            "extra_day_price" => "decimal:0,2",
         ];
     }
 
@@ -33,13 +30,9 @@ class StoreProductRequest extends BaseRequest
             "name.required" => "You forgot to write product`s name",
             "stock.integer" => "The stock has to be integer",
             "price.decimal" => "The price has to be in decimal with 2 digits after the decimal point",
+            "extra_day_price.decimal" => "The extra day price has to be in decimal with 2 digits after the decimal point",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
-            "images.array" => "Images has to be array of files",
-            "images.*.file" => "Files has to be a file",
-            "images.*.image" => "Files has to be a image",
-            "attributes_values.array" => "The attributes_values has to be array of ids",
-            "attributes_values.*.exists" => "Some of values is not exists",
         ];
     }
 }
