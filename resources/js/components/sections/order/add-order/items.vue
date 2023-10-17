@@ -24,7 +24,6 @@ export default {
                 id: "",
                 product_id: "",
                 quantity: "",
-                type: "",
                 total: "",
                 parent_id: "",
             },
@@ -130,6 +129,7 @@ export default {
                             toast.success("Success.");
                             console.log("data", data);
                             this.itemModal = false;
+                            this.switchTab(2)
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
@@ -165,8 +165,7 @@ export default {
                 if (
                     this.submitted &&
                     this.event.product_id &&
-                    this.event.quantity &&
-                    this.event.type
+                    this.event.quantity 
                 ) {
                     const item = {
                         ...this.event,
@@ -181,6 +180,7 @@ export default {
                             );
                             this.setOrder(data);
                             this.itemModal = false;
+                            this.switchTab(2)
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
@@ -480,28 +480,6 @@ export default {
                     :class="{ 'is-invalid': submitted && !event.quantity }"
                 />
             </div>
-            <div class="mb-3">
-                <label for="type-field" class="form-label">Type *</label>
-                <input
-                    type="text"
-                    id="type-field"
-                    class="form-control"
-                    placeholder="Enter type"
-                    v-model="event.type"
-                    :class="{ 'is-invalid': submitted && !event.type }"
-                />
-            </div>
-            <!-- <div class="mb-3">
-                <label for="total-field" class="form-label">Total</label>
-                <input
-                    type="number"
-                    id="total-field"
-                    class="form-control"
-                    placeholder="Enter total"
-                    disabled
-                    v-bind:value="total"
-                />
-            </div> -->
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
@@ -558,3 +536,4 @@ export default {
         </div>
     </b-modal>
 </template>
+

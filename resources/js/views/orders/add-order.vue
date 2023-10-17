@@ -2,19 +2,52 @@
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
-import items from "../../components/sections/order/add-order/items.vue";
-import order from "../../components/sections/order/add-order/order.vue";
-import tabs from "../../components/sections/order/add-order/tabs.vue";
+import Tabs from "../../components/sections/order/add-order/tabs.vue";
+import Items from "../../components/sections/order/add-order/items.vue";
+import Order from "../../components/sections/order/add-order/order.vue";
 import ShippingMethod from "../../components/sections/order/add-order/shipping-method.vue";
+import PaymentMethod from "../../components/sections/order/add-order/payment-method.vue";
 import api from "../../utils/api";
 
 export default {
     data() {
         return {
-            currentTab: "Order",
+            currentTab: 1,
             order_id: null,
             order: null,
             loading: false,
+
+            tabs: [
+                {
+                    id: 1,
+                    name: "Order",
+                    slug: "order",
+                    icon: "ph-house",
+                    dataRequire: true,
+                    component: Order
+                },
+                {
+                    id: 2,
+                    name: "Items",
+                    slug: "items",
+                    icon: "ph-dots-nine",
+                    component: Items
+                },
+                {
+                    id: 3,
+                    name: "Shipping Method",
+                    slug: "shipping-method",
+                    icon: "ph-truck",
+                    component: ShippingMethod
+                },
+                {
+                    id: 4,
+                    name: "Payment Method",
+                    slug: "payment-method",
+                    icon: "ph-money",
+                    component: Order
+                }
+            ]
         };
     },
     async mounted() {
@@ -58,10 +91,11 @@ export default {
     components: {
         Layout,
         PageHeader,
-        items,
-        order,
+        Items,
+        Order,
         ShippingMethod,
-        tabs,
+        PaymentMethod,
+        Tabs,
     },
 };
 </script>
@@ -84,30 +118,36 @@ export default {
 
         <b-row>
             <b-col lg="2">
-                <tabs :currentTab="currentTab" :switchTab="switchTab" />
+                <Tabs :tabs="tabs" :currentTab="currentTab" :switchTab="switchTab" />
             </b-col>
             <b-col lg="10">
                 <div v-if="loading">
                     <p class="text-center">Loading</p>
                 </div>
                 <div v-else>
-                    <order
+                    <Order
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
-                        v-if="currentTab == 'Order'"
+                        v-if="currentTab == 1"
                     />
                     <items
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
-                        v-if="currentTab == 'Items'"
+                        v-if="currentTab == 2"
                     />
                     <ShippingMethod
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
-                        v-if="currentTab == 'Shipping Method'"
+                        v-if="currentTab == 3"
+                    />
+                    <PaymentMethod
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 4"
                     />
                 </div>
             </b-col>

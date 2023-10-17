@@ -26,6 +26,8 @@ export default {
         if (this.order) {
             this.dataEdit = true;
             this.event = this.order;
+            this.event.date_start = this.formatDateYMD(this.order.date_start)
+            this.event.date_end = this.formatDateYMD(this.order.date_end)
         }
     },
     computed: {},
@@ -183,21 +185,9 @@ export default {
                                                 v-for="customer of customers"
                                                 :key="customer.id"
                                                 :value="customer.id"
-                                                :disabled="
-                                                    event.shipping_customer_id ==
-                                                    customer.id
-                                                "
                                             >
                                                 {{ customer.first_name }}
                                                 {{ customer.last_name }}
-                                                <span
-                                                    v-if="
-                                                        event.shipping_customer_id ==
-                                                        customer.id
-                                                    "
-                                                >
-                                                    (Shippping Cusomer)
-                                                </span>
                                             </option>
                                         </b-form-select>
                                     </b-col>
@@ -224,21 +214,9 @@ export default {
                                                 v-for="customer of customers"
                                                 :key="customer.id"
                                                 :value="customer.id"
-                                                :disabled="
-                                                    event.billing_customer_id ==
-                                                    customer.id
-                                                "
                                             >
                                                 {{ customer.first_name }}
                                                 {{ customer.last_name }}
-                                                <span
-                                                    v-if="
-                                                        event.billing_customer_id ==
-                                                        customer.id
-                                                    "
-                                                >
-                                                    (Billing Cusomer)
-                                                </span>
                                             </option>
                                         </b-form-select>
                                     </b-col>
