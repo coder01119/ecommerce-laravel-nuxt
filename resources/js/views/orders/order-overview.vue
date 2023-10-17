@@ -259,14 +259,14 @@ export default {
                                 >Payment Info</b-card-title
                             >
                             <p class="fw-medium fs-md mb-1">
-                                ID: #TBS3650259845
+                                ID: {{ order?.payment_method?.transaction_id }}
                             </p>
                             <p class="text-muted mb-1">
-                                Payment Method: <b>Debit Card</b>
+                                Payment Method: <b>{{ order?.payment_method?.payment_method?.name }}</b>
                             </p>
-                            <p class="text-muted mb-0">
+                            <!-- <p class="text-muted mb-0">
                                 Card Number: <b>xxxx xxxx xxxx 2456</b>
-                            </p>
+                            </p> -->
                         </div>
                         <div class="flex-shrink-0">
                             <div class="avatar-sm">

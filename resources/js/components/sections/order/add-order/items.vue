@@ -129,6 +129,7 @@ export default {
                             toast.success("Success.");
                             console.log("data", data);
                             this.itemModal = false;
+                            this.switchTab(2)
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
@@ -179,6 +180,7 @@ export default {
                             );
                             this.setOrder(data);
                             this.itemModal = false;
+                            this.switchTab(2)
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);

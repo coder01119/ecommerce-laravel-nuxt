@@ -1,42 +1,18 @@
 <script>
 export default {
-    props: ["currentTab", "switchTab"],
-    data() {
-        return {};
-    },
-    async mounted() {},
-    setup() {},
-    computed: {},
-    watch: {},
-    methods: {},
-    components: {},
+    props: ["tabs", "currentTab", "switchTab"],
 };
 </script>
 
 <template>
     <div
+        v-for="tab of tabs"
         class="tab"
-        :class="{ active: currentTab == 'Order' }"
-        @click="switchTab('Order')"
+        :class="{ active: currentTab == tab.id }"
+        @click="switchTab(tab.id)"
     >
-        <i class="ph-house"></i>
-        <p class="m-0 p-0">Order</p>
-    </div>
-    <div
-        class="tab"
-        :class="{ active: currentTab == 'Items' }"
-        @click="switchTab('Items')"
-    >
-        <i class="ph-dots-nine"></i>
-        <p class="m-0 p-0">Items</p>
-    </div>
-    <div
-        class="tab"
-        :class="{ active: currentTab == 'Shipping Method' }"
-        @click="switchTab('Shipping Method')"
-    >
-        <i class="ph-truck"></i>
-        <p class="m-0 p-0">Shipping Method</p>
+        <i :class="tab.icon"></i>
+        <p class="m-0 p-0">{{tab.name}}</p>
     </div>
 </template>
 
