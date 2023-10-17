@@ -26,6 +26,8 @@ export default {
         if (this.order) {
             this.dataEdit = true;
             this.event = this.order;
+            this.event.date_start = this.formatDateYMD(this.order.date_start)
+            this.event.date_end = this.formatDateYMD(this.order.date_end)
         }
     },
     computed: {},

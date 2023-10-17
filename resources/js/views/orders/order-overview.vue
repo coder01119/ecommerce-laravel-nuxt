@@ -299,7 +299,6 @@ export default {
                                     <tr>
                                         <th>ID</th>
                                         <th>Product Name</th>
-                                        <th>Type</th>
                                         <th>Tax</th>
                                         <th>Price</th>
                                         <th>Quantity</th>
@@ -333,7 +332,6 @@ export default {
                                                 {{ item.product.name }}
                                             </router-link>
                                         </td>
-                                        <td>{{ item.type }}</td>
                                         <td>
                                             {{ formatPrice(item.tax_total) }}
                                         </td>
