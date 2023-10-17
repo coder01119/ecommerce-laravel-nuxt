@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
@@ -18,7 +19,7 @@ class OrderController extends Controller
     }
 
     public function show(Order $order){
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
     public function store(StoreOrderRequest $request){
@@ -34,7 +35,7 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order){
         $order->fill($request->validated())->save();
 
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
     public function destroy(Order $order){
@@ -63,7 +64,7 @@ class OrderController extends Controller
     }
 
     public function indexShippingMethod(Order $order){
-        return response()->json($order->shipping_method, 201);
+        return response()->json($order->shippingMethod, 201);
     }
 
     public function setShippingMethod(SetOrderShippingMethodRequest $request, Order $order){
@@ -77,7 +78,7 @@ class OrderController extends Controller
 
         $order->total += $validated['total'] - ((!empty($order->shipping_method)) ? $order->shipping_method->total : 0);
 
-        $order->shipping_method()->updateOrCreate(
+        $order->shippingMethod()->updateOrCreate(
             [
                 "order_id" => $order->id
             ],
@@ -86,11 +87,11 @@ class OrderController extends Controller
 
         $order->save();
 
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
     public function destroyShippingMethod(Order $order){ 
-        $shipping_method = $order->shipping_method()->first();
+        $shipping_method = $order->shippingMethod()->first();
 
         if(!$shipping_method){
             return response()->json([
@@ -103,6 +104,38 @@ class OrderController extends Controller
 
         $order->save();
 
-        return response()->json($order->load(["billing_customer", "shipping_customer", "status", "shipping_method", "items"]), 201);
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
+    
+    public function indexPaymentMethod(Order $order){
+        return response()->json($order->paymentMethod, 201);
+    }
+
+    public function setPaymentMethod(SetOrderPaymentMethodRequest $request, Order $order){
+        $validated = $request->validated();
+
+        $order->paymentMethod()->updateOrCreate(
+            [
+                "order_id" => $order->id
+            ],
+            $validated
+        );
+
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
+    }
+
+    public function destroyPaymentMethod(Order $order){
+        $payment_method = $order->paymentMethod()->first();
+
+        if(!$payment_method){
+            return response()->json([
+                "message" => "This order does not have a payment"
+            ], 201);
+        }
+
+        $payment_method->delete();
+
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
+    }
+
 }
