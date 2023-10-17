@@ -25,9 +25,10 @@ class Order extends Model
 
     protected $with = [
         'status',
-        'billing_customer',
-        'shipping_customer',
-        'items'
+        'billingCustomer',
+        'shippingCustomer',
+        'items',
+        'paymentMethod',
     ];
 
     public function status() : BelongsTo
@@ -35,12 +36,12 @@ class Order extends Model
         return $this->belongsTo(OrderStatus::class, "status_id");
     }
 
-    public function billing_customer() : BelongsTo
+    public function billingCustomer() : BelongsTo
     {
         return $this->belongsTo(Customer::class, "billing_customer_id");
     }
 
-    public function shipping_customer() : BelongsTo
+    public function shippingCustomer() : BelongsTo
     {
         return $this->belongsTo(Customer::class, "shipping_customer_id");
     }
@@ -50,8 +51,13 @@ class Order extends Model
         return $this->hasMany(OrderItem::class, "order_id");
     }
 
-    public function shipping_method() : HasOne 
+    public function shippingMethod() : HasOne 
     {
         return $this->hasOne(OrderShipping::class, "order_id");
+    }
+
+    public function paymentMethod() : HasOne
+    {
+        return $this->hasOne(OrderPaymentMethod::class, "order_id");
     }
 }

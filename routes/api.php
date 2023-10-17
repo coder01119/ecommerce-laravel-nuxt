@@ -10,6 +10,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
+use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ShippingMethodController;
@@ -44,7 +45,8 @@ Route::middleware('auth:sanctum')->group(function () {
         "attributes" => AttributeController::class,
         "order_statuses" => OrderStatusController::class,
         "orders" => OrderController::class,
-        "shipping_methods" => ShippingMethodController::class
+        "shipping_methods" => ShippingMethodController::class,
+        "payment_methods" => PaymentMethodController::class
     ]);
 
     Route::prefix("categories")->group(function () {
@@ -97,6 +99,10 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{order}/shipping", "indexShippingMethod")->withTrashed();
             Route::post("{order}/shipping", "setShippingMethod")->withTrashed();
             Route::delete("{order}/shipping", "destroyShippingMethod")->withTrashed();
+
+            Route::get("{order}/payment", "indexPaymentMethod")->withTrashed();
+            Route::post("{order}/payment", "setPaymentMethod")->withTrashed();
+            Route::delete("{order}/payment", "destroyPaymentMethod")->withTrashed();
         });
 
         Route::controller(OrderItemController::class)->group(function () {
