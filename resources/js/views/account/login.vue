@@ -8,6 +8,8 @@ import avatar2 from "../../../images/users/avatar-2.jpg";
 import avatar3 from "../../../images/users/avatar-3.jpg";
 import avatar4 from "../../../images/users/avatar-4.jpg";
 import avatar5 from "../../../images/users/avatar-5.jpg";
+
+import logo from "../../../images/logo-light.png";
 /**
  * Login component
  */
@@ -23,6 +25,7 @@ export default {
             avatar3,
             avatar4,
             avatar5,
+            logo,
             processing: false,
         };
     },
@@ -83,29 +86,21 @@ export default {
 </script>
 
 <template>
-    <section
-        class="auth-page-wrapper py-5 position-relative d-flex align-items-center justify-content-center min-vh-100"
-    >
+    <section class="auth-page-wrapper py-5 position-relative d-flex align-items-center justify-content-center min-vh-100">
         <b-container>
             <b-row class="justify-content-center">
                 <b-col lg="11">
                     <b-card no-body class="mb-0">
                         <b-row class="g-0 align-items-center">
                             <b-col xxl="5">
-                                <b-card
-                                    no-body
-                                    class="auth-card bg-secondary h-100 border-0 shadow-none d-none d-sm-block mb-0"
-                                >
-                                    <b-card-body
-                                        class="py-5 d-flex justify-content-between flex-column"
-                                    >
+                                <b-card no-body
+                                    class="auth-card bg-secondary h-100 border-0 shadow-none d-none d-sm-block mb-0">
+                                    <b-card-body class="py-5 d-flex justify-content-between flex-column">
                                         <div class="text-center">
                                             <h3 class="text-white">
                                                 Start your journey with us.
                                             </h3>
-                                            <p
-                                                class="text-white opacity-75 fs-base"
-                                            >
+                                            <p class="text-white opacity-75 fs-base">
                                                 It brings together your tasks,
                                                 projects, timelines, files and
                                                 more
@@ -113,100 +108,56 @@ export default {
                                         </div>
 
                                         <div
-                                            class="auth-effect-main my-5 position-relative rounded-circle d-flex align-items-center justify-content-center mx-auto"
-                                        >
+                                            class="auth-effect-main my-5 position-relative rounded-circle d-flex align-items-center justify-content-center mx-auto">
                                             <div
-                                                class="effect-circle-1 position-relative mx-auto rounded-circle d-flex align-items-center justify-content-center"
-                                            >
+                                                class="effect-circle-1 position-relative mx-auto rounded-circle d-flex align-items-center justify-content-center">
                                                 <div
-                                                    class="effect-circle-2 position-relative mx-auto rounded-circle d-flex align-items-center justify-content-center"
-                                                >
+                                                    class="effect-circle-2 position-relative mx-auto rounded-circle d-flex align-items-center justify-content-center">
                                                     <div
-                                                        class="effect-circle-3 mx-auto rounded-circle position-relative text-white fs-4xl d-flex align-items-center justify-content-center"
-                                                    >
-                                                        Welcome to
-                                                        <span
-                                                            class="text-primary ms-1"
-                                                            >Steex</span
-                                                        >
+                                                        class="effect-circle-3 px-4 mx-auto rounded-circle position-relative text-white fs-4xl d-flex align-items-center justify-content-center">
+
+                                                        <b-img :src="logo" alt="" fluid />
                                                     </div>
                                                 </div>
                                             </div>
-                                            <ul
-                                                class="auth-user-list list-unstyled"
-                                            >
+                                            <ul class="auth-user-list list-unstyled">
                                                 <li>
-                                                    <div
-                                                        class="avatar-sm d-inline-block"
-                                                    >
+                                                    <div class="avatar-sm d-inline-block">
                                                         <div
-                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle"
-                                                        >
-                                                            <b-img
-                                                                :src="avatar1"
-                                                                alt=""
-                                                                fluid
-                                                            ></b-img>
+                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle">
+                                                            <b-img :src="avatar1" alt="" fluid></b-img>
                                                         </div>
                                                     </div>
                                                 </li>
                                                 <li>
-                                                    <div
-                                                        class="avatar-sm d-inline-block"
-                                                    >
+                                                    <div class="avatar-sm d-inline-block">
                                                         <div
-                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle"
-                                                        >
-                                                            <b-img
-                                                                :src="avatar2"
-                                                                alt=""
-                                                                fluid
-                                                            ></b-img>
+                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle">
+                                                            <b-img :src="avatar2" alt="" fluid></b-img>
                                                         </div>
                                                     </div>
                                                 </li>
                                                 <li>
-                                                    <div
-                                                        class="avatar-sm d-inline-block"
-                                                    >
+                                                    <div class="avatar-sm d-inline-block">
                                                         <div
-                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle"
-                                                        >
-                                                            <b-img
-                                                                :src="avatar3"
-                                                                alt=""
-                                                                fluid
-                                                            ></b-img>
+                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle">
+                                                            <b-img :src="avatar3" alt="" fluid></b-img>
                                                         </div>
                                                     </div>
                                                 </li>
                                                 <li>
-                                                    <div
-                                                        class="avatar-sm d-inline-block"
-                                                    >
+                                                    <div class="avatar-sm d-inline-block">
                                                         <div
-                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle"
-                                                        >
-                                                            <b-img
-                                                                :src="avatar4"
-                                                                alt=""
-                                                                fluid
-                                                            ></b-img>
+                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle">
+                                                            <b-img :src="avatar4" alt="" fluid></b-img>
                                                         </div>
                                                     </div>
                                                 </li>
                                                 <li>
-                                                    <div
-                                                        class="avatar-sm d-inline-block"
-                                                    >
+                                                    <div class="avatar-sm d-inline-block">
                                                         <div
-                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle"
-                                                        >
-                                                            <b-img
-                                                                :src="avatar5"
-                                                                alt=""
-                                                                fluid
-                                                            ></b-img>
+                                                            class="avatar-title bg-white shadow-lg overflow-hidden rounded-circle">
+                                                            <b-img :src="avatar5" alt="" fluid></b-img>
                                                         </div>
                                                     </div>
                                                 </li>
@@ -214,123 +165,66 @@ export default {
                                         </div>
 
                                         <div class="text-center">
-                                            <p
-                                                class="text-white opacity-75 mb-0 mt-3"
-                                            >
+                                            <p class="text-white opacity-75 mb-0 mt-3">
                                                 &copy;
                                                 {{ new Date().getFullYear() }}
-                                                Steex. Crafted with
-                                                <i
-                                                    class="mdi mdi-heart text-danger"
-                                                ></i>
-                                                by Themesbrand
+                                                HuurbijDaniek.nl
                                             </p>
                                         </div>
                                     </b-card-body>
                                 </b-card>
                             </b-col>
                             <b-col xxl="6" class="mx-auto">
-                                <b-card
-                                    no-body
-                                    class="mb-0 border-0 shadow-none"
-                                >
+                                <b-card no-body class="mb-0 border-0 shadow-none">
                                     <b-card-body class="p-sm-5 m-lg-4">
                                         <div class="text-center mt-5">
                                             <h5 class="fs-3xl">Welcome Back</h5>
                                             <p class="text-muted">
-                                                Sign in to continue to Steex.
+                                                Sign in to continue to HuurbijDaniek.nl.
                                             </p>
                                         </div>
                                         <div class="p-2 mt-3">
                                             <b-form action="javascript:void(0)">
                                                 <div class="mb-3">
-                                                    <label
-                                                        for="username"
-                                                        class="form-label"
-                                                        >Username
-                                                        <span
-                                                            class="text-danger"
-                                                            >*</span
-                                                        ></label
-                                                    >
-                                                    <div
-                                                        class="position-relative"
-                                                    >
-                                                        <b-form-input
-                                                            id="input-1"
-                                                            name="email"
-                                                            v-model="auth.email"
-                                                            type="text"
-                                                            placeholder="Enter email"
-                                                        ></b-form-input>
+                                                    <label for="username" class="form-label">Username
+                                                        <span class="text-danger">*</span></label>
+                                                    <div class="position-relative">
+                                                        <b-form-input id="input-1" name="email" v-model="auth.email"
+                                                            type="text" placeholder="Enter email"></b-form-input>
                                                     </div>
                                                 </div>
 
                                                 <div class="mb-3">
-                                                    <div class="float-end">
-                                                        <router-link
-                                                            to="/forget-password"
-                                                            class="text-muted"
-                                                            >Forgot
-                                                            password?</router-link
-                                                        >
-                                                    </div>
-                                                    <label
-                                                        class="form-label"
-                                                        for="password-input"
-                                                        >Password
-                                                        <span
-                                                            class="text-danger"
-                                                            >*</span
-                                                        ></label
-                                                    >
-                                                    <div
-                                                        class="position-relative auth-pass-inputgroup mb-3"
-                                                    >
-                                                        <b-form-input
-                                                            id="input-2"
-                                                            v-model="
-                                                                auth.password
-                                                            "
-                                                            name="password"
-                                                            type="password"
+                                                    <!-- <div class="float-end">
+                                                        <router-link to="/forget-password" class="text-muted">Forgot
+                                                            password?</router-link>
+                                                    </div> -->
+                                                    <label class="form-label" for="password-input">Password
+                                                        <span class="text-danger">*</span></label>
+                                                    <div class="position-relative auth-pass-inputgroup mb-3">
+                                                        <b-form-input id="input-2" v-model="auth.password
+                                                            " name="password" type="password"
                                                             placeholder="Enter password"
-                                                            class="password-input"
-                                                        ></b-form-input>
-                                                        <b-button
-                                                            variant="link"
+                                                            class="password-input"></b-form-input>
+                                                        <b-button variant="link"
                                                             class="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
-                                                            type="button"
-                                                            @click="showPass"
-                                                            id="password-addon"
-                                                            ><i
-                                                                class="ri-eye-fill align-middle"
-                                                            ></i
-                                                        ></b-button>
+                                                            type="button" @click="showPass" id="password-addon"><i
+                                                                class="ri-eye-fill align-middle"></i></b-button>
                                                     </div>
                                                 </div>
 
-                                                <b-form-checkbox
-                                                    id="customControlInline"
-                                                    name="checkbox-1"
-                                                    value="accepted"
-                                                    unchecked-value="not_accepted"
-                                                >
+                                                <b-form-checkbox id="customControlInline" name="checkbox-1" value="accepted"
+                                                    unchecked-value="not_accepted">
                                                     Remember me
                                                 </b-form-checkbox>
 
                                                 <div class="mt-4">
-                                                    <b-button
-                                                        variant="primary"
-                                                        type="submit"
-                                                        :disabled="processing"
-                                                        @click="login"
-                                                        class="w-100"
-                                                    >
+                                                    <b-button variant="primary" type="submit" :disabled="processing"
+                                                        @click="login" class="w-100">
                                                         {{
                                                             processing
-                                                                ? "Please wait"
-                                                                : "Sign In"
+                                                            ? "Please wait"
+                                                            : "Sign In"
                                                         }}
                                                     </b-button>
                                                 </div>
