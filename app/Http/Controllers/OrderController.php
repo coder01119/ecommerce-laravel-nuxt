@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
+use DateTime;
 
 class OrderController extends Controller
 {
@@ -33,6 +34,58 @@ class OrderController extends Controller
     }
 
     public function update(UpdateOrderRequest $request, Order $order){
+        if($request->has("date_start") || $request->has("date_end")){
+            $order_items = $order->items;
+
+            if(count($order_items)){
+                $current_date_start = new DateTime($order->date_start);
+                $current_date_end = new DateTime($order->date_end);
+                $current_interval = $current_date_start->diff($current_date_end);
+    
+                $new_date_start = new DateTime(($request->has("date_start")?$request["date_start"]:$order->date_start));
+                $new_date_end = new DateTime(($request->has("date_end")?$request["date_end"]:$order->date_end));
+                $new_interval = $new_date_start->diff($new_date_end);
+
+                $current_new_interval_diff = $new_interval->d - $current_interval->d;
+
+                if($current_new_interval_diff != 0){
+                    foreach($order_items as $order_item){
+                        $product = $order_item->product;
+    
+                        $product_extra_day_price = $product->extra_day_price;
+                        if(empty($product_extra_day_price) || $product_extra_day_price == 0){
+                            $product_price = $product->price;
+                            if(count($product->prices)){
+                                $new_price = 0;
+                                foreach($product->prices as $price){
+                                    if($order_item->quantity >= $price->min_count){
+                                        $new_price = $price->price;
+                                        continue;
+                                    }
+                                }
+        
+                                if($new_price > 0) $product_price = $new_price;
+                            }
+    
+                            $product_extra_day_price = ($product_price * $order_item->quantity) / 2;
+                        }
+
+                        $new_item_total = $order_item->total + $product_extra_day_price * $current_new_interval_diff;
+
+                        $order->items()->updateOrCreate([
+                            "id" => $order_item->id
+                        ], [
+                            "total" => $new_item_total,
+                            "tax_total" => $new_item_total * 0.21,
+                        ]);
+
+                        $order->total += $product_extra_day_price * $current_new_interval_diff;
+                        $order->save();
+                    }
+                }
+            }
+        }
+
         $order->fill($request->validated())->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
