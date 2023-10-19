@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateOrderItemRequest;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use DateTime;
 
 class OrderItemController extends Controller
 {
@@ -43,7 +44,21 @@ class OrderItemController extends Controller
             if($new_price > 0) $product_price = $new_price;
         }
 
-        $order_item_total = $validated["quantity"] * $product_price;
+        $order_item_final_price = $validated["quantity"] * $product_price;
+        $order_item_total = $order_item_final_price;
+
+        $date_start = new DateTime($order->date_start);
+        $date_end = new DateTime($order->date_end);
+
+        while($date_start < $date_end){
+            if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                $order_item_total += $product->extra_day_price;	
+            }else{
+                $order_item_total += $order_item_final_price / 2;	
+            }
+
+            $date_start->modify("+1 day");
+        }
 
         $validated['total'] = $order_item_total;
         $validated['tax_total'] = $validated['total'] * 0.21;
@@ -98,7 +113,22 @@ class OrderItemController extends Controller
             }
 
             // Calculating of new total
-            $new_total = $request->get("quantity") * $product_price;
+            $new_final_price = $request->get("quantity") * $product_price;
+            $new_total = $new_final_price;
+
+            $date_start = new DateTime($order->date_start);
+            $date_end = new DateTime($order->date_end);
+
+            while($date_start < $date_end){
+                if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                    $new_total += $product->extra_day_price > 0;	
+                }else{
+                    $new_total += $new_final_price / 2;	
+                }
+
+                $date_start->modify("+1 day");
+            }
+
             $item_total_diff = $new_total - $order_item->total;
             $order->total += $item_total_diff;
 
