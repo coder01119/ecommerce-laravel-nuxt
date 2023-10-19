@@ -39,8 +39,8 @@ export default {
                 .then(({ data }) => {
                     this.customers = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch(({ response: { data } }) => { })
+                .finally(() => { });
         },
         async getOrderStatuses() {
             await axios
@@ -48,8 +48,8 @@ export default {
                 .then(({ data }) => {
                     this.statuses = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch(({ response: { data } }) => { })
+                .finally(() => { });
         },
 
         handleSubmit() {
@@ -73,6 +73,7 @@ export default {
                         .then(async ({ data }) => {
                             toast.success("Updated product successfully.");
                             this.setOrder(data);
+                            this.$router.push(`/order/${data.id}/edit/items`)
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
@@ -101,9 +102,11 @@ export default {
                         .then(async ({ data }) => {
                             toast.success("Created order successfully.");
                             this.setOrder(data);
-                            setTimeout(() => {
-                                this.switchTab("Items");
-                            }, 500);
+
+                            this.$router.push(`/order/${data.id}/edit/items`)
+                            // setTimeout(() => {
+                            //     this.switchTab(2);
+                            // }, 500);
                         })
                         .catch((error) => {
                             console.log("Error", error);
@@ -126,9 +129,8 @@ export default {
             const year = newDate.getFullYear();
             const month = newDate.getMonth() + 1;
             const day = newDate.getDate();
-            const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${
-                day < 10 ? "0" : ""
-            }${day}`;
+            const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${day < 10 ? "0" : ""
+                }${day}`;
             console.log(formattedDate);
             return formattedDate;
         },
@@ -140,22 +142,14 @@ export default {
 </script>
 
 <template>
-    <b-form
-        class="tablelist-form"
-        autocomplete="off"
-        novalidate
-        @submit.prevent="handleSubmit"
-    >
+    <b-form class="tablelist-form" autocomplete="off" novalidate @submit.prevent="handleSubmit">
         <b-row>
             <b-col lg="12">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
                             <b-col xxl="4">
-                                <b-card-title
-                                    title-tag
-                                    class="b-card-title mb-3"
-                                >
+                                <b-card-title title-tag class="b-card-title mb-3">
                                     Order
                                 </b-card-title>
                                 <p class="text-muted">Order Information</p>
@@ -163,58 +157,36 @@ export default {
                             <b-col xxl="8">
                                 <b-row class="mb-3">
                                     <b-col md="6">
-                                        <label
-                                            for="productCategories"
-                                            class="form-label"
-                                        >
+                                        <label for="productCategories" class="form-label">
                                             Billing Customer *
                                         </label>
 
-                                        <b-form-select
-                                            class="form-select"
-                                            aria-label=".form-select-sm example"
-                                            v-model="event.billing_customer_id"
-                                            :class="{
+                                        <b-form-select class="form-select" aria-label=".form-select-sm example"
+                                            v-model="event.billing_customer_id" :class="{
                                                 'is-invalid':
                                                     submitted &&
                                                     !event.billing_customer_id,
-                                            }"
-                                        >
+                                            }">
                                             <option></option>
-                                            <option
-                                                v-for="customer of customers"
-                                                :key="customer.id"
-                                                :value="customer.id"
-                                            >
+                                            <option v-for="customer of customers" :key="customer.id" :value="customer.id">
                                                 {{ customer.first_name }}
                                                 {{ customer.last_name }}
                                             </option>
                                         </b-form-select>
                                     </b-col>
                                     <b-col>
-                                        <label
-                                            for="productCategories"
-                                            class="form-label"
-                                        >
+                                        <label for="productCategories" class="form-label">
                                             Shipping Customer *
                                         </label>
 
-                                        <b-form-select
-                                            class="form-select"
-                                            aria-label=".form-select-sm example"
-                                            v-model="event.shipping_customer_id"
-                                            :class="{
+                                        <b-form-select class="form-select" aria-label=".form-select-sm example"
+                                            v-model="event.shipping_customer_id" :class="{
                                                 'is-invalid':
                                                     submitted &&
                                                     !event.shipping_customer_id,
-                                            }"
-                                        >
+                                            }">
                                             <option></option>
-                                            <option
-                                                v-for="customer of customers"
-                                                :key="customer.id"
-                                                :value="customer.id"
-                                            >
+                                            <option v-for="customer of customers" :key="customer.id" :value="customer.id">
                                                 {{ customer.first_name }}
                                                 {{ customer.last_name }}
                                             </option>
@@ -223,71 +195,44 @@ export default {
                                 </b-row>
                                 <b-row class="mb-3">
                                     <b-col md="6">
-                                        <label
-                                            for="productName"
-                                            class="form-label"
-                                        >
+                                        <label for="productName" class="form-label">
                                             Start Date
                                             <span class="text-danger"> * </span>
                                         </label>
 
-                                        <b-form-input
-                                            type="date"
-                                            id="exampleInputdate"
-                                            v-model="event.date_start"
-                                            :class="{
-                                                'is-invalid':
-                                                    submitted &&
-                                                    !event.date_start,
-                                            }"
-                                        ></b-form-input>
+                                        <b-form-input type="date" id="exampleInputdate" v-model="event.date_start" :class="{
+                                            'is-invalid':
+                                                submitted &&
+                                                !event.date_start,
+                                        }"></b-form-input>
                                     </b-col>
                                     <b-col>
-                                        <label
-                                            for="productName"
-                                            class="form-label"
-                                        >
+                                        <label for="productName" class="form-label">
                                             Start Date
                                             <span class="text-danger"> * </span>
                                         </label>
 
-                                        <b-form-input
-                                            type="date"
-                                            id="exampleInputdate"
-                                            v-model="event.date_end"
-                                            :class="{
-                                                'is-invalid':
-                                                    submitted &&
-                                                    !event.date_end,
-                                            }"
-                                        ></b-form-input>
+                                        <b-form-input type="date" id="exampleInputdate" v-model="event.date_end" :class="{
+                                            'is-invalid':
+                                                submitted &&
+                                                !event.date_end,
+                                        }"></b-form-input>
                                     </b-col>
                                 </b-row>
                                 <b-row class="mb-3">
                                     <b-col md="6">
-                                        <label
-                                            for="productCategories"
-                                            class="form-label"
-                                        >
+                                        <label for="productCategories" class="form-label">
                                             Status
                                         </label>
 
-                                        <b-form-select
-                                            class="form-select"
-                                            aria-label=".form-select-sm example"
-                                            v-model="event.status_id"
-                                            :class="{
+                                        <b-form-select class="form-select" aria-label=".form-select-sm example"
+                                            v-model="event.status_id" :class="{
                                                 'is-invalid':
                                                     submitted &&
                                                     !event.status_id,
-                                            }"
-                                        >
+                                            }">
                                             <option></option>
-                                            <option
-                                                v-for="status of statuses"
-                                                :key="status.id"
-                                                :value="status.id"
-                                            >
+                                            <option v-for="status of statuses" :key="status.id" :value="status.id">
                                                 {{ status.name }}
                                             </option>
                                         </b-form-select>
