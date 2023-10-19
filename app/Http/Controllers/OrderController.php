@@ -130,10 +130,10 @@ class OrderController extends Controller
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
         $shipping_cost_str = $shipping_method->cost;
 
-        $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shipping_customer->full_address);
+        $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shippingCustomer->full_address);
         $validated["tax_total"] = $validated['total'] * 0.21;
 
-        $order->total += $validated['total'] - ((!empty($order->shipping_method)) ? $order->shipping_method->total : 0);
+        $order->total += $validated['total'] - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
 
         $order->shippingMethod()->updateOrCreate(
             [
