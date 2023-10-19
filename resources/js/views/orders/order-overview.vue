@@ -51,7 +51,7 @@ export default {
                 .then(({ data }) => {
                     this.order = data;
                 })
-                .catch(({ response: { data } }) => {})
+                .catch(({ response: { data } }) => { })
                 .finally(() => {
                     this.loading = false;
                 });
@@ -62,8 +62,8 @@ export default {
                 .then(({ data }) => {
                     this.order_statuses = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch(({ response: { data } }) => { })
+                .finally(() => { });
         },
         formatDateYMD(date) {
             const newDate = new Date(date);
@@ -116,9 +116,7 @@ export default {
         <b-row>
             <b-col lg="12">
                 <b-card no-body>
-                    <b-card-body
-                        class="d-flex align-items-center flex-wrap gap-3"
-                    >
+                    <b-card-body class="d-flex align-items-center flex-wrap gap-3">
                         <div class="flex-grow-1">
                             <p class="text-muted mb-2">Order Number</p>
                             <h6 class="fs-md mb-0">#{{ order?.id }}</h6>
@@ -126,9 +124,7 @@ export default {
                         <div class="flex-shrink-0 text-end">
                             <h6 class="fs-md mb-2">
                                 {{ formatDateYMD(order?.created_at) }}
-                                <i
-                                    class="bi bi-calendar4-event align-baseline ms-1"
-                                ></i>
+                                <i class="bi bi-calendar4-event align-baseline ms-1"></i>
                             </h6>
                             <p class="text-muted mb-0">
                                 {{ formatDateHM(order?.created_at) }}
@@ -136,20 +132,13 @@ export default {
                             </p>
                         </div>
                         <div class="d-flex gap-2">
-                            <router-link
-                                to="/invoices/overview"
-                                class="btn btn-primary"
-                                ><i
-                                    class="ph-download-simple align-middle me-1"
-                                ></i>
-                                Invoice</router-link
-                            >
+                            <router-link to="/invoices/overview" class="btn btn-primary"><i
+                                    class="ph-download-simple align-middle me-1"></i>
+                                Invoice</router-link>
 
-                            <router-link :to="`/orders/edit/${order.id}`">
+                            <router-link :to="`/order/${order.id}/edit`">
                                 <b-button variant="secondary">
-                                    <i
-                                        class="ri-pencil-fill align-middle me-1"
-                                    ></i>
+                                    <i class="ri-pencil-fill align-middle me-1"></i>
                                     Edit
                                 </b-button>
                             </router-link>
@@ -168,9 +157,7 @@ export default {
                                 Billing Customer
                             </b-card-title>
                             <p class="fw-medium fs-md mb-1">
-                                <router-link
-                                    :to="`/customers/view/${order?.billing_customer?.id}`"
-                                >
+                                <router-link :to="`/customers/view/${order?.billing_customer?.id}`">
                                     {{
                                         order?.billing_customer?.first_name +
                                         " " +
@@ -196,9 +183,7 @@ export default {
                                 Shipping Customer
                             </b-card-title>
                             <p class="fw-medium fs-md mb-1">
-                                <router-link
-                                    :to="`/customers/view/${order?.shipping_customer?.id}`"
-                                >
+                                <router-link :to="`/customers/view/${order?.shipping_customer?.id}`">
                                     {{
                                         order?.shipping_customer?.first_name +
                                         " " +
@@ -241,9 +226,7 @@ export default {
                         </div>
                         <div class="flex-shrink-0">
                             <div class="avatar-sm">
-                                <div
-                                    class="avatar-title bg-info-subtle text-info fs-3 rounded"
-                                >
+                                <div class="avatar-title bg-info-subtle text-info fs-3 rounded">
                                     <i class="ph-file-text"></i>
                                 </div>
                             </div>
@@ -255,9 +238,7 @@ export default {
                 <b-card no-body class="border-bottom border-2 border-light">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
-                            <b-card-title title-tag="h6" class="mb-3"
-                                >Payment Info</b-card-title
-                            >
+                            <b-card-title title-tag="h6" class="mb-3">Payment Info</b-card-title>
                             <p class="fw-medium fs-md mb-1">
                                 ID: {{ order?.payment_method?.transaction_id }}
                             </p>
@@ -270,9 +251,7 @@ export default {
                         </div>
                         <div class="flex-shrink-0">
                             <div class="avatar-sm">
-                                <div
-                                    class="avatar-title bg-light text-body fs-3 rounded"
-                                >
+                                <div class="avatar-title bg-light text-body fs-3 rounded">
                                     <i class="ph-currency-circle-dollar"></i>
                                 </div>
                             </div>
@@ -286,15 +265,11 @@ export default {
             <b-col xxl="9">
                 <b-card no-body>
                     <b-card-header class="d-flex align-items-center gap-3">
-                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1"
-                            >Product Items</b-card-title
-                        >
+                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1">Product Items</b-card-title>
                     </b-card-header>
                     <b-card-body>
                         <div class="table-responsive">
-                            <table
-                                class="table align-middle table-nowrap table-borderless"
-                            >
+                            <table class="table align-middle table-nowrap table-borderless">
                                 <thead class="table-active">
                                     <tr>
                                         <th>ID</th>
@@ -314,21 +289,14 @@ export default {
                                     <tr v-for="item of order.items">
                                         <td>{{ item.id }}</td>
                                         <td>
-                                            <router-link
-                                                :to="`/product/view/${item.product.id}`"
-                                                class="d-flex align-items-center gap-2"
-                                            >
-                                                <img
-                                                    :src="
-                                                        item.product.thumbnail
-                                                    "
-                                                    alt=""
-                                                    style="
+                                            <router-link :to="`/product/view/${item.product.id}`"
+                                                class="d-flex align-items-center gap-2">
+                                                <img :src="item.product.thumbnail
+                                                    " alt="" style="
                                                         height: 40px;
                                                         width: 40px;
                                                         overflow: hidden;
-                                                    "
-                                                />
+                                                    " />
                                                 {{ item.product.name }}
                                             </router-link>
                                         </td>
@@ -348,9 +316,7 @@ export default {
                         </div>
                         <b-row class="gy-3">
                             <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
+                                <div class="text-center border border-dashed p-3 rounded">
                                     <p class="text-muted mb-2">Order Date</p>
                                     <h6 class="fs-md mb-0">
                                         {{ formatDateYMD(order?.date_start) }}
@@ -358,9 +324,7 @@ export default {
                                 </div>
                             </b-col>
                             <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
+                                <div class="text-center border border-dashed p-3 rounded">
                                     <p class="text-muted mb-2">Delivery Date</p>
                                     <h6 class="fs-md mb-0">
                                         {{ formatDateYMD(order?.date_end) }}
@@ -368,9 +332,7 @@ export default {
                                 </div>
                             </b-col>
                             <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
+                                <div class="text-center border border-dashed p-3 rounded">
                                     <p class="text-muted mb-2">Order Amount</p>
                                     <h6 class="fs-md mb-0">
                                         {{ formatPrice(order?.total) }}
@@ -378,16 +340,11 @@ export default {
                                 </div>
                             </b-col>
                             <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
+                                <div class="text-center border border-dashed p-3 rounded">
                                     <p class="text-muted mb-2">Order Status</p>
-                                    <span
-                                        class="badge mb-0"
-                                        :style="{
-                                            color: order?.status?.color,
-                                        }"
-                                    >
+                                    <span class="badge mb-0" :style="{
+                                        color: order?.status?.color,
+                                    }">
                                         {{ order?.status?.name }}
                                     </span>
                                 </div>
@@ -401,9 +358,7 @@ export default {
                     <b-col xxl="12" lg="6">
                         <b-card no-body>
                             <b-card-header>
-                                <b-card-title title-tag="h6" class="mb-0"
-                                    >Total order amount</b-card-title
-                                >
+                                <b-card-title title-tag="h6" class="mb-0">Total order amount</b-card-title>
                             </b-card-header>
                             <b-card-body class="pt-4">
                                 <div class="table-responsive table-card">
@@ -425,9 +380,7 @@ export default {
                                                     $409.13
                                                 </td>
                                             </tr>
-                                            <tr
-                                                class="border-top border-top-dashed"
-                                            >
+                                            <tr class="border-top border-top-dashed">
                                                 <th scope="row">Total :</th>
                                                 <th class="text-end">
                                                     {{
@@ -451,9 +404,7 @@ export default {
                                         ID: {{ order?.id }}
                                     </h6>
                                     <h5 class="fs-lg clearfix">
-                                        <b-link href="#!" class="text-reset"
-                                            >Themesbrand</b-link
-                                        >
+                                        <b-link href="#!" class="text-reset">Themesbrand</b-link>
                                     </h5>
                                     <p class="text-muted mb-2 mb-md-0">
                                         Scan barcode to track
