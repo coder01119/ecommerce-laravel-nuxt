@@ -103,6 +103,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{order}/payment", "indexPaymentMethod")->withTrashed();
             Route::post("{order}/payment", "setPaymentMethod")->withTrashed();
             Route::delete("{order}/payment", "destroyPaymentMethod")->withTrashed();
+
+            Route::get("statistics/volume/date", "indexVolumeByDate")->withTrashed();
         });
 
         Route::controller(OrderItemController::class)->group(function () {

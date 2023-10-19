@@ -115,7 +115,7 @@ const routes = [
         path: "/",
         name: "default",
         meta: { title: "Dashboard", authRequire: true },
-        component: () => import("../views/dashboards/ecommerce/index.vue"),
+        component: () => import("../views/statistics/index.vue"),
     },
     {
         path: "/dashboard/analytics",
