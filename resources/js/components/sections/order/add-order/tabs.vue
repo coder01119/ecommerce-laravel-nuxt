@@ -5,14 +5,9 @@ export default {
 </script>
 
 <template>
-    <div
-        v-for="tab of tabs"
-        class="tab"
-        :class="{ active: currentTab == tab.id }"
-        @click="switchTab(tab.id)"
-    >
+    <div v-for="tab of tabs" class="tab" :class="{ active: currentTab == tab.slug }" @click="switchTab(tab.slug)">
         <i :class="tab.icon"></i>
-        <p class="m-0 p-0">{{tab.name}}</p>
+        <p class="m-0 p-0">{{ tab.name }}</p>
     </div>
 </template>
 

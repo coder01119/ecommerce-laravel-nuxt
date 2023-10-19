@@ -41,6 +41,9 @@ export default {
             deleteModal: false,
             searchQuery: null,
             currentTab: "total",
+            event: {
+                id: null
+            }
         };
     },
     async mounted() {
@@ -128,8 +131,8 @@ export default {
         },
 
         deleteModalToggle(data) {
-            this.deleteModal = true;
             this.event.id = data.id;
+            this.deleteModal = true;
         },
 
         deleteData() {
@@ -170,7 +173,6 @@ export default {
             const day = newDate.getDate();
             const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${day < 10 ? "0" : ""
                 }${day}`;
-            console.log(formattedDate);
             return formattedDate;
         },
     },
@@ -352,13 +354,13 @@ export default {
                                         <td>
                                             <ul class="d-flex gap-2 list-unstyled mb-0">
                                                 <li>
-                                                    <router-link :to="`/orders/view/${data.id}`"
+                                                    <router-link :to="`/order/${data.id}/view`"
                                                         class="btn btn-subtle-primary btn-icon btn-sm"><i
                                                             class="ph-eye"></i>
                                                     </router-link>
                                                 </li>
                                                 <li>
-                                                    <router-link :to="`/orders/edit/${data.id}`"
+                                                    <router-link :to="`/order/${data.id}/edit`"
                                                         class="btn btn-subtle-primary btn-icon btn-sm">
                                                         <i class="ri-pencil-fill"></i>
                                                     </router-link>

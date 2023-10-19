@@ -31,7 +31,7 @@ export default {
             }
         },
     },
-    created() {},
+    created() { },
     methods: {
         async getShippingMethods() {
             await api
@@ -39,8 +39,8 @@ export default {
                 .then(({ data }) => {
                     this.methods = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch(({ response: { data } }) => { })
+                .finally(() => { });
         },
         async calculatePrice() {
             const address = this.order.shipping_customer.full_address;
@@ -54,8 +54,8 @@ export default {
                     console.log("data", data);
                     this.price = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch(({ response: { data } }) => { })
+                .finally(() => { });
         },
         async selectMethod(data) {
             this.selectedMethod = data;
@@ -73,8 +73,8 @@ export default {
                             "The shipping method has been successfully changed."
                         );
                     })
-                    .catch(({ response: { data } }) => {})
-                    .finally(() => {});
+                    .catch(({ response: { data } }) => { })
+                    .finally(() => { });
             }
         },
         formatPrice(price) {
@@ -90,12 +90,7 @@ export default {
 </script>
 
 <template>
-    <b-form
-        class="tablelist-form"
-        autocomplete="off"
-        novalidate
-        @submit.prevent="handleSubmit"
-    >
+    <b-form class="tablelist-form" autocomplete="off" novalidate @submit.prevent="handleSubmit">
         <b-row>
             <b-col md="6">
                 <b-card no-body>
@@ -103,44 +98,25 @@ export default {
                         <div>
                             <h5 class="fs-md mb-3">Shipping Method</h5>
                             <div v-for="method of methods">
-                                <div
-                                    class="form-check card-radio"
-                                    v-on:click="selectMethod(method)"
-                                >
-                                    <input
-                                        :id="'shippingMethod' + method?.id"
-                                        name="shippingMethod"
-                                        type="radio"
-                                        class="form-check-input"
-                                        :checked="
-                                            method?.id == selectedMethod?.id ||
+                                <div class="form-check card-radio" v-on:click="selectMethod(method)">
+                                    <input :id="'shippingMethod' + method?.id" name="shippingMethod" type="radio"
+                                        class="form-check-input" :checked="method?.id == selectedMethod?.id ||
                                             order?.shipping_method?.method
                                                 ?.id == method?.id
-                                                ? true
-                                                : false
-                                        "
-                                    />
-                                    <label
-                                        class="form-check-label d-flex gap-2 align-items-center"
-                                        :for="'shippingMethod' + method?.id"
-                                    >
+                                            ? true
+                                            : false
+                                            " />
+                                    <label class="form-check-label d-flex gap-2 align-items-center"
+                                        :for="'shippingMethod' + method?.id">
                                         <span class="avatar-sm">
-                                            <span
-                                                class="avatar-title bg-light rounded text-body fs-4"
-                                            >
+                                            <span class="avatar-title bg-light rounded text-body fs-4">
                                                 <i class="bi bi-truck"></i>
                                             </span>
                                         </span>
                                         <span class="flex-grow-1">
-                                            <span
-                                                class="fs-md fw-medium mb-1 text-wrap d-block"
-                                            >
-                                                {{ method?.name }}</span
-                                            >
-                                            <span
-                                                class="text-muted fw-normal text-wrap d-block"
-                                                >{{ method?.cost }}</span
-                                            >
+                                            <span class="fs-md fw-medium mb-1 text-wrap d-block">
+                                                {{ method?.name }}</span>
+                                            <span class="text-muted fw-normal text-wrap d-block">{{ method?.cost }}</span>
                                         </span>
                                         <!-- <span
                                         class="fs-3xl float-end mt-2 text-wrap d-block fw-semibold"
@@ -157,9 +133,7 @@ export default {
             <b-col md="6">
                 <b-card no-body>
                     <b-card-header>
-                        <b-card-title title-tag="h6" class="mb-0"
-                            >Total order amount</b-card-title
-                        >
+                        <b-card-title title-tag="h6" class="mb-0">Total order amount</b-card-title>
                     </b-card-header>
                     <b-card-body class="pt-4">
                         <div class="table-responsive table-card">
@@ -197,10 +171,11 @@ export default {
             </b-col>
         </b-row>
 
-        <div class="d-flex justify-content-end gap-2 mb-3">
-            <div>
-                <b-button type="submit" variant="primary"> Update </b-button>
-            </div>
+        <div class="d-flex justify-content-between">
+            <b-button variant="outline-secondary" v-on:click="switchTab('items')">
+                Back
+            </b-button>
+            <b-button type="submit" variant="primary">Update</b-button>
         </div>
     </b-form>
 </template>
