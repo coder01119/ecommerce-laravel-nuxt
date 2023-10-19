@@ -9,6 +9,11 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
+use Illuminate\Http\Request;
+use DateTime;
+use DateTimeZone;
+use DateInterval;
+use DatePeriod;
 
 class OrderController extends Controller
 {
@@ -136,6 +141,31 @@ class OrderController extends Controller
         $payment_method->delete();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
+    }
+
+    public function indexVolumeByDate(Request $request) {
+        $start = $request->query('start');
+        $end = $request->query('end');
+
+        $timezone = new DateTimeZone('UTC');
+
+        $start_date = DateTime::createFromFormat('D M d Y H:i:s e+', $start, $timezone);
+        $end_date = DateTime::createFromFormat('D M d Y H:i:s e+', $end, $timezone);
+
+        $interval = new DateInterval('P1D');
+        $date_range = new DatePeriod($start_date, $interval, $end_date);
+        $dates = [];
+        $counts = [];
+        foreach ($date_range as $date) {
+            $count = Order::whereDate('created_at', $date->format('Y-m-d'))->count();
+           
+            $counts[] =  $count;
+            $dates[] = $date->format('Y-m-d');
+        }
+        return response()->json([
+            'dates' => $dates,
+            'counts' => $counts,
+        ], 200);
     }
 
 }
