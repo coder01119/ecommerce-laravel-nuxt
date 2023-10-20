@@ -8,6 +8,7 @@ use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
+use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
 use Illuminate\Http\Request;
@@ -39,12 +40,19 @@ class OrderController extends Controller
 
         $order = Order::create($validated);
 
+        OrderStatusHistory::create([
+            "order_id" => $order->id,
+            "status_id" => $validated['status_id']
+        ]);
+
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function update(UpdateOrderRequest $request, Order $order)
-    {
-        if ($request->has("date_start") || $request->has("date_end")) {
+
+    public function update(UpdateOrderRequest $request, Order $order){
+        $validated = $request->validated();
+
+        if($request->has("date_start") || $request->has("date_end")){
             $order_items = $order->items;
 
             if (count($order_items)) {
@@ -96,7 +104,14 @@ class OrderController extends Controller
             }
         }
 
-        $order->fill($request->validated())->save();
+        if($request->has("status_id")){
+            OrderStatusHistory::create([
+                "order_id" => $order->id,
+                "status_id" => $validated['status_id']
+            ]); 
+        }
+
+        $order->fill($validated)->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
