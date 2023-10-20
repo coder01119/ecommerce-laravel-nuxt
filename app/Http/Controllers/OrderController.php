@@ -214,21 +214,21 @@ class OrderController extends Controller
         $end = $request->query('end');
 
         $start_date = new DateTime($start);
-        $formatted_start_date = $start_date->format('Y-m-d');
+        // $formatted_start_date = $start_date->format('Y-m-d');
         $end_date = new DateTime($end);
-        $formatted_end_date = $end_date->format('Y-m-d');
+        // $formatted_end_date = $end_date->format('Y-m-d');
 
         $dates = [];
         $counts = [];
 
-        $current_date = $formatted_start_date;
-        while ($current_date <= $formatted_end_date) {
+        $current_date = $start_date;
+        while ($current_date <= $end_date) {
             $count = Order::whereDate('created_at', $current_date)->count();
 
             $counts[] =  $count;
-            $dates[] = $current_date;
+            $dates[] = $current_date->format('Y-m-d');
 
-            $current_date = date('Y-m-d', strtotime($current_date . ' +1 day'));
+            $current_date = $current_date->modify('+1 day');
         }
 
         return response()->json([
