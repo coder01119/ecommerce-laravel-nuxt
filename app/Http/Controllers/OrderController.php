@@ -199,10 +199,8 @@ class OrderController extends Controller
         $start = $request->query('start');
         $end = $request->query('end');
 
-        $timezone = new DateTimeZone('UTC');
-
-        $start_date = DateTime::createFromFormat('D M d Y H:i:s e+', $start, $timezone);
-        $end_date = DateTime::createFromFormat('D M d Y H:i:s e+', $end, $timezone);
+        $start_date = DateTime::createFromFormat('D M d Y H:i:s e+', $start);
+        $end_date = DateTime::createFromFormat('D M d Y H:i:s e+', $end);
 
         if (!$start_date || !$end_date) {
             return response()->json([
