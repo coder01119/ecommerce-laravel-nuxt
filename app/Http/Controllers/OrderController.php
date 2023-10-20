@@ -14,20 +14,24 @@ use DateTime;
 use DateTimeZone;
 use DateInterval;
 use DatePeriod;
+use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
     use ShippingCalculationTrait;
 
-    public function index(){
+    public function index()
+    {
         return response()->json(Order::all(), 201);
     }
 
-    public function show(Order $order){
+    public function show(Order $order)
+    {
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function store(StoreOrderRequest $request){
+    public function store(StoreOrderRequest $request)
+    {
         $validated = $request->validated();
 
         $validated['total'] = 0.0;
@@ -37,40 +41,41 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function update(UpdateOrderRequest $request, Order $order){
-        if($request->has("date_start") || $request->has("date_end")){
+    public function update(UpdateOrderRequest $request, Order $order)
+    {
+        if ($request->has("date_start") || $request->has("date_end")) {
             $order_items = $order->items;
 
-            if(count($order_items)){
+            if (count($order_items)) {
                 $current_date_start = new DateTime($order->date_start);
                 $current_date_end = new DateTime($order->date_end);
                 $current_interval = $current_date_start->diff($current_date_end);
-    
-                $new_date_start = new DateTime(($request->has("date_start")?$request["date_start"]:$order->date_start));
-                $new_date_end = new DateTime(($request->has("date_end")?$request["date_end"]:$order->date_end));
+
+                $new_date_start = new DateTime(($request->has("date_start") ? $request["date_start"] : $order->date_start));
+                $new_date_end = new DateTime(($request->has("date_end") ? $request["date_end"] : $order->date_end));
                 $new_interval = $new_date_start->diff($new_date_end);
 
                 $current_new_interval_diff = $new_interval->d - $current_interval->d;
 
-                if($current_new_interval_diff != 0){
-                    foreach($order_items as $order_item){
+                if ($current_new_interval_diff != 0) {
+                    foreach ($order_items as $order_item) {
                         $product = $order_item->product;
-    
+
                         $product_extra_day_price = $product->extra_day_price;
-                        if(empty($product_extra_day_price) || $product_extra_day_price == 0){
+                        if (empty($product_extra_day_price) || $product_extra_day_price == 0) {
                             $product_price = $product->price;
-                            if(count($product->prices)){
+                            if (count($product->prices)) {
                                 $new_price = 0;
-                                foreach($product->prices as $price){
-                                    if($order_item->quantity >= $price->min_count){
+                                foreach ($product->prices as $price) {
+                                    if ($order_item->quantity >= $price->min_count) {
                                         $new_price = $price->price;
                                         continue;
                                     }
                                 }
-        
-                                if($new_price > 0) $product_price = $new_price;
+
+                                if ($new_price > 0) $product_price = $new_price;
                             }
-    
+
                             $product_extra_day_price = ($product_price * $order_item->quantity) / 2;
                         }
 
@@ -95,9 +100,10 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function destroy(Order $order){
+    public function destroy(Order $order)
+    {
 
-        if($order->trashed()){
+        if ($order->trashed()) {
             $order->forceDelete();
 
             return response()->json([
@@ -112,7 +118,8 @@ class OrderController extends Controller
         ], 201);
     }
 
-    public function restore(Order $order){
+    public function restore(Order $order)
+    {
         $order->restore();
 
         return response()->json([
@@ -120,11 +127,13 @@ class OrderController extends Controller
         ], 201);
     }
 
-    public function indexShippingMethod(Order $order){
+    public function indexShippingMethod(Order $order)
+    {
         return response()->json($order->shippingMethod, 201);
     }
 
-    public function setShippingMethod(SetOrderShippingMethodRequest $request, Order $order){
+    public function setShippingMethod(SetOrderShippingMethodRequest $request, Order $order)
+    {
         $validated = $request->validated();
 
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
@@ -147,10 +156,11 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function destroyShippingMethod(Order $order){ 
+    public function destroyShippingMethod(Order $order)
+    {
         $shipping_method = $order->shippingMethod()->first();
 
-        if(!$shipping_method){
+        if (!$shipping_method) {
             return response()->json([
                 "message" => "This order does not have a shipping method"
             ], 201);
@@ -163,12 +173,14 @@ class OrderController extends Controller
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
-    
-    public function indexPaymentMethod(Order $order){
+
+    public function indexPaymentMethod(Order $order)
+    {
         return response()->json($order->paymentMethod, 201);
     }
 
-    public function setPaymentMethod(SetOrderPaymentMethodRequest $request, Order $order){
+    public function setPaymentMethod(SetOrderPaymentMethodRequest $request, Order $order)
+    {
         $validated = $request->validated();
 
         $order->paymentMethod()->updateOrCreate(
@@ -181,10 +193,11 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function destroyPaymentMethod(Order $order){
+    public function destroyPaymentMethod(Order $order)
+    {
         $payment_method = $order->paymentMethod()->first();
 
-        if(!$payment_method){
+        if (!$payment_method) {
             return response()->json([
                 "message" => "This order does not have a payment"
             ], 201);
@@ -195,33 +208,33 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function indexVolumeByDate(Request $request) {
+    public function indexVolumeByDate(Request $request)
+    {
         $start = $request->query('start');
         $end = $request->query('end');
 
-        $start_date = DateTime::createFromFormat('D M d Y H:i:s e+', $start);
-        $end_date = DateTime::createFromFormat('D M d Y H:i:s e+', $end);
+        $pattern = '/\sGMT.*$/';
+        $start_date_string = preg_replace($pattern, '', $start);
+        $start_date = date('Y-m-d', strtotime($start_date_string));
+        $end_date_string = preg_replace($pattern, '', $end);
+        $end_date = date('Y-m-d', strtotime($end_date_string));
 
-        if (!$start_date || !$end_date) {
-            return response()->json([
-                'message' => 'Invalid date format'
-            ], 400);
-        }
-
-        $interval = new DateInterval('P1D');
-        $date_range = new DatePeriod($start_date, $interval, $end_date->modify('+1 day'));
         $dates = [];
         $counts = [];
-        foreach ($date_range as $date) {
-            $count = Order::whereDate('created_at', $date->format('Y-m-d'))->count();
-           
+
+        $current_date = $start_date;
+        while ($current_date <= $end_date) {
+            $count = Order::whereDate('created_at', $current_date)->count();
+
             $counts[] =  $count;
-            $dates[] = $date->format('Y-m-d');
+            $dates[] = $current_date;
+
+            $current_date = date('Y-m-d', strtotime($current_date . ' +1 day'));
         }
+
         return response()->json([
             'dates' => $dates,
             'counts' => $counts,
         ], 200);
     }
-
 }
