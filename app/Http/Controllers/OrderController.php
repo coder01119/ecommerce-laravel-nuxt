@@ -204,6 +204,12 @@ class OrderController extends Controller
         $start_date = DateTime::createFromFormat('D M d Y H:i:s e+', $start, $timezone);
         $end_date = DateTime::createFromFormat('D M d Y H:i:s e+', $end, $timezone);
 
+        if (!$start_date || !$end_date) {
+            return response()->json([
+                'message' => 'Invalid date format'
+            ], 400);
+        }
+
         $interval = new DateInterval('P1D');
         $date_range = new DatePeriod($start_date, $interval, $end_date->modify('+1 day'));
         $dates = [];
