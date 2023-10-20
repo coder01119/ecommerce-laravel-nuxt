@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\GetOrderVolumeByDateRequest;
 use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
@@ -208,27 +209,29 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
-    public function indexVolumeByDate(Request $request)
+    public function indexVolumeByDate(GetOrderVolumeByDateRequest $request)
     {
-        $start = $request->query('start');
-        $end = $request->query('end');
+        $validated = $request->validated();
+
+        $start = $validated['start'];
+        $end = $validated['end'];
 
         $start_date = new DateTime($start);
-        // $formatted_start_date = $start_date->format('Y-m-d');
+        // $start_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
         $end_date = new DateTime($end);
-        // $formatted_end_date = $end_date->format('Y-m-d');
+        // $end_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
 
         $dates = [];
         $counts = [];
 
         $current_date = $start_date;
         while ($current_date <= $end_date) {
-            $count = Order::whereDate('created_at', $current_date)->count();
-
-            $counts[] =  $count;
+            $count = Order::whereDate('created_at', $current_date->format('Y-m-d'))->count();
+            $counts[] = $count;
             $dates[] = $current_date->format('Y-m-d');
+            $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
+            $current_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
 
-            $current_date = $current_date->modify('+1 day');
         }
 
         return response()->json([
