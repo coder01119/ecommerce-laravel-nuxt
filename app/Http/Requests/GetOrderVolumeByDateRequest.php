@@ -13,8 +13,7 @@ class GetOrderVolumeByDateRequest extends BaseRequest
     {
         return [
             "start" => "required|date",
-            "end" => "required|date",
-            "slug" => "required|string"
+            "end" => "required|date"
         ];
     }
 
@@ -27,8 +26,7 @@ class GetOrderVolumeByDateRequest extends BaseRequest
     {
         return [
             "start.required" => "The start date is required",
-            "end.required" => "The end date is required",
-            "slug.required" => "The slug id is required"
+            "end.required" => "The end date is required"
         ];
     }
 }
