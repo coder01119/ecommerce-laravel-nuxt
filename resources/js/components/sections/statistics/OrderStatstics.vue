@@ -41,9 +41,13 @@ export default {
             const dateData = this.extractDatesFromString(this.date);
             console.log("dateData", dateData);
 
-            api.get(
-                `orders/statistics/volume/date?start=${dateData.start}&end=${dateData.end}`
-            )
+            const req = {
+                start: dateData.start,
+                end: dateData.end,
+                slug: "count",
+            };
+
+            api.post(`orders/statistics/volume/date`, req)
                 .then(({ data }) => {
                     const newData = data.counts;
                     this.series[0].data.splice(0, this.series[0].data.length);
