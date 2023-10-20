@@ -205,7 +205,7 @@ class OrderController extends Controller
         $end_date = DateTime::createFromFormat('D M d Y H:i:s e+', $end, $timezone);
 
         $interval = new DateInterval('P1D');
-        $date_range = new DatePeriod($start_date, $interval, $end_date);
+        $date_range = new DatePeriod($start_date, $interval, $end_date->modify('+1 day'));
         $dates = [];
         $counts = [];
         foreach ($date_range as $date) {
