@@ -223,11 +223,13 @@ class OrderController extends Controller
 
         $dates = [];
         $counts = [];
+        $totals = [];
 
         $current_date = $start_date;
         while ($current_date <= $end_date) {
-            $count = Order::whereDate('created_at', $current_date->format('Y-m-d'))->count();
-            $counts[] = $count;
+            $counts[] = Order::whereDate('created_at', $current_date->format('Y-m-d'))->count();
+            $totals[] = Order::whereDate('created_at', $current_date->format('Y-m-d'))->sum('total');
+
             $dates[] = $current_date->format('Y-m-d');
             $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
             $current_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
@@ -237,6 +239,7 @@ class OrderController extends Controller
         return response()->json([
             'dates' => $dates,
             'counts' => $counts,
+            'totals' => $totals
         ], 200);
     }
 }

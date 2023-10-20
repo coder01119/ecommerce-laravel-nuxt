@@ -17,12 +17,22 @@ export default {
                 dateFormat: "d M, Y",
                 defaultDate: this.getDateRange(new Date()),
             },
+            showCount: true,
+            showTotal: false,
             series: [
                 {
-                    name: "New Orders",
-                    data: [0, 10],
+                    name: "Count",
+                    data: [],
+                },
+                {
+                    name: "Total",
+                    data: [],
                 },
             ],
+            counts: null,
+            totals: null,
+            dates: null,
+            isLoading: false,
         };
     },
     async mounted() {
@@ -34,8 +44,43 @@ export default {
         date() {
             this.getOrderHistory();
         },
+        showCount() {
+            this.displayData();
+        },
+        showTotal() {
+            this.displayData();
+        },
+        isLoading(newValue, oldValue) {
+            if (!newValue) {
+                this.displayData();
+            }
+        },
     },
     methods: {
+        displayData() {
+            const newCountsData = this.counts;
+            this.series[0].data.splice(0, this.series[0].data.length);
+            if (this.showCount && newCountsData) {
+                this.series[0].data.push(...newCountsData);
+            }
+
+            const newTotalData = this.totals;
+            this.series[1].data.splice(0, this.series[1].data.length);
+            if (this.showTotal && newTotalData) {
+                this.series[1].data.push(...newTotalData);
+            }
+
+            const newData1 = this.dates;
+            this.ordersChart.chartOptions.xaxis.categories.splice(
+                0,
+                this.ordersChart.chartOptions.xaxis.categories.length
+            );
+            if (newData1) {
+                this.ordersChart.chartOptions.xaxis.categories.push(
+                    ...newData1
+                );
+            }
+        },
         getOrderHistory() {
             console.log("this.data", this.date);
             const dateData = this.extractDatesFromString(this.date);
@@ -44,26 +89,20 @@ export default {
             const req = {
                 start: dateData.start,
                 end: dateData.end,
-                slug: "count",
             };
+
+            this.isLoading = true;
 
             api.post(`orders/statistics/volume/date`, req)
                 .then(({ data }) => {
-                    const newData = data.counts;
-                    this.series[0].data.splice(0, this.series[0].data.length);
-                    this.series[0].data.push(...newData);
-
-                    const newData1 = data.dates;
-                    this.ordersChart.chartOptions.xaxis.categories.splice(
-                        0,
-                        this.ordersChart.chartOptions.xaxis.categories.length
-                    );
-                    this.ordersChart.chartOptions.xaxis.categories.push(
-                        ...newData1
-                    );
+                    this.counts = data.counts;
+                    this.totals = data.totals;
+                    this.dates = data.dates;
                 })
                 .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .finally(() => {
+                    this.isLoading = false;
+                });
         },
         getDateRange(date) {
             const today = new Date(date);
@@ -123,13 +162,31 @@ export default {
         <b-col lg="12">
             <b-card no-body>
                 <b-card-body class="pb-0 mb-lg-n4">
-                    <div class="d-flex z-1 position-relative">
+                    <div
+                        class="d-flex z-1 align-items-center gap-4 position-relative"
+                    >
                         <div class="flex-shrink-0">
                             <flat-pickr
                                 v-model="date"
                                 :config="config"
                                 class="form-select"
                             ></flat-pickr>
+                        </div>
+                        <div>
+                            <b-form-checkbox
+                                v-model="showCount"
+                                id="countCheck"
+                            >
+                                Count
+                            </b-form-checkbox>
+                        </div>
+                        <div>
+                            <b-form-checkbox
+                                v-model="showTotal"
+                                id="totlaCheck"
+                            >
+                                Total Price
+                            </b-form-checkbox>
                         </div>
                     </div>
                 </b-card-body>
