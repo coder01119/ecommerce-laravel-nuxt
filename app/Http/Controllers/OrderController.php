@@ -213,17 +213,16 @@ class OrderController extends Controller
         $start = $request->query('start');
         $end = $request->query('end');
 
-        $pattern = '/\sGMT.*$/';
-        $start_date_string = preg_replace($pattern, '', $start);
-        $start_date = date('Y-m-d', strtotime($start_date_string));
-        $end_date_string = preg_replace($pattern, '', $end);
-        $end_date = date('Y-m-d', strtotime($end_date_string));
+        $start_date = new DateTime($start);
+        $formatted_start_date = $start_date->format('Y-m-d');
+        $end_date = new DateTime($end);
+        $formatted_end_date = $end_date->format('Y-m-d');
 
         $dates = [];
         $counts = [];
 
-        $current_date = $start_date;
-        while ($current_date <= $end_date) {
+        $current_date = $formatted_start_date;
+        while ($current_date <= $formatted_end_date) {
             $count = Order::whereDate('created_at', $current_date)->count();
 
             $counts[] =  $count;
