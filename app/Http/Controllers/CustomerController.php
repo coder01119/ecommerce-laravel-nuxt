@@ -19,7 +19,12 @@ class CustomerController extends Controller
     }
 
     public function store(StoreCustomerRequest $request){
-        $customer = Customer::create($request->all());
+        $validated = $request->validated();
+
+        $customer = Customer::firstOrCreate([
+            "email" => $validated['email'],
+            "phone" => $validated['phone']
+        ], $request->except(['email', 'phone']));
 
         return response()->json($customer, 201);
     }

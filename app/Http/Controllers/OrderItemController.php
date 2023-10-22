@@ -31,63 +31,71 @@ class OrderItemController extends Controller
 
         $product = Product::find($request["product_id"]);
 
-        $product_price = $product->price;
-        if(count($product->prices)){
-            $new_price = 0;
-            foreach($product->prices as $price){
-                if($validated["quantity"] >= $price->min_count){
-                    $new_price = $price->price;
-                    continue;
+        if(count($product->childrenProducts) == 0){
+            $product_price = $product->price;
+            if(count($product->prices)){
+                $new_price = 0;
+                foreach($product->prices as $price){
+                    if($validated["quantity"] >= $price->min_count){
+                        $new_price = $price->price;
+                        continue;
+                    }
                 }
+    
+                if($new_price > 0) $product_price = $new_price;
             }
-
-            if($new_price > 0) $product_price = $new_price;
-        }
-
-        $order_item_final_price = $validated["quantity"] * $product_price;
-        $order_item_total = $order_item_final_price;
-
-        $date_start = new DateTime($order->date_start);
-        $date_end = new DateTime($order->date_end);
-
-        while($date_start < $date_end){
-            if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                $order_item_total += $product->extra_day_price;	
-            }else{
-                $order_item_total += $order_item_final_price / 2;	
+    
+            $order_item_final_price = $validated["quantity"] * $product_price;
+            $order_item_total = $order_item_final_price;
+    
+            $date_start = new DateTime($order->date_start);
+            $date_end = new DateTime($order->date_end);
+    
+            while($date_start < $date_end){
+                if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                    $order_item_total += $product->extra_day_price;	
+                }else{
+                    $order_item_total += $order_item_final_price / 2;	
+                }
+    
+                $date_start->modify("+1 day");
             }
-
-            $date_start->modify("+1 day");
-        }
-
-        $validated['total'] = $order_item_total;
-        $validated['tax_total'] = $validated['total'] * 0.21;
-
-        if(!empty($validated['parent_id'])){
-            $parent_order_item = OrderItem::find($validated['parent_id']);
-
+    
+            $validated['total'] = $order_item_total;
+            $validated['tax_total'] = $validated['total'] * 0.21;
+    
+            if(!empty($validated['parent_id'])){
+                $parent_order_item = OrderItem::find($validated['parent_id']);
+    
+                if(!empty($order_item)){
+                    $parent_order_item->total += $order_item_total - $order_item->total;
+                    $parent_order_item->tax_total += $validated['tax_total'] - $order_item->tax_total;
+                }else{
+                    $parent_order_item->total += $validated['total'];
+                    $parent_order_item->tax_total += $validated['tax_total'];
+                }
+    
+                $parent_order_item->save();
+            }
+    
             if(!empty($order_item)){
-                $parent_order_item->total += $order_item_total - $order_item->total;
-                $parent_order_item->tax_total += $validated['tax_total'] - $order_item->tax_total;
+                $order->total += $order_item_total - $order_item->total;
+                $order->save();
+    
+                $order_item->fill($validated)->save();
             }else{
-                $parent_order_item->total += $validated['total'];
-                $parent_order_item->tax_total += $validated['tax_total'];
+                $order_item = new OrderItem($validated);
+                $order->items()->save($order_item);
+    
+                $order->total += $order_item->total;
+                $order->save();
             }
-
-            $parent_order_item->save();
-        }
-
-        if(!empty($order_item)){
-            $order->total += $order_item_total - $order_item->total;
-            $order->save();
-
-            $order_item->fill($validated)->save();
         }else{
+            $validated['total'] = 0;
+            $validated['tax_total'] = 0;
+
             $order_item = new OrderItem($validated);
             $order->items()->save($order_item);
-
-            $order->total += $order_item->total;
-            $order->save();
         }
 
         return response()->json($order->load("items"), 200);

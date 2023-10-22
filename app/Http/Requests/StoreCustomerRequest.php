@@ -14,13 +14,13 @@ class StoreCustomerRequest extends BaseRequest
         return [
             'first_name' => "required|string",
             'last_name' => "required|string",
-            'email' => "required|email|unique:customers,email",
+            'email' => "required|email",
             'address_1' => "required|string",
             'address_2' => "",
             'city' => "required|string",
             'zipcode' => "required|string",
-            'state' => "required|string",
-            'phone' => 'required|unique:customers,phone',
+            'state' => "string|nullable",
+            'phone' => 'required',
         ];
     }
 
@@ -41,8 +41,6 @@ class StoreCustomerRequest extends BaseRequest
             'email.required' => "You forgot to write customer`s email",
             'phone.required' => "You forgot to write customer`s phone",
             'email.email' => "Customer`s email have a wrong format",
-            'email.unique' => "This email is already used",
-            'phone.unique' => "This phone is already used",
         ];
     }
 }

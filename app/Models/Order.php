@@ -29,6 +29,7 @@ class Order extends Model
         'shippingCustomer',
         'items',
         'paymentMethod',
+        'statusesHistory'
     ];
 
     public function status() : BelongsTo
@@ -59,5 +60,10 @@ class Order extends Model
     public function paymentMethod() : HasOne
     {
         return $this->hasOne(OrderPaymentMethod::class, "order_id");
+    }
+
+    public function statusesHistory() : HasMany
+    {
+        return $this->hasMany(OrderStatusHistory::class, "order_id")->orderBy("created_at", "DESC");
     }
 }
