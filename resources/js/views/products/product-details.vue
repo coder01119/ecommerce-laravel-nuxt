@@ -106,7 +106,7 @@ export default {
                 .then(({ data }) => {
                     this.product = data;
                 })
-                .catch(({ response: { data } }) => { })
+                .catch(({ response: { data } }) => {})
                 .finally(() => {
                     this.loading = false;
                 });
@@ -122,12 +122,11 @@ export default {
             };
 
             const formattedDate = newDate.toLocaleDateString("en-US", options);
-            console.log(formattedDate);
             return formattedDate;
             // Do something with the formatted date
         },
         formatPrice(price) {
-            if (!price) price = 0
+            if (!price) price = 0;
             const formattedPrice = price.toLocaleString("en-US", {
                 style: "currency",
                 currency: "EUR",
@@ -153,36 +152,69 @@ export default {
             <b-col xxl="4">
                 <b-card no-body class="p-3 sticky-side-div">
                     <div class="product-img-slider">
-                        <swiper class="product-thumbnail-slider p-2 rounded bg-light" :loop="true" :modules="[Thumbs]"
+                        <swiper
+                            class="product-thumbnail-slider p-2 rounded bg-light"
+                            :loop="true"
+                            :modules="[Thumbs]"
                             :navigation="{
                                 nextEl: '.swiper-button-next',
                                 prevEl: '.swiper-button-prev',
-                            }" :thumbs="{ swiper: thumbsSwiper }">
+                            }"
+                            :thumbs="{ swiper: thumbsSwiper }"
+                        >
                             <swiper-slide>
-                                <div class="p-5 mx-4 w-fu d-flex justify-content-center align-items-center">
-                                    <img :src="product?.thumbnail" alt="" class="img-fluid d-block w-100"
-                                        style="max-height: 300px" />
+                                <div
+                                    class="p-5 mx-4 w-fu d-flex justify-content-center align-items-center"
+                                >
+                                    <img
+                                        :src="product?.thumbnail"
+                                        alt=""
+                                        class="img-fluid d-block w-100"
+                                        style="max-height: 300px"
+                                    />
                                 </div>
                             </swiper-slide>
                             <swiper-slide v-for="image of product?.images">
-                                <div class="p-5 mx-4 d-flex justify-content-center align-items-center">
-                                    <img :src="image.path" alt="" class="img-fluid d-block w-100"
-                                        style="max-height: 300px" />
+                                <div
+                                    class="p-5 mx-4 d-flex justify-content-center align-items-center"
+                                >
+                                    <img
+                                        :src="image.path"
+                                        alt=""
+                                        class="img-fluid d-block w-100"
+                                        style="max-height: 300px"
+                                    />
                                 </div>
                             </swiper-slide>
                             <div class="swiper-button-next"></div>
                             <div class="swiper-button-prev"></div>
                         </swiper>
-                        <swiper :modules="[Thumbs]" class="product-nav-slider mt-2" :loop="false" :spaceBetween="10"
-                            :slidesPerView="4" :freeMode="true" watch-slides-progress @swiper="setThumbsSwiper">
+                        <swiper
+                            :modules="[Thumbs]"
+                            class="product-nav-slider mt-2"
+                            :loop="false"
+                            :spaceBetween="10"
+                            :slidesPerView="4"
+                            :freeMode="true"
+                            watch-slides-progress
+                            @swiper="setThumbsSwiper"
+                        >
                             <swiper-slide>
                                 <div class="nav-slide-item">
-                                    <img :src="product?.thumbnail" alt="" class="img-fluid d-block" />
+                                    <img
+                                        :src="product?.thumbnail"
+                                        alt=""
+                                        class="img-fluid d-block"
+                                    />
                                 </div>
                             </swiper-slide>
                             <swiper-slide v-for="image of product?.images">
                                 <div class="nav-slide-item">
-                                    <img :src="image.path" alt="" class="img-fluid d-block" />
+                                    <img
+                                        :src="image.path"
+                                        alt=""
+                                        class="img-fluid d-block"
+                                    />
                                 </div>
                             </swiper-slide>
                         </swiper>
@@ -218,12 +250,18 @@ export default {
                                 <div class="mt-4">
                                     <h5 class="fs-md mb-3">Attributes :</h5>
                                     <div class="d-flex flex-wrap gap-2">
-                                        <p v-for="value of product?.attribute_values" class="btn btn-secondary p-0 px-1">
+                                        <p
+                                            v-for="value of product?.attribute_values"
+                                            class="btn btn-secondary p-0 px-1"
+                                        >
                                             {{ value.value }}
                                         </p>
-                                        <p v-if="product?.attribute_values
-                                            .length == 0
-                                            ">
+                                        <p
+                                            v-if="
+                                                product?.attribute_values
+                                                    .length == 0
+                                            "
+                                        >
                                             No attribute
                                         </p>
                                     </div>
@@ -239,22 +277,36 @@ export default {
                         </b-card>
                     </b-col>
                     <b-col xxl="4">
-                        <b-card no-body class="card-height-100 border-start rounded-start-0">
+                        <b-card
+                            no-body
+                            class="card-height-100 border-start rounded-start-0"
+                        >
                             <b-card-body class="p-4">
                                 <b-row>
                                     <b-col lg="12">
                                         <b-card no-body class="card-primary">
-                                            <b-card-body class="d-flex align-items-center">
+                                            <b-card-body
+                                                class="d-flex align-items-center"
+                                            >
                                                 <div class="flex-grow-1">
-                                                    <b-card-title title-tag="h5" class="text-white fs-xl">25%
-                                                        Off</b-card-title>
-                                                    <p class="mb-0 text-white-50">
+                                                    <b-card-title
+                                                        title-tag="h5"
+                                                        class="text-white fs-xl"
+                                                        >25% Off</b-card-title
+                                                    >
+                                                    <p
+                                                        class="mb-0 text-white-50"
+                                                    >
                                                         If order over $120
                                                     </p>
                                                 </div>
                                                 <div class="flex-shrink-0">
-                                                    <b-button type="button" variant="secondary">Util 10 Feb,
-                                                        2024</b-button>
+                                                    <b-button
+                                                        type="button"
+                                                        variant="secondary"
+                                                        >Util 10 Feb,
+                                                        2024</b-button
+                                                    >
                                                 </div>
                                             </b-card-body>
                                         </b-card>
@@ -262,15 +314,24 @@ export default {
                                     <b-col lg="12">
                                         <b-row class="g-3">
                                             <b-col md="6">
-                                                <b-card no-body class="border shadow-none mb-0">
+                                                <b-card
+                                                    no-body
+                                                    class="border shadow-none mb-0"
+                                                >
                                                     <b-card-body class="p-2">
-                                                        <div class="text-center">
-                                                            <p class="text-muted text-truncate mb-2">
+                                                        <div
+                                                            class="text-center"
+                                                        >
+                                                            <p
+                                                                class="text-muted text-truncate mb-2"
+                                                            >
                                                                 PRICE
                                                             </p>
                                                             <h6 class="fs-lg">
                                                                 {{
-                                                                    formatPrice(product?.price)
+                                                                    formatPrice(
+                                                                        product?.price
+                                                                    )
                                                                 }}
                                                             </h6>
                                                         </div>
@@ -278,10 +339,17 @@ export default {
                                                 </b-card>
                                             </b-col>
                                             <b-col md="6">
-                                                <b-card no-body class="border shadow-none mb-0">
+                                                <b-card
+                                                    no-body
+                                                    class="border shadow-none mb-0"
+                                                >
                                                     <b-card-body class="p-2">
-                                                        <div class="text-center">
-                                                            <p class="text-muted text-truncate mb-2">
+                                                        <div
+                                                            class="text-center"
+                                                        >
+                                                            <p
+                                                                class="text-muted text-truncate mb-2"
+                                                            >
                                                                 Available Stocks
                                                             </p>
                                                             <h6 class="fs-lg">
@@ -294,15 +362,24 @@ export default {
                                                 </b-card>
                                             </b-col>
                                             <b-col md="6">
-                                                <b-card no-body class="border shadow-none mb-0">
+                                                <b-card
+                                                    no-body
+                                                    class="border shadow-none mb-0"
+                                                >
                                                     <b-card-body class="p-2">
-                                                        <div class="text-center">
-                                                            <p class="text-muted text-truncate mb-2">
+                                                        <div
+                                                            class="text-center"
+                                                        >
+                                                            <p
+                                                                class="text-muted text-truncate mb-2"
+                                                            >
                                                                 Extra Day Price
                                                             </p>
                                                             <h6 class="fs-lg">
                                                                 {{
-                                                                    formatPrice(product?.extra_day_price)
+                                                                    formatPrice(
+                                                                        product?.extra_day_price
+                                                                    )
                                                                 }}
                                                             </h6>
                                                         </div>
@@ -313,8 +390,14 @@ export default {
                                     </b-col>
                                 </b-row>
                                 <div class="mt-3">
-                                    <router-link :to="`/product/edit/${product?.id}`">
-                                        <b-button type="button" variant="primary" class="w-100">
+                                    <router-link
+                                        :to="`/product/edit/${product?.id}`"
+                                    >
+                                        <b-button
+                                            type="button"
+                                            variant="primary"
+                                            class="w-100"
+                                        >
                                             Edit
                                         </b-button>
                                     </router-link>
@@ -323,21 +406,31 @@ export default {
                         </b-card>
                     </b-col>
                 </b-row>
-                <b-row v-if="product?.parent_product ||
-                    product?.children_products.length > 0
-                    ">
+                <b-row
+                    v-if="
+                        product?.parent_product ||
+                        product?.children_products.length > 0
+                    "
+                >
                     <b-card no-body class="rounded-end-0">
                         <b-card-body class="p-4">
                             <div v-if="product?.parent_product">
                                 <h4 class="text-capitalize mb-3">
                                     Parent Product
                                 </h4>
-                                <router-link :to="`/product/view/${product?.parent_product?.id}`"
-                                    class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0">
+                                <router-link
+                                    :to="`/product/view/${product?.parent_product?.id}`"
+                                    class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
+                                >
                                     <div style="width: 100px">
-                                        <img :src="product?.parent_product
-                                            ?.thumbnail
-                                            " alt="" class="w-100" />
+                                        <img
+                                            :src="
+                                                product?.parent_product
+                                                    ?.thumbnail
+                                            "
+                                            alt=""
+                                            class="w-100"
+                                        />
                                     </div>
                                     <div>
                                         <h5 class="fs-md mb-1">
@@ -352,15 +445,26 @@ export default {
                                     </div>
                                 </router-link>
                             </div>
-                            <div class="" v-if="product?.children_products.length > 0">
+                            <div
+                                class=""
+                                v-if="product?.children_products.length > 0"
+                            >
                                 <h4 class="text-capitalize mb-3">
                                     Children Products
                                 </h4>
-                                <div v-for="childProduct of product?.children_products">
-                                    <router-link :to="`/product/view/${childProduct?.id}`"
-                                        class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0">
+                                <div
+                                    v-for="childProduct of product?.children_products"
+                                >
+                                    <router-link
+                                        :to="`/product/view/${childProduct?.id}`"
+                                        class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
+                                    >
                                         <div style="width: 100px">
-                                            <img :src="childProduct?.thumbnail" alt="" class="w-100" />
+                                            <img
+                                                :src="childProduct?.thumbnail"
+                                                alt=""
+                                                class="w-100"
+                                            />
                                         </div>
                                         <div>
                                             <h5 class="fs-md mb-1">

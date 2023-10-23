@@ -88,7 +88,6 @@ export default {
             };
 
             const formattedDate = newDate.toLocaleTimeString("en-US", options);
-            console.log(formattedDate);
             return formattedDate;
         },
         formatPrice(price) {

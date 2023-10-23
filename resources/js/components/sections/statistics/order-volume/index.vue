@@ -2,7 +2,7 @@
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
-import api from "../../../utils/api";
+import api from "../../../../utils/api";
 
 import { ordersChart } from "./chartsData";
 
@@ -82,9 +82,7 @@ export default {
             }
         },
         getOrderHistory() {
-            console.log("this.data", this.date);
             const dateData = this.extractDatesFromString(this.date);
-            console.log("dateData", dateData);
 
             const req = {
                 start: dateData.start,
@@ -120,7 +118,6 @@ export default {
                 const formattedDate = `${
                     day < 10 ? "0" : ""
                 }${day} ${month} ${year}`;
-                console.log("formattedDate", formattedDate);
                 return formattedDate;
             }
 
