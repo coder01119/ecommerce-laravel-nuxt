@@ -331,7 +331,6 @@ export default {
             };
 
             const formattedDate = newDate.toLocaleDateString("en-US", options);
-            console.log(formattedDate);
             return formattedDate;
             // Do something with the formatted date
         },
