@@ -16,7 +16,8 @@ class OrderPaymentMethod extends Model
     protected $fillable = [
         'order_id',
         'payment_method_id',
-        'transaction_id'
+        'transaction_id',
+        'paid'
     ];
 
     protected $with = [

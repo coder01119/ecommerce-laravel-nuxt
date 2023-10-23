@@ -13,7 +13,8 @@ class SetOrderPaymentMethodRequest extends BaseRequest
     {
         return [
             "payment_method_id" => "required|exists:payment_methods,id",
-            "transaction_id" => "required"
+            "transaction_id" => "",
+            "paid" => "boolean"
         ];
     }
 
@@ -27,7 +28,7 @@ class SetOrderPaymentMethodRequest extends BaseRequest
         return [
             "payment_method_id.required" => "The payment method id is required",
             "payment_method_id.exists" => "The payment method id is not exists",
-            "transaction_id.required" => "The transaction id is required"
+            "paid.boolean" => "The attribute 'paid' should be boolean"
         ];
     }
 }
