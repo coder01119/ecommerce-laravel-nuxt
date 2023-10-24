@@ -1,7 +1,7 @@
 <script>
 import Multiselect from "@vueform/multiselect";
-import axios from "axios";
 import { toast } from "vue3-toastify";
+import api from "../../../../utils/api";
 
 export default {
     props: ["switchTab", "order", "setOrder"],
@@ -34,8 +34,8 @@ export default {
     watch: {},
     methods: {
         async getCustomers() {
-            await axios
-                .get("/api/customers")
+            await api
+                .get("/customers")
                 .then(({ data }) => {
                     this.customers = data;
                 })
@@ -43,8 +43,8 @@ export default {
                 .finally(() => {});
         },
         async getOrderStatuses() {
-            await axios
-                .get("/api/order_statuses")
+            await api
+                .get("/order_statuses")
                 .then(({ data }) => {
                     this.statuses = data;
                 })
@@ -68,8 +68,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .put("/api/orders/" + this.event.id, order)
+                    api.put("/orders/" + this.event.id, order)
                         .then(async ({ data }) => {
                             toast.success("Updated product successfully.");
                             this.setOrder(data);
@@ -97,8 +96,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post("/api/orders", order)
+                    api.post("/orders", order)
                         .then(async ({ data }) => {
                             toast.success("Created order successfully.");
                             this.setOrder(data);
