@@ -91,6 +91,18 @@ export default {
         <b-row class="justify-content-center">
             <b-col xxl="9">
                 <div class="hstack gap-2 justify-content-end d-print-none mb-4">
+                    <router-link :to="`/order/${order.id}/edit`">
+                        <b-button variant="secondary">
+                            <i class="ri-pencil-fill align-middle me-1"></i>
+                            Edit
+                        </b-button>
+                    </router-link>
+                    <router-link :to="`/order/${order.id}/view`">
+                        <b-button variant="primary">
+                            <i class="ph-eye align-middle me-1"></i>
+                            View
+                        </b-button>
+                    </router-link>
                     <b-link
                         href="javascript:window.print()"
                         class="btn btn-success"
