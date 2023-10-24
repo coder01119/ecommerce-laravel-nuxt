@@ -8,7 +8,7 @@ export default {
         return {
             methods: [],
             selectedMethod: null,
-            price: 0,
+            shipping_charge: this.order?.shipping_method?.total || 0,
         };
     },
     async mounted() {
@@ -19,7 +19,7 @@ export default {
             var sum = 0;
             for (let i = 0; i < this.order.items.length; i++) {
                 const item = this.order.items[i];
-                sum += item?.total + item?.tax_total;
+                sum += item?.total;
             }
             return sum;
         },
@@ -52,7 +52,7 @@ export default {
                 )
                 .then(({ data }) => {
                     console.log("data", data);
-                    this.price = data;
+                    this.shipping_charge = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
@@ -61,21 +61,22 @@ export default {
             this.selectedMethod = data;
         },
         async handleSubmit() {
-            console.log("______________________________");
+            console.log("asdfasdf");
             if (this.selectedMethod) {
                 await api
                     .post(`/orders/${this.order?.id}/shipping`, {
                         shipping_method_id: this.selectedMethod.id,
                     })
                     .then(({ data }) => {
+                        // toast.success(
+                        //     "The shipping method has been successfully changed."
+                        // );
                         this.setOrder(data);
-                        toast.success(
-                            "The shipping method has been successfully changed."
-                        );
                     })
                     .catch(({ response: { data } }) => {})
                     .finally(() => {});
             }
+            this.switchTab("payment-method");
         },
         formatPrice(price) {
             const formattedPrice = price.toLocaleString("en-US", {
@@ -174,19 +175,17 @@ export default {
                                     <tr>
                                         <td>Shipping Charge :</td>
                                         <td class="text-end">
-                                            {{ formatPrice(price) }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Estimated Tax :</td>
-                                        <td class="text-end">
-                                            {{ formatPrice(0) }}
+                                            {{ formatPrice(shipping_charge) }}
                                         </td>
                                     </tr>
                                     <tr class="border-top border-top-dashed">
                                         <th scope="row">Total :</th>
                                         <th class="text-end">
-                                            {{ formatPrice(total + price) }}
+                                            {{
+                                                formatPrice(
+                                                    total + shipping_charge
+                                                )
+                                            }}
                                         </th>
                                     </tr>
                                 </tbody>
