@@ -21,7 +21,9 @@ class AttributeController extends Controller
     public function store(StoreAttributeRequest $request){
         $validated = $request->validated();
 
-        $attribute = Attribute::create($validated);
+        $attribute = Attribute::firstOrCreate([
+            "slug" => $validated['slug'],
+        ], $request->except(['slug']));
 
         return response()->json($attribute, 201);
     }

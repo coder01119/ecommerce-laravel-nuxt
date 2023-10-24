@@ -12,7 +12,7 @@ class StoreAttributeRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'slug' => "required|unique:attributes,slug",
+            'slug' => "required|string",
             'name' => "required|string",
         ];
     }
