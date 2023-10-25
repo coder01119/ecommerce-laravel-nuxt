@@ -1,66 +1,51 @@
 <script>
+import { SimpleBar } from "simplebar-vue3";
 import { toast } from "vue3-toastify";
-import api from "../../utils/api";
+
+import Layout from "../../../layouts/main.vue";
+import PageHeader from "../../../components/page-header.vue";
+import delete_modal from "../../../components/delete_modal.vue";
+import api from "../../../utils/api";
 
 export default {
-    setup() {},
-    props: ["selectAttribute"],
     data() {
         return {
-            title: "Attributes",
+            title: "Payment Methods",
             items: [
                 {
-                    text: "Product",
-                    href: "/",
-                },
-                {
-                    text: "Attributes",
-                    href: "/",
+                    text: "Payment Method",
+                    href: "/payment-methods",
                 },
             ],
+            methods: [],
+
             page: 1,
             perPage: 10,
             pages: [],
-            attributes: [],
-            date: null,
-            config: {
-                mode: "range",
-                dateFormat: "d M, Y",
-            },
-
-            overviewDetails: null,
-
             //
             submitted: false,
-            editModal: false,
+            methodModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
-            searchStatus: "all",
             editData: "",
             event: {
-                slug: "",
                 name: "",
             },
-
-            editorData: "",
         };
     },
     async mounted() {
-        this.getAttributes();
+        this.getPaymentMethods();
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.attributes);
+            return this.paginate(this.methods);
         },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
-                    return (
-                        data.name.toLowerCase().includes(search) ||
-                        data.slug.toLowerCase().includes(search)
-                    );
+                    return data.name.toLowerCase().includes(search);
                 });
             } else {
                 return this.displayedPosts;
@@ -68,67 +53,61 @@ export default {
         },
     },
     watch: {
-        attributes() {
-            this.setPages();
-        },
+        categories: {},
     },
     created() {
         this.setPages();
     },
     methods: {
-        async getAttributes() {
+        async getPaymentMethods() {
             await api
-                .get("/attributes")
+                .get("/payment_methods")
                 .then(({ data }) => {
-                    this.attributes = data;
+                    this.methods = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
+
         setPages() {
-            let numberOfPages = Math.ceil(
-                this.attributes.length / this.perPage
-            );
+            let numberOfPages = Math.ceil(this.methods.length / this.perPage);
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
             }
         },
-        paginate(attributes) {
+        paginate(methods) {
             let page = this.page;
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return attributes.slice(from, to);
+            return methods.slice(from, to);
         },
-
         //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (this.submitted && this.event.slug && this.event.name) {
-                    console.log(this.event);
-                    const attribute = {
+                if (this.submitted && this.event.name) {
+                    const method = {
                         ...this.event,
                     };
 
-                    // Add customer data
-                    api.post("/attributes/" + attribute.id, {
-                        ...attribute,
-                        _method: "PUT",
-                    })
+                    // Update category data
+                    api.put("/payment_methods/" + this.event.id, method)
                         .then(async ({ data }) => {
                             toast.success("Success.");
-
-                            this.attributes = this.attributes.map((item) =>
-                                item.id.toString() == this.event.id.toString()
-                                    ? { ...item, ...this.event }
-                                    : item
-                            );
-                            this.editModal = false;
+                            this.getPaymentMethods();
+                            this.methodModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
+                            }
                         })
                         .finally(() => {
                             //
@@ -136,24 +115,26 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (this.submitted && this.event.slug && this.event.name) {
-                    const attribute = {
+                if (this.submitted && this.event.name) {
+                    const method = {
                         ...this.event,
                     };
 
                     // Add customer data
-                    api.post("/attributes", attribute)
+                    api.post("/payment_methods", method)
                         .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
-                            this.attributes.unshift(data);
-                            this.editModal = false;
+                            toast.success("Success.");
+                            this.getPaymentMethods();
+                            this.methodModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
-                            if (data.message) {
-                                toast.error(data.message);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
                             }
                         })
                         .finally(() => {
@@ -165,13 +146,13 @@ export default {
 
         editDetails(data) {
             this.dataEdit = true;
-            this.editModal = true;
+            this.methodModal = true;
             this.event = { ...data };
             this.submitted = false;
         },
 
         toggleModal() {
-            this.editModal = true;
+            this.methodModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
@@ -181,17 +162,13 @@ export default {
             this.deleteModal = true;
             this.event.id = data.id;
         },
-
         deleteData() {
             if (this.event.id) {
-                // Add customer data
-                api.delete("/attributes/" + this.event.id)
+                // Delete category data
+                api.delete(`/payment_methods/${this.event.id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-
-                        this.attributes = this.attributes.filter((item) => {
-                            return item.id != this.event.id;
-                        });
+                        this.getPaymentMethods();
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -203,24 +180,28 @@ export default {
                     });
             }
         },
-        viewDetails(attr) {
-            this.selectAttribute(attr);
+        setDeleteModal(value) {
+            this.deleteModal = value;
         },
     },
-    components: {},
+    components: {
+        Layout,
+        PageHeader,
+        SimpleBar,
+        delete_modal,
+    },
 };
 </script>
 
 <template>
-    <div>
-        <b-row id="attributes-list">
-            <b-col class="m-auto">
+    <Layout>
+        <PageHeader :title="title" :items="items" />
+
+        <b-row class="justify-content-start">
+            <b-col :xxl="6" class="m-auto">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
-                            <h5 class="">Attributes</h5>
-                        </b-row>
-                        <b-row class="mt-2">
                             <b-col lg="8">
                                 <b-row>
                                     <b-col xl="9" lg="7" md="5">
@@ -228,7 +209,7 @@ export default {
                                             <input
                                                 type="text"
                                                 class="form-control search"
-                                                placeholder="Search Slug and Name"
+                                                placeholder="Search name"
                                                 v-model="searchQuery"
                                             />
                                             <i
@@ -257,17 +238,20 @@ export default {
                                     ><i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Attribute
-                                </b-button>
+                                    Add Method</b-button
+                                >
                             </b-col>
                         </b-row>
+                    </b-card-body>
+                </b-card>
 
+                <b-card no-body>
+                    <b-card-body>
                         <div class="p-4 mt-4">
                             <div class="table-responsive table-card">
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
-                                            <th>Slug</th>
                                             <th>Name</th>
                                             <th>Action</th>
                                         </tr>
@@ -284,21 +268,9 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
-                                            <td>{{ data.slug }}</td>
                                             <td>{{ data.name }}</td>
                                             <td>
                                                 <div class="d-flex">
-                                                    <b-link
-                                                        class="dropdown-item view-item-btn"
-                                                        href="javascript: void(0);"
-                                                        @click="
-                                                            viewDetails(data)
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="ri-eye-fill align-bottom me-2 text-muted"
-                                                        ></i>
-                                                    </b-link>
                                                     <b-link
                                                         class="dropdown-item edit-item-btn"
                                                         href="javascript: void(0);"
@@ -348,13 +320,13 @@ export default {
                                 <b-col cols="sm">
                                     <div class="text-muted">
                                         Showing
-                                        <span class="fw-semibold">{{
-                                            resultQuery.length
-                                        }}</span>
+                                        <span class="fw-semibold">
+                                            {{ resultQuery.length }}
+                                        </span>
                                         of
-                                        <span class="fw-semibold">{{
-                                            attributes.length
-                                        }}</span>
+                                        <span class="fw-semibold">
+                                            {{ methods.length }}
+                                        </span>
                                         Results
                                     </div>
                                 </b-col>
@@ -406,16 +378,16 @@ export default {
                 </b-card>
             </b-col>
         </b-row>
-    </div>
+    </Layout>
 
     <!-- modal Show -->
     <b-modal
         class="fade"
-        v-model="editModal"
+        v-model="methodModal"
         hide-footer
         header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Attribute' : 'Add Attribute'"
-        id="editModal"
+        :title="dataEdit ? 'Edit Payment Mehtod' : 'Add Payment Method'"
+        id="methodModal"
         centered
     >
         <b-form
@@ -425,17 +397,6 @@ export default {
             @submit.prevent="handleSubmit"
         >
             <div class="mb-3">
-                <label for="slug-field" class="form-label">Slug</label>
-                <input
-                    type="text"
-                    id="slug-field"
-                    class="form-control"
-                    placeholder="Enter slug"
-                    v-model="event.slug"
-                    :class="{ 'is-invalid': submitted && !event.slug }"
-                />
-            </div>
-            <div class="mb-3">
                 <label for="name-field" class="form-label">Name</label>
                 <input
                     type="text"
@@ -443,7 +404,9 @@ export default {
                     class="form-control"
                     placeholder="Enter name"
                     v-model="event.name"
-                    :class="{ 'is-invalid': submitted && !event.name }"
+                    :class="{
+                        'is-invalid': submitted && !event.name,
+                    }"
                 />
             </div>
             <div>
@@ -451,12 +414,12 @@ export default {
                     <b-button
                         type="button"
                         variant="light"
-                        @click="editModal = false"
+                        @click="methodModal = false"
                     >
                         Close
                     </b-button>
                     <b-button type="submit" variant="success" id="add-btn">
-                        {{ dataEdit ? "Update" : "Add Category" }}
+                        {{ dataEdit ? "Update" : "Add Payment Method" }}
                     </b-button>
                 </div>
             </div>
@@ -464,43 +427,9 @@ export default {
     </b-modal>
 
     <!-- delete modal -->
-    <b-modal
-        v-model="deleteModal"
-        body-class="p-md-5"
-        modal-class="zoomIn"
-        hide-footer
-        no-close-on-backdrop
-        centered
-    >
-        <div class="text-center">
-            <div class="text-danger">
-                <i class="bi bi-trash display-4"></i>
-            </div>
-            <div class="mt-4">
-                <h3 class="mb-2">Are you sure ?</h3>
-                <p class="text-muted fs-lg mx-3 mb-0">
-                    Are you sure you want to remove this record ?
-                </p>
-            </div>
-        </div>
-        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
-            <b-button
-                type="button"
-                variant="light"
-                class="w-sm btn-hover"
-                @click="deleteModal = false"
-            >
-                Close
-            </b-button>
-            <b-button
-                type="button"
-                variant="danger"
-                class="w-sm btn-hover"
-                id="delete-record"
-                @click="deleteData"
-            >
-                Yes,Delete It!
-            </b-button>
-        </div>
-    </b-modal>
+    <delete_modal
+        :delete-data="deleteData"
+        :delete-modal="deleteModal"
+        :set-delete-modal="setDeleteModal"
+    />
 </template>

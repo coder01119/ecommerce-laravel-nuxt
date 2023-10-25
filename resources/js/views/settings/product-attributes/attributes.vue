@@ -1,31 +1,27 @@
 <script>
-import Layout from "../../layouts/main.vue";
-import PageHeader from "../../components/page-header.vue";
-import { SimpleBar } from "simplebar-vue3";
-import flatPickr from "vue-flatpickr-component";
-import "flatpickr/dist/flatpickr.css";
-
-import axios from "axios";
 import { toast } from "vue3-toastify";
-
-import delete_modal from "../../components/delete_modal.vue";
-import api from "../../utils/api";
+import api from "../../../utils/api";
 
 export default {
+    setup() {},
+    props: ["selectAttribute"],
     data() {
         return {
-            title: "Order Statuses",
+            title: "Attributes",
             items: [
                 {
-                    text: "Order",
-                    href: "/orders",
+                    text: "Product",
+                    href: "/",
                 },
                 {
-                    text: "Statuses",
-                    active: true,
+                    text: "Attributes",
+                    href: "/",
                 },
             ],
-            statuses: [],
+            page: 1,
+            perPage: 10,
+            pages: [],
+            attributes: [],
             date: null,
             config: {
                 mode: "range",
@@ -33,33 +29,29 @@ export default {
             },
 
             overviewDetails: null,
-            categories: [],
 
-            page: 1,
-            perPage: 10,
-            pages: [],
             //
             submitted: false,
-            statusModal: false,
+            editModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
+            searchStatus: "all",
             editData: "",
             event: {
-                id: null,
-                name: "",
                 slug: "",
-                color: "",
+                name: "",
             },
-            selectedImage: null,
+
+            editorData: "",
         };
     },
     async mounted() {
-        this.getOrderStatuses();
+        this.getAttributes();
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.statuses);
+            return this.paginate(this.attributes);
         },
         resultQuery() {
             if (this.searchQuery) {
@@ -76,91 +68,67 @@ export default {
         },
     },
     watch: {
-        categories: {},
+        attributes() {
+            this.setPages();
+        },
     },
     created() {
         this.setPages();
     },
     methods: {
-        async getOrderStatuses() {
+        async getAttributes() {
             await api
-                .get("/order_statuses")
+                .get("/attributes")
                 .then(({ data }) => {
-                    this.statuses = data;
+                    this.attributes = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
-
-        // overview-card
-        viewDetails(data) {
-            this.overviewDetails = data;
-        },
         setPages() {
-            let numberOfPages = Math.ceil(this.statuses.length / this.perPage);
+            let numberOfPages = Math.ceil(
+                this.attributes.length / this.perPage
+            );
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
             }
         },
-        paginate(statuses) {
+        paginate(attributes) {
             let page = this.page;
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return statuses.slice(from, to);
+            return attributes.slice(from, to);
         },
+
         //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.slug &&
-                    this.event.color
-                ) {
-                    const formData = new FormData();
+                if (this.submitted && this.event.slug && this.event.name) {
+                    console.log(this.event);
+                    const attribute = {
+                        ...this.event,
+                    };
 
-                    formData.append("name", this.event.name);
-                    formData.append("slug", this.event.slug);
-                    formData.append("color", this.event.color);
-                    formData.append("_method", "PUT");
-
-                    // Update category data
-                    api.post("/order_statuses/" + this.event.id, formData)
+                    // Add customer data
+                    api.post("/attributes/" + attribute.id, {
+                        ...attribute,
+                        _method: "PUT",
+                    })
                         .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
+                            toast.success("Success.");
 
-                            this.getOrderStatuses();
-                            this.statusModal = false;
+                            this.attributes = this.attributes.map((item) =>
+                                item.id.toString() == this.event.id.toString()
+                                    ? { ...item, ...this.event }
+                                    : item
+                            );
+                            this.editModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
-                            if (status == 400) {
-                                for (let key in data) {
-                                    let values = data[key];
-
-                                    // If there are multiple error messages for the current key
-                                    if (values.length > 1) {
-                                        for (
-                                            let i = 0;
-                                            i < values.length;
-                                            i++
-                                        ) {
-                                            toast.error(
-                                                `[${key}] ${values[i]}`
-                                            );
-                                        }
-                                    } else {
-                                        toast.error(`[${key}] ${values[0]}`);
-                                    }
-                                }
-                            } else {
-                                toast.error("Server Error");
-                            }
                         })
                         .finally(() => {
                             //
@@ -168,35 +136,24 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.slug &&
-                    this.event.color
-                ) {
-                    const formData = new FormData();
-                    formData.append("name", this.event.name);
-                    formData.append("slug", this.event.slug);
-                    formData.append("color", this.event.color);
+                if (this.submitted && this.event.slug && this.event.name) {
+                    const attribute = {
+                        ...this.event,
+                    };
 
                     // Add customer data
-                    api.post("/order_statuses", formData)
+                    api.post("/attributes", attribute)
                         .then(async ({ data }) => {
                             toast.success("Success.", {
                                 autoClose: 3000,
                             });
-                            console.log("data", data);
-                            this.getOrderStatuses();
-                            this.statusModal = false;
+                            this.attributes.unshift(data);
+                            this.editModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
-                            for (let key in data) {
-                                let values = data[key];
-
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`${values[i]}`);
-                                }
+                            if (data.message) {
+                                toast.error(data.message);
                             }
                         })
                         .finally(() => {
@@ -208,13 +165,13 @@ export default {
 
         editDetails(data) {
             this.dataEdit = true;
-            this.statusModal = true;
+            this.editModal = true;
             this.event = { ...data };
             this.submitted = false;
         },
 
         toggleModal() {
-            this.statusModal = true;
+            this.editModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
@@ -224,14 +181,15 @@ export default {
             this.deleteModal = true;
             this.event.id = data.id;
         },
+
         deleteData() {
             if (this.event.id) {
-                // Delete category data
-                api.delete("/order_statuses/" + this.event.id)
+                // Add customer data
+                api.delete("/attributes/" + this.event.id)
                     .then(async ({ data }) => {
                         toast.success(data.message);
 
-                        this.statuses = this.statuses.filter((item) => {
+                        this.attributes = this.attributes.filter((item) => {
                             return item.id != this.event.id;
                         });
                         this.deleteModal = false;
@@ -245,42 +203,24 @@ export default {
                     });
             }
         },
-
-        formatDate(date) {
-            const newDate = new Date(date);
-            // Formatting options
-            const options = {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-            };
-
-            const formattedDate = newDate.toLocaleDateString("en-US", options);
-            return formattedDate;
-            // Do something with the formatted date
-        },
-        setDeleteModal(value) {
-            this.deleteModal = value;
+        viewDetails(attr) {
+            this.selectAttribute(attr);
         },
     },
-    components: {
-        Layout,
-        PageHeader,
-        SimpleBar,
-        delete_modal,
-    },
+    components: {},
 };
 </script>
 
 <template>
-    <Layout>
-        <PageHeader :title="title" :items="items" />
-
-        <b-row class="justify-content-start">
-            <b-col :xxl="6" class="m-auto">
+    <div>
+        <b-row id="attributes-list">
+            <b-col class="m-auto">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
+                            <h5 class="">Attributes</h5>
+                        </b-row>
+                        <b-row class="mt-2">
                             <b-col lg="8">
                                 <b-row>
                                     <b-col xl="9" lg="7" md="5">
@@ -288,7 +228,7 @@ export default {
                                             <input
                                                 type="text"
                                                 class="form-control search"
-                                                placeholder="Search Slug, Name etc..."
+                                                placeholder="Search Slug and Name"
                                                 v-model="searchQuery"
                                             />
                                             <i
@@ -317,15 +257,11 @@ export default {
                                     ><i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Status</b-button
-                                >
+                                    Add Attribute
+                                </b-button>
                             </b-col>
                         </b-row>
-                    </b-card-body>
-                </b-card>
 
-                <b-card no-body>
-                    <b-card-body>
                         <div class="p-4 mt-4">
                             <div class="table-responsive table-card">
                                 <table class="table align-middle table-nowrap">
@@ -333,7 +269,6 @@ export default {
                                         <tr>
                                             <th>Slug</th>
                                             <th>Name</th>
-                                            <th>Color</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -351,20 +286,19 @@ export default {
                                             </td>
                                             <td>{{ data.slug }}</td>
                                             <td>{{ data.name }}</td>
-                                            <td
-                                                class="d-flex gap-2 align-items-center"
-                                            >
-                                                <div
-                                                    :style="{
-                                                        background: data.color,
-                                                        height: '20px',
-                                                        width: '20px',
-                                                    }"
-                                                ></div>
-                                                {{ data.color }}
-                                            </td>
                                             <td>
                                                 <div class="d-flex">
+                                                    <b-link
+                                                        class="dropdown-item view-item-btn"
+                                                        href="javascript: void(0);"
+                                                        @click="
+                                                            viewDetails(data)
+                                                        "
+                                                    >
+                                                        <i
+                                                            class="ri-eye-fill align-bottom me-2 text-muted"
+                                                        ></i>
+                                                    </b-link>
                                                     <b-link
                                                         class="dropdown-item edit-item-btn"
                                                         href="javascript: void(0);"
@@ -419,7 +353,7 @@ export default {
                                         }}</span>
                                         of
                                         <span class="fw-semibold">{{
-                                            statuses.length
+                                            attributes.length
                                         }}</span>
                                         Results
                                     </div>
@@ -472,16 +406,16 @@ export default {
                 </b-card>
             </b-col>
         </b-row>
-    </Layout>
+    </div>
 
     <!-- modal Show -->
     <b-modal
         class="fade"
-        v-model="statusModal"
+        v-model="editModal"
         hide-footer
         header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Status' : 'Add Status'"
-        id="statusModal"
+        :title="dataEdit ? 'Edit Attribute' : 'Add Attribute'"
+        id="editModal"
         centered
     >
         <b-form
@@ -490,16 +424,6 @@ export default {
             novalidate
             @submit.prevent="handleSubmit"
         >
-            <div class="mb-3" v-if="dataEdit">
-                <label for="id-field" class="form-label">ID</label>
-                <input
-                    type="text"
-                    id="id-field"
-                    class="form-control"
-                    v-model="event.id"
-                    disabled
-                />
-            </div>
             <div class="mb-3">
                 <label for="slug-field" class="form-label">Slug</label>
                 <input
@@ -508,52 +432,26 @@ export default {
                     class="form-control"
                     placeholder="Enter slug"
                     v-model="event.slug"
-                    :class="{
-                        'is-invalid': submitted && !event.slug,
-                    }"
+                    :class="{ 'is-invalid': submitted && !event.slug }"
                 />
             </div>
             <div class="mb-3">
-                <label for="slug-field" class="form-label">Name</label>
+                <label for="name-field" class="form-label">Name</label>
                 <input
                     type="text"
                     id="name-field"
                     class="form-control"
                     placeholder="Enter name"
                     v-model="event.name"
-                    :class="{
-                        'is-invalid': submitted && !event.name,
-                    }"
+                    :class="{ 'is-invalid': submitted && !event.name }"
                 />
-            </div>
-            <div class="mb-3">
-                <label for="slug-field" class="form-label">Color</label>
-                <!-- <input
-                    type="text"
-                    id="name-field"
-                    class="form-control"
-                    placeholder="Enter name"
-                    v-model="event.name"
-                    :class="{
-                        'is-invalid': submitted && !event.name,
-                    }"
-                /> -->
-                <b-form-input
-                    type="color"
-                    class="w-100"
-                    v-model="event.color"
-                    :class="{
-                        'is-invalid': submitted && !event.color,
-                    }"
-                    id="colorPicker"
-                ></b-form-input>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
                         type="button"
                         variant="light"
-                        @click="statusModal = false"
+                        @click="editModal = false"
                     >
                         Close
                     </b-button>
@@ -566,9 +464,43 @@ export default {
     </b-modal>
 
     <!-- delete modal -->
-    <delete_modal
-        :delete-data="deleteData"
-        :delete-modal="deleteModal"
-        :set-delete-modal="setDeleteModal"
-    />
+    <b-modal
+        v-model="deleteModal"
+        body-class="p-md-5"
+        modal-class="zoomIn"
+        hide-footer
+        no-close-on-backdrop
+        centered
+    >
+        <div class="text-center">
+            <div class="text-danger">
+                <i class="bi bi-trash display-4"></i>
+            </div>
+            <div class="mt-4">
+                <h3 class="mb-2">Are you sure ?</h3>
+                <p class="text-muted fs-lg mx-3 mb-0">
+                    Are you sure you want to remove this record ?
+                </p>
+            </div>
+        </div>
+        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+            <b-button
+                type="button"
+                variant="light"
+                class="w-sm btn-hover"
+                @click="deleteModal = false"
+            >
+                Close
+            </b-button>
+            <b-button
+                type="button"
+                variant="danger"
+                class="w-sm btn-hover"
+                id="delete-record"
+                @click="deleteData"
+            >
+                Yes,Delete It!
+            </b-button>
+        </div>
+    </b-modal>
 </template>

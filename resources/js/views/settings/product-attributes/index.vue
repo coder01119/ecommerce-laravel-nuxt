@@ -1,6 +1,6 @@
 <script>
-import Layout from "../../layouts/main.vue";
-import PageHeader from "../../components/page-header.vue";
+import Layout from "../../../layouts/main.vue";
+import PageHeader from "../../../components/page-header.vue";
 
 import attributes from "./attributes.vue";
 import values from "./values.vue";
@@ -9,15 +9,15 @@ export default {
     setup() {},
     data() {
         return {
-            title: "Attributes",
+            title: "Product Attributes",
             items: [
                 {
-                    text: "Product",
-                    href: "/",
+                    text: "Settings",
+                    href: "/settings",
                 },
                 {
-                    text: "Attributes",
-                    href: "/",
+                    text: "Product Attributes",
+                    href: "/product-attributes",
                 },
             ],
             selectedAttribute: {
