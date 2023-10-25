@@ -43,6 +43,16 @@ export default {
             }
         },
     },
+    computed: {
+        total() {
+            var sum = 0;
+            for (let i = 0; i < this.order?.items?.length; i++) {
+                const item = this.order.items[i];
+                sum += item?.total;
+            }
+            return sum;
+        },
+    },
     methods: {
         async getOrder(order_id) {
             this.loading = true;
@@ -136,13 +146,13 @@ export default {
                         </div>
                         <div class="d-flex gap-2">
                             <router-link
-                                to="/invoices/overview"
+                                :to="`/order/${order.id}/invoice`"
                                 class="btn btn-primary"
-                                ><i
-                                    class="ph-download-simple align-middle me-1"
-                                ></i>
-                                Invoice</router-link
                             >
+                                <i class="ph-download-simple align-middle me-1">
+                                </i>
+                                Invoice
+                            </router-link>
 
                             <router-link :to="`/order/${order.id}/edit`">
                                 <b-button variant="secondary">
@@ -257,9 +267,9 @@ export default {
                 <b-card no-body class="border-bottom border-2 border-light">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
-                            <b-card-title title-tag="h6" class="mb-3"
-                                >Payment Info</b-card-title
-                            >
+                            <b-card-title title-tag="h6" class="mb-3">
+                                Payment Info
+                            </b-card-title>
                             <p class="fw-medium fs-md mb-1">
                                 ID:
                                 {{
@@ -276,9 +286,20 @@ export default {
                                     }}
                                 </b>
                             </p>
-                            <!-- <p class="text-muted mb-0">
-                                Card Number: <b>xxxx xxxx xxxx 2456</b>
-                            </p> -->
+                            <p class="text-muted mb-0">
+                                Payment Status:
+
+                                <span
+                                    v-if="
+                                        order &&
+                                        order?.payment_method?.paid == 0
+                                    "
+                                    class="text-danger"
+                                >
+                                    Unpaid
+                                </span>
+                                <span v-else class="text-success">Paid</span>
+                            </p>
                         </div>
                         <div class="flex-shrink-0">
                             <div class="avatar-sm">
@@ -309,7 +330,6 @@ export default {
                             >
                                 <thead class="table-active">
                                     <tr>
-                                        <th>ID</th>
                                         <th>Product Name</th>
                                         <th>Tax</th>
                                         <th>Price</th>
@@ -324,7 +344,6 @@ export default {
                                         </td>
                                     </tr>
                                     <tr v-for="item of order.items">
-                                        <td>{{ item.id }}</td>
                                         <td>
                                             <router-link
                                                 :to="`/product/view/${item.product.id}`"
@@ -424,17 +443,19 @@ export default {
                                             <tr>
                                                 <td>Sub Total :</td>
                                                 <td class="text-end">
-                                                    $2,272.95
+                                                    {{ formatPrice(total) }}
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>Shipping Charge :</td>
-                                                <td class="text-end">$49.99</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Estimated Tax :</td>
                                                 <td class="text-end">
-                                                    $409.13
+                                                    {{
+                                                        formatPrice(
+                                                            order
+                                                                ?.shipping_method
+                                                                ?.total
+                                                        )
+                                                    }}
                                                 </td>
                                             </tr>
                                             <tr

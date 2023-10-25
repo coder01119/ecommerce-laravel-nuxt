@@ -57,6 +57,12 @@ const routes = [
         component: () => import("../views/orders/add-order.vue"),
     },
     {
+        path: "/order/:order_id/invoice",
+        name: "Order Invoice",
+        meta: { title: "Order Invoice", authRequired: true },
+        component: () => import("../views/orders/invoice.vue"),
+    },
+    {
         path: "/order/:order_id/edit/:step",
         name: "Edit Order By Step",
         meta: { title: "Edit Order By Step", authRequired: true },

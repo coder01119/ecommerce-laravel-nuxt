@@ -11,13 +11,14 @@ export default {
             price: 0,
             submitted: false,
             event: {
-                transaction_id: null
-            }
+                transaction_id: null,
+                paid: 0,
+            },
         };
     },
     async mounted() {
         this.getPaymentMethods();
-        this.event.transaction_id = this.order?.payment_method?.transaction_id
+        this.event.transaction_id = this.order?.payment_method?.transaction_id;
     },
     computed: {
         total() {
@@ -30,7 +31,7 @@ export default {
         },
     },
     watch: {},
-    created() { },
+    created() {},
     methods: {
         async getPaymentMethods() {
             await api
@@ -38,29 +39,34 @@ export default {
                 .then(({ data }) => {
                     this.methods = data;
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
         async selectMethod(data) {
             this.selectedMethod = data;
         },
         async handleSubmit() {
-            this.submitted = true
-            if (this.submitted && this.selectedMethod && this.event.transaction_id) {
+            this.submitted = true;
+            if (
+                this.submitted &&
+                this.selectedMethod &&
+                this.event.transaction_id
+            ) {
                 await api
                     .post(`/orders/${this.order?.id}/payment`, {
                         payment_method_id: this.selectedMethod.id,
-                        transaction_id: this.event.transaction_id
+                        transaction_id: this.event.transaction_id,
+                        paid: this.event.paid,
                     })
                     .then(({ data }) => {
                         this.setOrder(data);
                         toast.success(
                             "The payment method has been successfully changed."
                         );
-                        this.submitted = false
+                        this.submitted = false;
                     })
-                    .catch(({ response: { data } }) => { })
-                    .finally(() => { });
+                    .catch(({ response: { data } }) => {})
+                    .finally(() => {});
             }
         },
     },
@@ -69,33 +75,58 @@ export default {
 </script>
 
 <template>
-    <b-form class="tablelist-form" autocomplete="off" novalidate @submit.prevent="handleSubmit">
+    <b-form
+        class="tablelist-form"
+        autocomplete="off"
+        novalidate
+        @submit.prevent="handleSubmit"
+    >
         <b-row>
             <b-col md="6">
                 <b-card no-body>
                     <b-card-body>
                         <div>
-                            <h5 class="fs-md mb-3">Shipping Method</h5>
+                            <h5 class="fs-md mb-3">Payment Method</h5>
                             <div v-for="method of methods">
-                                <div class="form-check card-radio" v-on:click="selectMethod(method)">
-                                    <input :id="'shippingMethod' + method?.id" name="shippingMethod" type="radio"
-                                        class="form-check-input" :checked="method?.id == selectedMethod?.id ||
-                                            order?.payment_method?.payment_method
-                                                ?.id == method?.id
-                                            ? true
-                                            : false
-                                            " />
-                                    <label class="form-check-label d-flex gap-2 align-items-center"
-                                        :for="'paymentMethod' + method?.id">
+                                <div
+                                    class="form-check card-radio"
+                                    v-on:click="selectMethod(method)"
+                                >
+                                    <input
+                                        :id="'paymentMethod' + method?.id"
+                                        name="paymentMethod"
+                                        type="radio"
+                                        class="form-check-input"
+                                        :checked="
+                                            method?.id == selectedMethod?.id ||
+                                            order?.payment_method
+                                                ?.payment_method?.id ==
+                                                method?.id
+                                                ? true
+                                                : false
+                                        "
+                                    />
+                                    <label
+                                        class="form-check-label d-flex gap-2 align-items-center"
+                                        :for="'paymentMethod' + method?.id"
+                                    >
                                         <span class="avatar-sm">
-                                            <span class="avatar-title bg-light rounded text-body fs-4">
+                                            <span
+                                                class="avatar-title bg-light rounded text-body fs-4"
+                                            >
                                                 <i class="ph-money"></i>
                                             </span>
                                         </span>
                                         <span class="flex-grow-1">
-                                            <span class="fs-md fw-medium mb-1 text-wrap d-block">
-                                                {{ method?.name }}</span>
-                                            <span class="text-muted fw-normal text-wrap d-block">{{ method?.cost }}</span>
+                                            <span
+                                                class="fs-md fw-medium mb-1 text-wrap d-block"
+                                            >
+                                                {{ method?.name }}</span
+                                            >
+                                            <span
+                                                class="text-muted fw-normal text-wrap d-block"
+                                                >{{ method?.cost }}</span
+                                            >
                                         </span>
                                     </label>
                                 </div>
@@ -108,18 +139,54 @@ export default {
                 <b-card no-body>
                     <b-card-body>
                         <div>
-                            <b-col>
-                                <label for="productName" class="form-label">
-                                    Transaction ID
-                                    <span class="text-danger"> * </span>
-                                </label>
-
-                                <b-form-input type="text" v-model="event.transaction_id" :class="{
-                                    'is-invalid':
-                                        submitted &&
-                                        !event.transaction_id,
-                                }"></b-form-input>
-                            </b-col>
+                            <b-row class="mb-3 align-items-center">
+                                <b-col md="3">
+                                    <label for="productName" class="form-label">
+                                        Transaction ID :
+                                    </label>
+                                </b-col>
+                                <b-col md="9">
+                                    <b-form-input
+                                        type="text"
+                                        v-model="event.transaction_id"
+                                        :class="{
+                                            'is-invalid':
+                                                submitted &&
+                                                !event.transaction_id,
+                                        }"
+                                    ></b-form-input>
+                                </b-col>
+                            </b-row>
+                            <b-row class="mb-3">
+                                <b-col md="3">
+                                    <label for="productName" class="form-label">
+                                        Status
+                                    </label>
+                                </b-col>
+                                <b-col md="9">
+                                    <b-form-group
+                                        class="form-radio-success mb-3"
+                                    >
+                                        <b-form-checkbox
+                                            class=""
+                                            id="SwitchCheck3"
+                                            switch
+                                            variant="success"
+                                            v-model="event.paid"
+                                        >
+                                            <span
+                                                class="text-danger"
+                                                v-if="event?.paid == 0"
+                                            >
+                                                Unpaid
+                                            </span>
+                                            <span class="text-success" v-else>
+                                                Paid
+                                            </span>
+                                        </b-form-checkbox>
+                                    </b-form-group>
+                                </b-col>
+                            </b-row>
                         </div>
                     </b-card-body>
                 </b-card>
@@ -127,7 +194,10 @@ export default {
         </b-row>
 
         <div class="d-flex justify-content-between">
-            <b-button variant="outline-secondary" v-on:click="switchTab('shipping-method')">
+            <b-button
+                variant="outline-secondary"
+                v-on:click="switchTab('shipping-method')"
+            >
                 Back
             </b-button>
             <div class="d-flex justify-content-end gap-2">
