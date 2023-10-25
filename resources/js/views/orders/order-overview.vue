@@ -476,28 +476,6 @@ export default {
                             </b-card-body>
                         </b-card>
                     </b-col>
-                    <b-col xxl="12" lg="6">
-                        <b-card no-body>
-                            <b-card-body class="border-top border-dashed">
-                                <div>
-                                    <h6 class="text-muted float-end mb-0">
-                                        ID: {{ order?.id }}
-                                    </h6>
-                                    <h5 class="fs-lg clearfix">
-                                        <b-link href="#!" class="text-reset"
-                                            >Themesbrand</b-link
-                                        >
-                                    </h5>
-                                    <p class="text-muted mb-2 mb-md-0">
-                                        Scan barcode to track
-                                    </p>
-                                    <div class="text-center p-3 pb-0">
-                                        <qrcode-vue :value="order.id" />
-                                    </div>
-                                </div>
-                            </b-card-body>
-                        </b-card>
-                    </b-col>
                 </b-row>
             </b-col>
         </b-row>
