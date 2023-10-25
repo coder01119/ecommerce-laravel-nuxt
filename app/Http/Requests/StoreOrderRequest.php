@@ -17,6 +17,7 @@ class StoreOrderRequest extends BaseRequest
             "date_start" => "required|date",
             "date_end" => "required|date",
             "status_id" => "required|exists:orders_statuses,id",
+            "order_number" => ""
         ];
     }
 

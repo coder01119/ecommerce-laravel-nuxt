@@ -17,6 +17,7 @@ class UpdateOrderRequest extends BaseRequest
             "date_start" => "date",
             "date_end" => "date",
             "status_id" => "exists:orders_statuses,id",
+            "order_number" => ""
         ];
     }
 

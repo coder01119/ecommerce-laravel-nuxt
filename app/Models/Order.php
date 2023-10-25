@@ -20,7 +20,8 @@ class Order extends Model
       "date_end",
       "status_id",
       "prev_status_id",
-      "total"
+      "total",
+      "order_number"
     ];
 
     protected $with = [
