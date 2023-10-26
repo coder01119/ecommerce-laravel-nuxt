@@ -1,52 +1,59 @@
 <script>
+import { SimpleBar } from "simplebar-vue3";
 import { toast } from "vue3-toastify";
-import api from "../../utils/api";
+
+import Layout from "../../../layouts/main.vue";
+import PageHeader from "../../../components/page-header.vue";
+import delete_modal from "../../../components/delete_modal.vue";
+import api from "../../../utils/api";
 
 export default {
-    setup() {},
-    props: ["selectedAttribute"],
     data() {
         return {
+            title: "Shipping Methods",
+            items: [
+                {
+                    text: "Settings",
+                    href: "/settings",
+                },
+                {
+                    text: "Shipping Methods",
+                    active: true,
+                },
+            ],
+            methods: [],
+
             page: 1,
             perPage: 10,
             pages: [],
-            values: [],
-            date: null,
-            config: {
-                mode: "range",
-                dateFormat: "d M, Y",
-            },
-
-            overviewDetails: null,
-
             //
             submitted: false,
-            editModal: false,
+            methodModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
-            searchStatus: "all",
             editData: "",
             event: {
-                id: "",
-                value: "",
+                name: "",
+                cost: "",
             },
-
-            editorData: "",
         };
     },
     async mounted() {
-        this.getValues();
+        this.getShippingMethods();
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.values);
+            return this.paginate(this.methods);
         },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
-                    return data.value.toLowerCase().includes(search);
+                    return (
+                        data.name.toLowerCase().includes(search) ||
+                        data.cost.toLowerCase().includes(search)
+                    );
                 });
             } else {
                 return this.displayedPosts;
@@ -54,74 +61,65 @@ export default {
         },
     },
     watch: {
-        values() {
-            this.setPages();
-        },
-        selectedAttribute() {
-            this.getValues();
-        },
+        categories: {},
     },
     created() {
         this.setPages();
     },
     methods: {
-        async getValues() {
-            if (this.selectedAttribute?.id) {
-                await api
-                    .get(`/attributes/${this.selectedAttribute.id}/values`)
-                    .then(({ data }) => {
-                        this.values = data;
-                    })
-                    .catch(({ response: { data } }) => {})
-                    .finally(() => {});
-            } else {
-                this.values = [];
-            }
+        async getShippingMethods() {
+            await api
+                .get("/shipping_methods")
+                .then(({ data }) => {
+                    this.methods = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+
+        // overview-card
+        viewDetails(data) {
+            this.overviewDetails = data;
         },
         setPages() {
-            let numberOfPages = Math.ceil(this.values.length / this.perPage);
+            let numberOfPages = Math.ceil(this.methods.length / this.perPage);
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
             }
         },
-        paginate(values) {
+        paginate(methods) {
             let page = this.page;
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return values.slice(from, to);
+            return methods.slice(from, to);
         },
-
         //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (this.submitted && this.event.value) {
-                    const value = {
+                if (this.submitted && this.event.name && this.event.cost) {
+                    const method = {
                         ...this.event,
                     };
 
-                    // Add customer data
-                    api.post(
-                        `/attributes/${this.selectedAttribute.id}/values/${value.id}`,
-                        {
-                            ...value,
-                            _method: "PUT",
-                        }
-                    )
+                    // Update category data
+                    api.put("/shipping_methods/" + this.event.id, method)
                         .then(async ({ data }) => {
                             toast.success("Success.");
-
-                            this.values = this.values.map((item) =>
-                                item.id.toString() == this.event.id.toString()
-                                    ? { ...item, ...this.event }
-                                    : item
-                            );
-                            this.editModal = false;
+                            this.getShippingMethods();
+                            this.methodModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
+                            }
                         })
                         .finally(() => {
                             //
@@ -129,23 +127,27 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (this.submitted && this.event.value) {
-                    const value = {
+                if (this.submitted && this.event.name && this.event.cost) {
+                    const method = {
                         ...this.event,
                     };
 
                     // Add customer data
-                    api.post(
-                        `/attributes/${this.selectedAttribute.id}/values`,
-                        value
-                    )
+                    api.post("/shipping_methods", method)
                         .then(async ({ data }) => {
                             toast.success("Success.");
-                            this.values.unshift(data);
-                            this.editModal = false;
+                            this.getShippingMethods();
+                            this.methodModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
+                            }
                         })
                         .finally(() => {
                             //
@@ -156,17 +158,13 @@ export default {
 
         editDetails(data) {
             this.dataEdit = true;
-            this.editModal = true;
+            this.methodModal = true;
             this.event = { ...data };
             this.submitted = false;
         },
 
         toggleModal() {
-            if (!this.selectedAttribute?.id) {
-                toast.warning("Select attribute first.");
-                return false;
-            }
-            this.editModal = true;
+            this.methodModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
@@ -176,19 +174,13 @@ export default {
             this.deleteModal = true;
             this.event.id = data.id;
         },
-
         deleteData() {
             if (this.event.id) {
-                // Add customer data
-                api.delete(
-                    `/attributes/${this.selectedAttribute.id}/values/${this.event.id}`
-                )
+                // Delete category data
+                api.delete(`/shipping_methods/${this.event.id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-
-                        this.values = this.values.filter((item) => {
-                            return item.id != this.event.id;
-                        });
+                        this.getShippingMethods();
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -200,27 +192,42 @@ export default {
                     });
             }
         },
+
+        formatDate(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            return formattedDate;
+            // Do something with the formatted date
+        },
+        setDeleteModal(value) {
+            this.deleteModal = value;
+        },
     },
-    components: {},
+    components: {
+        Layout,
+        PageHeader,
+        SimpleBar,
+        delete_modal,
+    },
 };
 </script>
 
 <template>
-    <div>
-        <b-row id="attributes-list">
-            <b-col class="m-auto">
+    <Layout>
+        <PageHeader :title="title" :items="items" />
+
+        <b-row class="justify-content-start">
+            <b-col :xxl="6" class="m-auto">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
-                            <h5 class="">
-                                Values of Attribute
-                                {{
-                                    this.selectedAttribute?.name &&
-                                    " [ " + this.selectedAttribute?.name + " ] "
-                                }}
-                            </h5>
-                        </b-row>
-                        <b-row class="mt-2">
                             <b-col lg="8">
                                 <b-row>
                                     <b-col xl="9" lg="7" md="5">
@@ -228,7 +235,7 @@ export default {
                                             <input
                                                 type="text"
                                                 class="form-control search"
-                                                placeholder="Search Value"
+                                                placeholder="Search name and cost"
                                                 v-model="searchQuery"
                                             />
                                             <i
@@ -257,16 +264,22 @@ export default {
                                     ><i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Value
-                                </b-button>
+                                    Add Method</b-button
+                                >
                             </b-col>
                         </b-row>
+                    </b-card-body>
+                </b-card>
+
+                <b-card no-body>
+                    <b-card-body>
                         <div class="p-4 mt-4">
                             <div class="table-responsive table-card">
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
-                                            <th>Value</th>
+                                            <th>Name</th>
+                                            <th>Cost</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -282,7 +295,8 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
-                                            <td>{{ data.value }}</td>
+                                            <td>{{ data.name }}</td>
+                                            <td>{{ data.cost }}</td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link
@@ -334,13 +348,13 @@ export default {
                                 <b-col cols="sm">
                                     <div class="text-muted">
                                         Showing
-                                        <span class="fw-semibold">{{
-                                            resultQuery.length
-                                        }}</span>
+                                        <span class="fw-semibold">
+                                            {{ resultQuery.length }}
+                                        </span>
                                         of
-                                        <span class="fw-semibold">{{
-                                            values.length
-                                        }}</span>
+                                        <span class="fw-semibold">
+                                            {{ methods.length }}
+                                        </span>
                                         Results
                                     </div>
                                 </b-col>
@@ -392,16 +406,16 @@ export default {
                 </b-card>
             </b-col>
         </b-row>
-    </div>
+    </Layout>
 
     <!-- modal Show -->
     <b-modal
         class="fade"
-        v-model="editModal"
+        v-model="methodModal"
         hide-footer
         header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Value' : 'Add Value'"
-        id="editModal"
+        :title="dataEdit ? 'Edit Shipping Mehtod' : 'Add Shipping Method'"
+        id="methodModal"
         centered
     >
         <b-form
@@ -411,14 +425,29 @@ export default {
             @submit.prevent="handleSubmit"
         >
             <div class="mb-3">
-                <label for="value-field" class="form-label">Value</label>
+                <label for="name-field" class="form-label">Name</label>
                 <input
                     type="text"
-                    id="value-field"
+                    id="name-field"
                     class="form-control"
-                    placeholder="Enter value"
-                    v-model="event.value"
-                    :class="{ 'is-invalid': submitted && !event.value }"
+                    placeholder="Enter name"
+                    v-model="event.name"
+                    :class="{
+                        'is-invalid': submitted && !event.name,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="cost-field" class="form-label">Cost</label>
+                <input
+                    type="text"
+                    id="cost-field"
+                    class="form-control"
+                    placeholder="Enter cost"
+                    v-model="event.cost"
+                    :class="{
+                        'is-invalid': submitted && !event.cost,
+                    }"
                 />
             </div>
             <div>
@@ -426,12 +455,12 @@ export default {
                     <b-button
                         type="button"
                         variant="light"
-                        @click="editModal = false"
+                        @click="methodModal = false"
                     >
                         Close
                     </b-button>
                     <b-button type="submit" variant="success" id="add-btn">
-                        {{ dataEdit ? "Update" : "Add Value" }}
+                        {{ dataEdit ? "Update" : "Add Shipping Method" }}
                     </b-button>
                 </div>
             </div>
@@ -439,41 +468,9 @@ export default {
     </b-modal>
 
     <!-- delete modal -->
-    <b-modal
-        v-model="deleteModal"
-        body-class="p-md-5"
-        modal-class="zoomIn"
-        hide-footer
-        no-close-on-backdrop
-        centered
-    >
-        <div class="text-center">
-            <div class="text-danger">
-                <i class="bi bi-trash display-4"></i>
-            </div>
-            <div class="mt-4">
-                <h3 class="mb-2">Are you sure ?</h3>
-                <p class="text-muted fs-lg mx-3 mb-0">
-                    Are you sure you want to remove this record ?
-                </p>
-            </div>
-        </div>
-        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
-            <b-button
-                type="button"
-                variant="light"
-                class="w-sm btn-hover"
-                @click="deleteModal = false"
-                >Close</b-button
-            >
-            <b-button
-                type="button"
-                variant="danger"
-                class="w-sm btn-hover"
-                id="delete-record"
-                @click="deleteData"
-                >Yes,Delete It!</b-button
-            >
-        </div>
-    </b-modal>
+    <delete_modal
+        :delete-data="deleteData"
+        :delete-modal="deleteModal"
+        :set-delete-modal="setDeleteModal"
+    />
 </template>

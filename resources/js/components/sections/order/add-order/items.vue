@@ -1,6 +1,6 @@
 <script>
-import axios from "axios";
 import { toast } from "vue3-toastify";
+import api from "../../../../utils/api";
 
 export default {
     props: ["switchTab", "order", "setOrder"],
@@ -78,8 +78,8 @@ export default {
     },
     methods: {
         async getProduct(product_id) {
-            await axios
-                .get(`/api/products/${product_id}`)
+            await api
+                .get(`/products/${product_id}`)
                 .then(({ data }) => {
                     return data;
                 })
@@ -88,8 +88,8 @@ export default {
                 });
         },
         async getProducts() {
-            await axios
-                .get("/api/products")
+            await api
+                .get("/products")
                 .then(({ data }) => {
                     this.products = data;
                 })
@@ -123,8 +123,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .put(`/api/orders/${this.order.id}/items`, item)
+                    api.put(`/orders/${this.order.id}/items`, item)
                         .then(async ({ data }) => {
                             toast.success("Success.");
                             console.log("data", data);
@@ -172,8 +171,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post(`/api/orders/${this.order.id}/items`, item)
+                    api.post(`/orders/${this.order.id}/items`, item)
                         .then(async ({ data }) => {
                             toast.success(
                                 "The item has been created successfully."
@@ -221,10 +219,7 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Add customer data
-                axios
-                    .delete(
-                        `/api/orders/${this.order.id}/items/${this.event.id}`
-                    )
+                api.delete(`/orders/${this.order.id}/items/${this.event.id}`)
                     .then(async ({ data }) => {
                         toast.success("The item has been deleted successfully");
                         this.setOrder(data);

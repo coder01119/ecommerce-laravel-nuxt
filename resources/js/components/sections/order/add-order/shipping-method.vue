@@ -1,5 +1,4 @@
 <script>
-import { toast } from "vue3-toastify";
 import api from "../../../../utils/api";
 
 export default {
