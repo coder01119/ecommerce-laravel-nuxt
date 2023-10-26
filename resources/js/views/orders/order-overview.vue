@@ -353,17 +353,22 @@ export default {
                                                 :to="`/product/view/${item.product.id}`"
                                                 class="d-flex align-items-center gap-2"
                                             >
-                                                <img
-                                                    :src="
-                                                        item.product.thumbnail
-                                                    "
-                                                    alt=""
-                                                    style="
-                                                        height: 40px;
-                                                        width: 40px;
-                                                        overflow: hidden;
-                                                    "
-                                                />
+                                                <div
+                                                    class=""
+                                                    style="width: 60px"
+                                                >
+                                                    <img
+                                                        :src="
+                                                            item.product
+                                                                .thumbnail
+                                                        "
+                                                        alt=""
+                                                        style="
+                                                            overflow: hidden;
+                                                            width: 100%;
+                                                        "
+                                                    />
+                                                </div>
                                                 {{ item.product.name }}
                                             </router-link>
                                         </td>
