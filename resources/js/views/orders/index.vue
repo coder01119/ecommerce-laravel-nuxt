@@ -122,7 +122,7 @@ export default {
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return resultQuery.slice(from, to);
+            return orders.slice(from, to);
         },
         async getOrders() {
             this.isLoading = true;
