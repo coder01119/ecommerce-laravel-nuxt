@@ -130,7 +130,9 @@ export default {
                     >
                         <div class="flex-grow-1">
                             <p class="text-muted mb-2">Order Number</p>
-                            <h6 class="fs-md mb-0">#{{ order?.id }}</h6>
+                            <h6 class="fs-md mb-0">
+                                #{{ order?.order_number }}
+                            </h6>
                         </div>
                         <div class="flex-shrink-0 text-end">
                             <h6 class="fs-md mb-2">
@@ -188,10 +190,11 @@ export default {
                                 </router-link>
                             </p>
                             <p class="text-muted mb-1">
-                                {{ order?.billing_customer?.email }}
+                                {{ order?.billing_customer?.email }} |
+                                {{ order?.billing_customer?.phone }}
                             </p>
                             <p class="text-muted mb-0">
-                                {{ order?.billing_customer?.phone }}
+                                {{ order?.billing_customer?.full_address }}
                             </p>
                         </div>
                     </b-card-body>
@@ -216,10 +219,11 @@ export default {
                                 </router-link>
                             </p>
                             <p class="text-muted mb-1">
-                                {{ order?.shipping_customer?.email }}
+                                {{ order?.shipping_customer?.email }} |
+                                {{ order?.shipping_customer?.phone }}
                             </p>
                             <p class="text-muted mb-0">
-                                {{ order?.shipping_customer?.phone }}
+                                {{ order?.shipping_customer?.full_address }}
                             </p>
                         </div>
                     </b-card-body>

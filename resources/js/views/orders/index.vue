@@ -64,6 +64,7 @@ export default {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
                     return (
+                        data.order_number.toLowerCase().includes(search) ||
                         data.product.toLowerCase().includes(search) ||
                         data.customer.toLowerCase().includes(search) ||
                         data.name.toLowerCase().includes(search) ||
@@ -319,7 +320,7 @@ export default {
                                             class="sort cursor-pointer"
                                             data-sort="order_id"
                                         >
-                                            Order ID
+                                            Order Number
                                         </th>
                                         <th
                                             scope="col"
@@ -383,7 +384,7 @@ export default {
                                                 to="/ecommerce/order-overview"
                                                 class="fw-medium link-primary"
                                             >
-                                                {{ data.id }}
+                                                {{ data.order_number }}
                                             </router-link>
                                         </td>
                                         <td class="order_date">

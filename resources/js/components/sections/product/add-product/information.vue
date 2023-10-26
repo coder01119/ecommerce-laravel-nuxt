@@ -113,8 +113,8 @@ export default {
                 .then(({ data }) => {
                     this.categories = data;
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
 
         async getProduct(product_id) {
@@ -124,8 +124,8 @@ export default {
                     this.event = data;
                     this.setProduct(data);
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
         async getProducts() {
             await api
@@ -133,8 +133,8 @@ export default {
                 .then(({ data }) => {
                     this.products = data;
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
         //
         handleSubmit() {
@@ -156,7 +156,10 @@ export default {
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
                     formData.append("description", this.event.description);
-                    formData.append("extra_day_price", this.event.extra_day_price);
+                    formData.append(
+                        "extra_day_price",
+                        this.event.extra_day_price
+                    );
                     formData.append("_method", "PUT");
 
                     if (this.event.parent_id) {
@@ -202,7 +205,10 @@ export default {
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
                     formData.append("description", this.event.description);
-                    formData.append("extra_day_price", this.event.extra_day_price);
+                    formData.append(
+                        "extra_day_price",
+                        this.event.extra_day_price
+                    );
 
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
@@ -244,14 +250,23 @@ export default {
 </script>
 
 <template>
-    <b-form class="tablelist-form" autocomplete="off" novalidate @submit.prevent="handleSubmit">
+    <b-form
+        class="tablelist-form"
+        autocomplete="off"
+        novalidate
+        @submit.prevent="handleSubmit"
+    >
         <b-row>
             <b-col lg="12">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
                             <b-col xxl="4">
-                                <b-card-title title-tag class="b-card-title mb-3">Product Information</b-card-title>
+                                <b-card-title
+                                    title-tag
+                                    class="b-card-title mb-3"
+                                    >Product Information</b-card-title
+                                >
                                 <p class="text-muted">
                                     Product Information refers to any
                                     information held by an organisation about
@@ -261,39 +276,69 @@ export default {
                             </b-col>
                             <b-col xxl="8">
                                 <div class="mb-3">
-                                    <label for="productCategories" class="form-label">
+                                    <label
+                                        for="productCategories"
+                                        class="form-label"
+                                    >
                                         Parent Product
                                     </label>
 
-                                    <b-form-select class="form-select" aria-label=".form-select-sm example"
-                                        v-model="event.parent_id">
+                                    <b-form-select
+                                        class="form-select"
+                                        aria-label=".form-select-sm example"
+                                        v-model="event.parent_id"
+                                    >
                                         <option></option>
-                                        <option v-for="product of parentProducts" :key="product.id" :value="product.id">
+                                        <option
+                                            v-for="product of parentProducts"
+                                            :key="product.id"
+                                            :value="product.id"
+                                        >
                                             {{ product.name }}
                                         </option>
                                     </b-form-select>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="productName" class="form-label">Product Name
+                                    <label for="productName" class="form-label"
+                                        >Product Name
                                         <span class="text-danger"> * </span>
                                     </label>
-                                    <input type="text" class="form-control" id="productName"
-                                        placeholder="Enter product name" v-model="event.name" :class="{
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="productName"
+                                        placeholder="Enter product name"
+                                        v-model="event.name"
+                                        :class="{
                                             'is-invalid':
                                                 submitted && !event.name,
-                                        }" />
+                                        }"
+                                    />
                                 </div>
                                 <div class="mb-3">
-                                    <label for="productCategories" class="form-label">Categories
-                                        <span class="text-danger">*</span></label>
+                                    <label
+                                        for="productCategories"
+                                        class="form-label"
+                                        >Categories
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
 
-                                    <b-form-select class="form-select" aria-label=".form-select-sm example"
-                                        v-model="event.category_id" :class="{
+                                    <b-form-select
+                                        class="form-select"
+                                        aria-label=".form-select-sm example"
+                                        v-model="event.category_id"
+                                        :class="{
                                             'is-invalid':
                                                 submitted && !event.category_id,
-                                        }">
-                                        <option v-for="category of sortedCategories" :key="category.id"
-                                            :value="category.id">
+                                        }"
+                                    >
+                                        <option
+                                            v-for="category of sortedCategories"
+                                            :key="category.id"
+                                            :value="category.id"
+                                        >
                                             {{
                                                 category.parent_id &&
                                                 " &nbsp;&nbsp; "
@@ -305,35 +350,57 @@ export default {
                                 <b-row>
                                     <b-col lg="6">
                                         <div class="mb-3">
-                                            <label for="productStock" class="form-label">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
                                                 Stock
                                                 <span class="text-danger">
                                                     *
                                                 </span>
                                             </label>
-                                            <input type="number" class="form-control" id="productStock"
-                                                placeholder="Enter stock" v-model="event.stock" :class="{
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter stock"
+                                                v-model="event.stock"
+                                                :class="{
                                                     'is-invalid':
                                                         submitted &&
                                                         !event.stock,
-                                                }" />
+                                                }"
+                                            />
                                         </div>
                                     </b-col>
                                     <b-col lg="6">
                                         <div class="mb-3">
-                                            <label for="productPrice" class="form-label">Price
+                                            <label
+                                                for="productPrice"
+                                                class="form-label"
+                                                >Price
                                                 <span class="text-danger">
                                                     *
                                                 </span>
                                             </label>
-                                            <div class="input-group" :class="{
-                                                'is-invalid form-control p-0':
-                                                    submitted &&
-                                                    !event.price,
-                                            }">
-                                                <b-form-input type="text" id="productPrice" placeholder="Enter price"
-                                                    v-model="event.price"></b-form-input>
-                                                <span class="input-group-text" id="basic-addon2">
+                                            <div
+                                                class="input-group"
+                                                :class="{
+                                                    'is-invalid form-control p-0':
+                                                        submitted &&
+                                                        !event.price,
+                                                }"
+                                            >
+                                                <b-form-input
+                                                    type="text"
+                                                    id="productPrice"
+                                                    placeholder="Enter price"
+                                                    v-model="event.price"
+                                                ></b-form-input>
+                                                <span
+                                                    class="input-group-text"
+                                                    id="basic-addon2"
+                                                >
                                                     €
                                                 </span>
                                             </div>
@@ -341,20 +408,35 @@ export default {
                                     </b-col>
                                     <b-col lg="6">
                                         <div class="mb-3">
-                                            <label for="productPrice" class="form-label">
+                                            <label
+                                                for="productPrice"
+                                                class="form-label"
+                                            >
                                                 Extra Day Price
                                                 <span class="text-danger">
                                                     *
                                                 </span>
                                             </label>
-                                            <div class="input-group" :class="{
-                                                'is-invalid form-control p-0':
-                                                    submitted &&
-                                                    !event.extra_day_price,
-                                            }">
-                                                <b-form-input type="text" id="productPrice" placeholder="Enter price"
-                                                    v-model="event.extra_day_price"></b-form-input>
-                                                <span class="input-group-text" id="basic-addon2">
+                                            <div
+                                                class="input-group"
+                                                :class="{
+                                                    'is-invalid form-control p-0':
+                                                        submitted &&
+                                                        !event.extra_day_price,
+                                                }"
+                                            >
+                                                <b-form-input
+                                                    type="text"
+                                                    id="productPrice"
+                                                    placeholder="Enter price"
+                                                    v-model="
+                                                        event.extra_day_price
+                                                    "
+                                                ></b-form-input>
+                                                <span
+                                                    class="input-group-text"
+                                                    id="basic-addon2"
+                                                >
                                                     €
                                                 </span>
                                             </div>
@@ -374,7 +456,11 @@ export default {
                     <b-card-body>
                         <b-row>
                             <b-col xxl="4">
-                                <b-card-title title-tag class="b-card-title mb-3">Description</b-card-title>
+                                <b-card-title
+                                    title-tag
+                                    class="b-card-title mb-3"
+                                    >Description</b-card-title
+                                >
                                 <p class="text-muted">
                                     Product Information refers to any
                                     information held by an organization about
@@ -384,14 +470,21 @@ export default {
                             </b-col>
                             <b-col xxl="8">
                                 <div>
-                                    <label class="form-label">Product Description
+                                    <label class="form-label"
+                                        >Product Description
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <textarea class="form-control" id="description" placeholder="Enter description" rows="6"
-                                        v-model="event.description" :class="{
+                                    <textarea
+                                        class="form-control"
+                                        id="description"
+                                        placeholder="Enter description"
+                                        rows="6"
+                                        v-model="event.description"
+                                        :class="{
                                             'is-invalid ':
                                                 submitted && !event.description,
-                                        }"></textarea>
+                                        }"
+                                    ></textarea>
                                 </div>
                             </b-col>
                         </b-row>
@@ -406,7 +499,11 @@ export default {
                     <b-card-body>
                         <b-row>
                             <b-col xxl="4">
-                                <b-card-title title-tag class="b-card-title mb-3">Thumbnail</b-card-title>
+                                <b-card-title
+                                    title-tag
+                                    class="b-card-title mb-3"
+                                    >Thumbnail</b-card-title
+                                >
                                 <p class="text-muted">
                                     Product Information refers to any
                                     information held by an organization about
@@ -416,64 +513,119 @@ export default {
                             </b-col>
                             <b-col xxl="8">
                                 <div class="mb-4">
-                                    <label class="form-label">Product Thumbnail
-                                        <span class="text-danger">*</span></label>
-                                    <b-row class="d-flex justify-content-between align-items-center">
-                                        <b-col :xl="4" v-if="imageSrc || this.event.thumbnail
-                                            ">
-                                            <img :src="imageSrc ||
-                                                this.event.thumbnail
-                                                " alt="" class="w-100" />
+                                    <label class="form-label"
+                                        >Product Thumbnail
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <b-row
+                                        class="d-flex justify-content-between align-items-center"
+                                    >
+                                        <b-col
+                                            :xl="4"
+                                            v-if="
+                                                imageSrc || this.event.thumbnail
+                                            "
+                                        >
+                                            <img
+                                                :src="
+                                                    imageSrc ||
+                                                    this.event.thumbnail
+                                                "
+                                                alt=""
+                                                class="w-100"
+                                            />
                                         </b-col>
-                                        <b-col :xl="imageSrc || this.event.thumbnail
-                                            ? 8
-                                            : 12
-                                            ">
-                                            <div class="" :class="{
-                                                'is-invalid form-control p-0':
-                                                    submitted &&
-                                                    !(
-                                                        imageSrc ||
-                                                        this.event.thumbnail
-                                                    ),
-                                            }">
-                                                <DropZone @drop.prevent="drop" @change="selectedFile" files="product image"
-                                                    cloudIcon="remix" />
+                                        <b-col
+                                            :xl="
+                                                imageSrc || this.event.thumbnail
+                                                    ? 8
+                                                    : 12
+                                            "
+                                        >
+                                            <div
+                                                class=""
+                                                :class="{
+                                                    'is-invalid form-control p-0':
+                                                        submitted &&
+                                                        !(
+                                                            imageSrc ||
+                                                            this.event.thumbnail
+                                                        ),
+                                                }"
+                                            >
+                                                <DropZone
+                                                    @drop.prevent="drop"
+                                                    @change="selectedFile"
+                                                    files="product image"
+                                                    cloudIcon="remix"
+                                                />
                                             </div>
                                         </b-col>
                                     </b-row>
 
-                                    <ul class="list-unstyled mb-0" id="dropzone-preview">
-                                        <li class="mt-2" id="dropzone-preview-list">
-                                            <div class="border rounded" v-if="dropzoneFile">
+                                    <ul
+                                        class="list-unstyled mb-0"
+                                        id="dropzone-preview"
+                                    >
+                                        <li
+                                            class="mt-2"
+                                            id="dropzone-preview-list"
+                                        >
+                                            <div
+                                                class="border rounded"
+                                                v-if="dropzoneFile"
+                                            >
                                                 <div class="d-flex p-2">
-                                                    <div class="flex-shrink-0 me-3">
-                                                        <div class="avatar-sm bg-light rounded">
-                                                            <img class="img-fluid rounded d-block" :src="docImg"
-                                                                alt="Dropzone-Image" />
+                                                    <div
+                                                        class="flex-shrink-0 me-3"
+                                                    >
+                                                        <div
+                                                            class="avatar-sm bg-light rounded"
+                                                        >
+                                                            <img
+                                                                class="img-fluid rounded d-block"
+                                                                :src="docImg"
+                                                                alt="Dropzone-Image"
+                                                            />
                                                         </div>
                                                     </div>
                                                     <div class="flex-grow-1">
                                                         <div class="pt-1">
-                                                            <h5 class="fs-md mb-1">
+                                                            <h5
+                                                                class="fs-md mb-1"
+                                                            >
                                                                 &nbsp;
                                                                 {{
                                                                     dropzoneFile.name
                                                                 }}
                                                             </h5>
-                                                            <p class="fs-sm text-muted mb-0">
+                                                            <p
+                                                                class="fs-sm text-muted mb-0"
+                                                            >
                                                                 <strong>{{
                                                                     dropzoneFile.size /
                                                                     1024
                                                                 }}</strong>
                                                                 KB
                                                             </p>
-                                                            <strong class="error text-danger"></strong>
+                                                            <strong
+                                                                class="error text-danger"
+                                                            ></strong>
                                                         </div>
                                                     </div>
-                                                    <div class="flex-shrink-0 ms-3">
-                                                        <b-button variant="danger" class="sm" @click="deleteRecord
-                                                                ">Delete</b-button>
+                                                    <div
+                                                        class="flex-shrink-0 ms-3"
+                                                    >
+                                                        <b-button
+                                                            variant="danger"
+                                                            class="sm"
+                                                            @click="
+                                                                deleteRecord
+                                                            "
+                                                            >Delete</b-button
+                                                        >
                                                     </div>
                                                 </div>
                                             </div>
