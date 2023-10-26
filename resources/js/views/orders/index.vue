@@ -44,6 +44,7 @@ export default {
             event: {
                 id: null,
             },
+            isLoading: false,
         };
     },
     async mounted() {
@@ -122,13 +123,16 @@ export default {
             return orders.slice(from, to);
         },
         async getOrders() {
+            this.isLoading = true;
             await api
                 .get("/orders")
                 .then(({ data }) => {
                     this.orders = data;
                 })
                 .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .finally(() => {
+                    this.isLoading = false;
+                });
         },
 
         deleteModalToggle(data) {
@@ -511,7 +515,13 @@ export default {
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="noresult" v-if="resultQuery.length < 1">
+                            <div v-if="isLoading">
+                                <p class="text-center py-3">Loading ...</p>
+                            </div>
+                            <div
+                                class="noresult"
+                                v-if="!isLoading && resultQuery.length < 1"
+                            >
                                 <div class="text-center py-4">
                                     <i
                                         class="ph-magnifying-glass fs-1 text-primary"
