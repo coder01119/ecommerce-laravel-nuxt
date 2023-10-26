@@ -348,14 +348,14 @@ export default {
                                             class="sort cursor-pointer"
                                             data-sort="customer"
                                         >
-                                            From
+                                            Billing Customer
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="customer"
                                         >
-                                            To
+                                            Shipping Customer
                                         </th>
                                         <th
                                             scope="col"
