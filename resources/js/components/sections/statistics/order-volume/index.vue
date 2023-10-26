@@ -24,13 +24,8 @@ export default {
                     name: "Count",
                     data: [],
                 },
-                {
-                    name: "Total",
-                    data: [],
-                },
             ],
-            counts: null,
-            totals: null,
+            showOption: "count",
             dates: null,
             isLoading: false,
         };
@@ -44,10 +39,7 @@ export default {
         date() {
             this.getOrderHistory();
         },
-        showCount() {
-            this.displayData();
-        },
-        showTotal() {
+        showOption() {
             this.displayData();
         },
         isLoading(newValue, oldValue) {
@@ -59,15 +51,17 @@ export default {
     methods: {
         displayData() {
             const newCountsData = this.counts;
-            this.series[0].data.splice(0, this.series[0].data.length);
-            if (this.showCount && newCountsData) {
+            if (this.showOption == "count" && newCountsData) {
+                this.series[0].data.splice(0, this.series[0].data.length);
+                this.series[0].name = "Count";
                 this.series[0].data.push(...newCountsData);
             }
 
             const newTotalData = this.totals;
-            this.series[1].data.splice(0, this.series[1].data.length);
-            if (this.showTotal && newTotalData) {
-                this.series[1].data.push(...newTotalData);
+            if (this.showOption == "price" && newTotalData) {
+                this.series[0].data.splice(0, this.series[0].data.length);
+                this.series[0].name = "Total €";
+                this.series[0].data.push(...newTotalData);
             }
 
             const newData1 = this.dates;
@@ -93,8 +87,12 @@ export default {
 
             api.post(`orders/statistics/volume/date`, req)
                 .then(({ data }) => {
-                    this.counts = data.counts;
-                    this.totals = data.totals;
+                    this.counts = data.counts.map((n) => {
+                        return n.toFixed(0);
+                    });
+                    this.totals = data.totals.map((n) => {
+                        return n.toFixed(2);
+                    });
                     this.dates = data.dates;
                 })
                 .catch(({ response: { data } }) => {})
@@ -147,6 +145,14 @@ export default {
                 end: endDate.toISOString(),
             };
         },
+        formatPrice(price) {
+            if (!price) price = 0;
+            const formattedPrice = price.toLocaleString("en-US", {
+                style: "currency",
+                currency: "EUR",
+            });
+            return formattedPrice;
+        },
     },
     components: {
         flatPickr,
@@ -170,27 +176,40 @@ export default {
                             ></flat-pickr>
                         </div>
                         <div>
-                            <b-form-checkbox
-                                v-model="showCount"
+                            <b-form-radio
+                                v-model="showOption"
                                 id="countCheck"
+                                name="flexRadioDefault"
+                                value="count"
                             >
                                 Count
-                            </b-form-checkbox>
+                            </b-form-radio>
                         </div>
                         <div>
-                            <b-form-checkbox
-                                v-model="showTotal"
-                                id="totlaCheck"
+                            <b-form-radio
+                                v-model="showOption"
+                                id="totalCheck"
+                                name="flexRadioDefault"
+                                value="price"
                             >
                                 Total Price
-                            </b-form-checkbox>
+                            </b-form-radio>
                         </div>
                     </div>
                 </b-card-body>
-                <b-card-body class="pt-0">
+                <b-card-body class="py-4">
+                    <apexchart
+                        class="apex-charts"
+                        v-if="showOption == 'count'"
+                        height="350"
+                        dir="ltr"
+                        :series="series"
+                        :options="ordersChart.chartOptions"
+                    ></apexchart>
                     <apexchart
                         class="apex-charts"
                         height="350"
+                        v-if="showOption == 'price'"
                         dir="ltr"
                         :series="series"
                         :options="ordersChart.chartOptions"

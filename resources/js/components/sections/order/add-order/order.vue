@@ -8,6 +8,7 @@ export default {
     data() {
         return {
             event: {
+                order_number: null,
                 date_start: this.formatDateYMD(new Date()),
                 date_end: this.formatDateYMD(new Date()),
                 shipping_customer_id: null,
@@ -57,6 +58,7 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
+                    this.event.order_number &&
                     this.event.date_start &&
                     this.event.date_end &&
                     this.event.status_id &&
@@ -85,6 +87,7 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
+                    this.event.order_number &&
                     this.event.date_start &&
                     this.event.date_end &&
                     this.event.status_id &&
@@ -161,6 +164,24 @@ export default {
                                 <p class="text-muted">Order Information</p>
                             </b-col>
                             <b-col xxl="8">
+                                <b-row class="mb-3 align-items-center">
+                                    <label
+                                        for="productCategories"
+                                        class="form-label"
+                                    >
+                                        Order Number *
+                                    </label>
+
+                                    <b-form-input
+                                        type="text"
+                                        v-model="event.order_number"
+                                        :class="{
+                                            'is-invalid':
+                                                submitted &&
+                                                !event.order_number,
+                                        }"
+                                    ></b-form-input>
+                                </b-row>
                                 <b-row class="mb-3">
                                     <b-col md="6">
                                         <label

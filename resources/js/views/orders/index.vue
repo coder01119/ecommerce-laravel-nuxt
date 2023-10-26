@@ -64,6 +64,7 @@ export default {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
                     return (
+                        data.order_number.toLowerCase().includes(search) ||
                         data.product.toLowerCase().includes(search) ||
                         data.customer.toLowerCase().includes(search) ||
                         data.name.toLowerCase().includes(search) ||
@@ -319,7 +320,7 @@ export default {
                                             class="sort cursor-pointer"
                                             data-sort="order_id"
                                         >
-                                            Order ID
+                                            Order Number
                                         </th>
                                         <th
                                             scope="col"
@@ -366,6 +367,13 @@ export default {
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
+                                            data-sort="paid"
+                                        >
+                                            Payment Status
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
                                             data-sort="status"
                                         >
                                             Status
@@ -383,7 +391,7 @@ export default {
                                                 to="/ecommerce/order-overview"
                                                 class="fw-medium link-primary"
                                             >
-                                                {{ data.id }}
+                                                {{ data.order_number }}
                                             </router-link>
                                         </td>
                                         <td class="order_date">
@@ -437,6 +445,20 @@ export default {
                                         <td class="amount">
                                             <span class="fw-medium">
                                                 {{ formatPrice(data.total) }}
+                                            </span>
+                                        </td>
+                                        <td class="paid">
+                                            <span
+                                                v-if="
+                                                    data?.payment_method
+                                                        ?.paid == 1
+                                                "
+                                                class="text-success"
+                                            >
+                                                Paid
+                                            </span>
+                                            <span v-else class="text-danger">
+                                                Unpaid
                                             </span>
                                         </td>
                                         <td class="status">
