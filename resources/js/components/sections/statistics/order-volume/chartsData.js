@@ -30,7 +30,7 @@ const ordersChart = {
         {
             name: "New Orders",
             data: [0, 10],
-        }
+        },
     ],
     chartOptions: {
         chart: {
@@ -97,7 +97,8 @@ const ordersChart = {
             ],
         },
         yaxis: {
-            show: false,
+            show: true,
+            text: "Count",
         },
     },
 };
