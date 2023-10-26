@@ -99,6 +99,7 @@ export default {
         },
         currentTab() {
             this.page = 1;
+            this.setPages();
         },
     },
     created() {
