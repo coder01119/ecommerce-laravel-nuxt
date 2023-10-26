@@ -97,6 +97,10 @@ export default {
         orders() {
             this.setPages();
         },
+        currentTab() {
+            this.page = 1;
+            this.setPages();
+        },
     },
     created() {
         this.setPages();
