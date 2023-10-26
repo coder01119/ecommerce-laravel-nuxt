@@ -48,7 +48,7 @@ export default {
                 create_date: "",
                 status: "",
             },
-
+            isLoading: false,
             // Editors
             editor: ClassicEditor,
         };
@@ -99,12 +99,16 @@ export default {
     },
     methods: {
         async getCustomer(id) {
+            this.isLoading = true;
             api.get(`/customers/${id}`)
                 .then((response) => {
                     this.overviewDetails = response.data;
                 })
                 .catch((error) => {
                     console.error(error);
+                })
+                .finally(() => {
+                    this.isLoading = false;
                 });
         },
         async getCustomers() {
@@ -497,7 +501,13 @@ export default {
                                 </tbody>
                             </table>
                         </div>
-                        <div class="noresult" v-if="resultQuery.length < 1">
+                        <div v-if="isLoading">
+                            <p class="text-center py-3">Loading ...</p>
+                        </div>
+                        <div
+                            class="noresult"
+                            v-if="!isLoading && resultQuery.length < 1"
+                        >
                             <div class="text-center py-4">
                                 <i
                                     class="ph-magnifying-glass fs-1 text-primary"
