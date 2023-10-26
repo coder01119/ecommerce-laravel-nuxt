@@ -109,7 +109,9 @@ export default {
         },
 
         setPages() {
-            let numberOfPages = Math.ceil(this.orders.length / this.perPage);
+            let numberOfPages = Math.ceil(
+                this.resultQuery.length / this.perPage
+            );
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
@@ -120,7 +122,7 @@ export default {
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return orders.slice(from, to);
+            return resultQuery.slice(from, to);
         },
         async getOrders() {
             this.isLoading = true;
