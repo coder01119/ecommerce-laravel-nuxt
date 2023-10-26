@@ -367,6 +367,13 @@ export default {
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
+                                            data-sort="paid"
+                                        >
+                                            Payment Status
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
                                             data-sort="status"
                                         >
                                             Status
@@ -438,6 +445,20 @@ export default {
                                         <td class="amount">
                                             <span class="fw-medium">
                                                 {{ formatPrice(data.total) }}
+                                            </span>
+                                        </td>
+                                        <td class="paid">
+                                            <span
+                                                v-if="
+                                                    data?.payment_method
+                                                        ?.paid == 1
+                                                "
+                                                class="text-success"
+                                            >
+                                                Paid
+                                            </span>
+                                            <span v-else class="text-danger">
+                                                Unpaid
                                             </span>
                                         </td>
                                         <td class="status">
