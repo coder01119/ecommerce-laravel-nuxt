@@ -53,17 +53,21 @@ export default {
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.orders).filter((data) => {
+            return this.paginate(this.resultQuery);
+        },
+        resultQuery() {
+            var filteredData = this.orders;
+
+            filteredData = filteredData.filter((data) => {
                 return (
                     this.currentTab == "total" ||
                     data.status.slug.toLowerCase() == this.currentTab
                 );
             });
-        },
-        resultQuery() {
+
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
+                return filteredData.filter((data) => {
                     return (
                         data.order_number.toLowerCase().includes(search) ||
                         data.product.toLowerCase().includes(search) ||
@@ -73,7 +77,7 @@ export default {
                     );
                 });
             } else {
-                return this.displayedPosts;
+                return filteredData;
             }
         },
         filteredStatuses() {
@@ -389,7 +393,7 @@ export default {
                                 </thead>
                                 <tbody class="list form-check-all">
                                     <tr
-                                        v-for="(data, index) of resultQuery"
+                                        v-for="(data, index) of displayedPosts"
                                         :key="index"
                                     >
                                         <td class="order_id">
@@ -538,7 +542,7 @@ export default {
                         </div>
                         <div
                             class="d-flex justify-content-center justify-content-sm-end mt-2"
-                            v-if="resultQuery.length >= 1"
+                            v-if="displayedPosts.length >= 1"
                         >
                             <div class="pagination-wrap hstack gap-2">
                                 <b-link
