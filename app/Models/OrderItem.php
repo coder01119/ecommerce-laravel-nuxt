@@ -18,6 +18,7 @@ class OrderItem extends Model
         'quantity',
         'total',
         'tax_total',
+        'price'
     ];
 
     protected $with = [
