@@ -7,18 +7,18 @@ export default {
     data() {
         return {
             methods: [],
-            selectedMethod: null,
             price: 0,
             submitted: false,
             event: {
-                transaction_id: null,
-                paid: 0,
+                payment_method_id:
+                    this.order?.payment_method?.payment_method_id,
+                transaction_id: this.order?.payment_method?.transaction_id,
+                paid: this.order?.payment_method?.paid == 1 ? true : false,
             },
         };
     },
     async mounted() {
         this.getPaymentMethods();
-        this.event.transaction_id = this.order?.payment_method?.transaction_id;
     },
     computed: {
         total() {
@@ -43,18 +43,18 @@ export default {
                 .finally(() => {});
         },
         async selectMethod(data) {
-            this.selectedMethod = data;
+            this.event.payment_method_id = data.id;
         },
         async handleSubmit() {
             this.submitted = true;
             if (
                 this.submitted &&
-                this.selectedMethod &&
+                this.event.payment_method_id &&
                 this.event.transaction_id
             ) {
                 await api
                     .post(`/orders/${this.order?.id}/payment`, {
-                        payment_method_id: this.selectedMethod.id,
+                        payment_method_id: this.event.payment_method_id,
                         transaction_id: this.event.transaction_id,
                         paid: this.event.paid,
                     })
@@ -98,7 +98,8 @@ export default {
                                         type="radio"
                                         class="form-check-input"
                                         :checked="
-                                            method?.id == selectedMethod?.id ||
+                                            method?.id ==
+                                                this.event?.payment_method_id ||
                                             order?.payment_method
                                                 ?.payment_method?.id ==
                                                 method?.id

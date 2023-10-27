@@ -26,16 +26,45 @@ const routes = [
     },
 
     {
-        path: "/shipping-methods",
-        name: "Shipping Methods",
-        meta: { title: "Shipping Methods", authRequired: true },
-        component: () => import("../views/shipping-methods/index.vue"),
+        path: "/",
+        name: "Home",
+        meta: { title: "Home", authRequire: true },
+        component: () => import("../views/home/index.vue"),
+    },
+
+    // Settings
+    {
+        path: "/settings/product-categories",
+        name: "Product Categories",
+        meta: { title: "Product Categories", authRequired: true },
+        component: () =>
+            import("../views/settings/product-categories/index.vue"),
     },
     {
-        path: "/payment-methods",
+        path: "/settings/product-attributes",
+        name: "Product Attributes",
+        meta: { title: "Product Attributes", authRequired: true },
+        component: () =>
+            import("../views/settings/product-attributes/index.vue"),
+    },
+    {
+        path: "/settings/order-statuses",
+        name: "Order Statuses",
+        meta: { title: "Order Statuses", authRequired: true },
+        component: () => import("../views/settings/order-statuses/index.vue"),
+    },
+
+    {
+        path: "/settings//shipping-methods",
+        name: "Shipping Methods",
+        meta: { title: "Shipping Methods", authRequired: true },
+        component: () => import("../views/settings/shipping-methods/index.vue"),
+    },
+    {
+        path: "/settings/payment-methods",
         name: "Payment Methods",
         meta: { title: "Payment Methods", authRequired: true },
-        component: () => import("../views/payment-methods/index.vue"),
+        component: () => import("../views/settings/payment-methods/index.vue"),
     },
 
     {
@@ -75,12 +104,6 @@ const routes = [
         component: () => import("../views/orders/order-overview.vue"),
     },
     {
-        path: "/order/statuses",
-        name: "Order Statuses",
-        meta: { title: "Order Statuses", authRequired: true },
-        component: () => import("../views/orders/statuses.vue"),
-    },
-    {
         path: "/customers",
         name: "Customers",
         meta: { title: "Customers", authRequired: true },
@@ -99,13 +122,13 @@ const routes = [
         component: () => import("../views/products/index.vue"),
     },
     {
-        path: "/product/edit/:product_id",
+        path: "/product/:product_id/edit",
         name: "Edit Product",
         meta: { title: "Edit Product", authRequired: true },
         component: () => import("../views/products/add-product.vue"),
     },
     {
-        path: "/product/view/:product_id",
+        path: "/product/:product_id/view",
         name: "Product Details",
         meta: { title: "Product Details", authRequired: true },
         component: () => import("../views/products/product-details.vue"),
@@ -116,19 +139,7 @@ const routes = [
         meta: { title: "Add Product", authRequired: true },
         component: () => import("../views/products/add-product.vue"),
     },
-    {
-        path: "/attributes",
-        name: "",
-        meta: { title: "Attributes", authRequired: true },
-        component: () => import("../views/attributes/index.vue"),
-    },
 
-    {
-        path: "/",
-        name: "default",
-        meta: { title: "Dashboard", authRequire: true },
-        component: () => import("../views/statistics/index.vue"),
-    },
     {
         path: "/dashboard/analytics",
         name: "Analytics",
@@ -154,12 +165,6 @@ const routes = [
         component: () => import("../views/dashboards/realEstate/index.vue"),
     },
 
-    {
-        path: "/categories",
-        name: "Categories",
-        meta: { title: "Categories", authRequired: true },
-        component: () => import("../views/categories/index.vue"),
-    },
     // Apps
     // Calendar
     {

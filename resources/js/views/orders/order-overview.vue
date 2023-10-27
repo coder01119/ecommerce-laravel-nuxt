@@ -130,7 +130,9 @@ export default {
                     >
                         <div class="flex-grow-1">
                             <p class="text-muted mb-2">Order Number</p>
-                            <h6 class="fs-md mb-0">#{{ order?.id }}</h6>
+                            <h6 class="fs-md mb-0">
+                                #{{ order?.order_number }}
+                            </h6>
                         </div>
                         <div class="flex-shrink-0 text-end">
                             <h6 class="fs-md mb-2">
@@ -188,10 +190,11 @@ export default {
                                 </router-link>
                             </p>
                             <p class="text-muted mb-1">
-                                {{ order?.billing_customer?.email }}
+                                {{ order?.billing_customer?.email }} |
+                                {{ order?.billing_customer?.phone }}
                             </p>
                             <p class="text-muted mb-0">
-                                {{ order?.billing_customer?.phone }}
+                                {{ order?.billing_customer?.full_address }}
                             </p>
                         </div>
                     </b-card-body>
@@ -216,10 +219,11 @@ export default {
                                 </router-link>
                             </p>
                             <p class="text-muted mb-1">
-                                {{ order?.shipping_customer?.email }}
+                                {{ order?.shipping_customer?.email }} |
+                                {{ order?.shipping_customer?.phone }}
                             </p>
                             <p class="text-muted mb-0">
-                                {{ order?.shipping_customer?.phone }}
+                                {{ order?.shipping_customer?.full_address }}
                             </p>
                         </div>
                     </b-card-body>
@@ -349,17 +353,22 @@ export default {
                                                 :to="`/product/view/${item.product.id}`"
                                                 class="d-flex align-items-center gap-2"
                                             >
-                                                <img
-                                                    :src="
-                                                        item.product.thumbnail
-                                                    "
-                                                    alt=""
-                                                    style="
-                                                        height: 40px;
-                                                        width: 40px;
-                                                        overflow: hidden;
-                                                    "
-                                                />
+                                                <div
+                                                    class=""
+                                                    style="width: 60px"
+                                                >
+                                                    <img
+                                                        :src="
+                                                            item.product
+                                                                .thumbnail
+                                                        "
+                                                        alt=""
+                                                        style="
+                                                            overflow: hidden;
+                                                            width: 100%;
+                                                        "
+                                                    />
+                                                </div>
                                                 {{ item.product.name }}
                                             </router-link>
                                         </td>
@@ -472,28 +481,6 @@ export default {
                                             </tr>
                                         </tbody>
                                     </table>
-                                </div>
-                            </b-card-body>
-                        </b-card>
-                    </b-col>
-                    <b-col xxl="12" lg="6">
-                        <b-card no-body>
-                            <b-card-body class="border-top border-dashed">
-                                <div>
-                                    <h6 class="text-muted float-end mb-0">
-                                        ID: {{ order?.id }}
-                                    </h6>
-                                    <h5 class="fs-lg clearfix">
-                                        <b-link href="#!" class="text-reset"
-                                            >Themesbrand</b-link
-                                        >
-                                    </h5>
-                                    <p class="text-muted mb-2 mb-md-0">
-                                        Scan barcode to track
-                                    </p>
-                                    <div class="text-center p-3 pb-0">
-                                        <qrcode-vue :value="order.id" />
-                                    </div>
                                 </div>
                             </b-card-body>
                         </b-card>

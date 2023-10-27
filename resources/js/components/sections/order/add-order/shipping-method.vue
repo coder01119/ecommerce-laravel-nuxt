@@ -1,5 +1,4 @@
 <script>
-import { toast } from "vue3-toastify";
 import api from "../../../../utils/api";
 
 export default {
@@ -203,7 +202,14 @@ export default {
             >
                 Back
             </b-button>
-            <b-button type="submit" variant="primary">Update</b-button>
+            <div class="d-flex justify-content-end gap-2">
+                <div>
+                    <router-link :to="`/order/${order.id}/view`">
+                        <b-button variant="secondary">View</b-button>
+                    </router-link>
+                </div>
+                <b-button type="submit" variant="primary">Update</b-button>
+            </div>
         </div>
     </b-form>
 </template>

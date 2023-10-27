@@ -1,25 +1,25 @@
 <script>
-import Layout from "../../layouts/main.vue";
-import PageHeader from "../../components/page-header.vue";
+import Layout from "../../../layouts/main.vue";
+import PageHeader from "../../../components/page-header.vue";
 import { SimpleBar } from "simplebar-vue3";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
 import { toast } from "vue3-toastify";
-import api from "../../utils/api";
+import api from "../../../utils/api";
 
 export default {
     setup() {},
     data() {
         return {
-            title: "Categories",
+            title: "Product Categories",
             items: [
                 {
-                    text: "Product",
-                    href: "/prodcuts",
+                    text: "Settings",
+                    href: "/settings",
                 },
                 {
-                    text: "Categories",
+                    text: "Product Categories",
                     active: true,
                 },
             ],

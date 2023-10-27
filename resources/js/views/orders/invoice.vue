@@ -161,11 +161,11 @@ export default {
                             <b-row class="g-3">
                                 <b-col cols="6" class="col-lg">
                                     <p class="text-muted mb-2 text-uppercase">
-                                        Invoice No
+                                        Order Number
                                     </p>
                                     <h5 class="fs-md mb-0">
                                         #<span id="invoice-no">
-                                            {{ order?.id }}
+                                            {{ order?.order_number }}
                                         </span>
                                     </h5>
                                 </b-col>

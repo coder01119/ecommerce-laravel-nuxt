@@ -82,7 +82,7 @@ export default {
 <template>
     <Layout>
         <OrderVolume />
-        <div><OrderCalendar /></div>
+        <OrderCalendar />
 
         <b-row>
             <b-col xl="4">

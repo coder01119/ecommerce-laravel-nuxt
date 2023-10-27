@@ -6,6 +6,8 @@ import "flatpickr/dist/flatpickr.css";
 
 import { toast } from "vue3-toastify";
 
+import DeleteModal from "./../../components/delete_modal.vue";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
@@ -42,8 +44,9 @@ export default {
             searchQuery: null,
             currentTab: "total",
             event: {
-                id: null
-            }
+                id: null,
+            },
+            isLoading: false,
         };
     },
     async mounted() {
@@ -52,18 +55,23 @@ export default {
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.orders).filter((data) => {
+            return this.paginate(this.resultQuery);
+        },
+        resultQuery() {
+            var filteredData = this.orders;
+
+            filteredData = filteredData.filter((data) => {
                 return (
                     this.currentTab == "total" ||
                     data.status.slug.toLowerCase() == this.currentTab
                 );
             });
-        },
-        resultQuery() {
+
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
+                return filteredData.filter((data) => {
                     return (
+                        data.order_number.toLowerCase().includes(search) ||
                         data.product.toLowerCase().includes(search) ||
                         data.customer.toLowerCase().includes(search) ||
                         data.name.toLowerCase().includes(search) ||
@@ -71,7 +79,7 @@ export default {
                     );
                 });
             } else {
-                return this.displayedPosts;
+                return filteredData;
             }
         },
         filteredStatuses() {
@@ -91,6 +99,10 @@ export default {
         orders() {
             this.setPages();
         },
+        currentTab() {
+            this.page = 1;
+            this.setPages();
+        },
     },
     created() {
         this.setPages();
@@ -102,12 +114,14 @@ export default {
                 .then(({ data }) => {
                     this.statuses = data;
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
 
         setPages() {
-            let numberOfPages = Math.ceil(this.orders.length / this.perPage);
+            let numberOfPages = Math.ceil(
+                this.resultQuery.length / this.perPage
+            );
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
@@ -121,13 +135,16 @@ export default {
             return orders.slice(from, to);
         },
         async getOrders() {
+            this.isLoading = true;
             await api
                 .get("/orders")
                 .then(({ data }) => {
                     this.orders = data;
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.isLoading = false;
+                });
         },
 
         deleteModalToggle(data) {
@@ -171,9 +188,13 @@ export default {
             const year = newDate.getFullYear();
             const month = newDate.getMonth() + 1;
             const day = newDate.getDate();
-            const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${day < 10 ? "0" : ""
-                }${day}`;
+            const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${
+                day < 10 ? "0" : ""
+            }${day}`;
             return formattedDate;
+        },
+        setDeleteModal(value) {
+            this.deleteModal = value;
         },
     },
     components: {
@@ -181,6 +202,7 @@ export default {
         PageHeader,
         CountTo,
         flatPickr,
+        DeleteModal,
     },
 };
 </script>
@@ -189,35 +211,58 @@ export default {
     <Layout>
         <PageHeader :title="title" :items="items" />
         <div class="d-flex gap-2 overflow-auto">
-            <b-card no-body class="position-relative border-bottom border-3 border-secondary cursor-pointer" :class="{
-                'bg-secondary': currentTab === 'total',
-            }" @click="setCurrentTab('total')">
+            <b-card
+                no-body
+                class="position-relative border-bottom border-3 border-secondary cursor-pointer"
+                :class="{
+                    'bg-secondary': currentTab === 'total',
+                }"
+                @click="setCurrentTab('total')"
+            >
                 <b-card-body>
-                    <p class="fw-medium text-uppercase mb-0" :class="[
-                        currentTab === 'total'
-                            ? 'text-white'
-                            : 'text-muted',
-                    ]">
+                    <p
+                        class="fw-medium text-uppercase mb-0"
+                        :class="[
+                            currentTab === 'total'
+                                ? 'text-white'
+                                : 'text-muted',
+                        ]"
+                    >
                         Total Orders
                         <b-badge style="margin-left: 5px">
-                            <count-to :startVal="0" :duration="200" :endVal="orders.length"></count-to></b-badge>
+                            <count-to
+                                :startVal="0"
+                                :duration="200"
+                                :endVal="orders.length"
+                            ></count-to
+                        ></b-badge>
                     </p>
                 </b-card-body>
             </b-card>
             <div v-for="status of filteredStatuses">
-                <b-card no-body class="border-3 cursor-pointer" @click="setCurrentTab(status.slug)" :style="{
-                    borderBottom:
-                        '3px solid ' +
-                        (currentTab == status.slug
-                            ? 'black'
-                            : status.color),
-                    backgroundColor:
-                        currentTab == status.slug ? status.color : 'white',
-                }">
+                <b-card
+                    no-body
+                    class="border-3 cursor-pointer"
+                    @click="setCurrentTab(status.slug)"
+                    :style="{
+                        borderBottom:
+                            '3px solid ' +
+                            (currentTab == status.slug
+                                ? 'black'
+                                : status.color),
+                        backgroundColor:
+                            currentTab == status.slug ? status.color : 'white',
+                    }"
+                >
                     <b-card-body>
                         {{ status.name }} Orders
                         <b-badge style="margin-left: 5px">
-                            <count-to :startVal="0" :duration="200" :endVal="status.count"></count-to></b-badge>
+                            <count-to
+                                :startVal="0"
+                                :duration="200"
+                                :endVal="status.count"
+                            ></count-to
+                        ></b-badge>
                     </b-card-body>
                 </b-card>
             </div>
@@ -232,10 +277,15 @@ export default {
                                 <b-row>
                                     <b-col md="7">
                                         <div class="search-box">
-                                            <input type="text" class="form-control search"
+                                            <input
+                                                type="text"
+                                                class="form-control search"
                                                 placeholder="Search for order ID, customer, order status or something..."
-                                                v-model="searchQuery" />
-                                            <i class="ri-search-line search-icon"></i>
+                                                v-model="searchQuery"
+                                            />
+                                            <i
+                                                class="ri-search-line search-icon"
+                                            ></i>
                                         </div>
                                     </b-col>
                                     <!-- <b-col md="5">
@@ -251,13 +301,26 @@ export default {
                             </b-col>
 
                             <b-col md="auto" class="ms-md-auto">
-                                <div class="d-flex flex-wrap align-items-center gap-2">
-                                    <b-button variant="subtle-danger" class="d-none" id="remove-actions"
-                                        onClick="deleteMultiple()"><i class="ri-delete-bin-2-line"></i></b-button>
+                                <div
+                                    class="d-flex flex-wrap align-items-center gap-2"
+                                >
+                                    <b-button
+                                        variant="subtle-danger"
+                                        class="d-none"
+                                        id="remove-actions"
+                                        onClick="deleteMultiple()"
+                                        ><i class="ri-delete-bin-2-line"></i
+                                    ></b-button>
 
                                     <router-link :to="`/order/new`">
-                                        <b-button type="button" variant="primary" class="add-btn ms-auto">
-                                            <i class="bi bi-plus-circle align-baseline me-1"></i>
+                                        <b-button
+                                            type="button"
+                                            variant="primary"
+                                            class="add-btn ms-auto"
+                                        >
+                                            <i
+                                                class="bi bi-plus-circle align-baseline me-1"
+                                            ></i>
                                             Add Order
                                         </b-button>
                                     </router-link>
@@ -267,41 +330,88 @@ export default {
                     </b-card-header>
                     <b-card-body>
                         <div class="table-responsive">
-                            <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                            <table
+                                class="table table-borderless table-centered align-middle table-nowrap mb-0"
+                            >
                                 <thead class="text-muted table-light">
                                     <tr>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="order_id">
-                                            Order ID
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="order_id"
+                                        >
+                                            Order Number
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="order_date">
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="order_date"
+                                        >
                                             Order Date
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="delivery_date">
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="delivery_date"
+                                        >
                                             Delivery Date
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="products">
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="products"
+                                        >
                                             Products
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="customer">
-                                            From
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="customer"
+                                        >
+                                            Billing Customer
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="customer">
-                                            To
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="customer"
+                                        >
+                                            Shipping Customer
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="amount">
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="amount"
+                                        >
                                             Amount
                                         </th>
-                                        <th scope="col" class="sort cursor-pointer" data-sort="status">
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="paid"
+                                        >
+                                            Payment Status
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
+                                            data-sort="status"
+                                        >
                                             Status
                                         </th>
                                         <th scope="col">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody class="list form-check-all">
-                                    <tr v-for="(data, index) of resultQuery" :key="index">
+                                    <tr
+                                        v-for="(data, index) of displayedPosts"
+                                        :key="index"
+                                    >
                                         <td class="order_id">
-                                            <router-link to="/ecommerce/order-overview" class="fw-medium link-primary">
-                                                {{ data.id }}
+                                            <router-link
+                                                to="/ecommerce/order-overview"
+                                                class="fw-medium link-primary"
+                                            >
+                                                {{ data.order_number }}
                                             </router-link>
                                         </td>
                                         <td class="order_date">
@@ -311,14 +421,25 @@ export default {
                                             {{ formatDateYMD(data.date_end) }}
                                         </td>
                                         <td class="products">
-                                            <p class="p-0 m-0" v-for="product of data.items">
-                                                <router-link :to="`/product/view/${product.id}`">
+                                            <p
+                                                class="p-0 m-0"
+                                                v-for="product of data.items"
+                                            >
+                                                <router-link
+                                                    :to="`/product/view/${product.id}`"
+                                                >
                                                     {{ product.product.name }}
                                                 </router-link>
+                                                x
+                                                <small>
+                                                    {{ product.quantity }}
+                                                </small>
                                             </p>
                                         </td>
                                         <td class="customer">
-                                            <router-link :to="`/customers/view/${data.billing_customer.id}`">
+                                            <router-link
+                                                :to="`/customers/view/${data.billing_customer.id}`"
+                                            >
                                                 {{
                                                     data.billing_customer
                                                         .first_name +
@@ -329,7 +450,9 @@ export default {
                                             </router-link>
                                         </td>
                                         <td class="customer">
-                                            <router-link :to="`/customers/view/${data.shipping_customer.id}`">
+                                            <router-link
+                                                :to="`/customers/view/${data.shipping_customer.id}`"
+                                            >
                                                 {{
                                                     data.shipping_customer
                                                         .first_name +
@@ -344,46 +467,81 @@ export default {
                                                 {{ formatPrice(data.total) }}
                                             </span>
                                         </td>
+                                        <td class="paid">
+                                            <span
+                                                v-if="
+                                                    data?.payment_method
+                                                        ?.paid == 1
+                                                "
+                                                class="text-success"
+                                            >
+                                                Paid
+                                            </span>
+                                            <span v-else class="text-danger">
+                                                Unpaid
+                                            </span>
+                                        </td>
                                         <td class="status">
-                                            <span class="badge" :style="{
-                                                color: data.status.color,
-                                            }">
+                                            <span
+                                                class="badge"
+                                                :style="{
+                                                    color: data.status.color,
+                                                }"
+                                            >
                                                 {{ data.status.name }}
                                             </span>
                                         </td>
                                         <td>
-                                            <ul class="d-flex gap-2 list-unstyled mb-0">
+                                            <ul
+                                                class="d-flex gap-2 list-unstyled mb-0"
+                                            >
                                                 <li>
-                                                    <router-link :to="`/order/${data.id}/view`"
-                                                        class="btn btn-subtle-primary btn-icon btn-sm"><i
-                                                            class="ph-eye"></i>
+                                                    <router-link
+                                                        :to="`/order/${data.id}/view`"
+                                                        class="btn btn-subtle-primary btn-icon btn-sm"
+                                                        ><i class="ph-eye"></i>
                                                     </router-link>
                                                 </li>
                                                 <li>
-                                                    <router-link :to="`/order/${data.id}/edit`"
-                                                        class="btn btn-subtle-primary btn-icon btn-sm">
-                                                        <i class="ri-pencil-fill"></i>
+                                                    <router-link
+                                                        :to="`/order/${data.id}/edit`"
+                                                        class="btn btn-subtle-primary btn-icon btn-sm"
+                                                    >
+                                                        <i
+                                                            class="ri-pencil-fill"
+                                                        ></i>
                                                     </router-link>
                                                 </li>
 
                                                 <li>
-                                                    <b-link href="javascript: void(0);"
+                                                    <b-link
+                                                        href="javascript: void(0);"
                                                         class="btn btn-subtle-danger btn-icon btn-sm remove-item-btn"
                                                         @click="
                                                             deleteModalToggle(
                                                                 data
                                                             )
-                                                            ">
-                                                        <i class="ph-trash"></i></b-link>
+                                                        "
+                                                    >
+                                                        <i class="ph-trash"></i
+                                                    ></b-link>
                                                 </li>
                                             </ul>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="noresult" v-if="resultQuery.length < 1">
+                            <div v-if="isLoading">
+                                <p class="text-center py-3">Loading ...</p>
+                            </div>
+                            <div
+                                class="noresult"
+                                v-if="!isLoading && resultQuery.length < 1"
+                            >
                                 <div class="text-center py-4">
-                                    <i class="ph-magnifying-glass fs-1 text-primary"></i>
+                                    <i
+                                        class="ph-magnifying-glass fs-1 text-primary"
+                                    ></i>
                                     <h5 class="mt-2">Sorry! No Result Found</h5>
                                     <p class="text-muted mb-0">
                                         We've searched more than 150+ orders We
@@ -392,23 +550,49 @@ export default {
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex justify-content-center justify-content-sm-end mt-2"
-                            v-if="resultQuery.length >= 1">
+                        <div
+                            class="d-flex justify-content-center justify-content-sm-end mt-2"
+                            v-if="displayedPosts.length >= 1"
+                        >
                             <div class="pagination-wrap hstack gap-2">
-                                <b-link class="page-item pagination-prev" href="#" :disabled="page <= 1" @click="page--">
-                                    <i class="mdi mdi-chevron-left align-middle"></i>
+                                <b-link
+                                    class="page-item pagination-prev"
+                                    href="#"
+                                    :disabled="page <= 1"
+                                    @click="page--"
+                                >
+                                    <i
+                                        class="mdi mdi-chevron-left align-middle"
+                                    ></i>
                                 </b-link>
                                 <ul class="pagination listjs-pagination mb-0">
-                                    <li :class="{
-                                        active: pageNumber == page,
-                                        disabled: pageNumber == '...',
-                                    }" v-for="(pageNumber, index) in pages" :key="index" @click="page = pageNumber">
-                                        <b-link class="page" href="#" data-i="1" data-page="10">{{ pageNumber }}</b-link>
+                                    <li
+                                        :class="{
+                                            active: pageNumber == page,
+                                            disabled: pageNumber == '...',
+                                        }"
+                                        v-for="(pageNumber, index) in pages"
+                                        :key="index"
+                                        @click="page = pageNumber"
+                                    >
+                                        <b-link
+                                            class="page"
+                                            href="#"
+                                            data-i="1"
+                                            data-page="10"
+                                            >{{ pageNumber }}</b-link
+                                        >
                                     </li>
                                 </ul>
-                                <b-link class="page-item pagination-next" href="#" :disabled="page >= pages.length"
-                                    @click="page++">
-                                    <i class="mdi mdi-chevron-right align-middle"></i>
+                                <b-link
+                                    class="page-item pagination-next"
+                                    href="#"
+                                    :disabled="page >= pages.length"
+                                    @click="page++"
+                                >
+                                    <i
+                                        class="mdi mdi-chevron-right align-middle"
+                                    ></i>
                                 </b-link>
                             </div>
                         </div>
@@ -417,24 +601,10 @@ export default {
             </b-col>
         </b-row>
 
-        <!-- delete modal -->
-        <b-modal v-model="deleteModal" body-class="p-md-5" modal-class="zoomIn" hide-footer no-close-on-backdrop centered>
-            <div class="text-center">
-                <div class="text-danger">
-                    <i class="bi bi-trash display-4"></i>
-                </div>
-                <div class="mt-4">
-                    <h3 class="mb-2">Are you sure ?</h3>
-                    <p class="text-muted fs-lg mx-3 mb-0">
-                        Are you sure you want to remove this record ?
-                    </p>
-                </div>
-            </div>
-            <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
-                <b-button type="button" variant="light" class="w-sm btn-hover" @click="deleteModal = false">Close</b-button>
-                <b-button type="button" variant="danger" class="w-sm btn-hover" id="delete-record"
-                    @click="deleteData">Yes,Delete It!</b-button>
-            </div>
-        </b-modal>
+        <DeleteModal
+            :delete-data="deleteData"
+            :delete-modal="deleteModal"
+            :set-delete-modal="setDeleteModal"
+        />
     </Layout>
 </template>

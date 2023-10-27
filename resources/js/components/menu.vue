@@ -215,43 +215,18 @@ export default {
         <div id="two-column-menu"></div>
 
         <ul class="navbar-nav h-100" id="navbar-nav">
-            <li class="menu-title">
-                <span data-key="t-home">{{ $t("t-home") }}</span>
-            </li>
             <li class="nav-item">
-                <b-link
-                    class="nav-link menu-link"
-                    href="#sidebarHome"
-                    data-bs-toggle="collapse"
-                    role="button"
-                    aria-expanded="false"
-                    aria-controls="sidebarHome"
-                >
+                <router-link to="/" class="nav-link menu-link">
                     <i class="ph-gauge"></i>
                     <span data-key="t-home">{{ $t("t-home") }}</span>
-                </b-link>
-                <div class="menu-dropdown" id="sidebarHome">
-                    <ul class="nav nav-sm flex-column">
-                        <li class="nav-item">
-                            <router-link
-                                to="/dashboard/analytics"
-                                class="nav-link"
-                                data-key="t-analytics"
-                            >
-                                {{ $t("t-analytics") }}</router-link
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <router-link
-                                to="/"
-                                class="nav-link"
-                                data-key="t-ecommerce"
-                            >
-                                {{ $t("t-ecommerce") }}
-                            </router-link>
-                        </li>
-                    </ul>
-                </div>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
+                <router-link to="/orders" class="nav-link menu-link">
+                    <i class="ph-list"></i>
+                    <span data-key="t-orders">{{ $t("t-orders") }}</span>
+                </router-link>
             </li>
 
             <li class="nav-item">
@@ -262,102 +237,73 @@ export default {
             </li>
 
             <li class="nav-item">
-                <b-link
-                    href="#sidebarProduct"
-                    class="nav-link menu-link"
-                    data-bs-toggle="collapse"
-                    role="button"
-                    aria-expanded="false"
-                    aria-controls="sidebarProduct"
-                >
+                <router-link to="/products" class="nav-link menu-link">
                     <i class="ph-storefront"></i>
-                    <span data-key="t-product">{{ $t("t-product") }}</span>
-                </b-link>
-                <div class="menu-dropdown" id="sidebarProduct">
-                    <ul class="nav nav-sm flex-column">
-                        <li class="nav-item">
-                            <router-link
-                                to="/categories"
-                                class="nav-link"
-                                data-key="t-categories"
-                            >
-                                {{ $t("t-categories") }}
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link
-                                to="/attributes"
-                                class="nav-link"
-                                data-key="t-attributes"
-                            >
-                                {{ $t("t-attributes") }}
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link
-                                to="/products"
-                                class="nav-link"
-                                data-key="t-products"
-                                >{{ $t("t-products") }}</router-link
-                            >
-                        </li>
-                    </ul>
-                </div>
+                    <span data-key="t-products">{{ $t("t-products") }}</span>
+                </router-link>
             </li>
 
             <li class="nav-item">
                 <b-link
-                    href="#sidebarOrder"
+                    href="#sidebarSettings"
                     class="nav-link menu-link"
                     data-bs-toggle="collapse"
                     role="button"
                     aria-expanded="false"
-                    aria-controls="sidebarOrder"
+                    aria-controls="sidebarSettings"
                 >
-                    <i class="ph-list"></i>
-                    <span data-key="t-order">{{ $t("t-order") }}</span>
+                    <i class="ph-gear"></i>
+                    <span data-key="t-settings">{{ $t("t-settings") }}</span>
                 </b-link>
-                <div class="menu-dropdown" id="sidebarOrder">
+                <div class="menu-dropdown" id="sidebarSettings">
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
                             <router-link
-                                to="/orders"
+                                to="/settings/product-categories"
                                 class="nav-link"
-                                data-key="t-orders"
+                                data-key="t-product-categories"
                             >
-                                {{ $t("t-orders") }}
+                                {{ $t("t-product-categories") }}
                             </router-link>
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/order/statuses"
+                                to="/settings/product-attributes"
+                                class="nav-link"
+                                data-key="t-product-attributes"
+                            >
+                                {{ $t("t-product-attributes") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/settings/order-statuses"
                                 class="nav-link"
                                 data-key="t-order-statuses"
                             >
                                 {{ $t("t-order-statuses") }}
                             </router-link>
                         </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/settings/shipping-methods"
+                                class="nav-link"
+                                data-key="t-shipping-methods"
+                            >
+                                {{ $t("t-shipping-methods") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/settings/payment-methods"
+                                class="nav-link"
+                                data-key="t-payment-methods"
+                            >
+                                {{ $t("t-payment-methods") }}
+                            </router-link>
+                        </li>
                     </ul>
                 </div>
-            </li>
-
-
-            <li class="nav-item">
-                <router-link to="/shipping-methods" class="nav-link menu-link">
-                    <i class="ph-shopping-bag"></i>
-                    <span data-key="t-shipping-methods">
-                        {{ $t("t-shipping-methods") }}
-                    </span>
-                </router-link>
-            </li>
-
-            <li class="nav-item">
-                <router-link to="/payment-methods" class="nav-link menu-link">
-                    <i class="ph-money"></i>
-                    <span data-key="t-payment-methods">
-                        {{ $t("t-payment-methods") }}
-                    </span>
-                </router-link>
             </li>
 
             <hr />

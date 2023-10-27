@@ -1,52 +1,70 @@
 <script>
-import Layout from "../../layouts/main.vue";
-import PageHeader from "../../components/page-header.vue";
+import Layout from "../../../layouts/main.vue";
+import PageHeader from "../../../components/page-header.vue";
 import { SimpleBar } from "simplebar-vue3";
+
 import { toast } from "vue3-toastify";
 
-import delete_modal from "../../components/delete_modal.vue";
-import api from "../../utils/api";
+import delete_modal from "../../../components/delete_modal.vue";
+import api from "../../../utils/api";
 
 export default {
     data() {
         return {
-            title: "Payment Methods",
+            title: "Order Statuses",
             items: [
                 {
-                    text: "Payment Method",
-                    href: "/payment-methods",
-                }
+                    text: "Settings",
+                    href: "/settings",
+                },
+                {
+                    text: "Order Statuses",
+                    active: true,
+                },
             ],
-            methods: [],
+            statuses: [],
+            date: null,
+            config: {
+                mode: "range",
+                dateFormat: "d M, Y",
+            },
+
+            overviewDetails: null,
+            categories: [],
 
             page: 1,
             perPage: 10,
             pages: [],
             //
             submitted: false,
-            methodModal: false,
+            statusModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
             editData: "",
             event: {
+                id: null,
                 name: "",
+                slug: "",
+                color: "",
             },
+            selectedImage: null,
         };
     },
     async mounted() {
-        this.getPaymentMethods();
+        this.getOrderStatuses();
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.methods);
+            return this.paginate(this.statuses);
         },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
                     return (
-                        data.name.toLowerCase().includes(search) 
+                        data.name.toLowerCase().includes(search) ||
+                        data.slug.toLowerCase().includes(search)
                     );
                 });
             } else {
@@ -61,54 +79,84 @@ export default {
         this.setPages();
     },
     methods: {
-        async getPaymentMethods() {
+        async getOrderStatuses() {
             await api
-                .get("/payment_methods")
+                .get("/order_statuses")
                 .then(({ data }) => {
-                    this.methods = data;
+                    this.statuses = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
 
+        // overview-card
+        viewDetails(data) {
+            this.overviewDetails = data;
+        },
         setPages() {
-            let numberOfPages = Math.ceil(this.methods.length / this.perPage);
+            let numberOfPages = Math.ceil(this.statuses.length / this.perPage);
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
             }
         },
-        paginate(methods) {
+        paginate(statuses) {
             let page = this.page;
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return methods.slice(from, to);
+            return statuses.slice(from, to);
         },
         //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (this.submitted && this.event.name ) {
-                    const method = {
-                        ...this.event,
-                    };
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.slug &&
+                    this.event.color
+                ) {
+                    const formData = new FormData();
+
+                    formData.append("name", this.event.name);
+                    formData.append("slug", this.event.slug);
+                    formData.append("color", this.event.color);
+                    formData.append("_method", "PUT");
 
                     // Update category data
-                    api.put("/payment_methods/" + this.event.id, method)
+                    api.post("/order_statuses/" + this.event.id, formData)
                         .then(async ({ data }) => {
-                            toast.success("Success.");
-                            this.getPaymentMethods();
-                            this.methodModal = false;
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+
+                            this.getOrderStatuses();
+                            this.statusModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
-                            for (let key in data) {
-                                let values = data[key];
+                            if (status == 400) {
+                                for (let key in data) {
+                                    let values = data[key];
 
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`${values[i]}`);
+                                    // If there are multiple error messages for the current key
+                                    if (values.length > 1) {
+                                        for (
+                                            let i = 0;
+                                            i < values.length;
+                                            i++
+                                        ) {
+                                            toast.error(
+                                                `[${key}] ${values[i]}`
+                                            );
+                                        }
+                                    } else {
+                                        toast.error(`[${key}] ${values[0]}`);
+                                    }
                                 }
+                            } else {
+                                toast.error("Server Error");
                             }
                         })
                         .finally(() => {
@@ -117,17 +165,26 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (this.submitted && this.event.name) {
-                    const method = {
-                        ...this.event,
-                    };
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.slug &&
+                    this.event.color
+                ) {
+                    const formData = new FormData();
+                    formData.append("name", this.event.name);
+                    formData.append("slug", this.event.slug);
+                    formData.append("color", this.event.color);
 
                     // Add customer data
-                    api.post("/payment_methods", method)
+                    api.post("/order_statuses", formData)
                         .then(async ({ data }) => {
-                            toast.success("Success.");
-                            this.getPaymentMethods();
-                            this.methodModal = false;
+                            toast.success("Success.", {
+                                autoClose: 3000,
+                            });
+                            console.log("data", data);
+                            this.getOrderStatuses();
+                            this.statusModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
@@ -148,13 +205,13 @@ export default {
 
         editDetails(data) {
             this.dataEdit = true;
-            this.methodModal = true;
+            this.statusModal = true;
             this.event = { ...data };
             this.submitted = false;
         },
 
         toggleModal() {
-            this.methodModal = true;
+            this.statusModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
@@ -167,10 +224,13 @@ export default {
         deleteData() {
             if (this.event.id) {
                 // Delete category data
-                api.delete(`/payment_methods/${this.event.id}`)
+                api.delete("/order_statuses/" + this.event.id)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-                        this.getPaymentMethods();
+
+                        this.statuses = this.statuses.filter((item) => {
+                            return item.id != this.event.id;
+                        });
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -181,6 +241,20 @@ export default {
                         //
                     });
             }
+        },
+
+        formatDate(date) {
+            const newDate = new Date(date);
+            // Formatting options
+            const options = {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            return formattedDate;
+            // Do something with the formatted date
         },
         setDeleteModal(value) {
             this.deleteModal = value;
@@ -211,7 +285,7 @@ export default {
                                             <input
                                                 type="text"
                                                 class="form-control search"
-                                                placeholder="Search name"
+                                                placeholder="Search Slug, Name etc..."
                                                 v-model="searchQuery"
                                             />
                                             <i
@@ -240,7 +314,7 @@ export default {
                                     ><i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Method</b-button
+                                    Add Status</b-button
                                 >
                             </b-col>
                         </b-row>
@@ -254,7 +328,9 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
+                                            <th>Slug</th>
                                             <th>Name</th>
+                                            <th>Color</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -270,7 +346,20 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
+                                            <td>{{ data.slug }}</td>
                                             <td>{{ data.name }}</td>
+                                            <td
+                                                class="d-flex gap-2 align-items-center"
+                                            >
+                                                <div
+                                                    :style="{
+                                                        background: data.color,
+                                                        height: '20px',
+                                                        width: '20px',
+                                                    }"
+                                                ></div>
+                                                {{ data.color }}
+                                            </td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link
@@ -322,13 +411,13 @@ export default {
                                 <b-col cols="sm">
                                     <div class="text-muted">
                                         Showing
-                                        <span class="fw-semibold">
-                                            {{ resultQuery.length }}
-                                        </span>
+                                        <span class="fw-semibold">{{
+                                            resultQuery.length
+                                        }}</span>
                                         of
-                                        <span class="fw-semibold">
-                                            {{ methods.length }}
-                                        </span>
+                                        <span class="fw-semibold">{{
+                                            statuses.length
+                                        }}</span>
                                         Results
                                     </div>
                                 </b-col>
@@ -385,11 +474,11 @@ export default {
     <!-- modal Show -->
     <b-modal
         class="fade"
-        v-model="methodModal"
+        v-model="statusModal"
         hide-footer
         header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Payment Mehtod' : 'Add Payment Method'"
-        id="methodModal"
+        :title="dataEdit ? 'Edit Status' : 'Add Status'"
+        id="statusModal"
         centered
     >
         <b-form
@@ -398,8 +487,31 @@ export default {
             novalidate
             @submit.prevent="handleSubmit"
         >
+            <div class="mb-3" v-if="dataEdit">
+                <label for="id-field" class="form-label">ID</label>
+                <input
+                    type="text"
+                    id="id-field"
+                    class="form-control"
+                    v-model="event.id"
+                    disabled
+                />
+            </div>
             <div class="mb-3">
-                <label for="name-field" class="form-label">Name</label>
+                <label for="slug-field" class="form-label">Slug</label>
+                <input
+                    type="text"
+                    id="slug-field"
+                    class="form-control"
+                    placeholder="Enter slug"
+                    v-model="event.slug"
+                    :class="{
+                        'is-invalid': submitted && !event.slug,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="slug-field" class="form-label">Name</label>
                 <input
                     type="text"
                     id="name-field"
@@ -411,17 +523,39 @@ export default {
                     }"
                 />
             </div>
+            <div class="mb-3">
+                <label for="slug-field" class="form-label">Color</label>
+                <!-- <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter name"
+                    v-model="event.name"
+                    :class="{
+                        'is-invalid': submitted && !event.name,
+                    }"
+                /> -->
+                <b-form-input
+                    type="color"
+                    class="w-100"
+                    v-model="event.color"
+                    :class="{
+                        'is-invalid': submitted && !event.color,
+                    }"
+                    id="colorPicker"
+                ></b-form-input>
+            </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
                         type="button"
                         variant="light"
-                        @click="methodModal = false"
+                        @click="statusModal = false"
                     >
                         Close
                     </b-button>
                     <b-button type="submit" variant="success" id="add-btn">
-                        {{ dataEdit ? "Update" : "Add Payment Method" }}
+                        {{ dataEdit ? "Update" : "Add Category" }}
                     </b-button>
                 </div>
             </div>

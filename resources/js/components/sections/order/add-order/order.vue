@@ -1,13 +1,14 @@
 <script>
 import Multiselect from "@vueform/multiselect";
-import axios from "axios";
 import { toast } from "vue3-toastify";
+import api from "../../../../utils/api";
 
 export default {
     props: ["switchTab", "order", "setOrder"],
     data() {
         return {
             event: {
+                order_number: null,
                 date_start: this.formatDateYMD(new Date()),
                 date_end: this.formatDateYMD(new Date()),
                 shipping_customer_id: null,
@@ -34,8 +35,8 @@ export default {
     watch: {},
     methods: {
         async getCustomers() {
-            await axios
-                .get("/api/customers")
+            await api
+                .get("/customers")
                 .then(({ data }) => {
                     this.customers = data;
                 })
@@ -43,8 +44,8 @@ export default {
                 .finally(() => {});
         },
         async getOrderStatuses() {
-            await axios
-                .get("/api/order_statuses")
+            await api
+                .get("/order_statuses")
                 .then(({ data }) => {
                     this.statuses = data;
                 })
@@ -57,6 +58,7 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
+                    this.event.order_number &&
                     this.event.date_start &&
                     this.event.date_end &&
                     this.event.status_id &&
@@ -68,8 +70,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .put("/api/orders/" + this.event.id, order)
+                    api.put("/orders/" + this.event.id, order)
                         .then(async ({ data }) => {
                             toast.success("Updated product successfully.");
                             this.setOrder(data);
@@ -86,6 +87,7 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
+                    this.event.order_number &&
                     this.event.date_start &&
                     this.event.date_end &&
                     this.event.status_id &&
@@ -97,8 +99,7 @@ export default {
                     };
 
                     // Add customer data
-                    axios
-                        .post("/api/orders", order)
+                    api.post("/orders", order)
                         .then(async ({ data }) => {
                             toast.success("Created order successfully.");
                             this.setOrder(data);
@@ -163,6 +164,24 @@ export default {
                                 <p class="text-muted">Order Information</p>
                             </b-col>
                             <b-col xxl="8">
+                                <b-row class="mb-3 align-items-center">
+                                    <label
+                                        for="productCategories"
+                                        class="form-label"
+                                    >
+                                        Order Number *
+                                    </label>
+
+                                    <b-form-input
+                                        type="text"
+                                        v-model="event.order_number"
+                                        :class="{
+                                            'is-invalid':
+                                                submitted &&
+                                                !event.order_number,
+                                        }"
+                                    ></b-form-input>
+                                </b-row>
                                 <b-row class="mb-3">
                                     <b-col md="6">
                                         <label

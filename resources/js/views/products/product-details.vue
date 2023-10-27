@@ -150,7 +150,7 @@ export default {
 
         <b-row>
             <b-col xxl="4">
-                <b-card no-body class="p-3 sticky-side-div">
+                <b-card no-body class="p-3">
                     <div class="product-img-slider">
                         <swiper
                             class="product-thumbnail-slider p-2 rounded bg-light"
@@ -220,266 +220,235 @@ export default {
                         </swiper>
                     </div>
                 </b-card>
-            </b-col>
-            <b-col xxl="8">
-                <b-row class="g-0">
-                    <b-col xxl="8">
-                        <b-card no-body class="rounded-end-0">
-                            <b-card-body class="p-4">
-                                <h4 class="text-capitalize mb-3">
-                                    #{{ product?.id }} - {{ product?.name }}
-                                </h4>
-                                <div class="hstack gap-3 flex-wrap mb-4">
-                                    <div class="text-muted">
-                                        Category:
-                                        <b class="text-body fw-medium">
-                                            {{ product?.category?.name }}
-                                        </b>
-                                    </div>
-                                    <div class="vr"></div>
-                                    <div class="text-muted">
-                                        Published :
-                                        <span class="text-body fw-medium">
-                                            {{
-                                                formatDate(product?.created_at)
-                                            }}
-                                        </span>
-                                    </div>
-                                </div>
 
-                                <div class="mt-4">
-                                    <h5 class="fs-md mb-3">Attributes :</h5>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <p
-                                            v-for="value of product?.attribute_values"
-                                            class="btn btn-secondary p-0 px-1"
-                                        >
-                                            {{ value.value }}
-                                        </p>
-                                        <p
-                                            v-if="
-                                                product?.attribute_values
-                                                    .length == 0
-                                            "
-                                        >
-                                            No attribute
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="mt-4">
-                                    <h5 class="fs-md mb-3">Description:</h5>
-                                    <p class="text-muted mb-0">
-                                        {{ product?.description }}
-                                    </p>
-                                </div>
-                            </b-card-body>
-                        </b-card>
-                    </b-col>
-                    <b-col xxl="4">
-                        <b-card
-                            no-body
-                            class="card-height-100 border-start rounded-start-0"
-                        >
-                            <b-card-body class="p-4">
-                                <b-row>
-                                    <b-col lg="12">
-                                        <b-card no-body class="card-primary">
-                                            <b-card-body
-                                                class="d-flex align-items-center"
-                                            >
-                                                <div class="flex-grow-1">
-                                                    <b-card-title
-                                                        title-tag="h5"
-                                                        class="text-white fs-xl"
-                                                        >25% Off</b-card-title
-                                                    >
-                                                    <p
-                                                        class="mb-0 text-white-50"
-                                                    >
-                                                        If order over $120
-                                                    </p>
-                                                </div>
-                                                <div class="flex-shrink-0">
-                                                    <b-button
-                                                        type="button"
-                                                        variant="secondary"
-                                                        >Util 10 Feb,
-                                                        2024</b-button
-                                                    >
-                                                </div>
-                                            </b-card-body>
-                                        </b-card>
-                                    </b-col>
-                                    <b-col lg="12">
-                                        <b-row class="g-3">
-                                            <b-col md="6">
-                                                <b-card
-                                                    no-body
-                                                    class="border shadow-none mb-0"
-                                                >
-                                                    <b-card-body class="p-2">
-                                                        <div
-                                                            class="text-center"
-                                                        >
-                                                            <p
-                                                                class="text-muted text-truncate mb-2"
-                                                            >
-                                                                PRICE
-                                                            </p>
-                                                            <h6 class="fs-lg">
-                                                                {{
-                                                                    formatPrice(
-                                                                        product?.price
-                                                                    )
-                                                                }}
-                                                            </h6>
-                                                        </div>
-                                                    </b-card-body>
-                                                </b-card>
-                                            </b-col>
-                                            <b-col md="6">
-                                                <b-card
-                                                    no-body
-                                                    class="border shadow-none mb-0"
-                                                >
-                                                    <b-card-body class="p-2">
-                                                        <div
-                                                            class="text-center"
-                                                        >
-                                                            <p
-                                                                class="text-muted text-truncate mb-2"
-                                                            >
-                                                                Available Stocks
-                                                            </p>
-                                                            <h6 class="fs-lg">
-                                                                {{
-                                                                    product?.stock
-                                                                }}
-                                                            </h6>
-                                                        </div>
-                                                    </b-card-body>
-                                                </b-card>
-                                            </b-col>
-                                            <b-col md="6">
-                                                <b-card
-                                                    no-body
-                                                    class="border shadow-none mb-0"
-                                                >
-                                                    <b-card-body class="p-2">
-                                                        <div
-                                                            class="text-center"
-                                                        >
-                                                            <p
-                                                                class="text-muted text-truncate mb-2"
-                                                            >
-                                                                Extra Day Price
-                                                            </p>
-                                                            <h6 class="fs-lg">
-                                                                {{
-                                                                    formatPrice(
-                                                                        product?.extra_day_price
-                                                                    )
-                                                                }}
-                                                            </h6>
-                                                        </div>
-                                                    </b-card-body>
-                                                </b-card>
-                                            </b-col>
-                                        </b-row>
-                                    </b-col>
-                                </b-row>
-                                <div class="mt-3">
-                                    <router-link
-                                        :to="`/product/edit/${product?.id}`"
-                                    >
-                                        <b-button
-                                            type="button"
-                                            variant="primary"
-                                            class="w-100"
-                                        >
-                                            Edit
-                                        </b-button>
-                                    </router-link>
-                                </div>
-                            </b-card-body>
-                        </b-card>
-                    </b-col>
-                </b-row>
-                <b-row
+                <b-card
+                    no-body
+                    class="p-3"
                     v-if="
                         product?.parent_product ||
                         product?.children_products.length > 0
                     "
                 >
-                    <b-card no-body class="rounded-end-0">
-                        <b-card-body class="p-4">
-                            <div v-if="product?.parent_product">
-                                <h4 class="text-capitalize mb-3">
-                                    Parent Product
-                                </h4>
-                                <router-link
-                                    :to="`/product/view/${product?.parent_product?.id}`"
-                                    class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
-                                >
-                                    <div style="width: 100px">
-                                        <img
-                                            :src="
-                                                product?.parent_product
-                                                    ?.thumbnail
-                                            "
-                                            alt=""
-                                            class="w-100"
-                                        />
-                                    </div>
-                                    <div>
-                                        <h5 class="fs-md mb-1">
-                                            {{ product?.parent_product?.name }}
-                                        </h5>
-                                        <p class="p-0 m-0">
+                    <b-card-body class="p-4">
+                        <div v-if="product?.parent_product">
+                            <h4 class="text-capitalize mb-3">Parent Product</h4>
+                            <router-link
+                                :to="`/product/${product?.parent_product?.id}/view`"
+                                class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
+                            >
+                                <img
+                                    :src="product?.parent_product?.thumbnail"
+                                    alt=""
+                                    width="100"
+                                />
+                                <div>
+                                    <h5 class="fs-md">
+                                        {{ product?.parent_product?.name }}
+                                    </h5>
+                                    <p
+                                        class="gap-3 d-flex justify-content-start m-0"
+                                    >
+                                        <span>
+                                            Price:
                                             {{
-                                                product?.parent_product
-                                                    ?.description
+                                                formatPrice(
+                                                    product?.parent_product
+                                                        ?.price
+                                                )
                                             }}
+                                        </span>
+                                        <span>
+                                            Stock:
+                                            {{ product?.parent_product?.stock }}
+                                        </span>
+                                    </p>
+                                </div>
+                            </router-link>
+                        </div>
+                        <div v-if="product?.children_products.length > 0">
+                            <h4 class="text-capitalize mb-3">
+                                Children Products
+                            </h4>
+                            <div
+                                v-for="childProduct of product?.children_products"
+                            >
+                                <router-link
+                                    :to="`/product/${childProduct?.id}/view`"
+                                    class="d-flex align-items-center justify-content-start cursor-pointer m-2 gap-3"
+                                >
+                                    <img
+                                        :src="childProduct?.thumbnail"
+                                        alt=""
+                                        width="100"
+                                    />
+                                    <div>
+                                        <h5 class="fs-md">
+                                            {{ childProduct?.name }}
+                                        </h5>
+                                        <p
+                                            class="gap-3 d-flex justify-content-start m-0"
+                                        >
+                                            <span>
+                                                Price:
+                                                {{
+                                                    formatPrice(
+                                                        childProduct?.price
+                                                    )
+                                                }}
+                                            </span>
+                                            <span>
+                                                Stock:
+                                                {{ childProduct?.stock }}
+                                            </span>
                                         </p>
                                     </div>
                                 </router-link>
                             </div>
-                            <div
-                                class=""
-                                v-if="product?.children_products.length > 0"
-                            >
-                                <h4 class="text-capitalize mb-3">
-                                    Children Products
-                                </h4>
-                                <div
-                                    v-for="childProduct of product?.children_products"
+                        </div>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+            <b-col xxl="8">
+                <b-card no-body class="rounded-end-0">
+                    <b-card-body class="p-4">
+                        <div
+                            class="d-flex justify-content-between align-items-center mb-3"
+                        >
+                            <h4 class="text-capitalize mb-3">
+                                #{{ product?.id }} - {{ product?.name }}
+                            </h4>
+                            <router-link :to="`/product/${product?.id}/edit`">
+                                <b-button
+                                    type="button"
+                                    variant="primary"
+                                    class="w-100"
                                 >
-                                    <router-link
-                                        :to="`/product/view/${childProduct?.id}`"
-                                        class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
-                                    >
-                                        <div style="width: 100px">
-                                            <img
-                                                :src="childProduct?.thumbnail"
-                                                alt=""
-                                                class="w-100"
-                                            />
-                                        </div>
-                                        <div>
-                                            <h5 class="fs-md mb-1">
-                                                {{ childProduct?.name }}
-                                            </h5>
-                                            <p class="p-0 m-0">
-                                                {{ childProduct?.description }}
+                                    Edit
+                                </b-button>
+                            </router-link>
+                        </div>
+
+                        <b-row class="g-3">
+                            <b-col md="4">
+                                <b-card no-body class="border shadow-none mb-0">
+                                    <b-card-body class="p-2">
+                                        <div class="text-center">
+                                            <p
+                                                class="text-muted text-truncate mb-2"
+                                            >
+                                                PRICE
                                             </p>
+                                            <h6 class="fs-lg">
+                                                {{
+                                                    formatPrice(product?.price)
+                                                }}
+                                            </h6>
                                         </div>
-                                    </router-link>
-                                </div>
+                                    </b-card-body>
+                                </b-card>
+                            </b-col>
+                            <b-col md="4">
+                                <b-card no-body class="border shadow-none mb-0">
+                                    <b-card-body class="p-2">
+                                        <div class="text-center">
+                                            <p
+                                                class="text-muted text-truncate mb-2"
+                                            >
+                                                Available Stocks
+                                            </p>
+                                            <h6 class="fs-lg">
+                                                {{ product?.stock }}
+                                            </h6>
+                                        </div>
+                                    </b-card-body>
+                                </b-card>
+                            </b-col>
+                            <b-col md="4">
+                                <b-card no-body class="border shadow-none mb-0">
+                                    <b-card-body class="p-2">
+                                        <div class="text-center">
+                                            <p
+                                                class="text-muted text-truncate mb-2"
+                                            >
+                                                Extra Day Price
+                                            </p>
+                                            <h6 class="fs-lg">
+                                                {{
+                                                    formatPrice(
+                                                        product?.extra_day_price
+                                                    )
+                                                }}
+                                            </h6>
+                                        </div>
+                                    </b-card-body>
+                                </b-card>
+                            </b-col>
+                            <b-col md="4">
+                                <b-card no-body class="border shadow-none mb-0">
+                                    <b-card-body class="p-2">
+                                        <div class="text-center">
+                                            <p
+                                                class="text-muted text-truncate mb-2"
+                                            >
+                                                Category
+                                            </p>
+                                            <h6 class="fs-lg">
+                                                {{
+                                                    product?.category?.name ||
+                                                    "Unselected"
+                                                }}
+                                            </h6>
+                                        </div>
+                                    </b-card-body>
+                                </b-card>
+                            </b-col>
+                            <b-col md="4">
+                                <b-card no-body class="border shadow-none mb-0">
+                                    <b-card-body class="p-2">
+                                        <div class="text-center">
+                                            <p
+                                                class="text-muted text-truncate mb-2"
+                                            >
+                                                Published
+                                            </p>
+                                            <h6 class="fs-lg">
+                                                {{
+                                                    formatDate(
+                                                        product?.created_at
+                                                    )
+                                                }}
+                                            </h6>
+                                        </div>
+                                    </b-card-body>
+                                </b-card>
+                            </b-col>
+                        </b-row>
+
+                        <div class="mt-4">
+                            <h5 class="fs-md mb-3">Attributes :</h5>
+                            <div class="d-flex flex-wrap gap-2 px-4">
+                                <p
+                                    v-for="value of product?.attribute_values"
+                                    class="btn btn-secondary p-0 px-1"
+                                >
+                                    {{ value.value }}
+                                </p>
+                                <p v-if="product?.attribute_values.length == 0">
+                                    No attribute
+                                </p>
                             </div>
-                        </b-card-body>
-                    </b-card>
-                </b-row>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5 class="fs-md mb-3">Description:</h5>
+
+                            <div
+                                v-html="product?.description"
+                                class="px-4"
+                            ></div>
+                        </div>
+                    </b-card-body>
+                </b-card>
             </b-col>
         </b-row>
     </Layout>

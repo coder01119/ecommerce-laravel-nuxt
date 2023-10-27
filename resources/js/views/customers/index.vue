@@ -16,16 +16,6 @@ import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import api from "../../utils/api";
 
 export default {
-    setup() {
-        const state = reactive({
-            content:
-                "<h3><span class='ql-size-large;'>Hello World!</span></h3><p><br></p><h3>This is an simple editable area.</h3><p><br></p><ul><li>Select a text to reveal the toolbar.</li><li>Edit rich document on-the-fly, so elastic!</li></ul><p><br></p><p>End of simple area</p>",
-            _content: "",
-            disabled: false,
-        });
-
-        return { state };
-    },
     data() {
         return {
             title: "Customers",
@@ -58,7 +48,7 @@ export default {
                 create_date: "",
                 status: "",
             },
-
+            isLoading: false,
             // Editors
             editor: ClassicEditor,
         };
@@ -109,12 +99,16 @@ export default {
     },
     methods: {
         async getCustomer(id) {
+            this.isLoading = true;
             api.get(`/customers/${id}`)
                 .then((response) => {
                     this.overviewDetails = response.data;
                 })
                 .catch((error) => {
                     console.error(error);
+                })
+                .finally(() => {
+                    this.isLoading = false;
                 });
         },
         async getCustomers() {
@@ -507,7 +501,13 @@ export default {
                                 </tbody>
                             </table>
                         </div>
-                        <div class="noresult" v-if="resultQuery.length < 1">
+                        <div v-if="isLoading">
+                            <p class="text-center py-3">Loading ...</p>
+                        </div>
+                        <div
+                            class="noresult"
+                            v-if="!isLoading && resultQuery.length < 1"
+                        >
                             <div class="text-center py-4">
                                 <i
                                     class="ph-magnifying-glass fs-1 text-primary"
@@ -527,13 +527,13 @@ export default {
                             <b-col cols="sm">
                                 <div class="text-muted">
                                     Showing
-                                    <span class="fw-semibold">{{
-                                        resultQuery.length
-                                    }}</span>
+                                    <span class="fw-semibold">
+                                        {{ resultQuery.length }}
+                                    </span>
                                     of
-                                    <span class="fw-semibold">{{
-                                        customers.length
-                                    }}</span>
+                                    <span class="fw-semibold">
+                                        {{ customers.length }}
+                                    </span>
                                     Results
                                 </div>
                             </b-col>
@@ -544,8 +544,9 @@ export default {
                                         href="#"
                                         :disabled="page <= 1"
                                         @click="page--"
-                                        >Previous</b-link
                                     >
+                                        Previous
+                                    </b-link>
                                     <ul
                                         class="pagination listjs-pagination mb-0"
                                     >
@@ -563,8 +564,9 @@ export default {
                                                 href="#"
                                                 data-i="1"
                                                 data-page="10"
-                                                >{{ pageNumber }}</b-link
                                             >
+                                                {{ pageNumber }}
+                                            </b-link>
                                         </li>
                                     </ul>
                                     <b-link
