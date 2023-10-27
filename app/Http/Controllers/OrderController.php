@@ -11,12 +11,8 @@ use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
-use Illuminate\Http\Request;
 use DateTime;
 use DateTimeZone;
-use DateInterval;
-use DatePeriod;
-use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {

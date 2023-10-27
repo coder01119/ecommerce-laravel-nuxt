@@ -44,8 +44,10 @@ class OrderItemController extends Controller
     
                 if($new_price > 0) $product_price = $new_price;
             }
+
+            $validated["price"] = $product_price;
     
-            $order_item_final_price = $validated["quantity"] * $product_price;
+            $order_item_final_price = $validated["quantity"] * $validated["price"];
             $order_item_total = $order_item_final_price;
     
             $date_start = new DateTime($order->date_start);
@@ -107,21 +109,21 @@ class OrderItemController extends Controller
             if(!empty($request->get("product_id"))) $product = Product::find($request->get("product_id"));
             else $product = $order_item->product;
 
-            $product_price = $product->price;
-            if(count($product->prices)){
-                $new_price = 0;
-                foreach($product->prices as $price){
-                    if($request->get("quantity") >= $price->min_count){
-                        $new_price = $price->price;
-                        continue;
-                    }
-                }
+            // $product_price = $product->price;
+            // if(count($product->prices)){
+            //     $new_price = 0;
+            //     foreach($product->prices as $price){
+            //         if($request->get("quantity") >= $price->min_count){
+            //             $new_price = $price->price;
+            //             continue;
+            //         }
+            //     }
 
-                if($new_price > 0) $product_price = $new_price;
-            }
+            //     if($new_price > 0) $product_price = $new_price;
+            // }
 
             // Calculating of new total
-            $new_final_price = $request->get("quantity") * $product_price;
+            $new_final_price = $request->get("quantity") * $order_item->price;
             $new_total = $new_final_price;
 
             $date_start = new DateTime($order->date_start);
@@ -129,7 +131,7 @@ class OrderItemController extends Controller
 
             while($date_start < $date_end){
                 if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                    $new_total += $product->extra_day_price > 0;	
+                    $new_total += $product->extra_day_price;	
                 }else{
                     $new_total += $new_final_price / 2;	
                 }
