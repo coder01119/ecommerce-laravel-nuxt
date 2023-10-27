@@ -233,7 +233,7 @@ export default {
                         <div v-if="product?.parent_product">
                             <h4 class="text-capitalize mb-3">Parent Product</h4>
                             <router-link
-                                :to="`/product/view/${product?.parent_product?.id}`"
+                                :to="`/product/${product?.parent_product?.id}/view`"
                                 class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
                             >
                                 <img
@@ -273,7 +273,7 @@ export default {
                                 v-for="childProduct of product?.children_products"
                             >
                                 <router-link
-                                    :to="`/product/view/${childProduct?.id}`"
+                                    :to="`/product/${childProduct?.id}/view`"
                                     class="d-flex align-items-center justify-content-start cursor-pointer m-2 gap-3"
                                 >
                                     <img
@@ -317,7 +317,7 @@ export default {
                             <h4 class="text-capitalize mb-3">
                                 #{{ product?.id }} - {{ product?.name }}
                             </h4>
-                            <router-link :to="`/product/edit/${product?.id}`">
+                            <router-link :to="`/product/${product?.id}/edit`">
                                 <b-button
                                     type="button"
                                     variant="primary"

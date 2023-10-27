@@ -115,7 +115,7 @@ export default {
             galleryDropzoneFile.value = document.querySelector(".galleryDropzoneFile").files[0];
             galleryFiles.value.push(galleryDropzoneFile.value);
         };
-        // 
+        //
 
         const state = reactive({
             content:

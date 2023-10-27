@@ -471,11 +471,9 @@ export default {
                                     </h5>
                                 </div>
 
-                                <router-link to="/ecommerce/product-details">
-                                    <h6 class="fs-md text-truncate">
-                                        {{ data.name }}
-                                    </h6>
-                                </router-link>
+                                <h6 class="fs-md text-truncate">
+                                    {{ data.name }}
+                                </h6>
                                 <b-link
                                     href="#!"
                                     class="text-decoration-underline text-muted mb-0"
@@ -483,7 +481,7 @@ export default {
                                 >
                                 <div class="mt-3 hstack gap-2">
                                     <router-link
-                                        :to="`/product/edit/` + data.id"
+                                        :to="`/product/${data.id}/edit`"
                                         class="btn btn-primary w-100"
                                     >
                                         <i
@@ -492,7 +490,7 @@ export default {
                                         Edit
                                     </router-link>
                                     <router-link
-                                        :to="`/product/view/` + data.id"
+                                        :to="`/product/${data.id}/view`"
                                         class="btn btn-secondary w-100"
                                     >
                                         <i class="ph-eye me-1 align-middle"></i>
