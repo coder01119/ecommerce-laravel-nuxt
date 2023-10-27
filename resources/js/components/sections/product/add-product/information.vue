@@ -4,6 +4,11 @@ import useVuelidate from "@vuelidate/core";
 import Multiselect from "@vueform/multiselect";
 import { toast } from "vue3-toastify";
 
+// Editors
+import { reactive } from "vue";
+import CKEditor from "@ckeditor/ckeditor5-vue";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+
 import DropZone from "@/common/dropZone.vue";
 import docImg from "../../../../../images/new-document.png";
 import api from "../../../../utils/api";
@@ -17,17 +22,19 @@ export default {
             event: {
                 name: null,
                 category_id: null,
-                stock: null,
-                price: null,
+                stock: 0,
+                price: 0,
                 description: null,
                 thumbnail: null,
                 parent_id: null,
                 attributes_values: [],
-                extra_day_price: null,
+                extra_day_price: 0,
             },
             submitted: false,
             dataEdit: false,
             products: [],
+
+            editor: ClassicEditor,
         };
     },
     async mounted() {
@@ -143,16 +150,15 @@ export default {
                 if (
                     this.submitted &&
                     this.event.name &&
-                    this.event.category_id &&
                     this.event.stock &&
                     this.event.price &&
-                    this.event.description &&
-                    this.event.extra_day_price
+                    this.event.description
                 ) {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
-                    formData.append("category_id", this.event.category_id);
+                    if (this.event.category_id)
+                        formData.append("category_id", this.event?.category_id);
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
                     formData.append("description", this.event.description);
@@ -190,17 +196,16 @@ export default {
                 if (
                     this.submitted &&
                     this.event.name &&
-                    this.event.category_id &&
                     this.event.stock &&
                     this.event.price &&
                     this.event.description &&
-                    this.event.extra_day_price &&
                     this.dropzoneFile
                 ) {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
-                    formData.append("category_id", this.event.category_id);
+                    if (this.event.category_id)
+                        formData.append("category_id", this.event?.category_id);
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
@@ -245,6 +250,7 @@ export default {
     components: {
         DropZone,
         Multiselect,
+        ckeditor: CKEditor.component,
     },
 };
 </script>
@@ -319,21 +325,17 @@ export default {
                                     <label
                                         for="productCategories"
                                         class="form-label"
-                                        >Categories
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
                                     >
+                                        Categories
+                                        <span class="text-danger">* </span>
+                                    </label>
 
                                     <b-form-select
                                         class="form-select"
                                         aria-label=".form-select-sm example"
                                         v-model="event.category_id"
-                                        :class="{
-                                            'is-invalid':
-                                                submitted && !event.category_id,
-                                        }"
                                     >
+                                        <option></option>
                                         <option
                                             v-for="category of sortedCategories"
                                             :key="category.id"
@@ -348,31 +350,6 @@ export default {
                                     </b-form-select>
                                 </div>
                                 <b-row>
-                                    <b-col lg="6">
-                                        <div class="mb-3">
-                                            <label
-                                                for="productStock"
-                                                class="form-label"
-                                            >
-                                                Stock
-                                                <span class="text-danger">
-                                                    *
-                                                </span>
-                                            </label>
-                                            <input
-                                                type="number"
-                                                class="form-control"
-                                                id="productStock"
-                                                placeholder="Enter stock"
-                                                v-model="event.stock"
-                                                :class="{
-                                                    'is-invalid':
-                                                        submitted &&
-                                                        !event.stock,
-                                                }"
-                                            />
-                                        </div>
-                                    </b-col>
                                     <b-col lg="6">
                                         <div class="mb-3">
                                             <label
@@ -417,14 +394,7 @@ export default {
                                                     *
                                                 </span>
                                             </label>
-                                            <div
-                                                class="input-group"
-                                                :class="{
-                                                    'is-invalid form-control p-0':
-                                                        submitted &&
-                                                        !event.extra_day_price,
-                                                }"
-                                            >
+                                            <div class="input-group">
                                                 <b-form-input
                                                     type="text"
                                                     id="productPrice"
@@ -440,6 +410,31 @@ export default {
                                                     €
                                                 </span>
                                             </div>
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Stock
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter stock"
+                                                v-model="event.stock"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.stock,
+                                                }"
+                                            />
                                         </div>
                                     </b-col>
                                 </b-row>
@@ -474,7 +469,13 @@ export default {
                                         >Product Description
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <textarea
+                                    <div class="ckeditor-classic">
+                                        <ckeditor
+                                            v-model="event.description"
+                                            :editor="editor"
+                                        ></ckeditor>
+                                    </div>
+                                    <!-- <textarea
                                         class="form-control"
                                         id="description"
                                         placeholder="Enter description"
@@ -484,7 +485,7 @@ export default {
                                             'is-invalid ':
                                                 submitted && !event.description,
                                         }"
-                                    ></textarea>
+                                    ></textarea> -->
                                 </div>
                             </b-col>
                         </b-row>

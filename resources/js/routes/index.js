@@ -122,13 +122,13 @@ const routes = [
         component: () => import("../views/products/index.vue"),
     },
     {
-        path: "/product/edit/:product_id",
+        path: "/product/:product_id/edit",
         name: "Edit Product",
         meta: { title: "Edit Product", authRequired: true },
         component: () => import("../views/products/add-product.vue"),
     },
     {
-        path: "/product/view/:product_id",
+        path: "/product/:product_id/view",
         name: "Product Details",
         meta: { title: "Product Details", authRequired: true },
         component: () => import("../views/products/product-details.vue"),

@@ -14,29 +14,31 @@ export default {
 </script>
 
 <template>
-    <div
-        class="tab"
-        :class="{ active: currentTab == 'information' }"
-        @click="switchTab('information')"
-    >
-        <i class="ph-house"></i>
-        <p class="m-0 p-0">Information</p>
-    </div>
-    <div
-        class="tab"
-        :class="{ active: currentTab == 'attributes' }"
-        @click="switchTab('attributes')"
-    >
-        <i class="ph-dots-nine"></i>
-        <p class="m-0 p-0">Attributes</p>
-    </div>
-    <div
-        class="tab"
-        :class="{ active: currentTab == 'images' }"
-        @click="switchTab('images')"
-    >
-        <i class="ph-image"></i>
-        <p class="m-0 p-0">Images</p>
+    <div class="sticky-side-div">
+        <div
+            class="tab"
+            :class="{ active: currentTab == 'information' }"
+            @click="switchTab('information')"
+        >
+            <i class="ph-house"></i>
+            <p class="m-0 p-0">Information</p>
+        </div>
+        <div
+            class="tab"
+            :class="{ active: currentTab == 'attributes' }"
+            @click="switchTab('attributes')"
+        >
+            <i class="ph-dots-nine"></i>
+            <p class="m-0 p-0">Attributes</p>
+        </div>
+        <div
+            class="tab"
+            :class="{ active: currentTab == 'images' }"
+            @click="switchTab('images')"
+        >
+            <i class="ph-image"></i>
+            <p class="m-0 p-0">Images</p>
+        </div>
     </div>
 </template>
 
