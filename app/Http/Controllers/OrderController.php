@@ -13,13 +13,18 @@ use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
+use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
     use ShippingCalculationTrait;
 
-    public function index()
+    public function index(Request $request)
     {
+        if($request->exists("limit")){
+            return response()->json(Order::paginate($request->get("limit")), 201);
+        }
+
         return response()->json(Order::all(), 201);
     }
 
