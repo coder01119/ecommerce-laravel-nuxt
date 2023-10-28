@@ -44,10 +44,15 @@ export default {
         },
     },
     computed: {
+        parentItems() {
+            return this.order?.items?.filter((data) => {
+                return data.parent_id == null;
+            });
+        },
         total() {
             var sum = 0;
-            for (let i = 0; i < this.order?.items?.length; i++) {
-                const item = this.order.items[i];
+            for (let i = 0; i < this.parentItems?.length; i++) {
+                const item = this.parentItems[i];
                 sum += item?.total;
             }
             return sum;
@@ -328,30 +333,52 @@ export default {
                         >
                     </b-card-header>
                     <b-card-body>
-                        <div class="table-responsive">
-                            <table
-                                class="table align-middle table-nowrap table-borderless"
-                            >
-                                <thead class="table-active">
-                                    <tr>
-                                        <th>Product Name</th>
-                                        <th>Tax</th>
-                                        <th>Price</th>
-                                        <th>Quantity</th>
-                                        <th>Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr v-if="order?.items?.length == 0">
-                                        <td colspan="6" class="text-center">
-                                            There is no item for this order.
-                                        </td>
-                                    </tr>
-                                    <tr v-for="item of order.items">
-                                        <td>
-                                            <router-link
-                                                :to="`/product/view/${item.product.id}`"
-                                                class="d-flex align-items-center gap-2"
+                        <div v-for="item of parentItems">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <div class="" style="width: 160px">
+                                    <img
+                                        :src="item.product.thumbnail"
+                                        alt=""
+                                        style="overflow: hidden; width: 100%"
+                                    />
+                                </div>
+                                <div>
+                                    <div
+                                        class="d-flex align-items-center gap-4"
+                                    >
+                                        <router-link
+                                            :to="`/product/view/${item.product.id}`"
+                                        >
+                                            <h3 class="m-0">
+                                                {{ item.product.name }}
+                                            </h3>
+                                        </router-link>
+                                        <p class="m-0">
+                                            <b>Tax :</b>
+                                            {{ formatPrice(item.tax_total) }}
+                                        </p>
+                                        <p class="m-0">
+                                            <b>Price :</b>
+                                            {{
+                                                formatPrice(item.product.price)
+                                            }}
+                                        </p>
+                                        <p class="m-0">
+                                            <b>Quantity :</b>
+                                            {{ item.quantity }}
+                                        </p>
+                                        <p class="m-0">
+                                            <b>Total :</b>
+                                            {{ formatPrice(item.total) }}
+                                        </p>
+                                    </div>
+                                    <div class="px-3">
+                                        <div v-for="subItem of order?.items">
+                                            <div
+                                                v-if="
+                                                    subItem.parent_id == item.id
+                                                "
+                                                class="d-flex align-items-center"
                                             >
                                                 <div
                                                     class=""
@@ -359,7 +386,7 @@ export default {
                                                 >
                                                     <img
                                                         :src="
-                                                            item.product
+                                                            subItem.product
                                                                 .thumbnail
                                                         "
                                                         alt=""
@@ -369,22 +396,59 @@ export default {
                                                         "
                                                     />
                                                 </div>
-                                                {{ item.product.name }}
-                                            </router-link>
-                                        </td>
-                                        <td>
-                                            {{ formatPrice(item.tax_total) }}
-                                        </td>
-                                        <td>
-                                            {{
-                                                formatPrice(item.product.price)
-                                            }}
-                                        </td>
-                                        <td>{{ item.quantity }}</td>
-                                        <td>{{ formatPrice(item.total) }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                                <div>
+                                                    <router-link
+                                                        :to="`/product/view/${subItem.product.id}`"
+                                                    >
+                                                        <h5 class="m-0">
+                                                            {{
+                                                                subItem.product
+                                                                    .name
+                                                            }}
+                                                        </h5>
+                                                    </router-link>
+                                                    <div
+                                                        class="d-flex justify-content-start align-items-center gap-4"
+                                                    >
+                                                        <p class="m-0">
+                                                            <b>Tax :</b>
+                                                            {{
+                                                                formatPrice(
+                                                                    subItem.tax_total
+                                                                )
+                                                            }}
+                                                        </p>
+                                                        <p class="m-0">
+                                                            <b>Price :</b>
+                                                            {{
+                                                                formatPrice(
+                                                                    subItem
+                                                                        .product
+                                                                        .price
+                                                                )
+                                                            }}
+                                                        </p>
+                                                        <p class="m-0">
+                                                            <b>Quantity :</b>
+                                                            {{
+                                                                subItem.quantity
+                                                            }}
+                                                        </p>
+                                                        <p class="m-0">
+                                                            <b>Total :</b>
+                                                            {{
+                                                                formatPrice(
+                                                                    subItem.total
+                                                                )
+                                                            }}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <b-row class="gy-3">
                             <b-col sm="6" lg="6" xl="3">

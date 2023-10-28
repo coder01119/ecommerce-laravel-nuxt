@@ -456,7 +456,7 @@ export default {
                                 <img
                                     :src="data.thumbnail"
                                     :alt="data.name"
-                                    class="img-fluid"
+                                    style="width: -webkit-fill-available"
                                 />
                             </b-card-body>
                             <b-card-body class="pt-0">
