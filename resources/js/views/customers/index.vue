@@ -105,25 +105,25 @@ export default {
     },
     methods: {
         async getCustomer(id) {
-            this.isLoading = true;
             api.get(`/customers/${id}`)
                 .then((response) => {
                     this.overviewDetails = response.data;
                 })
                 .catch((error) => {
                     console.error(error);
-                })
-                .finally(() => {
-                    this.isLoading = false;
                 });
         },
         async getCustomers() {
+            this.isLoading = true;
             api.get(`/customers`)
                 .then((response) => {
                     this.customers = response.data;
                 })
                 .catch((error) => {
                     console.error(error);
+                })
+                .finally(() => {
+                    this.isLoading = false;
                 });
         },
         setPages() {
