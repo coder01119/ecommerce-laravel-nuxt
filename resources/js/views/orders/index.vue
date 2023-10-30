@@ -47,6 +47,9 @@ export default {
                 id: null,
             },
             isLoading: false,
+            filter: {
+                paid: null,
+            },
         };
     },
     async mounted() {
@@ -66,6 +69,12 @@ export default {
                     data.status.slug.toLowerCase() == this.currentTab
                 );
             });
+
+            if (this.filter?.paid) {
+                filteredData = filteredData.filter((data) => {
+                    return data.payment_method?.paid == this.filter?.paid;
+                });
+            }
 
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
@@ -288,15 +297,20 @@ export default {
                                             ></i>
                                         </div>
                                     </b-col>
-                                    <!-- <b-col md="5">
-                                        <div class="flex-shrink-0">
-                                            <flat-pickr
-                                                v-model="date"
-                                                :config="config"
-                                                class="form-select"
-                                            ></flat-pickr>
-                                        </div>
-                                    </b-col> -->
+
+                                    <b-col md="3">
+                                        <b-form-select
+                                            class="form-select"
+                                            aria-label=".form-select-sm example"
+                                            v-model="filter.paid"
+                                        >
+                                            <option value="null">
+                                                Payment Status
+                                            </option>
+                                            <option value="1">Paid</option>
+                                            <option value="0">Unpaid</option>
+                                        </b-form-select>
+                                    </b-col>
                                 </b-row>
                             </b-col>
 
