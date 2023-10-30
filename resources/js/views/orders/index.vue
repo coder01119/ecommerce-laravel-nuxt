@@ -78,7 +78,7 @@ export default {
 
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return filteredData.filter((data) => {
+                filteredData = filteredData.filter((data) => {
                     return (
                         data.order_number.toLowerCase().includes(search) ||
                         data.product.toLowerCase().includes(search) ||
@@ -87,9 +87,11 @@ export default {
                         data.delivery_status.toLowerCase().includes(search)
                     );
                 });
-            } else {
-                return filteredData;
             }
+
+            return filteredData.sort(
+                (a, b) => new Date(b.created_at) - new Date(a.created_at)
+            );
         },
         filteredStatuses() {
             return this.statuses
@@ -366,9 +368,16 @@ export default {
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
+                                            data-sort="order_date"
+                                        >
+                                            Start Date
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
                                             data-sort="delivery_date"
                                         >
-                                            Delivery Date
+                                            End Date
                                         </th>
                                         <th
                                             scope="col"
@@ -427,6 +436,9 @@ export default {
                                             >
                                                 {{ data.order_number }}
                                             </router-link>
+                                        </td>
+                                        <td class="order_date">
+                                            {{ formatDateYMD(data.created_at) }}
                                         </td>
                                         <td class="order_date">
                                             {{ formatDateYMD(data.date_start) }}
