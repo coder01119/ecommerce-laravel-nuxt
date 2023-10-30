@@ -70,7 +70,7 @@ export default {
                 );
             });
 
-            if (this.filter?.paid) {
+            if (this.filter?.paid == "0" || this.filter?.paid == "1") {
                 filteredData = filteredData.filter((data) => {
                     return data.payment_method?.paid == this.filter?.paid;
                 });
