@@ -105,6 +105,12 @@ export default {
                     return status.count > 0;
                 });
         },
+        visiblePages() {
+            const start = Math.max(this.page - 2, 1);
+            const end = Math.min(this.page + 2, this.pages.length);
+            const vipages = this.pages.slice(start - 1, end);
+            return vipages;
+        },
     },
     watch: {
         orders() {
@@ -585,6 +591,14 @@ export default {
                                     class="page-item pagination-prev"
                                     href="#"
                                     :disabled="page <= 1"
+                                    @click="page = 1"
+                                >
+                                    <i class="mdi mdi-chevron-double-left"></i>
+                                </b-link>
+                                <b-link
+                                    class="page-item pagination-prev"
+                                    href="#"
+                                    :disabled="page <= 1"
                                     @click="page--"
                                 >
                                     <i
@@ -597,7 +611,9 @@ export default {
                                             active: pageNumber == page,
                                             disabled: pageNumber == '...',
                                         }"
-                                        v-for="(pageNumber, index) in pages"
+                                        v-for="(
+                                            pageNumber, index
+                                        ) in visiblePages"
                                         :key="index"
                                         @click="page = pageNumber"
                                     >
@@ -606,8 +622,9 @@ export default {
                                             href="#"
                                             data-i="1"
                                             data-page="10"
-                                            >{{ pageNumber }}</b-link
                                         >
+                                            {{ pageNumber }}
+                                        </b-link>
                                     </li>
                                 </ul>
                                 <b-link
@@ -619,6 +636,14 @@ export default {
                                     <i
                                         class="mdi mdi-chevron-right align-middle"
                                     ></i>
+                                </b-link>
+                                <b-link
+                                    class="page-item pagination-next"
+                                    href="#"
+                                    :disabled="page >= pages.length"
+                                    @click="page = pages.length"
+                                >
+                                    <i class="mdi mdi-chevron-double-right"></i>
                                 </b-link>
                             </div>
                         </div>

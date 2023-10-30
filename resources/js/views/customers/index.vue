@@ -83,6 +83,12 @@ export default {
                 return this.displayedPosts;
             }
         },
+        visiblePages() {
+            const start = Math.max(this.page - 2, 1);
+            const end = Math.min(this.page + 2, this.pages.length);
+            const vipages = this.pages.slice(start - 1, end);
+            return vipages;
+        },
     },
     watch: {
         customers() {
@@ -519,66 +525,72 @@ export default {
                                 </p>
                             </div>
                         </div>
-                        <b-row
-                            class="align-items-center mt-4 pt-3 justify-content-between text-center text-sm-start"
-                            id="pagination-element"
+
+                        <div
+                            class="d-flex justify-content-center justify-content-sm-end mt-2"
                             v-if="resultQuery.length >= 1"
                         >
-                            <b-col cols="sm">
-                                <div class="text-muted">
-                                    Showing
-                                    <span class="fw-semibold">
-                                        {{ resultQuery.length }}
-                                    </span>
-                                    of
-                                    <span class="fw-semibold">
-                                        {{ customers.length }}
-                                    </span>
-                                    Results
-                                </div>
-                            </b-col>
-                            <b-col sm="auto" class="mt-3 mt-sm-0">
-                                <div class="pagination-wrap hstack gap-2">
-                                    <b-link
-                                        class="page-item pagination-prev"
-                                        href="#"
-                                        :disabled="page <= 1"
-                                        @click="page--"
+                            <div class="pagination-wrap hstack gap-2">
+                                <b-link
+                                    class="page-item pagination-prev"
+                                    href="#"
+                                    :disabled="page <= 1"
+                                    @click="page = 1"
+                                >
+                                    <i class="mdi mdi-chevron-double-left"></i>
+                                </b-link>
+                                <b-link
+                                    class="page-item pagination-prev"
+                                    href="#"
+                                    :disabled="page <= 1"
+                                    @click="page--"
+                                >
+                                    <i
+                                        class="mdi mdi-chevron-left align-middle"
+                                    ></i>
+                                </b-link>
+                                <ul class="pagination listjs-pagination mb-0">
+                                    <li
+                                        :class="{
+                                            active: pageNumber == page,
+                                            disabled: pageNumber == '...',
+                                        }"
+                                        v-for="(
+                                            pageNumber, index
+                                        ) in visiblePages"
+                                        :key="index"
+                                        @click="page = pageNumber"
                                     >
-                                        Previous
-                                    </b-link>
-                                    <ul
-                                        class="pagination listjs-pagination mb-0"
-                                    >
-                                        <li
-                                            :class="{
-                                                active: pageNumber == page,
-                                                disabled: pageNumber == '...',
-                                            }"
-                                            v-for="(pageNumber, index) in pages"
-                                            :key="index"
-                                            @click="page = pageNumber"
+                                        <b-link
+                                            class="page"
+                                            href="#"
+                                            data-i="1"
+                                            data-page="10"
                                         >
-                                            <b-link
-                                                class="page"
-                                                href="#"
-                                                data-i="1"
-                                                data-page="10"
-                                            >
-                                                {{ pageNumber }}
-                                            </b-link>
-                                        </li>
-                                    </ul>
-                                    <b-link
-                                        class="page-item pagination-next"
-                                        href="#"
-                                        @click="page++"
-                                        :disabled="page >= pages.length"
-                                        >Next</b-link
-                                    >
-                                </div>
-                            </b-col>
-                        </b-row>
+                                            {{ pageNumber }}
+                                        </b-link>
+                                    </li>
+                                </ul>
+                                <b-link
+                                    class="page-item pagination-next"
+                                    href="#"
+                                    :disabled="page >= pages.length"
+                                    @click="page++"
+                                >
+                                    <i
+                                        class="mdi mdi-chevron-right align-middle"
+                                    ></i>
+                                </b-link>
+                                <b-link
+                                    class="page-item pagination-next"
+                                    href="#"
+                                    :disabled="page >= pages.length"
+                                    @click="page = pages.length"
+                                >
+                                    <i class="mdi mdi-chevron-double-right"></i>
+                                </b-link>
+                            </div>
+                        </div>
                     </b-card-body>
                 </b-card>
             </b-col>
