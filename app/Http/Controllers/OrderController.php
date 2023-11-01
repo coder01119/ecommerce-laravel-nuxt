@@ -11,19 +11,20 @@ use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
-use Illuminate\Http\Request;
 use DateTime;
 use DateTimeZone;
-use DateInterval;
-use DatePeriod;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
     use ShippingCalculationTrait;
 
-    public function index()
+    public function index(Request $request)
     {
+        if($request->exists("limit")){
+            return response()->json(Order::paginate($request->get("limit")), 201);
+        }
+
         return response()->json(Order::all(), 201);
     }
 

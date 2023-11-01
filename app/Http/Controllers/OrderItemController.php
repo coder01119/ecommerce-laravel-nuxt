@@ -44,8 +44,10 @@ class OrderItemController extends Controller
     
                 if($new_price > 0) $product_price = $new_price;
             }
+
+            $validated["price"] = $product_price;
     
-            $order_item_final_price = $validated["quantity"] * $product_price;
+            $order_item_final_price = $validated["quantity"] * $validated["price"];
             $order_item_total = $order_item_final_price;
     
             $date_start = new DateTime($order->date_start);
@@ -69,9 +71,11 @@ class OrderItemController extends Controller
     
                 if(!empty($order_item)){
                     $parent_order_item->total += $order_item_total - $order_item->total;
+                    $parent_order_item->price += $validated["price"] - $order_item->price;
                     $parent_order_item->tax_total += $validated['tax_total'] - $order_item->tax_total;
                 }else{
                     $parent_order_item->total += $validated['total'];
+                    $parent_order_item->price += $validated['price'];
                     $parent_order_item->tax_total += $validated['tax_total'];
                 }
     
@@ -93,6 +97,7 @@ class OrderItemController extends Controller
         }else{
             $validated['total'] = 0;
             $validated['tax_total'] = 0;
+            $validated['price'] = 0;
 
             $order_item = new OrderItem($validated);
             $order->items()->save($order_item);
@@ -107,21 +112,21 @@ class OrderItemController extends Controller
             if(!empty($request->get("product_id"))) $product = Product::find($request->get("product_id"));
             else $product = $order_item->product;
 
-            $product_price = $product->price;
-            if(count($product->prices)){
-                $new_price = 0;
-                foreach($product->prices as $price){
-                    if($request->get("quantity") >= $price->min_count){
-                        $new_price = $price->price;
-                        continue;
-                    }
-                }
+            // $product_price = $product->price;
+            // if(count($product->prices)){
+            //     $new_price = 0;
+            //     foreach($product->prices as $price){
+            //         if($request->get("quantity") >= $price->min_count){
+            //             $new_price = $price->price;
+            //             continue;
+            //         }
+            //     }
 
-                if($new_price > 0) $product_price = $new_price;
-            }
+            //     if($new_price > 0) $product_price = $new_price;
+            // }
 
             // Calculating of new total
-            $new_final_price = $request->get("quantity") * $product_price;
+            $new_final_price = $request->get("quantity") * $order_item->price;
             $new_total = $new_final_price;
 
             $date_start = new DateTime($order->date_start);
@@ -129,7 +134,7 @@ class OrderItemController extends Controller
 
             while($date_start < $date_end){
                 if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                    $new_total += $product->extra_day_price > 0;	
+                    $new_total += $product->extra_day_price;	
                 }else{
                     $new_total += $new_final_price / 2;	
                 }
