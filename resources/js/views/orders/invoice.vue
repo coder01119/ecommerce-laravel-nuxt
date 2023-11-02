@@ -95,17 +95,17 @@ export default {
             return formattedPrice;
         },
         print() {
-            var elementToPrint = document.getElementById("invoice");
-            var printWindow = window.open("", "_blank");
-            printWindow.document.write(
-                "<html><head><title>Print</title>" +
-                    // "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css'>" +
-                    "</head><body>"
-            );
-            printWindow.document.write(elementToPrint.innerHTML);
-            printWindow.document.write("</body></html>");
-            printWindow.document.close();
-            printWindow.print();
+            // var elementToPrint = document.getElementById("invoice");
+            // var printWindow = window.open("", "_blank");
+            // printWindow.document.write(
+            //     "<html><head><title>Print</title>" +
+            //         // "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css'>" +
+            //         "</head><body>"
+            // );
+            // printWindow.document.write(elementToPrint.innerHTML);
+            // printWindow.document.write("</body></html>");
+            // printWindow.document.close();
+            // printWindow.print();
         },
     },
     components: {
