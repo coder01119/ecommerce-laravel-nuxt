@@ -378,7 +378,7 @@ export default {
                                                 v-if="
                                                     subItem.parent_id == item.id
                                                 "
-                                                class="d-flex align-items-center"
+                                                class="d-flex align-items-center my-1"
                                             >
                                                 <div
                                                     class=""
