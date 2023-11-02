@@ -3,8 +3,10 @@ import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
 import signature from "../../../images/invoice-signature.svg";
-import logoLight from "../../../images/logo-light.png";
+import logoDark from "../../../images/logo-dark.png";
 import api from "../../utils/api";
+
+import postnl from "../../../images/brands/postnl-3.svg";
 
 export default {
     data() {
@@ -21,7 +23,8 @@ export default {
                 },
             ],
             signature,
-            logoLight,
+            logoDark,
+            postnl,
             order_id: null,
             order: {},
         };
@@ -37,13 +40,26 @@ export default {
         },
     },
     computed: {
+        tax_total() {
+            var sum = 0;
+            for (let i = 0; i < this.parentItems?.length; i++) {
+                const item = this.parentItems[i];
+                sum += item?.tax_total;
+            }
+            return sum;
+        },
         total() {
             var sum = 0;
-            for (let i = 0; i < this.order?.items?.length; i++) {
-                const item = this.order.items[i];
+            for (let i = 0; i < this.parentItems?.length; i++) {
+                const item = this.parentItems[i];
                 sum += item?.total;
             }
             return sum;
+        },
+        parentItems() {
+            return this.order?.items?.filter((data) => {
+                return data.parent_id == null;
+            });
         },
     },
     methods: {
@@ -60,14 +76,15 @@ export default {
             const newDate = new Date(date);
             // Formatting options
             const options = {
-                year: "numeric",
-                month: "long",
                 day: "numeric",
+                month: "long",
+                year: "numeric",
             };
 
-            const formattedDate = newDate.toLocaleDateString("en-US", options);
+            const formattedDate = newDate
+                .toLocaleDateString("nl-NL", options)
+                .replace(",", "");
             return formattedDate;
-            // Do something with the formatted date
         },
         formatPrice(price) {
             if (!price) price = 0;
@@ -76,6 +93,20 @@ export default {
                 currency: "EUR",
             });
             return formattedPrice;
+        },
+        print() {
+            var elementToPrint = document.getElementById("invoice");
+            var printWindow = window.open("", "_blank");
+            printWindow.document.write(
+                "<html><head><title>Print</title>" +
+                    "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css'>" +
+                    "<link rel='stylesheet' href='./invoice.css'>" +
+                    "</head><body>"
+            );
+            printWindow.document.write(elementToPrint.innerHTML);
+            printWindow.document.write("</body></html>");
+            printWindow.document.close();
+            printWindow.print();
         },
     },
     components: {
@@ -89,7 +120,7 @@ export default {
     <Layout>
         <PageHeader :title="title" :items="items" />
         <b-row class="justify-content-center">
-            <b-col xxl="9">
+            <b-col xxl="6">
                 <div class="hstack gap-2 justify-content-end d-print-none mb-4">
                     <router-link :to="`/order/${order.id}/edit`">
                         <b-button variant="secondary">
@@ -103,375 +134,282 @@ export default {
                             View
                         </b-button>
                     </router-link>
-                    <b-link
-                        href="javascript:window.print()"
-                        class="btn btn-success"
-                    >
+                    <button class="btn btn-success" v-on:click="print">
                         <i class="ri-printer-line align-bottom me-1"></i>
                         Print
-                    </b-link>
+                    </button>
                 </div>
                 <b-card no-body class="overflow-hidden" id="invoice">
-                    <div class="invoice-effect-top position-absolute start-0">
-                        <svg
-                            version="1.2"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 764 182"
-                            width="764"
-                            height="182"
-                        >
-                            <title>&lt;Group&gt;</title>
-                            <g id="&lt;Group&gt;">
-                                <g id="&lt;Group&gt;">
-                                    <path
-                                        id="&lt;Path&gt;"
-                                        style="fill: var(--tb-light)"
-                                        d="m-6.6 177.4c17.5 0.1 35.1 0 52.8-0.4 286.8-6.6 537.6-77.8 700.3-184.6h-753.1z"
-                                    />
-                                </g>
-                                <g id="&lt;Group&gt;">
-                                    <path
-                                        id="&lt;Path&gt;"
-                                        style="fill: var(--tb-secondary)"
-                                        d="m-6.6 132.8c43.5 2.1 87.9 2.7 132.9 1.7 246.9-5.6 467.1-59.2 627.4-142.1h-760.3z"
-                                    />
-                                </g>
-                                <g id="&lt;Group&gt;" style="opacity: 0.5">
-                                    <path
-                                        id="&lt;Path&gt;"
-                                        style="fill: var(--tb-primary)"
-                                        d="m-6.6 87.2c73.2 7.4 149.3 10.6 227.3 8.8 206.2-4.7 393.8-42.8 543.5-103.6h-770.8z"
-                                    />
-                                </g>
-                            </g>
-                        </svg>
-                    </div>
-                    <b-card-body class="z-1 position-relative">
-                        <div class="d-flex">
-                            <div class="flex-grow-1">
-                                <img
-                                    :src="logoLight"
-                                    class="card-logo"
-                                    alt="logo light"
-                                    height="38"
-                                />
+                    <b-card-body
+                        class="z-1 position-relative px-5"
+                        style="
+                            font-size: 12.5px;
+                            font-weight: 400;
+                            max-width: 794px;
+                            margin: auto;
+                        "
+                    >
+                        <div class="d-flex align-items-start gap-5">
+                            <img
+                                :src="logoDark"
+                                class="card-logo"
+                                alt="logo light"
+                                style="width: 50%"
+                            />
+                            <div>
+                                <p class="m-0"><b>HuurbijDaniek.nl</b></p>
+                                <p class="m-0">A de Graaflaan 5</p>
+                                <p class="m-0">2481KL Woubrugge</p>
+                                <p class="m-0">Telefoonnummer: 085-0600 996</p>
+                                <p class="m-0">
+                                    E-mail: Klantenservice@huurbijdaniek.nl
+                                </p>
                             </div>
                         </div>
-                        <div class="mt-5 pt-5">
-                            <b-row class="g-3">
-                                <b-col cols="6" class="col-lg">
-                                    <p class="text-muted mb-2 text-uppercase">
-                                        Order Number
-                                    </p>
-                                    <h5 class="fs-md mb-0">
-                                        #<span id="invoice-no">
-                                            {{ order?.order_number }}
-                                        </span>
-                                    </h5>
-                                </b-col>
-                                <!--end col-->
-                                <b-col cols="6" class="col-lg">
-                                    <p class="text-muted mb-2 text-uppercase">
-                                        Start Date
-                                    </p>
-                                    <h5 class="fs-md mb-0">
-                                        <span id="invoice-date">
-                                            {{
-                                                formatDateYMD(order?.date_start)
-                                            }}
-                                        </span>
-                                    </h5>
-                                </b-col>
-                                <b-col cols="6" class="col-lg">
-                                    <p class="text-muted mb-2 text-uppercase">
-                                        Due Date
-                                    </p>
-                                    <h5 class="fs-md mb-0">
-                                        <span id="invoice-due-date">
-                                            {{ formatDateYMD(order?.date_end) }}
-                                        </span>
-                                    </h5>
-                                </b-col>
-                                <!--end col-->
-                                <b-col cols="6" class="col-lg">
-                                    <p class="text-muted mb-2 text-uppercase">
-                                        Payment Status
-                                    </p>
-                                    <span
-                                        class="badge bg-danger-subtle text-danger fs-xxs"
-                                        id="payment-status"
-                                        v-if="order?.payment_method?.paid == 0"
+                        <div class="mt-5 d-flex justify-content-between">
+                            <div>
+                                <p class="m-0">
+                                    {{ order?.billing_customer?.first_name }}
+                                    {{ order?.billing_customer?.last_name }}
+                                </p>
+                                <p class="m-0">
+                                    {{ order?.billing_customer?.address_1 }}
+                                    {{ order?.billing_customer?.address_2 }}
+                                </p>
+                                <p class="m-0">
+                                    {{ order?.billing_customer?.zipcode }}
+                                    {{ order?.billing_customer?.state }}
+                                </p>
+                                <p class="m-0">
+                                    Telefoonnummer: +{{
+                                        order?.billing_customer?.phone
+                                    }}
+                                </p>
+                                <p class="m-0">
+                                    E-mailadres:
+                                    {{ order?.billing_customer?.email }}
+                                </p>
+                            </div>
+                            <div>
+                                <p class="m-0">
+                                    <label style="width: 100px">Kvk:</label>
+                                    76785092
+                                </p>
+                                <p class="m-0">
+                                    <label style="width: 100px">Btw:</label>
+                                    Nl003113540B58
+                                </p>
+                                <p class="m-0">
+                                    <label style="width: 100px">IBAN:</label>
+                                    NL29 KNAB 0259 8673 30
+                                </p>
+
+                                <br />
+
+                                <p class="m-0">
+                                    <label style="width: 100px"
+                                        >Ordernummer:</label
                                     >
-                                        Unpaid
-                                    </span>
-                                    <span
-                                        class="badge bg-success-subtle text-success fs-xxs"
-                                        id="payment-status"
-                                        v-else
+                                    {{ order?.order_number }}
+                                </p>
+                                <p class="m-0">
+                                    <label style="width: 100px"
+                                        >Factuurdatum:</label
                                     >
-                                        Paid
-                                    </span>
-                                </b-col>
-                                <!--end col-->
-                                <b-col cols="6" class="col-lg">
-                                    <p class="text-muted mb-2 text-uppercase">
-                                        Total Amount
-                                    </p>
-                                    <h5 class="fs-md mb-0">
-                                        <span id="total-amount">
-                                            {{ formatPrice(order?.total) }}
-                                        </span>
-                                    </h5>
-                                </b-col>
-                                <!--end col-->
-                            </b-row>
+                                    {{ formatDateYMD(order?.date_start) }}
+                                </p>
+                                <p class="m-0">
+                                    <label style="width: 100px"
+                                        >Vervaldatum:</label
+                                    >
+                                    {{ formatDateYMD(order?.date_end) }}
+                                </p>
+                            </div>
                         </div>
-                        <div class="mt-4 pt-2">
-                            <b-row class="g-3">
-                                <b-col cols="6">
-                                    <p class="text-muted text-uppercase">
-                                        Billing Address
-                                    </p>
-                                    <h6 class="fs-md" id="billing-name">
-                                        {{
-                                            order?.billing_customer?.first_name
-                                        }}
-                                        {{ order?.billing_customer?.last_name }}
-                                    </h6>
-                                    <p
-                                        class="text-muted mb-1"
-                                        id="billing-address-line-1"
-                                    >
-                                        {{
-                                            order?.billing_customer
-                                                ?.full_address
-                                        }}
-                                    </p>
-                                    <p class="text-muted mb-1">
-                                        <span>Phone: </span>
-                                        <span id="billing-phone-no">
-                                            {{ order?.billing_customer?.phone }}
-                                        </span>
-                                    </p>
-                                </b-col>
-                                <!--end col-->
-                                <b-col cols="6">
-                                    <p class="text-muted text-uppercase">
-                                        Shipping Address
-                                    </p>
-                                    <h6 class="fs-md" id="shipping-name">
-                                        {{
-                                            order?.shipping_customer?.first_name
-                                        }}
-                                        {{
-                                            order?.shipping_customer?.last_name
-                                        }}
-                                    </h6>
-                                    <p
-                                        class="text-muted mb-1"
-                                        id="shipping-address-line-1"
-                                    >
-                                        {{
-                                            order?.shipping_customer
-                                                ?.full_address
-                                        }}
-                                    </p>
-                                    <p class="text-muted mb-1">
-                                        <span>Phone: </span>
-                                        <span id="shipping-phone-no">
-                                            {{
-                                                order?.shipping_customer?.phone
-                                            }}
-                                        </span>
-                                    </p>
-                                </b-col>
-                                <!--end col-->
-                            </b-row>
-                        </div>
-                        <div class="table-responsive mt-4">
+                        <div class="mt-5">
+                            <h4>FACTUUR #1373</h4>
+
                             <table
-                                class="table table-borderless text-center table-nowrap align-middle mb-0"
+                                class="table table-borderless table-nowrap align-start mb-0"
+                                style="font-size: 12.5px"
                             >
                                 <thead>
-                                    <tr class="table-light">
-                                        <th>Product Name</th>
-                                        <th>Tax</th>
-                                        <th>Price</th>
-                                        <th>Quantity</th>
-                                        <th>Total</th>
+                                    <tr class="border-bottom border-dark">
+                                        <th></th>
+                                        <th>Omschrijving</th>
+                                        <th>Bedrag</th>
+                                        <th>Totaal</th>
+                                        <th>Btw</th>
                                     </tr>
                                 </thead>
-                                <tbody id="products-list">
-                                    <tr v-for="item of order.items">
-                                        <td>
-                                            <router-link
-                                                :to="`/product/view/${item.product.id}`"
-                                                class="d-flex align-items-center gap-2"
-                                            >
-                                                <img
-                                                    :src="
-                                                        item.product.thumbnail
-                                                    "
-                                                    alt=""
-                                                    style="
-                                                        height: 40px;
-                                                        width: 40px;
-                                                        overflow: hidden;
-                                                    "
-                                                />
-                                                {{ item.product.name }}
-                                            </router-link>
-                                        </td>
-                                        <td>
-                                            {{ formatPrice(item.tax_total) }}
-                                        </td>
-                                        <td>
-                                            {{
-                                                formatPrice(item.product.price)
-                                            }}
-                                        </td>
-                                        <td>{{ item.quantity }}</td>
-                                        <td>{{ formatPrice(item.total) }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <!--end table-->
-                        </div>
-                        <div
-                            class="border-top border-top-dashed mt-2"
-                            id="products-list-total"
-                        >
-                            <table
-                                class="table table-borderless table-nowrap align-middle mb-0 ms-auto"
-                                style="width: 250px"
-                            >
                                 <tbody>
-                                    <tr>
-                                        <td>Sub Total</td>
-                                        <td class="text-end">
-                                            {{ formatPrice(total) }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Shipping Charge</td>
-                                        <td class="text-end">
-                                            {{
-                                                formatPrice(
-                                                    order?.shipping_method
-                                                        ?.total
-                                                )
-                                            }}
-                                        </td>
-                                    </tr>
                                     <tr
-                                        class="border-top border-top-dashed fs-15"
+                                        v-for="(item, index) of parentItems"
+                                        class="border-bottom"
                                     >
-                                        <th scope="row">Total Amount</th>
-                                        <th class="text-end">
-                                            {{ formatPrice(order?.total) }}
-                                        </th>
+                                        <td>{{ index + 1 }}</td>
+                                        <td>
+                                            <p>{{ item.product.name }}</p>
+
+                                            <div
+                                                v-for="subItem of order?.items"
+                                            >
+                                                <p
+                                                    v-if="
+                                                        subItem.parent_id ==
+                                                        item.id
+                                                    "
+                                                    class="d-flex align-items-center my-1"
+                                                >
+                                                    {{ subItem.product.name }}
+                                                </p>
+                                            </div>
+                                        </td>
+                                        <td>{{ formatPrice(item.total) }}</td>
+                                        <td>{{ formatPrice(item.total) }}</td>
+                                        <td>
+                                            {{
+                                                Math.floor(
+                                                    (item.tax_total /
+                                                        item.total) *
+                                                        100
+                                                )
+                                            }}%
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <!--end table-->
                         </div>
-                        <div class="mt-3">
-                            <h6
-                                class="text-muted text-uppercase fw-semibold mb-3"
-                            >
-                                Payment Details:
-                            </h6>
-                            <p class="text-muted mb-1">
-                                Payment Method:
-                                <span class="fw-medium" id="payment-method">
-                                    {{
-                                        order?.payment_method?.payment_method
-                                            ?.name
-                                    }}
-                                </span>
-                            </p>
-                            <p class="text-muted mb-1">
-                                Transaction ID:
-                                <span class="fw-medium" id="card-holder-name">
-                                    {{
-                                        order?.payment_method?.transaction_id
-                                    }}</span
+                        <table
+                            class="table table-borderless table-nowrap align-middle mb-5 ms-auto mt-4"
+                            style="width: 200px; font-size: 12.5px"
+                        >
+                            <tbody>
+                                <tr class="border-top border-bottom">
+                                    <td class="p-2"><b>Subtotaal:</b></td>
+                                    <td class="text-end p-2">
+                                        {{ formatPrice(total) }}
+                                    </td>
+                                </tr>
+                                <tr class="border-dark border-bottom">
+                                    <td class="p-2"><b>BTW:</b></td>
+                                    <td class="text-end p-2">
+                                        {{ formatPrice(0) }}
+                                    </td>
+                                </tr>
+                                <tr class="border-top border-bottom">
+                                    <td class="p-2"><b>Totaal:</b></td>
+                                    <td class="text-end p-2">
+                                        {{ formatPrice(order?.total) }}
+                                    </td>
+                                </tr>
+                                <tr class="border-top border-bottom">
+                                    <td class="p-2"><b>Borg:</b></td>
+                                    <td class="text-end p-2">
+                                        {{ formatPrice(0) }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="page-break-after: always"></div>
+                        <div class="d-flex">
+                            <div class="w-100">
+                                <p
+                                    style="
+                                        color: #0093dd;
+                                        font-size: 18px;
+                                        font-weight: 700;
+                                    "
                                 >
-                            </p>
-                        </div>
-                        <div class="mt-4 mb-4">
-                            <b-alert
-                                variant="danger"
-                                class="mb-0"
-                                :model-value="true"
-                            >
-                                <span class="fw-semibold">NOTES:</span>
-                                <span id="note"
-                                    >All accounts are to be paid within 7 days
-                                    from receipt of invoice. To be paid by
-                                    cheque or credit card or direct payment
-                                    online. If account is not paid within 7 days
-                                    the credits details supplied as confirmation
-                                    of work undertaken will be charged the
-                                    agreed quoted fee noted above.
-                                </span>
-                            </b-alert>
-                        </div>
-                        <div>
-                            <p class="mb-4 pb-2">
-                                <b>Congratulations on your recent purchase!</b>
-                                It has been our pleasure to serve you, and we
-                                hope we see you again soon.
-                            </p>
+                                    Verwachte planning:
+                                </p>
 
-                            <div class="invoice-signature text-center">
-                                <img
-                                    :src="signature"
-                                    alt=""
-                                    id="sign-img"
-                                    height="30"
-                                />
-                                <h6 class="mb-0 mt-3">Authorized Sign</h6>
+                                <div
+                                    class="mt-3 px-3 py-1"
+                                    style="border-left: 4px solid #0093dd"
+                                >
+                                    <p class="m-0" style="color: #bfbfbf">
+                                        Uiterlijke levering bij het Post NL punt
+                                        (vaakeerder)
+                                    </p>
+                                    <p class="m-0">05 October 2023</p>
+                                </div>
+                                <div
+                                    class="mt-3 px-3 py-1"
+                                    style="border-left: 4px solid #00b900"
+                                >
+                                    <p class="m-0" style="color: #bfbfbf">
+                                        Jouw huurdatum
+                                    </p>
+                                    <p class="m-0">06 October 2023</p>
+                                </div>
+                                <div
+                                    class="mt-3 px-3 py-1"
+                                    style="border-left: 4px solid #0093dd"
+                                >
+                                    <p class="m-0" style="color: #bfbfbf">
+                                        Retour sturen via Post NL punt
+                                    </p>
+                                    <p class="m-0">07 October 2023</p>
+                                </div>
+                            </div>
+                            <div class="w-100">
+                                <p
+                                    class="m-0"
+                                    style="
+                                        color: #0093dd;
+                                        font-size: 18px;
+                                        font-weight: 700;
+                                    "
+                                >
+                                    Verwachte bezorgadres:
+                                </p>
+
+                                <div
+                                    class="mt-3 w-100 d-flex justify-content-between align-items-center"
+                                >
+                                    <div
+                                        class="px-3 py-1"
+                                        style="border-left: 4px solid #f9af00"
+                                    >
+                                        <p class="m-0"><b>BLZ</b></p>
+                                        <p class="m-0">Voorstraat 26</p>
+                                        <p class="m-0">3931HD Woudenberg</p>
+                                    </div>
+                                    <img :src="postnl" alt="" height="65" />
+                                </div>
+                                <div class="mt-3">
+                                    <p class="m-0">
+                                        Track & trace wordt verstuurd naar:
+                                    </p>
+                                    <p class="m-0">suzanvanginkel@yahoo.com</p>
+                                </div>
                             </div>
                         </div>
-                    </b-card-body>
-                    <div
-                        class="invoice-effect-top position-absolute end-0"
-                        style="transform: rotate(180deg); bottom: -80px"
-                    >
-                        <svg
-                            version="1.2"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 764 182"
-                            width="764"
-                            height="182"
+                        <div class="mt-5 mb-5">
+                            <p
+                                class="py-2 px-3"
+                                style="
+                                    border: 3px solid #ffc000;
+                                    border-radius: 30px;
+                                "
+                            >
+                                Let op!: Er kan worden afgeweken van deze
+                                planning. Indien nodig communiceren wij dit met
+                                de klant.
+                            </p>
+                        </div>
+
+                        <p
+                            style="
+                                color: #0093dd;
+                                font-size: 18px;
+                                font-weight: 700;
+                            "
                         >
-                            <title>&lt;Group&gt;</title>
-                            <g id="&lt;Group&gt;">
-                                <g id="&lt;Group&gt;">
-                                    <path
-                                        id="&lt;Path&gt;"
-                                        style="fill: var(--tb-light)"
-                                        d="m-6.6 177.4c17.5 0.1 35.1 0 52.8-0.4 286.8-6.6 537.6-77.8 700.3-184.6h-753.1z"
-                                    />
-                                </g>
-                                <g id="&lt;Group&gt;">
-                                    <path
-                                        id="&lt;Path&gt;"
-                                        style="fill: var(--tb-secondary)"
-                                        d="m-6.6 132.8c43.5 2.1 87.9 2.7 132.9 1.7 246.9-5.6 467.1-59.2 627.4-142.1h-760.3z"
-                                    />
-                                </g>
-                                <g id="&lt;Group&gt;" style="opacity: 0.5">
-                                    <path
-                                        id="&lt;Path&gt;"
-                                        style="fill: var(--tb-primary)"
-                                        d="m-6.6 87.2c73.2 7.4 149.3 10.6 227.3 8.8 206.2-4.7 393.8-42.8 543.5-103.6h-770.8z"
-                                    />
-                                </g>
-                            </g>
-                        </svg>
-                    </div>
+                            Opmerkingen:
+                        </p>
+                    </b-card-body>
                 </b-card>
                 <!--end card-->
             </b-col>
