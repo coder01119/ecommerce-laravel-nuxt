@@ -15,6 +15,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ShippingMethodController;
 
+use Automattic\WooCommerce\Client;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -25,6 +27,20 @@ use App\Http\Controllers\ShippingMethodController;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
+Route::get('/test', function () {
+    $woocommerce = new Client(
+        'https://huurbijdaniek.nl/', 
+        'ck_df91fc431cc04646779fef66ed7aa47013426b44', 
+        'cs_6dc4514b21315936b1e51c0ff0daa56033dc69a1',
+        [
+            'wp_api' => true,
+            'version' => 'wc/v2',
+        ]
+    );
+
+    return ddd($woocommerce->get('products', array('per_page' => 100)));
+});
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();

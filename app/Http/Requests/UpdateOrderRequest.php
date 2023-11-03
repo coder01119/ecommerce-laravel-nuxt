@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
+
 class UpdateOrderRequest extends BaseRequest
 {
     /**
@@ -11,13 +13,23 @@ class UpdateOrderRequest extends BaseRequest
      */
     public function rules(): array
     {
+        $order_id = null;
+
+        if($this->route("order")){
+            $order_id = $this->route("order")->id;
+        }
+
         return [
             "billing_customer_id" => "exists:customers,id",
             "shipping_customer_id" => "exists:customers,id",
             "date_start" => "date",
             "date_end" => "date",
             "status_id" => "exists:orders_statuses,id",
-            "order_number" => ""
+            "order_number" => "",
+            "invoice_number" => [
+                'email',
+                Rule::unique("orders", "invoice_number")->ignore($order_id),
+            ]
         ];
     }
 
@@ -29,6 +41,7 @@ class UpdateOrderRequest extends BaseRequest
             "status_id.exists" => "This id is not exists",
             "date_start.date" => "It has to be date",
             "date_end.date" => "It has to be date",
+            "invoice_number.unique" => "This invoice number is already used"
         ];
     }
 }

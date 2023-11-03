@@ -17,7 +17,8 @@ class StoreOrderRequest extends BaseRequest
             "date_start" => "required|date",
             "date_end" => "required|date",
             "status_id" => "required|exists:orders_statuses,id",
-            "order_number" => ""
+            "order_number" => "",
+            "invoice_number" => "unique:orders,invoice_number"
         ];
     }
 
@@ -34,6 +35,7 @@ class StoreOrderRequest extends BaseRequest
             "status_id.exists" => "This id is not exists",
             "date_start.date" => "It has to be date",
             "date_end.date" => "It has to be date",
+            "invoice_number.unique" => "This invoice number is already used"
         ];
     }
 }
