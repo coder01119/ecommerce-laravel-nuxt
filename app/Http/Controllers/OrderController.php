@@ -14,7 +14,6 @@ use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
