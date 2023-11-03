@@ -22,11 +22,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = DB::table("orders");
-
-        if($request->exists("order_status")){
-            $orders = $orders->where("status_id", $request->get("order_status"));
-        }
+        $orders = Order::where($request->except(['limit', 'page']));
 
         if($request->exists("limit")){
             $orders = $orders->paginate($request->get("limit"));
