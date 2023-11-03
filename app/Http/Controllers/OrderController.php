@@ -22,15 +22,15 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page']));
+        // $orders = Order::where($request->except(['limit', 'page']));
 
-        if($request->exists("limit")){
-            $orders = $orders->paginate($request->get("limit"));
-        }else{
-            $orders = $orders->get();
-        }
+        // if($request->exists("limit")){
+        //     $orders = $orders->paginate($request->get("limit"));
+        // }else{
+        //     $orders = $orders->get();
+        // }
 
-        return response()->json($orders, 201);
+        return response()->json($request->all(), 201);
     }
 
     public function show(Order $order)
