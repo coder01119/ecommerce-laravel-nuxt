@@ -14,6 +14,7 @@ use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
@@ -21,11 +22,19 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        if($request->exists("limit")){
-            return response()->json(Order::paginate($request->get("limit")), 201);
+        $orders = DB::table("orders");
+
+        if($request->exists("order_status")){
+            $orders = $orders->where("status_id", $request->get("order_status"));
         }
 
-        return response()->json(Order::all(), 201);
+        if($request->exists("limit")){
+            $orders = $orders->paginate($request->get("limit"));
+        }else{
+            $orders = $orders->get();
+        }
+
+        return response()->json($orders, 201);
     }
 
     public function show(Order $order)
