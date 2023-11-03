@@ -21,15 +21,15 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        // $orders = Order::where($request->except(['limit', 'page']));
+        $orders = Order::where($request->except(['limit', 'page']));
 
-        // if($request->exists("limit")){
-        //     $orders = $orders->paginate($request->get("limit"));
-        // }else{
-        //     $orders = $orders->get();
-        // }
+        if($request->exists("limit")){
+            $orders = $orders->paginate($request->get("limit"));
+        }else{
+            $orders = $orders->get();
+        }
 
-        return response()->json($request, 201);
+        return response()->json($orders, 201);
     }
 
     public function show(Order $order)
@@ -42,6 +42,10 @@ class OrderController extends Controller
         $validated = $request->validated();
 
         $validated['total'] = 0.0;
+
+        if(!$request->exists("invoice_number")){
+            $validated['invoice_number'] = Order::max("invoice_number") + 1;
+        }
 
         $order = Order::create($validated);
 
