@@ -21,7 +21,14 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page']));
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status']));
+
+        if($request->exists('payment_status')){
+            $payment_status = $request->input('payment_status');
+            $orders = $orders->whereHas("paymentMethod", function($q) use($payment_status) {
+                $q->where('paid', '=', $payment_status);
+            });
+        }
 
         if($request->exists("limit")){
             $orders = $orders->paginate($request->get("limit"));
