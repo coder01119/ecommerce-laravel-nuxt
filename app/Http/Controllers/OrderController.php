@@ -29,7 +29,7 @@ class OrderController extends Controller
         //     $orders = $orders->get();
         // }
 
-        return response()->json($request->all(), 201);
+        return response()->json($request, 201);
     }
 
     public function show(Order $order)
