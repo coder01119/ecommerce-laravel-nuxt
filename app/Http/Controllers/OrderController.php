@@ -8,6 +8,7 @@ use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
+use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Models\WoocommerceOrder;
@@ -15,6 +16,7 @@ use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
@@ -60,7 +62,7 @@ class OrderController extends Controller
 
         $validated['total'] = 0.0;
 
-        if(!$request->exists("invoice_number")){
+        if (!$request->exists("invoice_number")) {
             $validated['invoice_number'] = Order::max("invoice_number") + 1;
         }
 
@@ -81,10 +83,11 @@ class OrderController extends Controller
     }
 
 
-    public function update(UpdateOrderRequest $request, Order $order){
+    public function update(UpdateOrderRequest $request, Order $order)
+    {
         $validated = $request->validated();
 
-        if($request->has("date_start") || $request->has("date_end")){
+        if ($request->has("date_start") || $request->has("date_end")) {
             $order_items = $order->items;
 
             if (count($order_items)) {
@@ -136,11 +139,11 @@ class OrderController extends Controller
             }
         }
 
-        if($request->has("status_id")){
+        if ($request->has("status_id")) {
             OrderStatusHistory::create([
                 "order_id" => $order->id,
                 "status_id" => $validated['status_id']
-            ]); 
+            ]);
         }
 
         $order->fill($validated)->save();
@@ -288,5 +291,25 @@ class OrderController extends Controller
             'counts' => $counts,
             'totals' => $totals
         ], 200);
+    }
+
+    public function indexOrderStatusesWithCount(Request $request)
+    {
+        $orderStatuses = OrderStatus::all();
+        $orders = Order::all();
+
+        $statuses = $orderStatuses->map(function ($status) use ($orders) {
+            $count = $orders->where('status_id', $status->id)->count();
+            return array_merge($status->toArray(), ['count' => $count]);
+        });
+
+        $statuses = $statuses->filter(function ($status) {
+            return $status['count'] > 0;
+        });
+
+        return response()->json(
+            $statuses,
+            200
+        );
     }
 }

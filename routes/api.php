@@ -28,7 +28,6 @@ use Automattic\WooCommerce\Client;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
-
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
@@ -108,6 +107,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete("{order}/payment", "destroyPaymentMethod")->withTrashed();
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
+            Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
         });
 
         Route::controller(OrderItemController::class)->group(function () {
