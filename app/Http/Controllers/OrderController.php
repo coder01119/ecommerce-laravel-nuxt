@@ -11,6 +11,7 @@ use App\Models\Order;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
+use App\Models\WoocommerceOrder;
 use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
@@ -71,6 +72,12 @@ class OrderController extends Controller
             "order_id" => $order->id,
             "status_id" => $validated['status_id']
         ]);
+
+        if($request->exists("woocommerce_order_id")){
+            $order->woocommerceOrder()->save(new WoocommerceOrder([
+                "woocommerce_order_id" => $request->get("woocommerce_order_id")
+            ]));
+        }
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }

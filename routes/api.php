@@ -7,6 +7,7 @@ use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\IntegrationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
@@ -27,21 +28,6 @@ use Automattic\WooCommerce\Client;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
-
-Route::get('/test', function () {
-    $woocommerce = new Client(
-        'https://huurbijdaniek.nl/',
-        'ck_df91fc431cc04646779fef66ed7aa47013426b44',
-        'cs_6dc4514b21315936b1e51c0ff0daa56033dc69a1',
-        [
-            'wp_api' => true,
-            'version' => 'wc/v2',
-        ]
-    );
-
-    return ddd($woocommerce->get('products', array('per_page' => 100)));
-});
-
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
@@ -136,6 +122,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("shipping_methods")->group(function () {
         Route::controller(ShippingMethodController::class)->group(function () {
             Route::post("{shipping_method}/calculate", "calculateCost");
+        });
+    });
+
+    Route::prefix("integrations")->group(function() {
+        Route::controller(IntegrationController::class)->group(function () {
+            Route::get("/", "index");
+            Route::get("/{slug}", "show");
+            Route::post("/{slug}", "setSettings");
         });
     });
 });
