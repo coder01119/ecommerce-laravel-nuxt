@@ -42,7 +42,6 @@ export default {
             orderModal: false,
             dataEdit: false,
             deleteModal: false,
-            searchQuery: null,
             selectedStatusId: 0,
             event: {
                 id: null,
@@ -50,6 +49,7 @@ export default {
             isLoading: false,
             filter: {
                 paid: null,
+                searchQuery: null,
             },
         };
     },
@@ -58,53 +58,6 @@ export default {
         this.getOrderStatuses();
     },
     computed: {
-        displayedPosts() {
-            return this.resultQuery;
-        },
-        resultQuery() {
-            var filteredData = this.orders.data;
-
-            // filteredData = filteredData.filter((data) => {
-            //     return (
-            //         this.selectedStatusId == 0 ||
-            //         data.status.slug.toLowerCase() == this.selectedStatusId
-            //     );
-            // });
-
-            if (this.filter?.paid == "0" || this.filter?.paid == "1") {
-                filteredData = filteredData.filter((data) => {
-                    return data.payment_method?.paid == this.filter?.paid;
-                });
-            }
-
-            if (this.searchQuery) {
-                const search = this.searchQuery.toLowerCase();
-                filteredData = filteredData.filter((data) => {
-                    return (
-                        data.order_number.toLowerCase().includes(search) ||
-                        data.product.toLowerCase().includes(search) ||
-                        data.customer.toLowerCase().includes(search) ||
-                        data.name.toLowerCase().includes(search) ||
-                        data.delivery_status.toLowerCase().includes(search)
-                    );
-                });
-            }
-
-            return filteredData;
-        },
-        filteredStatuses() {
-            return this.statuses;
-            // return this.statuses
-            //     .map((status) => {
-            //         const count = this.orders.filter(
-            //             (order) => order.status_id === status.id
-            //         ).length;
-            //         return { ...status, count: count };
-            //     })
-            //     .filter((status) => {
-            //         return status.count > 0;
-            //     });
-        },
         visiblePages() {
             const start = Math.max(this.orders.current_page - 2, 1);
             const end = Math.min(
@@ -120,15 +73,21 @@ export default {
     },
     watch: {
         "orders.current_page"(newValue, oldValue) {
+            console.log("current_page", newValue, oldValue);
             this.getOrders();
         },
-        selectedStatusId() {},
+        selectedStatusId() {
+            this.getOrders();
+        },
+        "filter.paid"() {
+            this.getOrders();
+        },
     },
     created() {},
     methods: {
         async getOrderStatuses() {
             await api
-                .get("/order_statuses")
+                .post("/orders/order_statuses_with_count")
                 .then(({ data }) => {
                     this.statuses = data;
                 })
@@ -137,9 +96,23 @@ export default {
         },
         async getOrders() {
             this.isLoading = true;
+
+            const paymentStatusQuery = this?.filter?.paid
+                ? "&payment_status=" + this.filter.paid
+                : "";
+
+            const orderStatusQuery =
+                this?.selectedStatusId != 0
+                    ? "&status_id=" + this.selectedStatusId
+                    : "";
+
+            const queryString = this.filter.searchQuery
+                ? "&query_string=" + this.filter.searchQuery
+                : "";
+
             await api
                 .get(
-                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}`
+                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
@@ -161,10 +134,7 @@ export default {
                 api.delete(`/orders/${this.event.id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-
-                        this.orders = this.orders.filter((item) => {
-                            return item.id != this.event.id;
-                        });
+                        this.getOrders();
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -175,9 +145,6 @@ export default {
                         //
                     });
             }
-        },
-        selectedStatusId(tabname) {
-            this.selectedStatusId = tabname;
         },
         formatPrice(price) {
             const formattedPrice = price.toLocaleString("en-US", {
@@ -199,6 +166,15 @@ export default {
         setDeleteModal(value) {
             this.deleteModal = value;
         },
+        setSelectedStatusId(id) {
+            this.selectedStatusId = id;
+        },
+        setCurrentPage(pageNumber) {
+            this.orders.current_page = pageNumber;
+        },
+        filterQuery() {
+            this.getOrders();
+        },
     },
     components: {
         Layout,
@@ -213,12 +189,12 @@ export default {
 <template>
     <Layout>
         <PageHeader :title="title" :items="items" />
-        <div class="d-flex gap-2 overflow-auto">
+        <div class="d-flex gap-2 overflow-auto flex-wrap mb-2">
             <div>
                 <b-card
                     no-body
                     class="border-3 cursor-pointer m-0"
-                    @click="selectedStatusId(0)"
+                    @click="setSelectedStatusId(0)"
                     :style="{
                         borderBottom:
                             '3px solid ' +
@@ -227,7 +203,7 @@ export default {
                             selectedStatusId == 0 ? 'black' : 'white',
                     }"
                 >
-                    <b-card-body>
+                    <b-card-body class="d-flex align-items-center gap-1">
                         <p
                             class="fw-medium mb-0"
                             :class="[
@@ -242,11 +218,11 @@ export default {
                     </b-card-body>
                 </b-card>
             </div>
-            <div v-for="status of filteredStatuses">
+            <div v-for="status of statuses">
                 <b-card
                     no-body
                     class="border-3 cursor-pointer m-0"
-                    @click="selectedStatusId(status.id)"
+                    @click="setSelectedStatusId(status.id)"
                     :style="{
                         borderBottom:
                             '3px solid ' +
@@ -259,18 +235,18 @@ export default {
                                 : 'white',
                     }"
                 >
-                    <b-card-body>
+                    <b-card-body class="d-flex align-items-center gap-1">
                         <p class="m-0" style="white-space: nowrap">
                             {{ status.name }}
                         </p>
 
-                        <!-- <b-badge style="margin-left: 5px">
+                        <b-badge style="margin-left: 5px">
                             <count-to
                                 :startVal="0"
                                 :duration="200"
                                 :endVal="status.count"
                             ></count-to
-                        ></b-badge> -->
+                        ></b-badge>
                     </b-card-body>
                 </b-card>
             </div>
@@ -285,15 +261,21 @@ export default {
                                 <b-row>
                                     <b-col md="7">
                                         <div class="search-box">
-                                            <input
-                                                type="text"
-                                                class="form-control search"
-                                                placeholder="Search for order ID, customer, order status or something..."
-                                                v-model="searchQuery"
-                                            />
-                                            <i
-                                                class="ri-search-line search-icon"
-                                            ></i>
+                                            <b-form
+                                                autocomplete="off"
+                                                novalidate
+                                                @submit.prevent="filterQuery"
+                                            >
+                                                <input
+                                                    type="text"
+                                                    class="form-control search"
+                                                    placeholder="Search for order ID, customer, order status or something..."
+                                                    v-model="filter.searchQuery"
+                                                />
+                                                <i
+                                                    class="ri-search-line search-icon"
+                                                ></i>
+                                            </b-form>
                                         </div>
                                     </b-col>
 
@@ -421,9 +403,13 @@ export default {
                                         <th scope="col">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody class="list form-check-all">
+                                <tbody
+                                    class="list form-check-all"
+                                    v-if="!isLoading"
+                                >
                                     <tr
-                                        v-for="(data, index) of displayedPosts"
+                                        v-for="(data, index) of this.orders
+                                            .data"
                                         :key="index"
                                     >
                                         <td class="order_id">
@@ -559,7 +545,7 @@ export default {
                             </div>
                             <div
                                 class="noresult"
-                                v-if="!isLoading && resultQuery.length < 1"
+                                v-if="!isLoading && orders.data.length < 1"
                             >
                                 <div class="text-center py-4">
                                     <i
@@ -574,9 +560,13 @@ export default {
                             </div>
                         </div>
                         <div
-                            class="d-flex justify-content-center justify-content-sm-end mt-2"
-                            v-if="displayedPosts.length >= 1"
+                            class="d-flex justify-content-between w-full mt-2"
+                            v-if="orders.data.length >= 1"
                         >
+                            <div>
+                                {{ orders?.from }} - {{ orders?.to }} /
+                                {{ orders?.total }}
+                            </div>
                             <div class="pagination-wrap hstack gap-2">
                                 <b-link
                                     class="page-item pagination-prev"
@@ -608,13 +598,10 @@ export default {
                                             pageNumber, index
                                         ) in visiblePages"
                                         :key="index"
-                                        @click="
-                                            orders.current_page = pageNumber
-                                        "
+                                        @click="setCurrentPage(pageNumber)"
                                     >
                                         <b-link
                                             class="page"
-                                            href="#"
                                             data-i="1"
                                             data-page="10"
                                         >
