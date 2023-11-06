@@ -68,4 +68,9 @@ class Order extends Model
     {
         return $this->hasMany(OrderStatusHistory::class, "order_id")->orderBy("created_at", "DESC");
     }
+
+    public function woocommerceOrder() : HasOne
+    {
+        return $this->hasOne(WoocommerceOrder::class, "order_id");
+    }
 }
