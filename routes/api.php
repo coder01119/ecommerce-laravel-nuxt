@@ -30,8 +30,8 @@ use Automattic\WooCommerce\Client;
 
 Route::get('/test', function () {
     $woocommerce = new Client(
-        'https://huurbijdaniek.nl/', 
-        'ck_df91fc431cc04646779fef66ed7aa47013426b44', 
+        'https://huurbijdaniek.nl/',
+        'ck_df91fc431cc04646779fef66ed7aa47013426b44',
         'cs_6dc4514b21315936b1e51c0ff0daa56033dc69a1',
         [
             'wp_api' => true,
@@ -121,6 +121,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete("{order}/payment", "destroyPaymentMethod")->withTrashed();
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
+            Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
         });
 
         Route::controller(OrderItemController::class)->group(function () {
