@@ -226,7 +226,7 @@ export default {
                             </div>
                         </div>
                         <div class="mt-5">
-                            <h4>FACTUUR #1373</h4>
+                            <h4>FACTUUR #{{ order?.invoice_number }}</h4>
 
                             <table
                                 class="table table-borderless table-nowrap align-start mb-0"
