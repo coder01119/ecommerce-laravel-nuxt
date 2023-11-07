@@ -12,6 +12,7 @@ import {
 
 import OrderVolume from "./../../components/sections/statistics/order-volume/index.vue";
 import OrderCalendar from "./../../components/sections/statistics/order-calendar/index.vue";
+import OrderStatistics from "./../../components/sections/statistics/order-statistics/index.vue";
 
 // product imgs
 import pImg1 from "../../../images/products/img-1.png";
@@ -75,12 +76,18 @@ export default {
         SalesbyCountries,
         OrderVolume,
         OrderCalendar,
+        OrderStatistics,
     },
 };
 </script>
 
 <template>
     <Layout>
+        <b-row>
+            <b-col sm="6">
+                <OrderStatistics />
+            </b-col>
+        </b-row>
         <OrderVolume />
         <OrderCalendar />
 

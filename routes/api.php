@@ -15,7 +15,7 @@ use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ShippingMethodController;
-
+use App\Http\Controllers\StatisticsController;
 use Automattic\WooCommerce\Client;
 
 /*
@@ -28,6 +28,7 @@ use Automattic\WooCommerce\Client;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
@@ -119,13 +120,19 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 
+    Route::prefix("statistics")->group(function () {
+        Route::controller(StatisticsController::class)->group(function () {
+            Route::get("orders", "orders");
+        });
+    });
+
     Route::prefix("shipping_methods")->group(function () {
         Route::controller(ShippingMethodController::class)->group(function () {
             Route::post("{shipping_method}/calculate", "calculateCost");
         });
     });
 
-    Route::prefix("integrations")->group(function() {
+    Route::prefix("integrations")->group(function () {
         Route::controller(IntegrationController::class)->group(function () {
             Route::get("/", "index");
             Route::get("/{slug}", "show");

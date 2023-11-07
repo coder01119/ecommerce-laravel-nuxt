@@ -260,20 +260,11 @@ export default {
                                 {{ formatPrice(order?.shipping_method?.total) }}
                             </p>
                         </div>
-                        <div class="flex-shrink-0">
-                            <div class="avatar-sm">
-                                <div
-                                    class="avatar-title bg-info-subtle text-info fs-3 rounded"
-                                >
-                                    <i class="ph-file-text"></i>
-                                </div>
-                            </div>
-                        </div>
                     </b-card-body>
                 </b-card>
             </b-col>
             <b-col xxl="3" md="6">
-                <b-card no-body class="border-bottom border-2 border-light">
+                <b-card no-body class="border-bottom border-2">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
                             <b-card-title title-tag="h6" class="mb-3">
@@ -310,15 +301,6 @@ export default {
                                 <span v-else class="text-success">Paid</span>
                             </p>
                         </div>
-                        <div class="flex-shrink-0">
-                            <div class="avatar-sm">
-                                <div
-                                    class="avatar-title bg-light text-body fs-3 rounded"
-                                >
-                                    <i class="ph-currency-circle-dollar"></i>
-                                </div>
-                            </div>
-                        </div>
                     </b-card-body>
                 </b-card>
             </b-col>
@@ -349,9 +331,9 @@ export default {
                                         <router-link
                                             :to="`/product/view/${item.product.id}`"
                                         >
-                                            <h3 class="m-0">
+                                            <h4 class="m-0">
                                                 {{ item.product.name }}
-                                            </h3>
+                                            </h4>
                                         </router-link>
                                         <p class="m-0">
                                             <b>Tax :</b>
