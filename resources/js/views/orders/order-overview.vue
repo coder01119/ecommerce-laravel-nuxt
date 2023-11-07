@@ -349,9 +349,9 @@ export default {
                                         <router-link
                                             :to="`/product/view/${item.product.id}`"
                                         >
-                                            <h3 class="m-0">
+                                            <h4 class="m-0">
                                                 {{ item.product.name }}
-                                            </h3>
+                                            </h4>
                                         </router-link>
                                         <p class="m-0">
                                             <b>Tax :</b>
