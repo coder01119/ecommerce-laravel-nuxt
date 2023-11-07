@@ -73,7 +73,7 @@ class OrderController extends Controller
             "status_id" => $validated['status_id']
         ]);
 
-        if($request->exists("woocommerce_order_id")){
+        if ($request->exists("woocommerce_order_id")) {
             $order->woocommerceOrder()->save(new WoocommerceOrder([
                 "woocommerce_order_id" => $request->get("woocommerce_order_id")
             ]));
