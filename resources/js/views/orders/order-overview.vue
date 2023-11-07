@@ -485,15 +485,15 @@ export default {
                                 <div
                                     class="text-center border border-dashed p-3 rounded"
                                 >
-                                    <p cla ss="text-muted mb-2">Order Status</p>
-                                    <span
-                                        class="badge mb-0"
+                                    <p class="text-muted mb-2">Order Status</p>
+                                    <h6
+                                        class="fs-md mb-0"
                                         :style="{
                                             color: order?.status?.color,
                                         }"
                                     >
                                         {{ order?.status?.name }}
-                                    </span>
+                                    </h6>
                                 </div>
                             </b-col>
                         </b-row>
@@ -550,6 +550,37 @@ export default {
                         </b-card>
                     </b-col>
                 </b-row>
+            </b-col>
+        </b-row>
+
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-header class="d-flex align-items-center gap-3">
+                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1">
+                            Order Status History
+                        </b-card-title>
+                    </b-card-header>
+                    <b-card-body>
+                        <div class="d-flex justify-start gap-2">
+                            <b-link
+                                href="#"
+                                class="py-3 px-4 text-white"
+                                :style="{
+                                    background: history?.order_status?.color,
+                                }"
+                                v-for="history of order?.statuses_history"
+                            >
+                                <h4 class="text-white">
+                                    {{ history?.order_status?.name }}
+                                </h4>
+                                <p class="m-0">
+                                    {{ formatDateYMD(history?.updated_at) }}
+                                </p>
+                            </b-link>
+                        </div>
+                    </b-card-body>
+                </b-card>
             </b-col>
         </b-row>
     </Layout>
