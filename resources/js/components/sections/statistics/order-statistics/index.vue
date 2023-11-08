@@ -486,7 +486,7 @@ export default {
                             }}
                             %</span
                         >
-                        vs last month
+                        vs yesterday
                     </p>
                 </b-card-body>
                 <div
