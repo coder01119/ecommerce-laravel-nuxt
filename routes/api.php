@@ -123,6 +123,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("statistics")->group(function () {
         Route::controller(StatisticsController::class)->group(function () {
             Route::get("orders", "orders");
+            Route::get("products/popular", "indexPopularProducts");
         });
     });
 

@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Product;
 use App\Models\ShippingMethod;
+use Illuminate\Support\Facades\DB;
 
 class StatisticsController extends Controller
 {
@@ -74,5 +77,19 @@ class StatisticsController extends Controller
             "todayOrderCount" => $todayOrderCount,
             "todayOrderAmount" => $todayOrderAmount,
         ], 201);
+    }
+
+    public function indexPopularProducts()
+    {
+        $popularProducts = OrderItem::whereNull('parent_id')
+            ->groupBy('product_id')
+            ->select('product_id', DB::raw('count(*) as total'))
+            ->orderByDesc('total')
+            ->limit(10)
+            ->get();
+
+        return response()->json(
+            $popularProducts
+        );
     }
 }
