@@ -72,31 +72,12 @@ export default {
             },
             order: null,
             orders: [],
-            statuses: [],
         };
     },
     async mounted() {
         this.getOrders();
-        this.getOrderStatuses();
     },
-    computed: {
-        filteredStatuses() {
-            return this.statuses
-                .map((status) => {
-                    const count = this.orders.filter(
-                        (order) => order.status_id === status.id
-                    ).length;
-                    const percent = (
-                        (count / this.orders.length) *
-                        100
-                    ).toFixed(2);
-                    return { ...status, count, percent };
-                })
-                .filter((status) => {
-                    return status.count > 0;
-                });
-        },
-    },
+    computed: {},
     watch: {
         orders() {
             if (this.orders) {
@@ -129,16 +110,6 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
-        async getOrderStatuses() {
-            await api
-                .get("/order_statuses")
-                .then(({ data }) => {
-                    this.statuses = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
-
         formatDate(date) {
             var monthNames = [
                 "January",
@@ -247,89 +218,19 @@ export default {
 </script>
 
 <template>
-    <b-row>
-        <b-col md="9">
-            <div class="calendar-wrapper d-lg-flex gap-4">
-                <div class="w-100">
-                    <b-card no-body class="card-h-100">
-                        <div class="">
-                            <!-- <div id="calendar"></div> -->
-                            <FullCalendar
-                                ref="fullCalendar"
-                                :options="calendarOptions"
-                            />
-                        </div>
-                    </b-card>
+    <div class="calendar-wrapper d-lg-flex gap-4">
+        <div class="w-100">
+            <b-card no-body class="card-h-100">
+                <div class="">
+                    <!-- <div id="calendar"></div> -->
+                    <FullCalendar
+                        ref="fullCalendar"
+                        :options="calendarOptions"
+                    />
                 </div>
-            </div>
-        </b-col>
-
-        <b-col xl="3">
-            <b-card no-body>
-                <b-card-header class="d-flex align-items-center">
-                    <b-card-title title-tag="h5" class="mb-0 flex-grow-1"
-                        >Orders Status
-                    </b-card-title>
-                    <!-- <div class="dropdown card-header-dropdown">
-                        <b-link
-                            class="text-reset dropdown-btn"
-                            href="#"
-                            data-bs-toggle="dropdown"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                        >
-                            <i class="ph-dots-three-outline-vertical"></i>
-                        </b-link>
-                        <div class="dropdown-menu dropdown-menu-end">
-                            <b-link class="dropdown-item" href="#">
-                                Current Years
-                            </b-link>
-                            <b-link class="dropdown-item" href="#">
-                                Last Years
-                            </b-link>
-                        </div>
-                    </div> -->
-                </b-card-header>
-                <b-card-body>
-                    <!-- <div class="mb-3 pb-1 text-center">
-                        <h6 class="mb-0">01 Jan, 2022 - 01 Jan, 2023</h6>
-                    </div> -->
-
-                    <b-row
-                        class="align-items-center mb-3"
-                        v-for="status of filteredStatuses"
-                    >
-                        <b-col lg="6">
-                            <div class="hstack gap-2">
-                                <p class="mb-0 flex-grow-1">
-                                    {{ status.name }}
-                                </p>
-                                <h6 class="mb-0">{{ status.count }}</h6>
-                            </div>
-                        </b-col>
-                        <b-col lg="6">
-                            <div
-                                class="progress animated-progress"
-                                role="progressbar"
-                                aria-label="Basic example"
-                                aria-valuenow="0"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                            >
-                                <div
-                                    class="progress-bar progress-bar-striped progress-bar-animated"
-                                    :style="{
-                                        backgroundColor: status.color,
-                                        width: `${status.percent}%`,
-                                    }"
-                                ></div>
-                            </div>
-                        </b-col>
-                    </b-row>
-                </b-card-body>
             </b-card>
-        </b-col>
-    </b-row>
+        </div>
+    </div>
 
     <div style="clear: both"></div>
 
