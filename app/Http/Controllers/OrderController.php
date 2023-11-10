@@ -16,7 +16,6 @@ use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
@@ -148,6 +147,20 @@ class OrderController extends Controller
 
         $order->fill($validated)->save();
 
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce_data = array(
+                "status" => $order->status()->first()->slug,
+                "date_start" => $order->date_start,
+                "date_end" => $order->date_end,
+            );    
+
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+        
+        }
+
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
@@ -155,11 +168,29 @@ class OrderController extends Controller
     {
 
         if ($order->trashed()) {
+            if($order->woocommerceOrder()->exists()){
+                $woocommerce_order = $order->woocommerceOrder()->first();
+                $woocommerce = resolve("woocommerce");
+
+                $woocommerce_deleted = $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
+                    "force" => true
+                ), 'DELETE');
+            
+                $woocommerce_order->delete();
+            }
+
             $order->forceDelete();
 
             return response()->json([
                 "message" => "Order is deleted"
             ], 201);
+        }
+
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce_deleted = $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(), 'DELETE');
         }
 
         $order->delete();
@@ -172,6 +203,15 @@ class OrderController extends Controller
     public function restore(Order $order)
     {
         $order->restore();
+
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce_deleted = $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
+                "status" => $order->status()->first()->slug
+            ), 'PUT');
+        }
 
         return response()->json([
             "message" => "Order is restored"
@@ -203,6 +243,18 @@ class OrderController extends Controller
         );
 
         $order->save();
+
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce_data = array(
+                "shipping" => $order->shippingMethod()->first(),
+            );    
+
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
+        
+        }
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
@@ -240,6 +292,19 @@ class OrderController extends Controller
             ],
             $validated
         );
+
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce_data = array(
+                "payment" => $order->paymentMethod()->first(),
+            );    
+
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/payment", $woocommerce_data, 'POST');
+        
+        }
+
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }

@@ -25,6 +25,13 @@ class OrderShipping extends Model
         'method',
     ];
 
+    protected function data(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => json_decode($value)
+        );
+    }
+
     public function method() : BelongsTo
     {
         return $this->belongsTo(ShippingMethod::class, "shipping_method_id");
