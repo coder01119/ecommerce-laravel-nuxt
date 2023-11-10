@@ -7,7 +7,7 @@ interface IntegrationInterface{
 
     public function auth();
 
-    public function sendRequest($path, $data, $post = true);
+    public function sendRequest($path, $data, $type);
 
     public function saveSettings($data, $enabled);
 }

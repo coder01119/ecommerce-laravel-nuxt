@@ -14,7 +14,7 @@ class IntegrationController extends Controller
     public function show(string $slug){
         $integration = resolve($slug);
 
-        return response()->json($integration->sendRequest("orders/5976", []), 201);
+        return response()->json("", 201);
     }
 
     public function setSettings(Request $request, string $slug){

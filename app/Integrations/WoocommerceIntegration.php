@@ -74,13 +74,34 @@ class WoocommerceIntegration implements IntegrationInterface{
         $this->client = $client;
     }
 
-    public function sendRequest($path, $data, $post = false)
+    public function sendRequest($path, $data, $type)
     {
-        if($post){
-            $response = $this->client->post($path, $data);
-        }
 
-        $response = $this->client->get($path, $data);
+        switch($type){
+            case "get":
+            case "GET":
+                $response = $this->client->get($path, $data);
+                break;
+            
+            case "post":
+            case "POST":
+                $response = $this->client->post($path, $data);
+                break;
+            
+            case "put":
+            case "PUT":
+                $response = $this->client->put($path, $data);
+                break;
+
+            case "delete":
+            case "DELETE":
+                $response = $this->client->delete($path, $data);
+                break;
+
+            default:
+                $response = "This request method is not found.";
+                break;
+        }
 
         return $response;
     }
