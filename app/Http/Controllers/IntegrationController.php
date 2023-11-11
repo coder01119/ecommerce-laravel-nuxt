@@ -14,7 +14,7 @@ class IntegrationController extends Controller
     public function show(string $slug){
         $integration = resolve($slug);
 
-        return response()->json("", 201);
+        return response()->json($integration->getIntegrationInstance(), 201);
     }
 
     public function setSettings(Request $request, string $slug){
@@ -22,6 +22,6 @@ class IntegrationController extends Controller
 
         $integration->saveSettings($request->settings, $request->enabled);
 
-        return response()->json("", 201);
+        return response()->json($integration->getIntegrationInstance(), 201);
     }
 }
