@@ -118,13 +118,18 @@ export default {
                                 </ul>
                             </div>
                             <div class="flex-shrink-0">
-                                <b-button
-                                    variant="secondary"
-                                    size="sm"
-                                    class="btn-icon"
-                                    @click="productModal = !productModal"
-                                    ><i class="ph-arrow-right"></i
-                                ></b-button>
+                                <router-link
+                                    :to="`/product/${product?.product?.id}/view`"
+                                >
+                                    <b-button
+                                        variant="secondary"
+                                        size="sm"
+                                        class="btn-icon"
+                                        @click="productModal = !productModal"
+                                    >
+                                        <i class="ph-arrow-right"></i>
+                                    </b-button>
+                                </router-link>
                             </div>
                         </div>
                     </div>
