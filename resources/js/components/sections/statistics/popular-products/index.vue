@@ -7,6 +7,16 @@ export default {
         return {
             isLoading: false,
             products: [],
+            dateOptions: [
+                "Total",
+                "Today",
+                "Yesterday",
+                "Last 7 Days",
+                "Last 30 Days",
+                "This Month",
+                "Last Month",
+            ],
+            selectedDate: "Total",
         };
     },
     async mounted() {
@@ -14,12 +24,16 @@ export default {
     },
     setup() {},
     computed: {},
-    watch: {},
+    watch: {
+        selectedDate() {
+            this.getPopularProducts();
+        },
+    },
     methods: {
         getPopularProducts() {
             this.isLoading = true;
 
-            api.get(`statistics/products/popular`)
+            api.get(`statistics/products/popular?date=${this.selectedDate}`)
                 .then(({ data }) => {
                     this.products = data;
                 })
@@ -48,28 +62,22 @@ export default {
                         aria-haspopup="true"
                         aria-expanded="false"
                     >
-                        <span class="fw-semibold text-uppercase">Sort by: </span
-                        ><span class="text-muted"
-                            >Today<i class="mdi mdi-chevron-down ms-1"></i
-                        ></span>
+                        <span class="fw-semibold text-uppercase">
+                            Sort by:
+                        </span>
+                        <span class="text-muted">
+                            {{ selectedDate }}
+                            <i class="mdi mdi-chevron-down ms-1"></i>
+                        </span>
                     </b-link>
                     <div class="dropdown-menu dropdown-menu-end">
-                        <b-link class="dropdown-item" href="#">Total</b-link>
-                        <b-link class="dropdown-item" href="#">Today</b-link>
-                        <b-link class="dropdown-item" href="#">
-                            Yesterday
-                        </b-link>
-                        <b-link class="dropdown-item" href="#">
-                            Last 7 Days
-                        </b-link>
-                        <b-link class="dropdown-item" href="#">
-                            Last 30 Days
-                        </b-link>
-                        <b-link class="dropdown-item" href="#">
-                            This Month
-                        </b-link>
-                        <b-link class="dropdown-item" href="#">
-                            Last Month
+                        <b-link
+                            class="dropdown-item"
+                            href="#"
+                            v-for="op of dateOptions"
+                            v-on:click="selectedDate = op"
+                        >
+                            {{ op }}
                         </b-link>
                     </div>
                 </div>
