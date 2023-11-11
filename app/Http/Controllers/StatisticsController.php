@@ -82,13 +82,6 @@ class StatisticsController extends Controller
 
     public function indexPopularProducts(Request $request)
     {
-
-        // $popularProducts = OrderItem::whereNull('parent_id')
-        //     ->groupBy('product_id')
-        //     ->select('product_id', DB::raw('count(*) as total'))
-        //     ->orderByDesc('total')
-        //     ->limit(10)
-        //     ->get();
         $date = $request->input('date');
 
         $popularProducts = OrderItem::whereNull('parent_id')
