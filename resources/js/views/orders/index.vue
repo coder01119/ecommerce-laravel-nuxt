@@ -340,6 +340,13 @@ export default {
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
+                                            data-sort="invoice_number"
+                                        >
+                                            Invoice Number
+                                        </th>
+                                        <th
+                                            scope="col"
+                                            class="sort cursor-pointer"
                                             data-sort="order_date"
                                         >
                                             Order Date
@@ -413,11 +420,14 @@ export default {
                                         :key="index"
                                     >
                                         <td class="order_id">
+                                            {{ data.order_number }}
+                                        </td>
+                                        <td class="order_id">
                                             <router-link
-                                                to="/ecommerce/order-overview"
+                                                :to="`/order/${data.invoice_number}/invoice`"
                                                 class="fw-medium link-primary"
                                             >
-                                                {{ data.order_number }}
+                                                {{ data.invoice_number }}
                                             </router-link>
                                         </td>
                                         <td class="order_date">
