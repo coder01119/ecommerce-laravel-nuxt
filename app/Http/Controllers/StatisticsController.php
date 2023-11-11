@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\ShippingMethod;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class StatisticsController extends Controller
 {
@@ -79,9 +80,40 @@ class StatisticsController extends Controller
         ], 201);
     }
 
-    public function indexPopularProducts()
+    public function indexPopularProducts(Request $request)
     {
+
+        // $popularProducts = OrderItem::whereNull('parent_id')
+        //     ->groupBy('product_id')
+        //     ->select('product_id', DB::raw('count(*) as total'))
+        //     ->orderByDesc('total')
+        //     ->limit(10)
+        //     ->get();
+        $date = $request->input('date');
+
         $popularProducts = OrderItem::whereNull('parent_id')
+            ->where(function ($query) use ($date) {
+                if ($date == 'Total') {
+                    // No date filter
+                    return $query;
+                } elseif ($date == 'Today') {
+                    $dateValue = today()->toDateString();
+                    return $query->whereDate('created_at', $dateValue);
+                } elseif ($date == 'Yesterday') {
+                    $dateValue = today()->subDay()->toDateString();
+                    return $query->whereDate('created_at', $dateValue);
+                } elseif ($date == 'Last 7 Days') {
+                    $dateValue = today()->subDays(7)->toDateString();
+                    return $query->whereDate('created_at', '>=', $dateValue);
+                } elseif ($date == 'Last 30 Days') {
+                    $dateValue = today()->subDays(30)->toDateString();
+                    return $query->whereDate('created_at', '>=', $dateValue);
+                } elseif ($date == 'This Month') {
+                    return $query->whereMonth('created_at', today()->month);
+                } elseif ($date == 'Last Month') {
+                    return $query->whereMonth('created_at', today()->subMonth()->month);
+                }
+            })
             ->groupBy('product_id')
             ->select('product_id', DB::raw('count(*) as total'))
             ->orderByDesc('total')
