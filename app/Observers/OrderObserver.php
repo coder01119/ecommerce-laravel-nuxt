@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Observers;
+
+use App\Models\Order;
+
+class OrderObserver
+{
+    /**
+     * Handle the Order "created" event.
+     */
+    public function created(Order $order): void
+    {
+        //
+    }
+
+    /**
+     * Handle the Order "updated" event.
+     */
+    public function updated(Order $order): void
+    {
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce_data = array(
+                "status" => $order->status()->first()->slug,
+                "date_start" => $order->date_start,
+                "date_end" => $order->date_end,
+            );    
+
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+        }
+    }
+
+    /**
+     * Handle the Order "deleted" event.
+     */
+    public function deleting(Order $order): void
+    {
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(), 'DELETE');
+        }
+
+    }
+
+    /**
+     * Handle the Order "restored" event.
+     */
+    public function restored(Order $order): void
+    {
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
+                "status" => $order->status()->first()->slug
+            ), 'PUT');
+        }
+    }
+
+    /**
+     * Handle the Order "force deleted" event.
+     */
+    public function forceDeleting(Order $order): void
+    {
+        if($order->woocommerceOrder()->exists()){
+            $woocommerce_order = $order->woocommerceOrder()->first();
+            $woocommerce = resolve("woocommerce");
+
+            $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
+                "force" => true
+            ), 'DELETE');
+        }
+    }
+}
