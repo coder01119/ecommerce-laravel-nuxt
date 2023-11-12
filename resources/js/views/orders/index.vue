@@ -453,7 +453,7 @@ export default {
                                         </td>
                                         <td class="order_id">
                                             <router-link
-                                                :to="`/order/${data.order_number}/invoice`"
+                                                :to="`/order/${data.id}/invoice`"
                                                 class="fw-medium link-primary"
                                             >
                                                 {{ data.invoice_number }}
