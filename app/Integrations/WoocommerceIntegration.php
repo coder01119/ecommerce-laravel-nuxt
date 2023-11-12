@@ -14,6 +14,8 @@ class WoocommerceIntegration implements IntegrationInterface{
     private $secret;
     private $enabled;
 
+    private Integration $integrationInstance;
+
     private $client;
 
     public function __construct()
@@ -36,6 +38,10 @@ class WoocommerceIntegration implements IntegrationInterface{
 
     public function getEnabled(){
         return $this->enabled;
+    }
+
+    public function getIntegrationInstance(){
+        return Integration::where("slug", self::SLUG)->first();
     }
 
     public function initSettings()
