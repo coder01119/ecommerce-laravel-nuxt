@@ -97,9 +97,10 @@ export default {
         async getOrders() {
             this.isLoading = true;
 
-            const paymentStatusQuery = this?.filter?.paid
-                ? "&payment_status=" + this.filter.paid
-                : "";
+            const paymentStatusQuery =
+                this.filter.paid != null
+                    ? "&payment_status=" + this.filter.paid
+                    : "";
 
             const orderStatusQuery =
                 this?.selectedStatusId != 0
@@ -250,6 +251,34 @@ export default {
                     </b-card-body>
                 </b-card>
             </div>
+            <div>
+                <b-card
+                    no-body
+                    class="border-3 cursor-pointer m-0"
+                    @click="
+                        filter.paid == 0
+                            ? (filter.paid = null)
+                            : (filter.paid = 0)
+                    "
+                    :style="{
+                        borderBottom:
+                            '3px solid ' + (filter.paid == 0 ? 'black' : 'red'),
+                        backgroundColor: filter.paid == 0 ? 'red' : 'white',
+                    }"
+                >
+                    <b-card-body class="d-flex align-items-center gap-1">
+                        <p
+                            class="fw-medium mb-0"
+                            :class="[
+                                filter.paid == 0 ? 'text-white' : 'text-black',
+                            ]"
+                            style="white-space: nowrap"
+                        >
+                            Unpaid
+                        </p>
+                    </b-card-body>
+                </b-card>
+            </div>
         </div>
 
         <b-row>
@@ -279,7 +308,7 @@ export default {
                                         </div>
                                     </b-col>
 
-                                    <b-col md="3">
+                                    <!-- <b-col md="3">
                                         <b-form-select
                                             class="form-select"
                                             aria-label=".form-select-sm example"
@@ -291,7 +320,7 @@ export default {
                                             <option value="1">Paid</option>
                                             <option value="0">Unpaid</option>
                                         </b-form-select>
-                                    </b-col>
+                                    </b-col> -->
                                 </b-row>
                             </b-col>
 
