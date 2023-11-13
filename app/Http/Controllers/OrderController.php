@@ -30,6 +30,10 @@ class OrderController extends Controller
             $orders = $orders->whereHas("paymentMethod", function ($q) use ($payment_status) {
                 $q->where('paid', '=', $payment_status);
             });
+            if ($payment_status == 0) {
+                // If the payment status is 0, exclude any orders with a status of cancelled. 10
+                $orders = $orders->where('status_id', '!=', 10);
+            }
         }
 
         if ($request->exists("query_string")) {
@@ -203,16 +207,15 @@ class OrderController extends Controller
 
         $order->save();
 
-        if($order->woocommerceOrder()->exists()){
+        if ($order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
             $woocommerce = resolve("woocommerce");
 
             $woocommerce_data = array(
                 "shipping" => $order->shippingMethod()->first(),
-            );    
+            );
 
             $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
-        
         }
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
@@ -252,16 +255,15 @@ class OrderController extends Controller
             $validated
         );
 
-        if($order->woocommerceOrder()->exists()){
+        if ($order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
             $woocommerce = resolve("woocommerce");
 
             $woocommerce_data = array(
                 "payment" => $order->paymentMethod()->first(),
-            );    
+            );
 
             $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/payment", $woocommerce_data, 'POST');
-        
         }
 
 
