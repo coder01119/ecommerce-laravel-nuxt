@@ -14,7 +14,6 @@ export default {
             deep: true,
         },
     },
-
     mounted() {
         if (document.querySelectorAll(".navbar-nav .collapse")) {
             let collapses = document.querySelectorAll(".navbar-nav .collapse");
@@ -300,6 +299,15 @@ export default {
                                 data-key="t-payment-methods"
                             >
                                 {{ $t("t-payment-methods") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/settings/integrations"
+                                class="nav-link"
+                                data-key="t-integrations"
+                            >
+                                {{ $t("t-integrations") }}
                             </router-link>
                         </li>
                     </ul>
