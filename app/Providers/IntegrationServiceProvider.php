@@ -7,6 +7,8 @@ use Illuminate\Support\ServiceProvider;
 
 class IntegrationServiceProvider extends ServiceProvider
 {
+    protected $namespace = 'App\\Integrations';
+
     /**
      * Register services.
      */
