@@ -103,17 +103,6 @@ class OrderItemController extends Controller
             $order->items()->save($order_item);
         }
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "items" => array($order_item->load("parent")),
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-        }
-
         return response()->json($order->load("items"), 200);
     }
 
@@ -161,34 +150,11 @@ class OrderItemController extends Controller
 
         $order_item->fill($request->all())->save();
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "items" => array($order_item)
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-        }
-
         return response()->json($order->load(["items"]), 200); 
     }
 
     public function destroy(Order $order, OrderItem $order_item){
         $order->total -= $order_item->total;
-
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "items" => array($order_item),
-                "items_action" => "delete"
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-        }
 
         $order_item->delete();
         $order->save();

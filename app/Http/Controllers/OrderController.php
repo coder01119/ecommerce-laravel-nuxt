@@ -207,17 +207,6 @@ class OrderController extends Controller
 
         $order->save();
 
-        if ($order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "shipping" => $order->shippingMethod()->first(),
-            );
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
-        }
-
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
@@ -254,18 +243,6 @@ class OrderController extends Controller
             ],
             $validated
         );
-
-        if ($order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "payment" => $order->paymentMethod()->first(),
-            );
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/payment", $woocommerce_data, 'POST');
-        }
-
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }

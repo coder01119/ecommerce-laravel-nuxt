@@ -36,4 +36,9 @@ class OrderShipping extends Model
     {
         return $this->belongsTo(ShippingMethod::class, "shipping_method_id");
     }
+
+    public function order() : BelongsTo
+    {
+        return $this->belongsTo(Order::class, "order_id");
+    }
 }
