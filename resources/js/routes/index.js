@@ -66,6 +66,12 @@ const routes = [
         meta: { title: "Payment Methods", authRequired: true },
         component: () => import("../views/settings/payment-methods/index.vue"),
     },
+    {
+        path: "/settings/integrations",
+        name: "integrations",
+        meta: { title: "integrations", authRequired: true },
+        component: () => import("../views/settings/integrations/index.vue"),
+    },
 
     {
         path: "/orders",
