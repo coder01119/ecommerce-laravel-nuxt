@@ -194,7 +194,7 @@ class OrderController extends Controller
         $shipping_cost_str = $shipping_method->cost;
 
         $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shippingCustomer->full_address);
-        $validated["tax_total"] = $validated['total'] * 0.21;
+        $validated["tax_total"] = ($validated['total'] / 1.21) * 0.21;
 
         $order->total += $validated['total'] - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
 
@@ -206,17 +206,6 @@ class OrderController extends Controller
         );
 
         $order->save();
-
-        if ($order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "shipping" => $order->shippingMethod()->first(),
-            );
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
-        }
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
@@ -254,18 +243,6 @@ class OrderController extends Controller
             ],
             $validated
         );
-
-        if ($order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "payment" => $order->paymentMethod()->first(),
-            );
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/payment", $woocommerce_data, 'POST');
-        }
-
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }

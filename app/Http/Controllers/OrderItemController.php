@@ -64,7 +64,7 @@ class OrderItemController extends Controller
             }
     
             $validated['total'] = $order_item_total;
-            $validated['tax_total'] = $validated['total'] * 0.21;
+            $validated['tax_total'] = ( $validated['total'] / 1.21) * 0.21;
     
             if(!empty($validated['parent_id'])){
                 $parent_order_item = OrderItem::find($validated['parent_id']);
@@ -103,17 +103,6 @@ class OrderItemController extends Controller
             $order->items()->save($order_item);
         }
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "items" => array($order_item->load("parent")),
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-        }
-
         return response()->json($order->load("items"), 200);
     }
 
@@ -146,14 +135,14 @@ class OrderItemController extends Controller
                 $parent_order_item = $order_item->parent;
 
                 $parent_order_item->total += $item_total_diff;
-                $parent_order_item->tax_total += $item_total_diff * 0.21;
+                $parent_order_item->tax_total += ($item_total_diff / 1.21) * 0.21;
 
                 $parent_order_item->save();
             }
 
             $request->merge([
                 "total" => $new_total,
-                "tax_total" => $new_total * 0.21
+                "tax_total" => ($new_total / 1.21) * 0.21
             ]);
         }
         
@@ -161,34 +150,11 @@ class OrderItemController extends Controller
 
         $order_item->fill($request->all())->save();
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "items" => array($order_item)
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-        }
-
         return response()->json($order->load(["items"]), 200); 
     }
 
     public function destroy(Order $order, OrderItem $order_item){
         $order->total -= $order_item->total;
-
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
-
-            $woocommerce_data = array(
-                "items" => array($order_item),
-                "items_action" => "delete"
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-        }
 
         $order_item->delete();
         $order->save();
