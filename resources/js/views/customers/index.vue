@@ -59,28 +59,28 @@ export default {
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.customers);
+            return this.paginate(this.resultQuery);
         },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
+                return this.customers.filter((data) => {
                     return (
-                        data.first_name.toLowerCase().includes(search) ||
-                        data.last_name.toLowerCase().includes(search) ||
-                        data.address_1.toLowerCase().includes(search) ||
-                        data.state.toLowerCase().includes(search) ||
-                        data.city.toLowerCase().includes(search) ||
-                        data.email.toLowerCase().includes(search) ||
-                        data.phone.toString().includes(search)
+                        data?.first_name?.toLowerCase().includes(search) ||
+                        data?.last_name?.toLowerCase().includes(search) ||
+                        data?.address_1?.toLowerCase().includes(search) ||
+                        data?.state?.toLowerCase().includes(search) ||
+                        data?.city?.toLowerCase().includes(search) ||
+                        data?.email?.toLowerCase().includes(search) ||
+                        data?.phone?.toString().includes(search)
                     );
                 });
             } else if (this.customer_id) {
-                return this.displayedPosts.filter((data) => {
+                return this.customers.filter((data) => {
                     return data.id == this.customer_id;
                 });
             } else {
-                return this.displayedPosts;
+                return this.customers;
             }
         },
         visiblePages() {
@@ -92,6 +92,9 @@ export default {
     },
     watch: {
         customers() {
+            this.setPages();
+        },
+        searchQuery() {
             this.setPages();
         },
         customer_id() {
@@ -127,7 +130,9 @@ export default {
                 });
         },
         setPages() {
-            let numberOfPages = Math.ceil(this.customers.length / this.perPage);
+            let numberOfPages = Math.ceil(
+                this.resultQuery.length / this.perPage
+            );
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
@@ -417,7 +422,7 @@ export default {
                                 </thead>
                                 <tbody class="list">
                                     <tr
-                                        v-for="(data, index) of resultQuery"
+                                        v-for="(data, index) of displayedPosts"
                                         :key="index"
                                     >
                                         <td class="id d-none">
@@ -508,7 +513,7 @@ export default {
                             </table>
                         </div>
                         <div v-if="isLoading">
-                            <p class="text-center py-3">Loading ...</p>
+                            <p class="text-center py-5">Loading ...</p>
                         </div>
                         <div
                             class="noresult"
@@ -537,7 +542,7 @@ export default {
                                     :disabled="page <= 1"
                                     @click="page = 1"
                                 >
-                                    <i class="mdi mdi-chevron-double-left"></i>
+                                    1
                                 </b-link>
                                 <b-link
                                     class="page-item pagination-prev"
@@ -587,7 +592,7 @@ export default {
                                     :disabled="page >= pages.length"
                                     @click="page = pages.length"
                                 >
-                                    <i class="mdi mdi-chevron-double-right"></i>
+                                    {{ pages.length }}
                                 </b-link>
                             </div>
                         </div>

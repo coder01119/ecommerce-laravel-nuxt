@@ -177,7 +177,7 @@ export default {
                                 </p>
                                 <p class="m-0">
                                     {{ order?.billing_customer?.zipcode }}
-                                    {{ order?.billing_customer?.state }}
+                                    {{ order?.billing_customer?.city }}
                                 </p>
                                 <p class="m-0">
                                     Telefoonnummer: +{{
@@ -293,7 +293,11 @@ export default {
                                 <tr class="border-dark border-bottom">
                                     <td class="p-2"><b>BTW:</b></td>
                                     <td class="text-end p-2">
-                                        {{ formatPrice(0) }}
+                                        {{
+                                            formatPrice(
+                                                order?.shipping_method?.total
+                                            )
+                                        }}
                                     </td>
                                 </tr>
                                 <tr class="border-top border-bottom">
