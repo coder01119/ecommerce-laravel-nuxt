@@ -13,7 +13,9 @@ class StoreShippingMethodRequest extends BaseRequest
     {
         return [
             "name" => "required",
-            "cost" => "required"
+            "cost" => "required",
+            "amount_days_before" => "integer",
+            "amount_days_after" => "integer"
         ];
     }
 
@@ -22,6 +24,8 @@ class StoreShippingMethodRequest extends BaseRequest
         return [
             'name.required' => "The name is required",
             'cost.required' => "The cost is required",
+            'amount_days_before.integer' => "The amount of days before has to be integer",
+            'amount_days_after.integer' => "The amount of days after has to be integer",
         ];
     }
 }

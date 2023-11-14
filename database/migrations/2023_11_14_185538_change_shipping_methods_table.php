@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('shipping_methods', function (Blueprint $table) {
-            $table->unsignedInteger("amount_days_before");
-            $table->unsignedInteger("amount_days_after");
+            $table->unsignedInteger("amount_days_before")->default(1);
+            $table->unsignedInteger("amount_days_after")->default(1);
         });
     }
 
