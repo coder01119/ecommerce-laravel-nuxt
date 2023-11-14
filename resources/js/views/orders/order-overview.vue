@@ -315,122 +315,97 @@ export default {
                         >
                     </b-card-header>
                     <b-card-body>
-                        <div v-for="item of parentItems">
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <div class="" style="width: 160px">
-                                    <img
-                                        :src="item.product.thumbnail"
-                                        alt=""
-                                        style="overflow: hidden; width: 100%"
-                                    />
-                                </div>
-                                <div>
-                                    <div
-                                        class="d-flex align-items-center gap-4"
+                        <div class="table-responsive">
+                            <table
+                                class="table align-middle table-nowrap table-borderless"
+                            >
+                                <thead class="table-active">
+                                    <tr>
+                                        <th>Items</th>
+                                        <th class="text-end">Cost</th>
+                                        <th class="text-end">Quantity</th>
+                                        <th class="text-end">Total</th>
+                                        <th class="text-end">BTW</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        v-for="item of parentItems"
+                                        class="align-items-start"
                                     >
-                                        <router-link
-                                            :to="`/product/view/${item.product.id}`"
-                                        >
-                                            <h4 class="m-0">
-                                                {{ item.product.name }}
-                                            </h4>
-                                        </router-link>
-                                        <p class="m-0">
-                                            <b>Tax :</b>
-                                            {{ formatPrice(item.tax_total) }}
-                                        </p>
-                                        <p class="m-0">
-                                            <b>Price :</b>
-                                            {{
-                                                formatPrice(item.product.price)
-                                            }}
-                                        </p>
-                                        <p class="m-0">
-                                            <b>Quantity :</b>
-                                            {{ item.quantity }}
-                                        </p>
-                                        <p class="m-0">
-                                            <b>Total :</b>
-                                            {{ formatPrice(item.total) }}
-                                        </p>
-                                    </div>
-                                    <div class="px-3">
-                                        <div v-for="subItem of order?.items">
+                                        <td class="w-100">
                                             <div
-                                                v-if="
-                                                    subItem.parent_id == item.id
-                                                "
-                                                class="d-flex align-items-center my-1"
+                                                class="product-item d-flex align-items-center gap-2"
                                             >
                                                 <div
-                                                    class=""
-                                                    style="width: 60px"
+                                                    class="avatar-sm flex-shrink-0 rounded"
                                                 >
                                                     <img
                                                         :src="
-                                                            subItem.product
+                                                            item.product
                                                                 .thumbnail
                                                         "
                                                         alt=""
-                                                        style="
-                                                            overflow: hidden;
-                                                            width: 100%;
-                                                        "
+                                                        class="avatar-sm"
                                                     />
                                                 </div>
-                                                <div>
-                                                    <router-link
-                                                        :to="`/product/view/${subItem.product.id}`"
-                                                    >
-                                                        <h5 class="m-0">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="fs-md">
+                                                        <router-link
+                                                            to="/ecommerce/product-details"
+                                                            class="text-reset"
+                                                        >
                                                             {{
-                                                                subItem.product
+                                                                item.product
                                                                     .name
                                                             }}
-                                                        </h5>
-                                                    </router-link>
+                                                        </router-link>
+                                                    </h6>
                                                     <div
-                                                        class="d-flex justify-content-start align-items-center gap-4"
+                                                        v-for="subItem of order?.items"
                                                     >
-                                                        <p class="m-0">
-                                                            <b>Tax :</b>
-                                                            {{
-                                                                formatPrice(
-                                                                    subItem.tax_total
-                                                                )
-                                                            }}
-                                                        </p>
-                                                        <p class="m-0">
-                                                            <b>Price :</b>
-                                                            {{
-                                                                formatPrice(
+                                                        <div
+                                                            class="text-muted d-flex gap-4"
+                                                            v-if="
+                                                                subItem.parent_id ==
+                                                                item.id
+                                                            "
+                                                        >
+                                                            <p class="m-0">
+                                                                {{
                                                                     subItem
                                                                         .product
-                                                                        .price
-                                                                )
-                                                            }}
-                                                        </p>
-                                                        <p class="m-0">
-                                                            <b>Quantity :</b>
-                                                            {{
-                                                                subItem.quantity
-                                                            }}
-                                                        </p>
-                                                        <p class="m-0">
-                                                            <b>Total :</b>
-                                                            {{
-                                                                formatPrice(
-                                                                    subItem.total
-                                                                )
-                                                            }}
-                                                        </p>
+                                                                        .name
+                                                                }}
+                                                            </p>
+                                                            <p class="m-0">
+                                                                {{
+                                                                    subItem.quantity
+                                                                }}
+                                                            </p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                        </td>
+                                        <td class="fw-medium text-end">
+                                            {{
+                                                formatPrice(item.product.price)
+                                            }}
+                                        </td>
+
+                                        <td class="fw-medium text-end">
+                                            {{ item.quantity }}
+                                        </td>
+                                        <td class="fw-medium text-end">
+                                            {{ formatPrice(item.total) }}
+                                        </td>
+                                        <td class="fw-medium text-end">
+                                            {{ formatPrice(item.tax_total) }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                         <b-row class="gy-3">
                             <b-col sm="6" lg="6" xl="3">
