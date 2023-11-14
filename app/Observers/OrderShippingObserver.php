@@ -39,7 +39,7 @@ class OrderShippingObserver
                 "shipping" => $orderShipping->load("method"),
             );
 
-            Log::debug(print_r($woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST'), true));
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
         }
     }
 }

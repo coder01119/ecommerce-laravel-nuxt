@@ -194,7 +194,7 @@ class OrderController extends Controller
         $shipping_cost_str = $shipping_method->cost;
 
         $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shippingCustomer->full_address);
-        $validated["tax_total"] = $validated['total'] * 0.21;
+        $validated["tax_total"] = ($validated['total'] / 1.21) * 0.21;
 
         $order->total += $validated['total'] - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
 

@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\OrderItem;
+use Illuminate\Support\Facades\Log;
 
 class OrderItemObserver
 {
@@ -18,7 +19,7 @@ class OrderItemObserver
             $woocommerce = resolve("woocommerce");
 
             $woocommerce_data = array(
-                "items" => array($order_item->load("parent")),
+                "items" => array($order_item->load("parent", "product")),
             );    
 
             $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
@@ -37,7 +38,7 @@ class OrderItemObserver
             $woocommerce = resolve("woocommerce");
 
             $woocommerce_data = array(
-                "items" => array($order_item)
+                "items" => array($order_item->load("parent", "product"))
             );    
 
             $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
@@ -56,7 +57,7 @@ class OrderItemObserver
             $woocommerce = resolve("woocommerce");
 
             $woocommerce_data = array(
-                "items" => array($order_item),
+                "items" => array($order_item->load("parent", "product")),
                 "items_action" => "delete"
             );    
 
