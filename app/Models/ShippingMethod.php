@@ -13,6 +13,8 @@ class ShippingMethod extends Model
 
     protected $fillable = [
         "name", 
-        "cost"
+        "cost",
+        "amount_days_before",
+        "amount_days_after"
     ];
 }
