@@ -29,11 +29,13 @@ export default {
 
             submitted: false,
             event: {
+                enabled: true,
                 id: null,
                 name: "",
                 slug: "",
                 color: "",
             },
+            dataEdit: false,
         };
     },
     async mounted() {
@@ -54,97 +56,53 @@ export default {
         },
         //
         handleSubmit() {
-            if (this.dataEdit) {
-                this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.slug &&
-                    this.event.color
-                ) {
-                    const formData = new FormData();
+            this.submitted = true;
+            if (
+                this.submitted &&
+                this.event.name &&
+                this.event.key &&
+                this.event.secret &&
+                this.event.store_url
+            ) {
+                const data = {
+                    enabled: this.event.enabled,
+                    settings: {
+                        key: this.event.key,
+                        secret: this.event.secret,
+                        store_url: this.event.store_url,
+                    },
+                };
 
-                    formData.append("name", this.event.name);
-                    formData.append("slug", this.event.slug);
-                    formData.append("color", this.event.color);
-                    formData.append("_method", "PUT");
+                // Update category data
+                api.post("/integrations/" + this.event.name, data)
+                    .then(async ({ data }) => {
+                        toast.success("Success.");
 
-                    // Update category data
-                    api.post("/order_statuses/" + this.event.id, formData)
-                        .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
-
-                            this.getOrderStatuses();
-                            this.statusModal = false;
-                        })
-                        .catch(({ response: { data, status } }) => {
-                            console.log("Error", data);
-                            if (status == 400) {
-                                for (let key in data) {
-                                    let values = data[key];
-
-                                    // If there are multiple error messages for the current key
-                                    if (values.length > 1) {
-                                        for (
-                                            let i = 0;
-                                            i < values.length;
-                                            i++
-                                        ) {
-                                            toast.error(
-                                                `[${key}] ${values[i]}`
-                                            );
-                                        }
-                                    } else {
-                                        toast.error(`[${key}] ${values[0]}`);
-                                    }
-                                }
-                            } else {
-                                toast.error("Server Error");
-                            }
-                        })
-                        .finally(() => {
-                            //
-                        });
-                }
-            } else {
-                this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.slug &&
-                    this.event.color
-                ) {
-                    const formData = new FormData();
-                    formData.append("name", this.event.name);
-                    formData.append("slug", this.event.slug);
-                    formData.append("color", this.event.color);
-
-                    // Add customer data
-                    api.post("/order_statuses", formData)
-                        .then(async ({ data }) => {
-                            toast.success("Success.", {
-                                autoClose: 3000,
-                            });
-                            console.log("data", data);
-                            this.getOrderStatuses();
-                            this.statusModal = false;
-                        })
-                        .catch(({ response: { data } }) => {
-                            console.log("Error", data);
+                        this.getOrderStatuses();
+                        this.statusModal = false;
+                    })
+                    .catch(({ response: { data, status } }) => {
+                        console.log("Error", data);
+                        if (status == 400) {
                             for (let key in data) {
                                 let values = data[key];
 
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`${values[i]}`);
+                                // If there are multiple error messages for the current key
+                                if (values.length > 1) {
+                                    for (let i = 0; i < values.length; i++) {
+                                        toast.error(`[${key}] ${values[i]}`);
+                                    }
+                                } else {
+                                    toast.error(`[${key}] ${values[0]}`);
                                 }
                             }
-                        })
-                        .finally(() => {
-                            //
-                        });
-                }
+                        } else {
+                            toast.error("Server Error");
+                        }
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
     },
@@ -165,7 +123,23 @@ export default {
             <b-col md="6">
                 <b-card no-body>
                     <b-card-body>
-                        <h4>Integrations</h4>
+                        <div
+                            class="d-flex justify-content-between align-items-center"
+                        >
+                            <h4>Integrations</h4>
+
+                            <b-button
+                                type="button"
+                                variant="primary"
+                                class="add-btn"
+                                @click="dataEdit = false"
+                            >
+                                <i
+                                    class="bi bi-plus-circle align-baseline me-1"
+                                ></i>
+                                Add Integration
+                            </b-button>
+                        </div>
                         <b-row>
                             <b-col sm="6">
                                 <div
@@ -181,12 +155,36 @@ export default {
             <b-col :md="6" class="m-auto">
                 <b-card no-body>
                     <b-card-body>
+                        <h4>
+                            {{
+                                dataEdit
+                                    ? "Edit Integration"
+                                    : "Add Integration"
+                            }}
+                        </h4>
                         <b-form
-                            class="tablelist-form"
+                            class="tablelist-form mt-4 px-3"
                             autocomplete="off"
                             novalidate
                             @submit.prevent="handleSubmit"
                         >
+                            <div
+                                class="mb-1 d-flex justify-content-start align-items-center gap-2"
+                            >
+                                <label for="slug-field" class="form-label">
+                                    Status
+                                </label>
+                                <div>
+                                    <b-form-checkbox
+                                        id="flexSwitchCheckDefault"
+                                        switch
+                                        inline
+                                        class="m-0"
+                                        v-model="event.enabled"
+                                    >
+                                    </b-form-checkbox>
+                                </div>
+                            </div>
                             <div class="mb-3">
                                 <label for="slug-field" class="form-label">
                                     Name
