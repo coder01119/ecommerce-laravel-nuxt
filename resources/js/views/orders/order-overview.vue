@@ -389,9 +389,7 @@ export default {
                                             </div>
                                         </td>
                                         <td class="fw-medium text-end">
-                                            {{
-                                                formatPrice(item.product.price)
-                                            }}
+                                            {{ formatPrice(item.total) }}
                                         </td>
 
                                         <td class="fw-medium text-end">
