@@ -6,6 +6,8 @@ import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 import api from "../../utils/api";
 
+import ShippingLogo from "../../../images/shipping-method.png";
+
 export default {
     setup() {
         const markerClick = () => alert("You clicked in this marker");
@@ -30,6 +32,8 @@ export default {
             order_id: null,
             order: {},
             order_statuses: [],
+
+            ShippingLogo,
         };
     },
     async mounted() {
@@ -65,6 +69,16 @@ export default {
                 .get("/orders/" + order_id)
                 .then(({ data }) => {
                     this.order = data;
+
+                    if (data?.shipping_method?.data) {
+                        this.order.shipping_method.data = JSON.parse(
+                            data.shipping_method.data
+                        );
+                        console.log(
+                            "----------------",
+                            this.order.shipping_method.data
+                        );
+                    }
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {
@@ -247,17 +261,51 @@ export default {
                                     "Shpping method is not selected."
                                 }}
                             </p>
-                            <p class="text-muted mb-1">
-                                Tax:
+                            <div class="d-flex gap-3 mb-1">
+                                <p class="text-muted mb-0">
+                                    Tax:
+                                    {{
+                                        formatPrice(
+                                            order?.shipping_method?.tax_total
+                                        )
+                                    }}
+                                </p>
+                                <p class="text-muted mb-0">
+                                    Total:
+                                    {{
+                                        formatPrice(
+                                            order?.shipping_method?.total
+                                        )
+                                    }}
+                                </p>
+                            </div>
+                            <p
+                                class="text-muted mb-0"
+                                v-if="
+                                    order?.shipping_method?.data
+                                        ?.sjoeff_pickup_point
+                                "
+                            >
                                 {{
-                                    formatPrice(
-                                        order?.shipping_method?.tax_total
-                                    )
+                                    order?.shipping_method?.data
+                                        ?.sjoeff_pickup_point?.address
+                                }},
+                                {{
+                                    order?.shipping_method?.data
+                                        ?.sjoeff_pickup_point?.house_number
+                                }},
+                                {{
+                                    order?.shipping_method?.data
+                                        ?.sjoeff_pickup_point?.city
+                                }},
+                                {{
+                                    order?.shipping_method?.data
+                                        ?.sjoeff_pickup_point?.postal_code
+                                }},
+                                {{
+                                    order?.shipping_method?.data
+                                        ?.sjoeff_pickup_point?.country
                                 }}
-                            </p>
-                            <p class="text-muted mb-0">
-                                Total:
-                                {{ formatPrice(order?.shipping_method?.total) }}
                             </p>
                         </div>
                     </b-card-body>
@@ -365,7 +413,7 @@ export default {
                                                         v-for="subItem of order?.items"
                                                     >
                                                         <div
-                                                            class="text-muted d-flex gap-4"
+                                                            class="text-muted d-flex gap-2"
                                                             v-if="
                                                                 subItem.parent_id ==
                                                                 item.id
@@ -378,6 +426,7 @@ export default {
                                                                         .name
                                                                 }}
                                                             </p>
+                                                            x
                                                             <p class="m-0">
                                                                 {{
                                                                     subItem.quantity
@@ -391,7 +440,6 @@ export default {
                                         <td class="fw-medium text-end">
                                             {{ formatPrice(item.total) }}
                                         </td>
-
                                         <td class="fw-medium text-end">
                                             {{ item.quantity }}
                                         </td>
@@ -400,6 +448,70 @@ export default {
                                         </td>
                                         <td class="fw-medium text-end">
                                             {{ formatPrice(item.tax_total) }}
+                                        </td>
+                                    </tr>
+                                    <tr class="align-items-start border">
+                                        <td class="w-100">
+                                            <div
+                                                class="product-item d-flex align-items-center gap-2"
+                                            >
+                                                <div
+                                                    class="avatar-sm flex-shrink-0 rounded"
+                                                >
+                                                    <img
+                                                        :src="ShippingLogo"
+                                                        alt=""
+                                                        class="avatar-sm"
+                                                    />
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="fs-md">
+                                                        {{
+                                                            order
+                                                                ?.shipping_method
+                                                                ?.method?.name
+                                                        }}
+                                                    </h6>
+                                                    <div class="d-flex gap-1">
+                                                        <p class="m-0">
+                                                            Artikelen:
+                                                        </p>
+                                                        <div>
+                                                            <p
+                                                                v-for="item of parentItems"
+                                                                class="m-0"
+                                                            >
+                                                                {{
+                                                                    item.product
+                                                                        .name
+                                                                }}
+                                                                x
+                                                                {{
+                                                                    item.quantity
+                                                                }}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="fw-medium text-end"></td>
+                                        <td class="fw-medium text-end"></td>
+                                        <td class="fw-medium text-end">
+                                            {{
+                                                formatPrice(
+                                                    order?.shipping_method
+                                                        ?.total
+                                                )
+                                            }}
+                                        </td>
+                                        <td class="fw-medium text-end">
+                                            {{
+                                                formatPrice(
+                                                    order?.shipping_method
+                                                        ?.tax_total
+                                                )
+                                            }}
                                         </td>
                                     </tr>
                                 </tbody>
