@@ -68,6 +68,16 @@ export default {
                 .get("/orders/" + order_id)
                 .then(({ data }) => {
                     this.order = data;
+
+                    if (data?.shipping_method?.data) {
+                        this.order.shipping_method.data = JSON.parse(
+                            data.shipping_method.data
+                        );
+                        console.log(
+                            "----------------",
+                            this.order.shipping_method.data
+                        );
+                    }
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
@@ -85,6 +95,16 @@ export default {
                 .toLocaleDateString("nl-NL", options)
                 .replace(",", "");
             return formattedDate;
+        },
+        calculateDiffDate(date, diff) {
+            var updatedDate = new Date(date);
+            updatedDate.setDate(updatedDate.getDate() + diff);
+
+            if (updatedDate.getDay() === 0) {
+                updatedDate.setDate(updatedDate.getDate() + 1);
+            }
+
+            return this.formatDateYMD(updatedDate);
         },
         formatPrice(price) {
             if (!price) price = 0;
@@ -180,9 +200,8 @@ export default {
                                     {{ order?.billing_customer?.city }}
                                 </p>
                                 <p class="m-0">
-                                    Telefoonnummer: +{{
-                                        order?.billing_customer?.phone
-                                    }}
+                                    Telefoonnummer:
+                                    {{ order?.billing_customer?.phone }}
                                 </p>
                                 <p class="m-0">
                                     E-mailadres:
@@ -206,22 +225,16 @@ export default {
                                 <br />
 
                                 <p class="m-0">
-                                    <label style="width: 100px"
-                                        >Ordernummer:</label
-                                    >
+                                    <label style="width: 100px">
+                                        Ordernummer:
+                                    </label>
                                     {{ order?.order_number }}
                                 </p>
                                 <p class="m-0">
-                                    <label style="width: 100px"
-                                        >Factuurdatum:</label
-                                    >
-                                    {{ formatDateYMD(order?.date_start) }}
-                                </p>
-                                <p class="m-0">
-                                    <label style="width: 100px"
-                                        >Vervaldatum:</label
-                                    >
-                                    {{ formatDateYMD(order?.date_end) }}
+                                    <label style="width: 100px">
+                                        Factuurdatum:
+                                    </label>
+                                    {{ formatDateYMD(order?.created_at) }}
                                 </p>
                             </div>
                         </div>
@@ -236,9 +249,9 @@ export default {
                                     <tr class="border-bottom border-dark">
                                         <th></th>
                                         <th>Omschrijving</th>
-                                        <th>Bedrag</th>
-                                        <th>Totaal</th>
-                                        <th>Btw</th>
+                                        <th class="text-end">Bedrag</th>
+                                        <th class="text-end">Totaal</th>
+                                        <th class="text-end">Btw</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -248,7 +261,9 @@ export default {
                                     >
                                         <td>{{ index + 1 }}</td>
                                         <td>
-                                            <p>{{ item.product.name }}</p>
+                                            <p class="m-0">
+                                                {{ item.product.name }}
+                                            </p>
 
                                             <div
                                                 v-for="subItem of order?.items"
@@ -260,17 +275,58 @@ export default {
                                                     "
                                                     class="d-flex align-items-center my-1"
                                                 >
-                                                    {{ subItem.product.name }}
+                                                    {{ subItem.product.name }}:
+                                                    {{ subItem.quantity }}
                                                 </p>
                                             </div>
                                         </td>
-                                        <td>{{ formatPrice(item.total) }}</td>
-                                        <td>{{ formatPrice(item.total) }}</td>
-                                        <td>
+                                        <td class="text-end">
+                                            {{ formatPrice(item.total) }}
+                                        </td>
+                                        <td class="text-end">
+                                            {{ formatPrice(item.total) }}
+                                        </td>
+                                        <td class="text-end">
                                             {{
                                                 Math.floor(
                                                     (item.tax_total /
                                                         item.total) *
+                                                        100
+                                                )
+                                            }}%
+                                        </td>
+                                    </tr>
+                                    <tr class="align-items-start border">
+                                        <td>1</td>
+                                        <td class="">
+                                            {{
+                                                order?.shipping_method?.method
+                                                    ?.name
+                                            }}
+                                        </td>
+                                        <td class="text-end">
+                                            {{
+                                                formatPrice(
+                                                    order?.shipping_method
+                                                        ?.total
+                                                )
+                                            }}
+                                        </td>
+                                        <td class="text-end">
+                                            {{
+                                                formatPrice(
+                                                    order?.shipping_method
+                                                        ?.total
+                                                )
+                                            }}
+                                        </td>
+                                        <td class="text-end">
+                                            {{
+                                                Math.floor(
+                                                    (order?.shipping_method
+                                                        ?.tax_total /
+                                                        order?.shipping_method
+                                                            ?.total) *
                                                         100
                                                 )
                                             }}%
@@ -303,7 +359,7 @@ export default {
                                 <tr class="border-top border-bottom">
                                     <td class="p-2"><b>Totaal:</b></td>
                                     <td class="text-end p-2">
-                                        {{ formatPrice(order?.total) }}
+                                        <b> {{ formatPrice(order?.total) }}</b>
                                     </td>
                                 </tr>
                                 <tr class="border-top border-bottom">
@@ -335,7 +391,15 @@ export default {
                                         Uiterlijke levering bij het Post NL punt
                                         (vaakeerder)
                                     </p>
-                                    <p class="m-0">05 October 2023</p>
+                                    <p class="m-0">
+                                        {{
+                                            calculateDiffDate(
+                                                order?.date_start,
+                                                -order?.shipping_method?.method
+                                                    ?.amount_days_before
+                                            )
+                                        }}
+                                    </p>
                                 </div>
                                 <div
                                     class="mt-3 px-3 py-1"
@@ -344,7 +408,9 @@ export default {
                                     <p class="m-0" style="color: #bfbfbf">
                                         Jouw huurdatum
                                     </p>
-                                    <p class="m-0">06 October 2023</p>
+                                    <p class="m-0">
+                                        {{ formatDateYMD(order?.date_start) }}
+                                    </p>
                                 </div>
                                 <div
                                     class="mt-3 px-3 py-1"
@@ -353,7 +419,15 @@ export default {
                                     <p class="m-0" style="color: #bfbfbf">
                                         Retour sturen via Post NL punt
                                     </p>
-                                    <p class="m-0">07 October 2023</p>
+                                    <p class="m-0">
+                                        {{
+                                            calculateDiffDate(
+                                                order?.date_end,
+                                                order?.shipping_method?.method
+                                                    ?.amount_days_after
+                                            )
+                                        }}
+                                    </p>
                                 </div>
                             </div>
                             <div class="w-100">
@@ -375,9 +449,35 @@ export default {
                                         class="px-3 py-1"
                                         style="border-left: 4px solid #f9af00"
                                     >
-                                        <p class="m-0"><b>BLZ</b></p>
-                                        <p class="m-0">Voorstraat 26</p>
-                                        <p class="m-0">3931HD Woudenberg</p>
+                                        <p class="m-0">
+                                            <b>{{
+                                                order?.shipping_method?.data
+                                                    ?.sjoeff_pickup_point?.name
+                                            }}</b>
+                                        </p>
+                                        <p class="m-0">
+                                            {{
+                                                order?.shipping_method?.data
+                                                    ?.sjoeff_pickup_point
+                                                    ?.address
+                                            }}
+                                            {{
+                                                order?.shipping_method?.data
+                                                    ?.sjoeff_pickup_point
+                                                    ?.house_number
+                                            }}
+                                        </p>
+                                        <p class="m-0">
+                                            {{
+                                                order?.shipping_method?.data
+                                                    ?.sjoeff_pickup_point
+                                                    ?.postal_code
+                                            }}
+                                            {{
+                                                order?.shipping_method?.data
+                                                    ?.sjoeff_pickup_point?.city
+                                            }}
+                                        </p>
                                     </div>
                                     <img :src="postnl" alt="" height="65" />
                                 </div>
@@ -385,7 +485,9 @@ export default {
                                     <p class="m-0">
                                         Track & trace wordt verstuurd naar:
                                     </p>
-                                    <p class="m-0">suzanvanginkel@yahoo.com</p>
+                                    <p class="m-0">
+                                        {{ order?.shipping_customer?.email }}
+                                    </p>
                                 </div>
                             </div>
                         </div>

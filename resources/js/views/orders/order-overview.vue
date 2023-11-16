@@ -74,10 +74,6 @@ export default {
                         this.order.shipping_method.data = JSON.parse(
                             data.shipping_method.data
                         );
-                        console.log(
-                            "----------------",
-                            this.order.shipping_method.data
-                        );
                     }
                 })
                 .catch(({ response: { data } }) => {})
