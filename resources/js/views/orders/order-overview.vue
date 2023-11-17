@@ -577,13 +577,13 @@ export default {
                                     <table class="table table-borderless mb-0">
                                         <tbody>
                                             <tr>
-                                                <td>Sub Total :</td>
+                                                <td>Subtotaal:</td>
                                                 <td class="text-end">
                                                     {{ formatPrice(total) }}
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td>Shipping Charge :</td>
+                                                <td>BTW:</td>
                                                 <td class="text-end">
                                                     {{
                                                         formatPrice(
@@ -597,7 +597,7 @@ export default {
                                             <tr
                                                 class="border-top border-top-dashed"
                                             >
-                                                <th scope="row">Total :</th>
+                                                <th scope="row">Totaal:</th>
                                                 <th class="text-end">
                                                     {{
                                                         formatPrice(
@@ -605,6 +605,12 @@ export default {
                                                         )
                                                     }}
                                                 </th>
+                                            </tr>
+                                            <tr>
+                                                <td>Borg:</td>
+                                                <td class="text-end">
+                                                    {{ formatPrice(0) }}
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
