@@ -39,9 +39,21 @@ class OrderController extends Controller
         if ($request->exists("query_string")) {
             $query_string = $request->input("query_string");
             $orders = $orders->where(function ($q) use ($query_string) {
-                $q->whereHas('items.product', function ($q) use ($query_string) {
-                    $q->where('name', 'like', "%$query_string%");
-                });
+                $q->where(function ($q) use ($query_string) {
+                    $q->where('order_number', 'like', "%$query_string%")
+                        ->orWhere('invoice_number', 'like', "%$query_string%");
+                })
+                    ->orWhereHas('items.product', function ($q) use ($query_string) {
+                        $q->where('name', 'like', "%$query_string%");
+                    })
+                    ->orWhereHas('billingCustomer', function ($q) use ($query_string) {
+                        $q->where('first_name', 'like', "%$query_string%")
+                            ->orWhere('last_name', 'like', "%$query_string%");
+                    })
+                    ->orWhereHas('shippingCustomer', function ($q) use ($query_string) {
+                        $q->where('first_name', 'like', "%$query_string%")
+                            ->orWhere('last_name', 'like', "%$query_string%");
+                    });
             });
         }
 
