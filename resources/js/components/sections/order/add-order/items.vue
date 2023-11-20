@@ -34,21 +34,6 @@ export default {
         this.getProducts();
     },
     computed: {
-        // async total() {
-        //     const price = 0;
-        //     const quantity = 0;
-        //     if (this.event?.product_id) {
-        //         const product = await this.getProduct(this.event.product_id);
-        //         if (product?.price) {
-        //             price = product.price;
-        //         }
-        //     }
-        //     if (this.event?.quantity) {
-        //         quantity = this.event.quantity;
-        //     }
-        //     console.log(" quantity * price", quantity * price);
-        //     return quantity * price;
-        // },
         displayedPosts() {
             return this.paginate(this.order.items);
         },
@@ -119,11 +104,14 @@ export default {
                 this.submitted = true;
                 if (this.submitted && this.event.product_id) {
                     const item = {
-                        ...this.event,
+                        quantity: this.event.quantity,
                     };
 
                     // Add customer data
-                    api.put(`/orders/${this.order.id}/items`, item)
+                    api.put(
+                        `/orders/${this.order.id}/items/${this.event.id}`,
+                        item
+                    )
                         .then(async ({ data }) => {
                             toast.success("Success.");
                             console.log("data", data);
@@ -235,6 +223,13 @@ export default {
                     });
             }
         },
+        formatPrice(price) {
+            const formattedPrice = price.toLocaleString("en-US", {
+                style: "currency",
+                currency: "EUR",
+            });
+            return formattedPrice;
+        },
     },
     components: {},
 };
@@ -309,10 +304,10 @@ export default {
                                         {{ data.quantity }}
                                     </td>
                                     <td>
-                                        {{ data.total }}
+                                        {{ formatPrice(data.total) }}
                                     </td>
                                     <td>
-                                        {{ data.tax_total }}
+                                        {{ formatPrice(data.tax_total) }}
                                     </td>
                                     <td>{{ data.parent_id }}</td>
                                     <td>
