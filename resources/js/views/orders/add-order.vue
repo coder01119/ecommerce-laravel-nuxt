@@ -12,7 +12,7 @@ import api from "../../utils/api";
 export default {
     data() {
         return {
-            currentTab: 'order',
+            currentTab: "order",
             order_id: null,
             order: null,
             loading: false,
@@ -23,27 +23,27 @@ export default {
                     slug: "order",
                     icon: "ph-house",
                     dataRequire: true,
-                    component: Order
+                    component: Order,
                 },
                 {
                     name: "Items",
                     slug: "items",
                     icon: "ph-dots-nine",
-                    component: Items
+                    component: Items,
                 },
                 {
                     name: "Shipping Method",
                     slug: "shipping-method",
                     icon: "ph-truck",
-                    component: ShippingMethod
+                    component: ShippingMethod,
                 },
                 {
                     name: "Payment Method",
                     slug: "payment-method",
                     icon: "ph-money",
-                    component: Order
-                }
-            ]
+                    component: Order,
+                },
+            ],
         };
     },
     async mounted() {
@@ -52,7 +52,7 @@ export default {
             this.currentTab = this.$route.params.step;
         }
     },
-    setup() { },
+    setup() {},
     computed: {},
     watch: {
         order_id() {
@@ -71,7 +71,7 @@ export default {
         },
         switchTab(tabName) {
             if (tabName == "order" || this.order?.id) {
-                this.$router.push(`/order/${this.order.id}/edit/${tabName}`)
+                this.$router.push(`/order/${this.order.id}/edit/${tabName}`);
             }
         },
         setOrder(data) {
@@ -85,7 +85,7 @@ export default {
                 .then(({ data }) => {
                     this.setOrder(data);
                 })
-                .catch(({ response: { data } }) => { })
+                .catch(({ response: { data } }) => {})
                 .finally(() => {
                     this.loading = false;
                 });
@@ -105,32 +105,57 @@ export default {
 
 <template>
     <Layout>
-        <PageHeader :title="this.order?.id ? 'Edit Order' : 'Add Order'" :items="[
-            {
-                text: 'Order',
-                href: '/orders',
-            },
-            {
-                text: this.order?.id ? 'Edit Order' : 'Add Order',
-                active: true,
-            },
-        ]" />
+        <PageHeader
+            :title="this.order?.id ? 'Edit Order' : 'Add Order'"
+            :items="[
+                {
+                    text: 'Order',
+                    href: '/orders',
+                },
+                {
+                    text: this.order?.id ? 'Edit Order' : 'Add Order',
+                    active: true,
+                },
+            ]"
+        />
 
         <b-row>
             <b-col lg="2">
-                <Tabs :tabs="tabs" :currentTab="currentTab" :switchTab="switchTab" />
+                <Tabs
+                    :tabs="tabs"
+                    :currentTab="currentTab"
+                    :switchTab="switchTab"
+                />
             </b-col>
             <b-col lg="10">
                 <div v-if="loading">
                     <p class="text-center">Loading</p>
                 </div>
                 <div v-else>
-                    <Order :switchTab="switchTab" :order="order" :setOrder="setOrder" v-if="currentTab == 'order'" />
-                    <items :switchTab="switchTab" :order="order" :setOrder="setOrder" v-if="currentTab == 'items'" />
-                    <ShippingMethod :switchTab="switchTab" :order="order" :setOrder="setOrder"
-                        v-if="currentTab == 'shipping-method'" />
-                    <PaymentMethod :switchTab="switchTab" :order="order" :setOrder="setOrder"
-                        v-if="currentTab == 'payment-method'" />
+                    <Order
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 'order'"
+                    />
+                    <Items
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 'items'"
+                    />
+                    <ShippingMethod
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 'shipping-method'"
+                    />
+                    <PaymentMethod
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 'payment-method'"
+                    />
                 </div>
             </b-col>
         </b-row>

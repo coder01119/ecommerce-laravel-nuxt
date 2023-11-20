@@ -396,7 +396,7 @@ export default {
                                                 <div class="flex-grow-1">
                                                     <h6 class="fs-md">
                                                         <router-link
-                                                            to="/ecommerce/product-details"
+                                                            :to="`/product/${item.product.id}/view`"
                                                             class="text-reset"
                                                         >
                                                             {{
