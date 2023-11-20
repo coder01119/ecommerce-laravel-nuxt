@@ -29,12 +29,16 @@ export default {
 
             submitted: false,
             event: {
-                enabled: true,
+                enabled: 1,
                 id: null,
-                name: "",
+                settings: {
+                    key: "",
+                    secret: "",
+                    store_url: "",
+                },
                 slug: "",
-                color: "",
             },
+            enabledFlag: true,
             dataEdit: false,
         };
     },
@@ -42,7 +46,12 @@ export default {
         this.getIntegrations();
     },
     computed: {},
-    watch: {},
+    watch: {
+        "event.enabled"(newValue, oldValue) {},
+        enabledFlag() {
+            this.event.enabled = this.enabledFlag ? 1 : 0;
+        },
+    },
     created() {},
     methods: {
         async getIntegrations() {
@@ -54,15 +63,33 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
+        onAddData() {
+            this.event = {
+                enabled: true,
+                id: null,
+                settings: {
+                    key: "",
+                    secret: "",
+                    store_url: "",
+                },
+                slug: "",
+            };
+            this.dataEdit = false;
+        },
+        selectIntegration(inte) {
+            this.event = inte;
+            this.dataEdit = true;
+        },
         //
         handleSubmit() {
             this.submitted = true;
             if (
                 this.submitted &&
                 this.event.name &&
-                this.event.key &&
-                this.event.secret &&
-                this.event.store_url
+                this.event.slug &&
+                this.event.settings.key &&
+                this.event.settings.secret &&
+                this.event.settings.store_url
             ) {
                 const data = {
                     enabled: this.event.enabled,
@@ -73,36 +100,38 @@ export default {
                     },
                 };
 
-                // Update category data
-                api.post("/integrations/" + this.event.name, data)
-                    .then(async ({ data }) => {
-                        toast.success("Success.");
+                console.log("___________________", data);
 
-                        this.getOrderStatuses();
-                        this.statusModal = false;
-                    })
-                    .catch(({ response: { data, status } }) => {
-                        console.log("Error", data);
-                        if (status == 400) {
-                            for (let key in data) {
-                                let values = data[key];
+                // // Update category data
+                // api.post("/integrations/" + this.event.slug, data)
+                //     .then(async ({ data }) => {
+                //         toast.success("Success.");
 
-                                // If there are multiple error messages for the current key
-                                if (values.length > 1) {
-                                    for (let i = 0; i < values.length; i++) {
-                                        toast.error(`[${key}] ${values[i]}`);
-                                    }
-                                } else {
-                                    toast.error(`[${key}] ${values[0]}`);
-                                }
-                            }
-                        } else {
-                            toast.error("Server Error");
-                        }
-                    })
-                    .finally(() => {
-                        //
-                    });
+                //         this.getOrderStatuses();
+                //         this.statusModal = false;
+                //     })
+                //     .catch(({ response: { data, status } }) => {
+                //         console.log("Error", data);
+                //         if (status == 400) {
+                //             for (let key in data) {
+                //                 let values = data[key];
+
+                //                 // If there are multiple error messages for the current key
+                //                 if (values.length > 1) {
+                //                     for (let i = 0; i < values.length; i++) {
+                //                         toast.error(`[${key}] ${values[i]}`);
+                //                     }
+                //                 } else {
+                //                     toast.error(`[${key}] ${values[0]}`);
+                //                 }
+                //             }
+                //         } else {
+                //             toast.error("Server Error");
+                //         }
+                //     })
+                //     .finally(() => {
+                //         //
+                //     });
             }
         },
     },
@@ -132,7 +161,7 @@ export default {
                                 type="button"
                                 variant="primary"
                                 class="add-btn"
-                                @click="dataEdit = false"
+                                @click="onAddData()"
                             >
                                 <i
                                     class="bi bi-plus-circle align-baseline me-1"
@@ -141,12 +170,17 @@ export default {
                             </b-button>
                         </div>
                         <b-row>
-                            <b-col sm="6">
-                                <div
-                                    class="p-4 border border-primary rounded m-3"
-                                >
-                                    <img :src="woo_img" alt="" class="w-100" />
-                                </div>
+                            <b-col
+                                sm="6"
+                                class="p-4 border rounded m-3"
+                                v-for="integration of integrations"
+                                v-on:click="selectIntegration(integration)"
+                                :class="{
+                                    'border-primary':
+                                        integration.slug == event.slug,
+                                }"
+                            >
+                                {{ integration.slug }}
                             </b-col>
                         </b-row>
                     </b-card-body>
@@ -180,7 +214,7 @@ export default {
                                         switch
                                         inline
                                         class="m-0"
-                                        v-model="event.enabled"
+                                        v-model="enabledFlag"
                                     >
                                     </b-form-checkbox>
                                 </div>
@@ -201,6 +235,21 @@ export default {
                                 />
                             </div>
                             <div class="mb-3">
+                                <label for="slug-field" class="form-label">
+                                    Slug
+                                </label>
+                                <input
+                                    type="text"
+                                    id="slug-field"
+                                    class="form-control"
+                                    placeholder="Enter slug"
+                                    v-model="event.slug"
+                                    :class="{
+                                        'is-invalid': submitted && !event.slug,
+                                    }"
+                                />
+                            </div>
+                            <div class="mb-3">
                                 <label for="key-field" class="form-label">
                                     Key
                                 </label>
@@ -209,9 +258,10 @@ export default {
                                     id="key-field"
                                     class="form-control"
                                     placeholder="Enter key"
-                                    v-model="event.key"
+                                    v-model="event.settings.key"
                                     :class="{
-                                        'is-invalid': submitted && !event.key,
+                                        'is-invalid':
+                                            submitted && !event.settings.key,
                                     }"
                                 />
                             </div>
@@ -224,24 +274,27 @@ export default {
                                     id="secret-field"
                                     class="form-control"
                                     placeholder="Enter secret"
-                                    v-model="event.secret"
+                                    v-model="event.settings.secret"
                                     :class="{
-                                        'is-invalid': submitted && !event.key,
+                                        'is-invalid':
+                                            submitted && !event.settings.key,
                                     }"
                                 />
                             </div>
                             <div class="mb-3">
-                                <label for="secret-field" class="form-label">
+                                <label for="store_url-field" class="form-label">
                                     Store Url
                                 </label>
                                 <input
                                     type="text"
-                                    id="secret-field"
+                                    id="store_url-field"
                                     class="form-control"
                                     placeholder="Enter store url"
-                                    v-model="event.secret"
+                                    v-model="event.settings.store_url"
                                     :class="{
-                                        'is-invalid': submitted && !event.key,
+                                        'is-invalid':
+                                            submitted &&
+                                            !event.settings.store_url,
                                     }"
                                 />
                             </div>
