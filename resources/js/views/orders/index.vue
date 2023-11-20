@@ -386,79 +386,79 @@ export default {
                                             class="sort cursor-pointer"
                                             data-sort="order_id"
                                         >
-                                            Order Number
+                                            Ordernum
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="invoice_number"
                                         >
-                                            Invoice Number
+                                            Factuurnum
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="order_date"
                                         >
-                                            Order Date
+                                            Order datum
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="order_date"
                                         >
-                                            Start Date
+                                            Begindatum
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="delivery_date"
                                         >
-                                            End Date
+                                            Einddatum
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="products"
                                         >
-                                            Products
+                                            Producten
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="customer"
                                         >
-                                            Billing Customer
+                                            Factuuradres
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="customer"
                                         >
-                                            Shipping Customer
+                                            Bezorgadres
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="amount"
                                         >
-                                            Amount
+                                            Bedrag
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="paid"
                                         >
-                                            Payment Status
+                                            Betaling
                                         </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
                                             data-sort="status"
                                         >
-                                            Status
+                                            Orderstatus
                                         </th>
-                                        <th scope="col">Action</th>
+                                        <th scope="col">Actie</th>
                                     </tr>
                                 </thead>
                                 <tbody
@@ -537,25 +537,25 @@ export default {
                                                 {{ formatPrice(data.total) }}
                                             </span>
                                         </td>
-                                        <td class="paid">
-                                            <span
+                                        <td class="paid text-center">
+                                            <div
                                                 v-if="
                                                     data?.payment_method
                                                         ?.paid == 1
                                                 "
-                                                class="text-success"
-                                            >
-                                                Paid
-                                            </span>
-                                            <span v-else class="text-danger">
-                                                Unpaid
-                                            </span>
+                                                class="circle green-circle m-auto"
+                                            ></div>
+                                            <div
+                                                v-else
+                                                class="circle red-circle m-auto"
+                                            ></div>
                                         </td>
                                         <td class="status">
                                             <span
-                                                class="badge"
+                                                class="badge text-white text-md"
                                                 :style="{
-                                                    color: data.status.color,
+                                                    background:
+                                                        data.status.color,
                                                 }"
                                             >
                                                 {{ data.status.name }}
@@ -708,3 +708,19 @@ export default {
         />
     </Layout>
 </template>
+
+<style>
+.circle {
+    width: 16px; /* Adjust the size of the circles */
+    height: 16px; /* Adjust the size of the circles */
+    border-radius: 50%;
+}
+
+.green-circle {
+    background: linear-gradient(to bottom right, #00ff00, #008000);
+}
+
+.red-circle {
+    background: linear-gradient(to bottom right, #ff0000, #800000);
+}
+</style>
