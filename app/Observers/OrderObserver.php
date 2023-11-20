@@ -29,7 +29,7 @@ class OrderObserver
                 "date_end" => $order->date_end,
             );    
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'PUT');
         }
     }
 
