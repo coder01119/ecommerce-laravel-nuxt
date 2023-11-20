@@ -39,9 +39,21 @@ class OrderController extends Controller
         if ($request->exists("query_string")) {
             $query_string = $request->input("query_string");
             $orders = $orders->where(function ($q) use ($query_string) {
-                $q->whereHas('items.product', function ($q) use ($query_string) {
-                    $q->where('name', 'like', "%$query_string%");
-                });
+                $q->where(function ($q) use ($query_string) {
+                    $q->where('order_number', 'like', "%$query_string%")
+                        ->orWhere('invoice_number', 'like', "%$query_string%");
+                })
+                    ->orWhereHas('items.product', function ($q) use ($query_string) {
+                        $q->where('name', 'like', "%$query_string%");
+                    })
+                    ->orWhereHas('billingCustomer', function ($q) use ($query_string) {
+                        $q->where('first_name', 'like', "%$query_string%")
+                            ->orWhere('last_name', 'like', "%$query_string%");
+                    })
+                    ->orWhereHas('shippingCustomer', function ($q) use ($query_string) {
+                        $q->where('first_name', 'like', "%$query_string%")
+                            ->orWhere('last_name', 'like', "%$query_string%");
+                    });
             });
         }
 
@@ -52,6 +64,48 @@ class OrderController extends Controller
         }
 
         return response()->json($orders, 201);
+    }
+
+
+    public function indexOrderCount(Request $request)
+    {
+        $orders = Order::where($request->except(['payment_status', "query_string"]));
+
+        if ($request->exists('payment_status')) {
+            $payment_status = $request->input('payment_status');
+            $orders = $orders->whereHas("paymentMethod", function ($q) use ($payment_status) {
+                $q->where('paid', '=', $payment_status);
+            });
+            if ($payment_status == 0) {
+                // If the payment status is 0, exclude any orders with a status of cancelled. 10
+                $orders = $orders->where('status_id', '!=', 10);
+            }
+        }
+
+        if ($request->exists("query_string")) {
+            $query_string = $request->input("query_string");
+            $orders = $orders->where(function ($q) use ($query_string) {
+                $q->where(function ($q) use ($query_string) {
+                    $q->where('order_number', 'like', "%$query_string%")
+                        ->orWhere('invoice_number', 'like', "%$query_string%");
+                })
+                    ->orWhereHas('items.product', function ($q) use ($query_string) {
+                        $q->where('name', 'like', "%$query_string%");
+                    })
+                    ->orWhereHas('billingCustomer', function ($q) use ($query_string) {
+                        $q->where('first_name', 'like', "%$query_string%")
+                            ->orWhere('last_name', 'like', "%$query_string%");
+                    })
+                    ->orWhereHas('shippingCustomer', function ($q) use ($query_string) {
+                        $q->where('first_name', 'like', "%$query_string%")
+                            ->orWhere('last_name', 'like', "%$query_string%");
+                    });
+            });
+        }
+
+        $count = $orders->count();
+
+        return response()->json($count, 201);
     }
 
     public function show(Order $order)

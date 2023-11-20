@@ -109,6 +109,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
+            Route::get("count/filter", "indexOrderCount")->withTrashed();
         });
 
         Route::controller(OrderItemController::class)->group(function () {

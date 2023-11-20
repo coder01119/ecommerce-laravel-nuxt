@@ -185,8 +185,8 @@ export default {
                                 </p>
                             </div>
                         </div>
-                        <div class="mt-5 d-flex justify-content-between">
-                            <div>
+                        <div class="mt-5 d-flex gap-5">
+                            <div style="width: 50%">
                                 <p class="m-0">
                                     {{ order?.billing_customer?.first_name }}
                                     {{ order?.billing_customer?.last_name }}
@@ -389,7 +389,7 @@ export default {
                                 >
                                     <p class="m-0" style="color: #bfbfbf">
                                         Uiterlijke levering bij het Post NL punt
-                                        (vaakeerder)
+                                        (vaak eerder)
                                     </p>
                                     <p class="m-0">
                                         {{
@@ -450,10 +450,13 @@ export default {
                                         style="border-left: 4px solid #f9af00"
                                     >
                                         <p class="m-0">
-                                            <b>{{
-                                                order?.shipping_method?.data
-                                                    ?.sjoeff_pickup_point?.name
-                                            }}</b>
+                                            <b>
+                                                {{
+                                                    order?.shipping_method?.data
+                                                        ?.sjoeff_pickup_point
+                                                        ?.name
+                                                }}
+                                            </b>
                                         </p>
                                         <p class="m-0">
                                             {{

@@ -51,11 +51,13 @@ export default {
                 paid: null,
                 searchQuery: null,
             },
+            unpaidCount: 0,
         };
     },
     async mounted() {
         this.getOrders();
         this.getOrderStatuses();
+        this.getUnpaidCount();
     },
     computed: {
         visiblePages() {
@@ -69,6 +71,17 @@ export default {
                 vipages.push(i);
             }
             return vipages;
+        },
+        totalCount() {
+            let sum = 0;
+
+            for (const key in this.statuses) {
+                if (this.statuses.hasOwnProperty(key)) {
+                    sum += this.statuses[key].count;
+                }
+            }
+
+            return sum;
         },
     },
     watch: {
@@ -90,6 +103,15 @@ export default {
                 .post("/orders/order_statuses_with_count")
                 .then(({ data }) => {
                     this.statuses = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        async getUnpaidCount() {
+            await api
+                .get(`/orders/count/filter?payment_status=0`)
+                .then(({ data }) => {
+                    this.unpaidCount = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
@@ -216,6 +238,13 @@ export default {
                         >
                             Total Orders
                         </p>
+                        <b-badge style="margin-left: 5px">
+                            <count-to
+                                :startVal="0"
+                                :duration="200"
+                                :endVal="totalCount"
+                            ></count-to
+                        ></b-badge>
                     </b-card-body>
                 </b-card>
             </div>
@@ -276,6 +305,13 @@ export default {
                         >
                             Unpaid
                         </p>
+                        <b-badge style="margin-left: 5px">
+                            <count-to
+                                :startVal="0"
+                                :duration="200"
+                                :endVal="unpaidCount"
+                            ></count-to
+                        ></b-badge>
                     </b-card-body>
                 </b-card>
             </div>
@@ -307,20 +343,6 @@ export default {
                                             </b-form>
                                         </div>
                                     </b-col>
-
-                                    <!-- <b-col md="3">
-                                        <b-form-select
-                                            class="form-select"
-                                            aria-label=".form-select-sm example"
-                                            v-model="filter.paid"
-                                        >
-                                            <option value="null">
-                                                Payment Status
-                                            </option>
-                                            <option value="1">Paid</option>
-                                            <option value="0">Unpaid</option>
-                                        </b-form-select>
-                                    </b-col> -->
                                 </b-row>
                             </b-col>
 
