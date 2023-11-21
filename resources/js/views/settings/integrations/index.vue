@@ -47,7 +47,9 @@ export default {
     },
     computed: {},
     watch: {
-        "event.enabled"(newValue, oldValue) {},
+        "event.enabled"(newValue, oldValue) {
+            this.enabledFlag = this.event.enabled == 1 ? true : false;
+        },
         enabledFlag() {
             this.event.enabled = this.enabledFlag ? 1 : 0;
         },
@@ -77,6 +79,7 @@ export default {
             this.dataEdit = false;
         },
         selectIntegration(inte) {
+            console.log("inte", inte);
             this.event = inte;
             this.dataEdit = true;
         },
@@ -85,7 +88,6 @@ export default {
             this.submitted = true;
             if (
                 this.submitted &&
-                this.event.name &&
                 this.event.slug &&
                 this.event.settings.key &&
                 this.event.settings.secret &&
@@ -94,44 +96,28 @@ export default {
                 const data = {
                     enabled: this.event.enabled,
                     settings: {
-                        key: this.event.key,
-                        secret: this.event.secret,
-                        store_url: this.event.store_url,
+                        key: this.event.settings.key,
+                        secret: this.event.settings.secret,
+                        store_url: this.event.settings.store_url,
                     },
                 };
 
                 console.log("___________________", data);
 
-                // // Update category data
-                // api.post("/integrations/" + this.event.slug, data)
-                //     .then(async ({ data }) => {
-                //         toast.success("Success.");
+                // Update category data
+                api.post("/integrations/" + this.event.slug, data)
+                    .then(async ({ data }) => {
+                        toast.success("Success.");
 
-                //         this.getOrderStatuses();
-                //         this.statusModal = false;
-                //     })
-                //     .catch(({ response: { data, status } }) => {
-                //         console.log("Error", data);
-                //         if (status == 400) {
-                //             for (let key in data) {
-                //                 let values = data[key];
-
-                //                 // If there are multiple error messages for the current key
-                //                 if (values.length > 1) {
-                //                     for (let i = 0; i < values.length; i++) {
-                //                         toast.error(`[${key}] ${values[i]}`);
-                //                     }
-                //                 } else {
-                //                     toast.error(`[${key}] ${values[0]}`);
-                //                 }
-                //             }
-                //         } else {
-                //             toast.error("Server Error");
-                //         }
-                //     })
-                //     .finally(() => {
-                //         //
-                //     });
+                        this.getIntegrations();
+                    })
+                    .catch(({ response: { data, status } }) => {
+                        console.log("Error", data);
+                        toast.warn(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
             }
         },
     },
@@ -172,7 +158,7 @@ export default {
                         <b-row>
                             <b-col
                                 sm="6"
-                                class="p-4 border rounded m-3"
+                                class="p-4 border rounded m-3 cursor-pointer"
                                 v-for="integration of integrations"
                                 v-on:click="selectIntegration(integration)"
                                 :class="{
@@ -221,21 +207,6 @@ export default {
                             </div>
                             <div class="mb-3">
                                 <label for="slug-field" class="form-label">
-                                    Name
-                                </label>
-                                <input
-                                    type="text"
-                                    id="slug-field"
-                                    class="form-control"
-                                    placeholder="Enter name"
-                                    v-model="event.name"
-                                    :class="{
-                                        'is-invalid': submitted && !event.name,
-                                    }"
-                                />
-                            </div>
-                            <div class="mb-3">
-                                <label for="slug-field" class="form-label">
                                     Slug
                                 </label>
                                 <input
@@ -277,7 +248,7 @@ export default {
                                     v-model="event.settings.secret"
                                     :class="{
                                         'is-invalid':
-                                            submitted && !event.settings.key,
+                                            submitted && !event.settings.secret,
                                     }"
                                 />
                             </div>
