@@ -1,5 +1,6 @@
 <script>
 import DeleteModal from "./../../components/delete_modal.vue";
+import RestoreModal from "./../../components/restore_modal.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
@@ -26,6 +27,7 @@ export default {
             order: {},
             order_statuses: [],
             deleteModal: false,
+            restoreModal: false,
             ShippingLogo,
         };
     },
@@ -87,13 +89,35 @@ export default {
             this.order_id = data.id;
             this.deleteModal = true;
         },
+        restoreModalToggle(data) {
+            this.order_id = data.id;
+            this.restoreModal = true;
+        },
+        restoreData() {
+            if (this.order_id) {
+                // Add customer data
+                api.post(`/orders/${this.order_id}/restore`)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+                        this.getOrder();
+                        this.restoreModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
+            }
+        },
         deleteData() {
             if (this.order_id) {
                 // Add customer data
                 api.delete(`/orders/${this.order_id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-                        this.getOrders();
+                        this.getOrder();
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -143,6 +167,7 @@ export default {
         Layout,
         PageHeader,
         DeleteModal,
+        RestoreModal,
     },
 };
 </script>
@@ -193,12 +218,22 @@ export default {
                                 </b-button>
                             </router-link>
 
-                            <b-button
+                            <!-- <b-button
                                 variant="danger"
                                 @click="deleteModalToggle(order)"
+                                v-if="!order?.deleteed_at"
                             >
                                 <i class="ph-trash align-middle me-1"></i>
                                 Delete
+                            </b-button> -->
+                            <b-button
+                                variant="info"
+                                @click="restoreModalToggle(order)"
+                            >
+                                <i
+                                    class="ph-clock-clockwise align-middle me-1"
+                                ></i>
+                                Restore
                             </b-button>
                         </div>
                     </b-card-body>
@@ -678,6 +713,11 @@ export default {
             :delete-data="deleteData"
             :delete-modal="deleteModal"
             :set-delete-modal="setDeleteModal"
+        />
+        <RestoreModal
+            :restore-data="restoreData"
+            :restore-modal="restoreModal"
+            :set-restore-modal="setrestoreModal"
         />
     </Layout>
 </template>
