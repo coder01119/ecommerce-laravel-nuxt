@@ -218,17 +218,18 @@ export default {
                                 </b-button>
                             </router-link>
 
-                            <!-- <b-button
+                            <b-button
                                 variant="danger"
                                 @click="deleteModalToggle(order)"
-                                v-if="!order?.deleteed_at"
+                                v-if="!order?.deleted_at"
                             >
                                 <i class="ph-trash align-middle me-1"></i>
                                 Delete
-                            </b-button> -->
+                            </b-button>
                             <b-button
                                 variant="info"
                                 @click="restoreModalToggle(order)"
+                                v-else
                             >
                                 <i
                                     class="ph-clock-clockwise align-middle me-1"
