@@ -496,7 +496,7 @@ export default {
                                                 v-for="product of data.items"
                                             >
                                                 <router-link
-                                                    :to="`/product/${product.id}/view`"
+                                                    :to="`/product/${product.product.id}/view`"
                                                 >
                                                     {{ product.product.name }}
                                                 </router-link>
