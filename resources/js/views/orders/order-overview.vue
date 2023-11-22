@@ -99,7 +99,7 @@ export default {
                 api.post(`/orders/${this.order_id}/restore`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-                        this.getOrder();
+                        this.getOrder(this.order_id);
                         this.restoreModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -117,7 +117,7 @@ export default {
                 api.delete(`/orders/${this.order_id}`)
                     .then(async ({ data }) => {
                         toast.success(data.message);
-                        this.getOrder();
+                        this.getOrder(this.order_id);
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
