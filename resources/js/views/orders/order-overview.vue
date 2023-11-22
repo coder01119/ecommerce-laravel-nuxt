@@ -221,7 +221,7 @@ export default {
                             <b-button
                                 variant="danger"
                                 @click="deleteModalToggle(order)"
-                                v-if="!order?.deleteed_at"
+                                v-if="!order?.deleted_at"
                             >
                                 <i class="ph-trash align-middle me-1"></i>
                                 Delete
