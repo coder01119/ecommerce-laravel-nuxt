@@ -1,21 +1,14 @@
 <script>
-import { GoogleMap, Marker as Markers } from "vue3-google-map";
-import QrcodeVue from "qrcode.vue";
+import DeleteModal from "./../../components/delete_modal.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 import api from "../../utils/api";
 
 import ShippingLogo from "../../../images/shipping-method.png";
+import { toast } from "vue3-toastify";
 
 export default {
-    setup() {
-        const markerClick = () => alert("You clicked in this marker");
-        const center = { lat: -12.043333, lng: -77.028333 };
-        const markerOptions = { position: center, label: "L", title: "Lima" };
-
-        return { center, markerOptions, markerClick };
-    },
     data() {
         return {
             title: "Order Overview",
@@ -32,7 +25,7 @@ export default {
             order_id: null,
             order: {},
             order_statuses: [],
-
+            deleteModal: false,
             ShippingLogo,
         };
     },
@@ -90,6 +83,28 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
+        deleteModalToggle(data) {
+            this.order_id = data.id;
+            this.deleteModal = true;
+        },
+        deleteData() {
+            if (this.order_id) {
+                // Add customer data
+                api.delete(`/orders/${this.order_id}`)
+                    .then(async ({ data }) => {
+                        toast.success(data.message);
+                        this.getOrders();
+                        this.deleteModal = false;
+                    })
+                    .catch(({ response: { data } }) => {
+                        console.log("Error", data);
+                        toast.error(data.message);
+                    })
+                    .finally(() => {
+                        //
+                    });
+            }
+        },
         formatDateYMD(date) {
             const newDate = new Date(date);
             // Formatting options
@@ -127,9 +142,7 @@ export default {
     components: {
         Layout,
         PageHeader,
-        GoogleMap,
-        Markers,
-        QrcodeVue,
+        DeleteModal,
     },
 };
 </script>
@@ -179,6 +192,14 @@ export default {
                                     Edit
                                 </b-button>
                             </router-link>
+
+                            <b-button
+                                variant="danger"
+                                @click="deleteModalToggle(order)"
+                            >
+                                <i class="ph-trash align-middle me-1"></i>
+                                Delete
+                            </b-button>
                         </div>
                     </b-card-body>
                 </b-card>
@@ -652,5 +673,11 @@ export default {
                 </b-card>
             </b-col>
         </b-row>
+
+        <DeleteModal
+            :delete-data="deleteData"
+            :delete-modal="deleteModal"
+            :set-delete-modal="setDeleteModal"
+        />
     </Layout>
 </template>
