@@ -12,16 +12,19 @@ class OrderShippingObserver
      */
     public function created(OrderShipping $orderShipping): void
     {
-        $order = $orderShipping->order()->first();
-        if ($order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
+        $woocommerce = resolve("woocommerce");
 
-            $woocommerce_data = array(
-                "shipping" => $orderShipping,
-            );
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
+        if($woocommerce->getEnabled()){
+            $order = $orderShipping->order()->first();
+            if ($order->woocommerceOrder()->exists()) {
+                $woocommerce_order = $order->woocommerceOrder()->first();
+    
+                $woocommerce_data = array(
+                    "shipping" => $orderShipping,
+                );
+    
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
+            }
         }
     }
 
@@ -30,16 +33,20 @@ class OrderShippingObserver
      */
     public function updated(OrderShipping $orderShipping): void
     {
-        $order = $orderShipping->order()->first();
-        if ($order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
+        $woocommerce = resolve("woocommerce");
 
-            $woocommerce_data = array(
-                "shipping" => $orderShipping->load("method"),
-            );
+        if($woocommerce->getEnabled()){
+            $order = $orderShipping->order()->first();
+            if ($order->woocommerceOrder()->exists()) {
+                $woocommerce_order = $order->woocommerceOrder()->first();
+                $woocommerce = resolve("woocommerce");
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
+                $woocommerce_data = array(
+                    "shipping" => $orderShipping->load("method"),
+                );
+
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
+            }
         }
     }
 }
