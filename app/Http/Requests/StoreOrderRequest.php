@@ -18,7 +18,8 @@ class StoreOrderRequest extends BaseRequest
             "date_end" => "required|date",
             "status_id" => "required|exists:orders_statuses,id",
             "order_number" => "",
-            "invoice_number" => "unique:orders,invoice_number|nullable"
+            "invoice_number" => "unique:orders,invoice_number|nullable",
+            "order_note" => ""
         ];
     }
 

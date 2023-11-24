@@ -12,17 +12,20 @@ class OrderItemObserver
      */
     public function created(OrderItem $order_item): void
     {
-        $order = $order_item->order()->first();
+        $woocommerce = resolve("woocommerce");
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled()){
+            $order = $order_item->order()->first();
 
-            $woocommerce_data = array(
-                "items" => array($order_item->load("parent", "product")),
-            );    
-
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            if($order->woocommerceOrder()->exists()){
+                $woocommerce_order = $order->woocommerceOrder()->first();
+    
+                $woocommerce_data = array(
+                    "items" => array($order_item->load("parent", "product")),
+                );    
+    
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            }
         }
     }
 
@@ -31,17 +34,21 @@ class OrderItemObserver
      */
     public function updated(OrderItem $order_item): void
     {
-        $order = $order_item->order()->first();
+        $woocommerce = resolve("woocommerce");
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled()){
+            $order = $order_item->order()->first();
 
-            $woocommerce_data = array(
-                "items" => array($order_item->load("parent", "product"))
-            );    
+            if($order->woocommerceOrder()->exists()){
+                $woocommerce_order = $order->woocommerceOrder()->first();
+                $woocommerce = resolve("woocommerce");
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+                $woocommerce_data = array(
+                    "items" => array($order_item->load("parent", "product"))
+                );    
+
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            }
         }
     }
 
@@ -50,18 +57,23 @@ class OrderItemObserver
      */
     public function deleting(OrderItem $order_item): void
     {
-        $order = $order_item->order()->first();
+        $woocommerce = resolve("woocommerce");
 
-        if($order->woocommerceOrder()->exists()){
-            $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled()){
+            $order = $order_item->order()->first();
 
-            $woocommerce_data = array(
-                "items" => array($order_item->load("parent", "product")),
-                "items_action" => "delete"
-            );    
+            if($order->woocommerceOrder()->exists()){
+                $woocommerce_order = $order->woocommerceOrder()->first();
+                $woocommerce = resolve("woocommerce");
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+                $woocommerce_data = array(
+                    "items" => array($order_item->load("parent", "product")),
+                    "items_action" => "delete"
+                );    
+
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            }
+
         }
 
     }

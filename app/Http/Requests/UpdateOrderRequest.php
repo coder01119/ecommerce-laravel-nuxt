@@ -29,7 +29,8 @@ class UpdateOrderRequest extends BaseRequest
             "invoice_number" => [
                 "nullable",
                 Rule::unique("orders", "invoice_number")->ignore($order_id),
-            ]
+            ],
+            "order_note" => ""
         ];
     }
 

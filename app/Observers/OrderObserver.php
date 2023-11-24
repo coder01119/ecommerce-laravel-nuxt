@@ -19,14 +19,15 @@ class OrderObserver
      */
     public function updated(Order $order): void
     {
-        if($order->woocommerceOrder()->exists()){
+        $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()){
             $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
 
             $woocommerce_data = array(
                 "status" => $order->status()->first()->slug,
                 "date_start" => $order->date_start,
                 "date_end" => $order->date_end,
+                "order_note" => $order->order_noter
             );    
 
             $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
@@ -38,9 +39,9 @@ class OrderObserver
      */
     public function deleting(Order $order): void
     {
-        if($order->woocommerceOrder()->exists()){
+        $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()){
             $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
 
             $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(), 'DELETE');
         }
@@ -52,9 +53,9 @@ class OrderObserver
      */
     public function restored(Order $order): void
     {
-        if($order->woocommerceOrder()->exists()){
+        $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()){
             $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
 
             $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
                 "status" => $order->status()->first()->slug
@@ -67,9 +68,9 @@ class OrderObserver
      */
     public function forceDeleting(Order $order): void
     {
-        if($order->woocommerceOrder()->exists()){
+        $woocommerce = resolve("woocommerce");
+        if($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()){
             $woocommerce_order = $order->woocommerceOrder()->first();
-            $woocommerce = resolve("woocommerce");
 
             $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
                 "force" => true
