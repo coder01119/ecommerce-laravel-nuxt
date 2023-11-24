@@ -22,7 +22,8 @@ class Order extends Model
       "prev_status_id",
       "total",
       "order_number",
-      "invoice_number"
+      "invoice_number", 
+      "order_note"
     ];
 
     protected $with = [
