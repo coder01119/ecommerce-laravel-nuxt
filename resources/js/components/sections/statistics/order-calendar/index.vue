@@ -273,7 +273,7 @@ export default {
 
     <b-modal
         v-model="eventModal"
-        :title="`Order #${order?.id}`"
+        :title="`Order Detail`"
         title-class="text-black font-18"
         hide-footer
         body-class="p-4"
@@ -283,7 +283,56 @@ export default {
         centered
     >
         <div class="event-details">
-            <b-row>
+            <div
+                class="d-flex justify-content-between align-items-center border-bottom pb-3"
+            >
+                <h3 class="m-0 p-0">#{{ order?.id }}</h3>
+                <div
+                    class="d-flex jusitfy-content-end align-items-center gap-3"
+                >
+                    <div
+                        class="d-flex justify-content-center align-items-center gap-4"
+                    >
+                        <div class="text-end">
+                            <p class="text-muted mb-2">Order datum</p>
+                            <h6 class="fs-md mb-0">
+                                {{ formatDateYMD(order?.created_at) }}
+                            </h6>
+                        </div>
+
+                        <div class="text-end">
+                            <p class="text-muted mb-2">Begindatum</p>
+                            <h6 class="fs-md mb-0">
+                                {{ formatDateYMD(order?.date_start) }}
+                            </h6>
+                        </div>
+
+                        <div class="text-end">
+                            <p class="text-muted mb-2">Einddatum</p>
+                            <h6 class="fs-md mb-0">
+                                {{ formatDateYMD(order?.date_end) }}
+                            </h6>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <router-link
+                            :to="`/order/${order?.id}/invoice`"
+                            class="btn btn-primary"
+                        >
+                            <i class="ph-download-simple align-middle"> </i>
+                            Invoice
+                        </router-link>
+
+                        <router-link :to="`/order/${order?.id}/view`">
+                            <b-button variant="secondary">
+                                <i class="ph-eye align-middle"></i>
+                                View
+                            </b-button>
+                        </router-link>
+                    </div>
+                </div>
+            </div>
+            <b-row class="mt-3 border-bottom pb-3">
                 <b-col md="3">
                     <div class="flex-grow-1">
                         <b-card-title title-tag="h6" class="mb-3">
@@ -581,27 +630,7 @@ export default {
 
             <b-row>
                 <b-col xxl="9" lg="9">
-                    <b-row class="gy-1">
-                        <b-col sm="4">
-                            <div
-                                class="text-center border border-dashed p-3 rounded"
-                            >
-                                <p class="text-muted mb-2">Order Date</p>
-                                <h6 class="fs-md mb-0">
-                                    {{ formatDateYMD(order?.date_start) }}
-                                </h6>
-                            </div>
-                        </b-col>
-                        <b-col sm="4">
-                            <div
-                                class="text-center border border-dashed p-3 rounded"
-                            >
-                                <p class="text-muted mb-2">Delivery Date</p>
-                                <h6 class="fs-md mb-0">
-                                    {{ formatDateYMD(order?.date_end) }}
-                                </h6>
-                            </div>
-                        </b-col>
+                    <b-row class="gy-1 justify-content-end">
                         <b-col sm="4">
                             <div
                                 class="text-center border border-dashed p-3 rounded"
@@ -668,22 +697,6 @@ export default {
                     </b-card>
                 </b-col>
             </b-row>
-        </div>
-        <div class="mt-3 d-flex justify-content-end gap-2">
-            <router-link
-                :to="`/order/${order?.id}/invoice`"
-                class="btn btn-primary"
-            >
-                <i class="ph-download-simple align-middle me-1"> </i>
-                Invoice
-            </router-link>
-
-            <router-link :to="`/order/${order?.id}/view`">
-                <b-button variant="secondary">
-                    <i class="ph-eye align-middle me-1"></i>
-                    View
-                </b-button>
-            </router-link>
         </div>
     </b-modal>
 </template>
