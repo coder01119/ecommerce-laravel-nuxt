@@ -286,7 +286,7 @@ export default {
             <div
                 class="d-flex justify-content-between align-items-center border-bottom pb-3"
             >
-                <h3 class="m-0 p-0">#{{ order?.id }}</h3>
+                <h3 class="m-0 p-0">#{{ order?.order_number }}</h3>
                 <div
                     class="d-flex jusitfy-content-end align-items-center gap-3"
                 >
