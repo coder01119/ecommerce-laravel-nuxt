@@ -222,6 +222,15 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/order-calendar" class="nav-link menu-link">
+                    <i class="ph-calendar"></i>
+                    <span data-key="t-order-calendar">{{
+                        $t("t-order-calendar")
+                    }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <router-link to="/orders" class="nav-link menu-link">
                     <i class="ph-list"></i>
                     <span data-key="t-orders">{{ $t("t-orders") }}</span>
