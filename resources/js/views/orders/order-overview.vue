@@ -187,19 +187,32 @@ export default {
                                 #{{ order?.order_number }}
                             </h6>
                         </div>
-                        <div class="flex-shrink-0 text-end">
-                            <h6 class="fs-md mb-2">
-                                {{ formatDateYMD(order?.created_at) }}
-                                <i
-                                    class="bi bi-calendar4-event align-baseline ms-1"
-                                ></i>
-                            </h6>
-                            <p class="text-muted mb-0">
-                                {{ formatDateHM(order?.created_at) }}
-                                <i class="bi bi-clock align-baseline ms-1"></i>
-                            </p>
-                        </div>
-                        <div class="d-flex gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <div
+                                class="d-flex justify-content-center align-items-center gap-4 me-3"
+                            >
+                                <div class="text-end">
+                                    <p class="text-muted mb-2">Order datum</p>
+                                    <h6 class="fs-md mb-0">
+                                        {{ formatDateYMD(order?.created_at) }}
+                                    </h6>
+                                </div>
+
+                                <div class="text-end">
+                                    <p class="text-muted mb-2">Begindatum</p>
+                                    <h6 class="fs-md mb-0">
+                                        {{ formatDateYMD(order?.date_start) }}
+                                    </h6>
+                                </div>
+
+                                <div class="text-end">
+                                    <p class="text-muted mb-2">Einddatum</p>
+                                    <h6 class="fs-md mb-0">
+                                        {{ formatDateYMD(order?.date_end) }}
+                                    </h6>
+                                </div>
+                            </div>
+
                             <router-link
                                 :to="`/order/${order.id}/invoice`"
                                 class="btn btn-primary"
@@ -570,53 +583,6 @@ export default {
                                 </tbody>
                             </table>
                         </div>
-                        <b-row class="gy-3">
-                            <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
-                                    <p class="text-muted mb-2">Order Date</p>
-                                    <h6 class="fs-md mb-0">
-                                        {{ formatDateYMD(order?.date_start) }}
-                                    </h6>
-                                </div>
-                            </b-col>
-                            <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
-                                    <p class="text-muted mb-2">Delivery Date</p>
-                                    <h6 class="fs-md mb-0">
-                                        {{ formatDateYMD(order?.date_end) }}
-                                    </h6>
-                                </div>
-                            </b-col>
-                            <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
-                                    <p class="text-muted mb-2">Order Amount</p>
-                                    <h6 class="fs-md mb-0">
-                                        {{ formatPrice(order?.total) }}
-                                    </h6>
-                                </div>
-                            </b-col>
-                            <b-col sm="6" lg="6" xl="3">
-                                <div
-                                    class="text-center border border-dashed p-3 rounded"
-                                >
-                                    <p class="text-muted mb-2">Order Status</p>
-                                    <h6
-                                        class="fs-md mb-0"
-                                        :style="{
-                                            color: order?.status?.color,
-                                        }"
-                                    >
-                                        {{ order?.status?.name }}
-                                    </h6>
-                                </div>
-                            </b-col>
-                        </b-row>
                     </b-card-body>
                 </b-card>
             </b-col>
@@ -625,9 +591,9 @@ export default {
                     <b-col xxl="12" lg="6">
                         <b-card no-body>
                             <b-card-header>
-                                <b-card-title title-tag="h6" class="mb-0"
-                                    >Total order amount</b-card-title
-                                >
+                                <b-card-title title-tag="h6" class="mb-0">
+                                    Total order amount
+                                </b-card-title>
                             </b-card-header>
                             <b-card-body class="pt-4">
                                 <div class="table-responsive table-card">
