@@ -630,6 +630,21 @@ export default {
 
             <b-row>
                 <b-col xxl="9" lg="9">
+                    <b-row
+                        class="gy-1 justify-content-start"
+                        v-if="order?.note"
+                    >
+                        <b-col sm="4">
+                            <div
+                                class="text-left border border-dashed p-3 rounded"
+                            >
+                                <p class="text-muted mb-2">Order Note</p>
+                                <h6 class="fs-md mb-0">
+                                    {{ order?.note }}
+                                </h6>
+                            </div>
+                        </b-col>
+                    </b-row>
                     <b-row class="gy-1 justify-content-end">
                         <b-col sm="4">
                             <div

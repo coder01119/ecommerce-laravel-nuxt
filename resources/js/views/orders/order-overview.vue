@@ -648,6 +648,21 @@ export default {
             </b-col>
         </b-row>
 
+        <b-row v-if="order?.note">
+            <b-col xxl="12">
+                <b-card no-body>
+                    <b-card-header class="d-flex align-items-center gap-3">
+                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1"
+                            >Product Note</b-card-title
+                        >
+                    </b-card-header>
+                    <b-card-body>
+                        <p>{{ order?.note }}</p>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
+
         <b-row>
             <b-col lg="12">
                 <b-card no-body>

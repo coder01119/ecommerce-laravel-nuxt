@@ -520,6 +520,7 @@ export default {
                         >
                             Opmerkingen:
                         </p>
+                        <p>{{ order?.note }}</p>
                     </b-card-body>
                 </b-card>
                 <!--end card-->
