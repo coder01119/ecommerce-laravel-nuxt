@@ -12,21 +12,6 @@ class OrderItemObserver
      */
     public function created(OrderItem $order_item): void
     {
-        $woocommerce = resolve("woocommerce");
-
-        if($woocommerce->getEnabled()){
-            $order = $order_item->order()->first();
-
-            if($order->woocommerceOrder()->exists()){
-                $woocommerce_order = $order->woocommerceOrder()->first();
-    
-                $woocommerce_data = array(
-                    "items" => array($order_item->load("parent", "product")),
-                );    
-    
-                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-            }
-        }
     }
 
     /**

@@ -12,20 +12,6 @@ class OrderShippingObserver
      */
     public function created(OrderShipping $orderShipping): void
     {
-        $woocommerce = resolve("woocommerce");
-
-        if($woocommerce->getEnabled()){
-            $order = $orderShipping->order()->first();
-            if ($order->woocommerceOrder()->exists()) {
-                $woocommerce_order = $order->woocommerceOrder()->first();
-    
-                $woocommerce_data = array(
-                    "shipping" => $orderShipping,
-                );
-    
-                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
-            }
-        }
     }
 
     /**
