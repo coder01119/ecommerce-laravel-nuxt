@@ -296,7 +296,10 @@ export default {
                                             }}%
                                         </td>
                                     </tr>
-                                    <tr class="align-items-start border">
+                                    <tr
+                                        class="align-items-start border"
+                                        v-if="order?.shipping_method"
+                                    >
                                         <td>1</td>
                                         <td class="">
                                             {{
@@ -517,6 +520,7 @@ export default {
                         >
                             Opmerkingen:
                         </p>
+                        <p>{{ order?.note }}</p>
                     </b-card-body>
                 </b-card>
                 <!--end card-->
