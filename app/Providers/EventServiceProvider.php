@@ -37,7 +37,7 @@ class EventServiceProvider extends ServiceProvider
     {
         Customer::observe(CustomerObserver::class);
         Order::observe(OrderObserver::class);
-        OrderItem::observe(OrderItemObserver::class);
+        //OrderItem::observe(OrderItemObserver::class);
         OrderShipping::observe(OrderShippingObserver::class);
         OrderPaymentMethod::observe(OrderPaymentMethodObserver::class);
     }
