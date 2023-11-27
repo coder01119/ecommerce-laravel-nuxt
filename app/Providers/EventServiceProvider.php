@@ -36,7 +36,7 @@ class EventServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Customer::observe(CustomerObserver::class);
-        //Order::observe(OrderObserver::class);
+        Order::observe(OrderObserver::class);
         OrderItem::observe(OrderItemObserver::class);
         OrderShipping::observe(OrderShippingObserver::class);
         OrderPaymentMethod::observe(OrderPaymentMethodObserver::class);
