@@ -516,7 +516,10 @@ export default {
                                             {{ formatPrice(item.tax_total) }}
                                         </td>
                                     </tr>
-                                    <tr class="align-items-start border">
+                                    <tr
+                                        class="align-items-start border"
+                                        v-if="order?.shipping_method"
+                                    >
                                         <td class="w-100">
                                             <div
                                                 class="product-item d-flex align-items-center gap-2"
