@@ -152,7 +152,7 @@ class OrderItemController extends Controller
             ]);
         }
         
-        $order->save();
+        $order->saveQuietly();
 
         $order_item->fill($request->all())->save();
 
