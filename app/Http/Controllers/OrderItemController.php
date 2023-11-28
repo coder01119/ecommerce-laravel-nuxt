@@ -143,7 +143,7 @@ class OrderItemController extends Controller
                 $parent_order_item->total += $item_total_diff;
                 $parent_order_item->tax_total += ($item_total_diff / 1.21) * 0.21;
 
-                $parent_order_item->save();
+                $parent_order_item->saveQuietly();
             }
 
             $request->merge([
