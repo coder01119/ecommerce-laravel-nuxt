@@ -83,12 +83,12 @@ class OrderItemController extends Controller
                     $parent_order_item->tax_total += $validated['tax_total'];
                 }
     
-                $parent_order_item->save();
+                $parent_order_item->saveQuietly();
             }
     
             if(!empty($order_item)){
                 $order->total += $order_item_total - $order_item->total;
-                $order->save();
+                $order->saveQuietly();
     
                 $order_item->fill($validated)->save();
             }else{
@@ -96,7 +96,7 @@ class OrderItemController extends Controller
                 $order->items()->save($order_item);
     
                 $order->total += $order_item->total;
-                $order->save();
+                $order->saveQuietly();
             }
         }else{
             $validated['total'] = 0;
