@@ -16,6 +16,10 @@ use App\Traits\ShippingCalculationTrait;
 use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
+use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
@@ -368,5 +372,33 @@ class OrderController extends Controller
             $statuses,
             200
         );
+    }
+
+    public function generateInvoicePDF(Order $order)
+    {
+        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+        if (isset($order->shippingMethod->data)) {
+            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+        }
+
+        // Load the HTML template
+        $html = view('invoice.invoice_template', compact('order'))->render();
+
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        // Create a new Dompdf instance
+        $dompdf = new Dompdf($options);
+        $dompdf->setPaper('A4', 'portrait'); // Replace 'A4' with your desired paper size ('letter', 'legal', etc.)
+        // Set the PDF content
+        $dompdf->loadHtml($html);
+
+        // (Optional) Set any additional configuration options for Dompdf
+
+        // Render the PDF
+        $dompdf->render();
+
+        // Generate and return the PDF as a response
+        return $dompdf->stream('invoice.pdf');
     }
 }
