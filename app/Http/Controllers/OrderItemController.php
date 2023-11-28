@@ -12,11 +12,15 @@ use DateTime;
 class OrderItemController extends Controller
 {
     public function index(Order $order){
-        return response()->json($order->items, 201);
+        return response()->json($order->items, 201, array(
+            "Connection" => "close"
+        ));
     }
 
     public function show(OrderItem $order_item){
-        return response()->json($order_item->load(['product', 'parent', 'children']), 201);
+        return response()->json($order_item->load(['product', 'parent', 'children']), 201, array(
+            "Connection" => "close"
+        ));
     }
 
     public function store(StoreOrderItemRequest $request, Order $order){
@@ -103,7 +107,9 @@ class OrderItemController extends Controller
             $order->items()->save($order_item);
         }
 
-        return response()->json($order->load("items"), 200);
+        return response()->json($order->load("items"), 200, array(
+            "Connection" => "close"
+        ));
     }
 
     public function update(UpdateOrderItemRequest $request, Order $order, OrderItem $order_item){
@@ -150,7 +156,9 @@ class OrderItemController extends Controller
 
         $order_item->fill($request->all())->save();
 
-        return response()->json($order->load(["items"]), 200); 
+        return response()->json($order->load(["items"]), 200, array(
+            "Connection" => "close"
+        )); 
     }
 
     public function destroy(Order $order, OrderItem $order_item){
@@ -159,6 +167,8 @@ class OrderItemController extends Controller
         $order_item->delete();
         $order->save();
 
-        return response()->json($order->load(["items"]), 201);
+        return response()->json($order->load(["items"]), 201, array(
+            "Connection" => "close"
+        ));
     }
 }
