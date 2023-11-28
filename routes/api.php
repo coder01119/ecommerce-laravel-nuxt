@@ -107,6 +107,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/payment", "setPaymentMethod")->withTrashed();
             Route::delete("{order}/payment", "destroyPaymentMethod")->withTrashed();
 
+            Route::get("{order}/invoice", "generateInvoicePDF")->withTrashed();
+
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
             Route::get("count/filter", "indexOrderCount")->withTrashed();
