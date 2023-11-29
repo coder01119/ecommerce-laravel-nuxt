@@ -30,6 +30,7 @@ export default {
                     bootstrapPlugin,
                     listPlugin,
                 ],
+                firstDay: 1, // Monday (0: Sunday, 1: Monday, 2: Tuesday, etc.)
                 themeSystem: "bootstrap",
                 headerToolbar: {
                     left: "prev,next today",
@@ -108,6 +109,8 @@ export default {
                         end: new Date(order.date_end),
                         backgroundColor: order.status.color,
                     };
+
+                    console.log("# data", data);
                     items.push(data);
                 });
 
