@@ -41,6 +41,10 @@ export default {
                     this.getInitialView();
                 },
                 events: [],
+                eventDidMount(info) {
+                    info.el.style.backgroundColor = info.backgroundColor;
+                    info.el.style.color = "black";
+                },
                 initialView: this.getInitialView(),
                 initialEvents: [],
                 editable: false,
@@ -76,9 +80,28 @@ export default {
             },
             order: null,
             orders: [],
+            filter: {
+                date_start: null,
+                date_end: null,
+            },
         };
     },
     async mounted() {
+        const currentDate = new Date();
+        this.filter.date_start = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth() - 2,
+            1
+        );
+        this.filter.date_end = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth() + 2,
+            31
+        );
+
+        this.$refs.fullCalendar
+            .getApi()
+            .on("datesSet", this.handleDatesRendered);
         this.getOrders();
     },
     computed: {
@@ -107,23 +130,42 @@ export default {
                         title: `#${order.id}-${order.billing_customer.first_name} ${order.billing_customer.last_name}`,
                         start: new Date(order.date_start),
                         end: new Date(order.date_end),
-                        backgroundColor: order.status.color,
+                        backgroundColor: order.status.color + "E0",
+                        textColor: "black",
                     };
 
-                    console.log("# data", data);
                     items.push(data);
                 });
 
-                console.log("items", items);
                 this.calendarOptions.events = items;
             }
         },
     },
     methods: {
+        handleDatesRendered() {
+            const calendarApi = this.$refs.fullCalendar.getApi();
+            const currentStart = calendarApi.view.currentStart;
+            const currentEnd = calendarApi.view.currentEnd;
+
+            this.filter.date_start = new Date(
+                currentStart.getFullYear(),
+                currentStart.getMonth() - 2,
+                1
+            );
+            this.filter.date_end = new Date(
+                currentEnd.getFullYear(),
+                currentEnd.getMonth() + 2,
+                31
+            );
+
+            // Get Order Data
+            this.getOrders();
+        },
         async getOrders() {
-            console.log("asdf");
             await api
-                .get("/orders")
+                .get(
+                    `/orders?date_start=${this.filter.date_start}&date_end=${this.filter.date_end}`
+                )
                 .then(({ data }) => {
                     this.orders = data;
                 })
@@ -288,7 +330,6 @@ export default {
         <div class="w-100">
             <b-card no-body class="card-h-100">
                 <div class="">
-                    <!-- <div id="calendar"></div> -->
                     <FullCalendar
                         ref="fullCalendar"
                         :options="calendarOptions"
@@ -427,15 +468,9 @@ export default {
                                 {{ formatPrice(order?.shipping_method?.total) }}
                             </p>
                         </div>
-                        <div>
-                            <p class="text-muted mb-0">
-                                Order datum:
-                                {{ formatDateYMD(order?.created_at) }}
-                            </p>
-                        </div>
 
                         <p
-                            class="text-muted mb-0"
+                            class="text-muted mb-1"
                             v-if="
                                 order?.shipping_method?.data
                                     ?.sjoeff_pickup_point
@@ -461,6 +496,10 @@ export default {
                                 order?.shipping_method?.data
                                     ?.sjoeff_pickup_point?.country
                             }}
+                        </p>
+                        <p class="text-muted mb-0">
+                            Order datum:
+                            {{ formatDateYMD(order?.created_at) }}
                         </p>
                     </div>
                 </b-col>

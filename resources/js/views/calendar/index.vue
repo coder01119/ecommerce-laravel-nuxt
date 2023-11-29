@@ -227,7 +227,7 @@ export default {
             }
         },
 
-        // 
+        //
         toggleModal() {
             this.showModal = true;
             this.dataEdit = false;
