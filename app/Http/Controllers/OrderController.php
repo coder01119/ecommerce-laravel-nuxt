@@ -13,6 +13,7 @@ use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Models\WoocommerceOrder;
 use App\Traits\ShippingCalculationTrait;
+use Carbon\Carbon;
 use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
@@ -27,7 +28,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string"]));
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end"]));
 
         if ($request->exists('payment_status')) {
             $payment_status = $request->input('payment_status');
@@ -58,6 +59,19 @@ class OrderController extends Controller
                         $q->where('first_name', 'like', "%$query_string%")
                             ->orWhere('last_name', 'like', "%$query_string%");
                     });
+            });
+        }
+
+
+        if ($request->exists('date_start') && $request->exists('date_end')) {
+            $date_start = Carbon::createFromFormat('D M d Y H:i:s e+', $request->input('date_start'))->startOfDay();
+            $date_end = Carbon::createFromFormat('D M d Y H:i:s e+', $request->input('date_end'))->endOfDay();
+
+            $orders = $orders->where(function ($q) use ($date_start, $date_end) {
+                $q->where(function ($q) use ($date_start, $date_end) {
+                    $q->where('date_start', '>=', $date_start)
+                        ->where('date_end', '<=', $date_end);
+                });
             });
         }
 
