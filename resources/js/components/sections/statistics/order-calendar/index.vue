@@ -323,13 +323,6 @@ export default {
                         class="d-flex justify-content-center align-items-center gap-4"
                     >
                         <div class="text-end">
-                            <p class="text-muted mb-2">Order datum</p>
-                            <h6 class="fs-md mb-0">
-                                {{ formatDateYMD(order?.created_at) }}
-                            </h6>
-                        </div>
-
-                        <div class="text-end">
                             <p class="text-muted mb-2">Begindatum</p>
                             <h6 class="fs-md mb-0">
                                 {{ formatDateYMD(order?.date_start) }}
@@ -434,6 +427,13 @@ export default {
                                 {{ formatPrice(order?.shipping_method?.total) }}
                             </p>
                         </div>
+                        <div>
+                            <p class="text-muted mb-0">
+                                Order datum:
+                                {{ formatDateYMD(order?.created_at) }}
+                            </p>
+                        </div>
+
                         <p
                             class="text-muted mb-0"
                             v-if="
