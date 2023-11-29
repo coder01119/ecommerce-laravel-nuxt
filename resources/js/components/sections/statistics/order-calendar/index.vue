@@ -41,6 +41,12 @@ export default {
                     this.getInitialView();
                 },
                 events: [],
+                eventDidMount(info) {
+                    // Events longer than 2 days
+                    console.log("info", info);
+                    info.el.style.backgroundColor = info.backgroundColor;
+                    info.el.style.color = "white";
+                },
                 initialView: this.getInitialView(),
                 initialEvents: [],
                 editable: false,
