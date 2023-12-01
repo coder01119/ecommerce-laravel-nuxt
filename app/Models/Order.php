@@ -14,16 +14,16 @@ class Order extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-      "billing_customer_id",
-      "shipping_customer_id",
-      "date_start",
-      "date_end",
-      "status_id",
-      "prev_status_id",
-      "total",
-      "order_number",
-      "invoice_number", 
-      "order_note"
+        "billing_customer_id",
+        "shipping_customer_id",
+        "date_start",
+        "date_end",
+        "status_id",
+        "prev_status_id",
+        "total",
+        "order_number",
+        "invoice_number",
+        "order_note"
     ];
 
     protected $with = [
@@ -32,45 +32,46 @@ class Order extends Model
         'shippingCustomer',
         'items',
         'paymentMethod',
-        'statusesHistory'
+        'statusesHistory',
+        "shippingMethod"
     ];
 
-    public function status() : BelongsTo
+    public function status(): BelongsTo
     {
         return $this->belongsTo(OrderStatus::class, "status_id");
     }
 
-    public function billingCustomer() : BelongsTo
+    public function billingCustomer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, "billing_customer_id");
     }
 
-    public function shippingCustomer() : BelongsTo
+    public function shippingCustomer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, "shipping_customer_id");
     }
 
-    public function items() : HasMany 
+    public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class, "order_id");
     }
 
-    public function shippingMethod() : HasOne 
+    public function shippingMethod(): HasOne
     {
         return $this->hasOne(OrderShipping::class, "order_id");
     }
 
-    public function paymentMethod() : HasOne
+    public function paymentMethod(): HasOne
     {
         return $this->hasOne(OrderPaymentMethod::class, "order_id");
     }
 
-    public function statusesHistory() : HasMany
+    public function statusesHistory(): HasMany
     {
         return $this->hasMany(OrderStatusHistory::class, "order_id")->orderBy("created_at", "DESC");
     }
 
-    public function woocommerceOrder() : HasOne
+    public function woocommerceOrder(): HasOne
     {
         return $this->hasOne(WoocommerceOrder::class, "order_id");
     }
