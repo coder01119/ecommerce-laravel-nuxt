@@ -36,6 +36,10 @@ export default {
             event: {
                 name: "",
                 cost: "",
+                amount_days_before: 1,
+                amount_days_after: 1,
+                admin_amount_days_before: 1,
+                admin_amount_days_after: 1,
             },
         };
     },
@@ -99,7 +103,15 @@ export default {
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (this.submitted && this.event.name && this.event.cost) {
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.cost &&
+                    this.event.amount_days_before &&
+                    this.event.amount_days_after &&
+                    this.event.admin_amount_days_before &&
+                    this.event.admin_amount_days_after
+                ) {
                     const method = {
                         ...this.event,
                     };
@@ -127,7 +139,15 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (this.submitted && this.event.name && this.event.cost) {
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.cost &&
+                    this.event.amount_days_before &&
+                    this.event.amount_days_after &&
+                    this.event.admin_amount_days_before &&
+                    this.event.admin_amount_days_after
+                ) {
                     const method = {
                         ...this.event,
                     };
@@ -224,7 +244,7 @@ export default {
         <PageHeader :title="title" :items="items" />
 
         <b-row class="justify-content-start">
-            <b-col :xxl="6" class="m-auto">
+            <b-col :xxl="12" class="m-auto">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
@@ -280,6 +300,14 @@ export default {
                                         <tr>
                                             <th>Name</th>
                                             <th>Cost</th>
+                                            <th>
+                                                Amount Days
+                                                Before(Customer/Admin)
+                                            </th>
+                                            <th>
+                                                Amount Days
+                                                After(Customer/Admin)
+                                            </th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -297,6 +325,20 @@ export default {
                                             </td>
                                             <td>{{ data.name }}</td>
                                             <td>{{ data.cost }}</td>
+                                            <td>
+                                                {{ data.amount_days_before }} /
+
+                                                {{
+                                                    data.admin_amount_days_before
+                                                }}
+                                            </td>
+                                            <td>
+                                                {{ data.amount_days_after }} /
+
+                                                {{
+                                                    data.admin_amount_days_after
+                                                }}
+                                            </td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link
@@ -447,6 +489,68 @@ export default {
                     v-model="event.cost"
                     :class="{
                         'is-invalid': submitted && !event.cost,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="adb-field" class="form-label">
+                    Amount Days Before (Customer)
+                </label>
+                <input
+                    type="number"
+                    id="adb-field"
+                    class="form-control"
+                    placeholder="Enter amount days before"
+                    v-model="event.amount_days_before"
+                    :class="{
+                        'is-invalid': submitted && !event.amount_days_before,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="ada-field" class="form-label">
+                    Amount Days After (Customer)
+                </label>
+                <input
+                    type="number"
+                    id="ada-field"
+                    class="form-control"
+                    placeholder="Enter amount days after"
+                    v-model="event.amount_days_after"
+                    :class="{
+                        'is-invalid': submitted && !event.amount_days_after,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="adb-field" class="form-label">
+                    Amount Days Before (Admin)
+                </label>
+                <input
+                    type="number"
+                    id="adb-field"
+                    class="form-control"
+                    placeholder="Enter amount days before"
+                    v-model="event.admin_amount_days_before"
+                    :class="{
+                        'is-invalid':
+                            submitted && !event.admin_amount_days_before,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="ada-field" class="form-label">
+                    Amount Days After (Admin)
+                </label>
+                <input
+                    type="number"
+                    id="ada-field"
+                    class="form-control"
+                    placeholder="Enter amount days after"
+                    v-model="event.admin_amount_days_after"
+                    :class="{
+                        'is-invalid':
+                            submitted && !event.admin_amount_days_after,
                     }"
                 />
             </div>

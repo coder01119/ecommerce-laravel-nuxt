@@ -15,15 +15,19 @@ class UpdateShippingMethodRequest extends BaseRequest
             "name" => "",
             "cost" => "",
             "amount_days_before" => "integer",
-            "amount_days_after" => "integer"
+            "amount_days_after" => "integer",
+            "admin_amount_days_before" => "integer",
+            "admin_amount_days_after" => "integer"
         ];
     }
 
-    public function messages():array
+    public function messages(): array
     {
         return [
-            'amount_days_before.integer' => "The amount of days before has to be integer",
-            'amount_days_after.integer' => "The amount of days after has to be integer",
+            'amount_days_before.integer' => "The amount of days before(Customer) has to be integer",
+            'amount_days_after.integer' => "The amount of days after(Customer) has to be integer",
+            'admin_amount_days_before.integer' => "The amount of days before(Admin) has to be integer",
+            'admin_amount_days_after.integer' => "The amount of days after(Admin) has to be integer",
         ];
     }
 }

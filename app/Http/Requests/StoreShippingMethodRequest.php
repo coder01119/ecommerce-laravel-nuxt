@@ -15,17 +15,21 @@ class StoreShippingMethodRequest extends BaseRequest
             "name" => "required",
             "cost" => "required",
             "amount_days_before" => "integer",
-            "amount_days_after" => "integer"
+            "amount_days_after" => "integer",
+            "admin_amount_days_before" => "integer",
+            "admin_amount_days_after" => "integer"
         ];
     }
 
-    public function messages():array
+    public function messages(): array
     {
         return [
             'name.required' => "The name is required",
             'cost.required' => "The cost is required",
             'amount_days_before.integer' => "The amount of days before has to be integer",
             'amount_days_after.integer' => "The amount of days after has to be integer",
+            'admin_amount_days_before.integer' => "The amount of days before(Admin) has to be integer",
+            'admin_amount_days_after.integer' => "The amount of days after(Admin) has to be integer",
         ];
     }
 }

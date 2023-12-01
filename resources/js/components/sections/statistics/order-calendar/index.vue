@@ -127,12 +127,30 @@ export default {
                 this.orders.map((order) => {
                     const data = {
                         id: order.id,
-                        title: `#${order.id}-${order.billing_customer.first_name} ${order.billing_customer.last_name}`,
-                        start: new Date(order.date_start),
-                        end: new Date(order.date_end),
+                        orderNumber: order.order_number,
+                        title: `#${order.order_number}-${order.billing_customer.first_name} ${order.billing_customer.last_name}`,
+                        start: this.calculateDiffDate(
+                            order?.date_start,
+                            -order?.shipping_method?.method
+                                ?.admin_amount_days_before
+                        ),
+                        end: this.calculateDiffDate(
+                            order?.date_end,
+                            order?.shipping_method?.method
+                                ?.admin_amount_days_after
+                        ),
                         backgroundColor: order.status.color + "E0",
                         textColor: "black",
                     };
+                    console.log(
+                        "data",
+                        data,
+                        order?.date_start,
+                        -order?.shipping_method?.method
+                            ?.admin_amount_days_before,
+                        order?.date_end,
+                        order?.shipping_method?.method?.admin_amount_days_after
+                    );
 
                     items.push(data);
                 });
@@ -316,6 +334,17 @@ export default {
                 .catch((error) => {
                     // Handle error
                 });
+        },
+
+        calculateDiffDate(date, diff) {
+            var updatedDate = new Date(date);
+            updatedDate.setDate(updatedDate.getDate() + diff);
+
+            if (updatedDate.getDay() === 0) {
+                updatedDate.setDate(updatedDate.getDate() + 1);
+            }
+
+            return updatedDate;
         },
     },
     components: {
