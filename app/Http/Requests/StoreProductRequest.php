@@ -20,6 +20,7 @@ class StoreProductRequest extends BaseRequest
             "description" => "",
             "thumbnail" => "file|image",
             "extra_day_price" => "decimal:0,2",
+            "qr_code_url" => "url|nullable"
         ];
     }
 
@@ -33,6 +34,7 @@ class StoreProductRequest extends BaseRequest
             "extra_day_price.decimal" => "The extra day price has to be in decimal with 2 digits after the decimal point",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
+            "qr_code_url.url" => "QR code should be url"
         ];
     }
 }
