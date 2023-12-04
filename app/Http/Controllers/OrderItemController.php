@@ -12,11 +12,15 @@ use DateTime;
 class OrderItemController extends Controller
 {
     public function index(Order $order){
-        return response()->json($order->items, 201);
+        return response()->json($order->items, 201, array(
+            "Connection" => "close"
+        ));
     }
 
     public function show(OrderItem $order_item){
-        return response()->json($order_item->load(['product', 'parent', 'children']), 201);
+        return response()->json($order_item->load(['product', 'parent', 'children']), 201, array(
+            "Connection" => "close"
+        ));
     }
 
     public function store(StoreOrderItemRequest $request, Order $order){
@@ -79,12 +83,12 @@ class OrderItemController extends Controller
                     $parent_order_item->tax_total += $validated['tax_total'];
                 }
     
-                $parent_order_item->save();
+                $parent_order_item->saveQuietly();
             }
     
             if(!empty($order_item)){
                 $order->total += $order_item_total - $order_item->total;
-                $order->save();
+                $order->saveQuietly();
     
                 $order_item->fill($validated)->save();
             }else{
@@ -92,7 +96,7 @@ class OrderItemController extends Controller
                 $order->items()->save($order_item);
     
                 $order->total += $order_item->total;
-                $order->save();
+                $order->saveQuietly();
             }
         }else{
             $validated['total'] = 0;
@@ -103,7 +107,9 @@ class OrderItemController extends Controller
             $order->items()->save($order_item);
         }
 
-        return response()->json($order->load("items"), 200);
+        return response()->json($order->load("items"), 200, array(
+            "Connection" => "close"
+        ));
     }
 
     public function update(UpdateOrderItemRequest $request, Order $order, OrderItem $order_item){
@@ -137,7 +143,7 @@ class OrderItemController extends Controller
                 $parent_order_item->total += $item_total_diff;
                 $parent_order_item->tax_total += ($item_total_diff / 1.21) * 0.21;
 
-                $parent_order_item->save();
+                $parent_order_item->saveQuietly();
             }
 
             $request->merge([
@@ -146,11 +152,13 @@ class OrderItemController extends Controller
             ]);
         }
         
-        $order->save();
+        $order->saveQuietly();
 
         $order_item->fill($request->all())->save();
 
-        return response()->json($order->load(["items"]), 200); 
+        return response()->json($order->load(["items"]), 200, array(
+            "Connection" => "close"
+        )); 
     }
 
     public function destroy(Order $order, OrderItem $order_item){
@@ -159,6 +167,8 @@ class OrderItemController extends Controller
         $order_item->delete();
         $order->save();
 
-        return response()->json($order->load(["items"]), 201);
+        return response()->json($order->load(["items"]), 201, array(
+            "Connection" => "close"
+        ));
     }
 }
