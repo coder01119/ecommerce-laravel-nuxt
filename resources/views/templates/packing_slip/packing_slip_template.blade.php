@@ -1,0 +1,212 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="nl" lang="nl">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Packing Slip</title>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            text-indent: 0;
+        }
+
+        .s1 {
+            color: black;
+            font-family: "Times New Roman", serif;
+            font-style: normal;
+            font-weight: normal;
+            text-decoration: none;
+            font-size: 10pt;
+        }
+
+        .s2 {
+            color: black;
+            font-family: "Times New Roman", serif;
+            font-style: normal;
+            font-weight: normal;
+            text-decoration: none;
+            font-size: 10pt;
+        }
+
+        .s3 {
+            color: black;
+            font-family: "Arial Black", sans-serif;
+            font-style: normal;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 27pt;
+        }
+
+        p {
+            color: black;
+            font-family: "Arial Black", sans-serif;
+            font-style: normal;
+            font-weight: normal;
+            text-decoration: none;
+            font-size: 15pt;
+            margin: 0pt;
+        }
+
+        .s4 {
+            color: black;
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            font-weight: normal;
+            text-decoration: none;
+            font-size: 10.5pt;
+        }
+
+        .s5 {
+            color: black;
+            font-family: "Arial Black", sans-serif;
+            font-style: normal;
+            font-weight: normal;
+            text-decoration: none;
+            font-size: 16.5pt;
+        }
+
+        @media print {
+            .visible-print {
+                display: block !important;
+            }
+
+            .hidden-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="padding: 38px 77px 40px 77px;">
+
+        <p class="s1">
+        <table border="0" cellspacing="0" cellpadding="0" style="width: 100%;">
+            <tr style="align-items: start;">
+                <td style="width: 100%; padding-bottom: 9px;">
+                    <img width="200" height="53"
+                        src="https://admin.huurbijdaniek.nl/build/images/logo-dark.png" />
+                </td>
+                <td>
+                    {!! DNS1D::getBarcodeHTML($order->order_number, 'C128', 2, 64) !!}
+                </td>
+                <td style="padding-left: 30px;">
+                    {!! DNS1D::getBarcodeHTML($order->order_number . 'R', 'C128', 2, 64) !!}
+                </td>
+            </tr>
+        </table>
+        </p>
+        <p class="s3"
+            style="
+        padding-top: 33px;
+        text-indent: 0pt;
+        line-height: 83%;
+        text-align: left;
+      ">
+            Hee {{ $order->shippingCustomer->first_name }}, leuk dat je bij ons huurt!
+        </p>
+        <p
+            style="
+        padding-top: 20px;
+        text-indent: 0pt;
+        line-height: 33px;
+        text-align: left;
+        font-weight: bold;
+      ">
+            Voordat je de gehuurde spullen gaat gebruiken, check of je alles hebt
+            ontvangen:
+        </p>
+        <div
+            style="
+            margin-top: 20px;
+            border-top: 1px solid #cccccc;
+            border-bottom: 1px solid #cccccc;
+            padding: 0px 10pt 9pt 10pt;
+        ">
+            <p class="s4" style="padding-top: 9pt; text-indent: 0pt; text-align: left">
+                1 Karaoke set
+            </p>
+            <p class="s4" style="padding-top: 9pt; text-indent: 0pt; text-align: left">
+                1 Karaoke set
+            </p>
+            <p class="s4" style="padding-top: 9pt; text-indent: 0pt; text-align: left">
+                1 Karaoke set
+            </p>
+        </div>
+        <p style="text-indent: 0pt; text-align: left"><br /></p>
+
+        <p class="s5"
+            style="
+        padding-top: 4pt;
+        padding-bottom: 2pt;
+        text-indent: 0pt;
+        text-align: right;
+        font-weight: bold;
+      ">
+            H6513
+        </p>
+        <div style="border: 1px solid black; padding: 6pt">
+            <table>
+                <tr>
+                    <td style="width: 100%;">
+                        <p
+                            style="
+                            text-indent: 0pt;
+                            text-align: left;
+                            color: black;
+                            font-family: 'Arial Black', sans-serif;
+                            font-style: normal;
+                            font-weight: bold;
+                            text-decoration: none;
+                            font-size: 13.5pt;
+                        ">
+                            € 20 terugverdienen?
+                        </p>
+                        <p
+                            style="
+                            padding-top: 6px;
+                            text-indent: 0pt;
+                            line-height: 140%;
+                            text-align: left;
+                            color: black;
+                            font-family: Arial, sans-serif;
+                            font-style: normal;
+                            font-weight: normal;
+                            text-decoration: none;
+                            font-size: 9pt;
+                        ">
+                            Plaats een review via de bijgaande QR code met een leuke foto, van
+                            het gebruik van onze set(s), die we op de website mogen
+                            plaatsen.
+                        </p>
+                        <p
+                            style="
+                            text-indent: 0pt;
+                            text-align: left;
+                            color: #000005;
+                            line-height: 140%;
+                            font-family: Arial, sans-serif;
+                            font-style: normal;
+                            font-weight: normal;
+                            text-decoration: none;
+                            font-size: 9pt;
+                        ">
+                            Mail ons het resultaat, dan storten wij direct € 20 retour op je
+                            rekening.
+                        </p>
+                    </td>
+                    <td>
+                        <img src="https://chart.googleapis.com/chart?cht=qr&chl=http%3A%2F%2Fsurl.li%2Ffhgkb&chs=180x180&choe=UTF-8&chld=L|2"
+                            width="110" height="110" />
+
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</body>
+
+</html>

@@ -335,6 +335,32 @@ export default {
                     // Handle error
                 });
         },
+        printPackingSlip() {
+            api.get(`/orders/${this.order?.id}/packingslip`, {
+                responseType: "blob",
+            })
+                .then((response) => {
+                    const url = window.URL.createObjectURL(
+                        new Blob([response.data], { type: "application/pdf" })
+                    );
+
+                    // Open PDF in a new tab
+                    const newTab = window.open();
+                    newTab.document.open();
+                    newTab.document.write(`
+                            <style>
+                                body {
+                                    margin: 0;
+                                }
+                            </style>
+                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
+                        `);
+                    newTab.document.close();
+                })
+                .catch((error) => {
+                    // Handle error
+                });
+        },
 
         calculateDiffDate(date, diff) {
             var updatedDate = new Date(date);
@@ -410,6 +436,10 @@ export default {
                         <b-button variant="primary" @click="printInvoice">
                             <i class="ph-file-pdf align-middle me-1"></i>
                             Invoice
+                        </b-button>
+                        <b-button variant="primary" @click="printPackingSlip">
+                            <i class="ph-file-pdf align-middle me-1"></i>
+                            Packing Slip
                         </b-button>
 
                         <router-link :to="`/order/${order?.id}/view`">

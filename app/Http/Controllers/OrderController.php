@@ -19,6 +19,8 @@ use DateTimeZone;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Milon\Barcode\Facades\DNS1DFacade as DNS1D;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 use Illuminate\Support\Facades\Log;
 
@@ -398,7 +400,7 @@ class OrderController extends Controller
         }
 
         // Load the HTML template
-        $html = view('invoice.invoice_template', compact('order'))->render();
+        $html = view('templates.invoice.invoice_template', compact('order'))->render();
 
         $options = new Options();
         $options->set('isRemoteEnabled', true);
@@ -415,5 +417,30 @@ class OrderController extends Controller
 
         // Generate and return the PDF as a response
         return $dompdf->stream('invoice.pdf');
+    }
+
+    public function generatePackingSlipPDF(Order $order)
+    {
+        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+
+        // Load the HTML template
+        $html = view('templates.packing_slip.packing_slip_template', compact('order'))->render();
+
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        // Create a new Dompdf instance
+        $dompdf = new Dompdf($options);
+        $dompdf->setPaper('A4', 'portrait'); // Replace 'A4' with your desired paper size ('letter', 'legal', etc.)
+        // Set the PDF content
+        $dompdf->loadHtml($html);
+
+        // (Optional) Set any additional configuration options for Dompdf
+
+        // Render the PDF
+        $dompdf->render();
+
+        // Generate and return the PDF as a response
+        return $dompdf->stream('packing_slip.pdf');
     }
 }
