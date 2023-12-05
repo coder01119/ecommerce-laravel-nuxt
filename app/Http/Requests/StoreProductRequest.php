@@ -24,7 +24,7 @@ class StoreProductRequest extends BaseRequest
         ];
     }
 
-    public function messages():array
+    public function messages(): array
     {
         return [
             "category_id.exists" => "The category id is not exists",
