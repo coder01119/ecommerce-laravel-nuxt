@@ -41,7 +41,6 @@ export default {
         },
         setProduct(data) {
             this.product = data;
-            console.log("data", data);
         },
         async getProduct(product_id) {
             this.loading = true;
@@ -51,7 +50,7 @@ export default {
                     this.event = data;
                     this.setProduct(data);
                 })
-                .catch(({ response: { data } }) => {})
+                .catch(({ response: { data, status } }) => {})
                 .finally(() => {
                     this.loading = false;
                 });
@@ -87,14 +86,6 @@ export default {
         <b-row>
             <b-col lg="2">
                 <tabs :currentTab="currentTab" :switchTab="switchTab" />
-
-                <router-link
-                    :to="`/product/${product_id}/view`"
-                    class="btn btn-secondary w-100"
-                >
-                    <i class="ph-eye me-1 align-middle"></i>
-                    Overview
-                </router-link>
             </b-col>
             <b-col lg="10">
                 <div v-if="loading">

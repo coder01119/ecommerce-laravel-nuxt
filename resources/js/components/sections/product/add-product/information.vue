@@ -24,11 +24,12 @@ export default {
                 category_id: null,
                 stock: 0,
                 price: 0,
-                description: null,
+                description: "",
                 thumbnail: null,
                 parent_id: null,
                 attributes_values: [],
                 extra_day_price: 0,
+                qr_code_url: null,
             },
             submitted: false,
             dataEdit: false,
@@ -151,8 +152,7 @@ export default {
                     this.submitted &&
                     this.event.name &&
                     this.event.stock &&
-                    this.event.price &&
-                    this.event.description
+                    this.event.price
                 ) {
                     const formData = new FormData();
 
@@ -161,6 +161,7 @@ export default {
                         formData.append("category_id", this.event?.category_id);
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
+                    formData.append("qr_code_url", this.event.qr_code_url);
                     formData.append("description", this.event.description);
                     formData.append(
                         "extra_day_price",
@@ -186,6 +187,19 @@ export default {
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
+                            if (status == 500) {
+                                for (let key in data) {
+                                    let values = data[key];
+
+                                    if (values.length > 0) {
+                                        values.forEach((value) =>
+                                            toast.error(value)
+                                        );
+                                    }
+                                }
+                            } else {
+                                toast.error("Server Error");
+                            }
                         })
                         .finally(() => {
                             //
@@ -198,18 +212,19 @@ export default {
                     this.event.name &&
                     this.event.stock &&
                     this.event.price &&
-                    this.event.description &&
                     this.dropzoneFile
                 ) {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
-                    if (this.event.category_id)
+                    if (this.event.category_id) {
                         formData.append("category_id", this.event?.category_id);
+                    }
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
                     formData.append("description", this.event.description);
+                    formData.append("qr_code_url", this.event.qr_code_url);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
@@ -230,15 +245,20 @@ export default {
                                 this.switchTab("attributes");
                             }, 500);
                         })
-                        .catch((error) => {
-                            console.log("Error", error);
-                            // for (let key in data) {
-                            //     let values = data[key];
+                        .catch(({ response: { data, status } }) => {
+                            if (status == 500) {
+                                for (let key in data) {
+                                    let values = data[key];
 
-                            //     for (let i = 0; i < values.length; i++) {
-                            //         toast.error(`${values[i]}`);
-                            //     }
-                            // }
+                                    if (values.length > 0) {
+                                        values.forEach((value) =>
+                                            toast.error(value)
+                                        );
+                                    }
+                                }
+                            } else {
+                                toast.error("Server Error");
+                            }
                         })
                         .finally(() => {
                             //
@@ -437,6 +457,35 @@ export default {
                                             />
                                         </div>
                                     </b-col>
+                                    <b-col lg="6">
+                                        <div class="mb-3 d-flex">
+                                            <div class="w-100">
+                                                <label
+                                                    for="productStock"
+                                                    class="form-label"
+                                                >
+                                                    QR Code URL
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    id="productStock"
+                                                    placeholder="Enter stock"
+                                                    v-model="event.qr_code_url"
+                                                    :class="{
+                                                        'is-invalid':
+                                                            submitted &&
+                                                            !event.qr_code_url,
+                                                    }"
+                                                />
+                                            </div>
+                                            <img
+                                                :src="event.qr_code_url"
+                                                alt=""
+                                                height="74"
+                                            />
+                                        </div>
+                                    </b-col>
                                 </b-row>
                             </b-col>
                         </b-row>
@@ -454,8 +503,9 @@ export default {
                                 <b-card-title
                                     title-tag
                                     class="b-card-title mb-3"
-                                    >Description</b-card-title
                                 >
+                                    Description
+                                </b-card-title>
                                 <p class="text-muted">
                                     Product Information refers to any
                                     information held by an organization about
@@ -465,9 +515,8 @@ export default {
                             </b-col>
                             <b-col xxl="8">
                                 <div>
-                                    <label class="form-label"
-                                        >Product Description
-                                        <span class="text-danger">*</span>
+                                    <label class="form-label">
+                                        Product Description
                                     </label>
                                     <div class="ckeditor-classic">
                                         <ckeditor
@@ -475,17 +524,6 @@ export default {
                                             :editor="editor"
                                         ></ckeditor>
                                     </div>
-                                    <!-- <textarea
-                                        class="form-control"
-                                        id="description"
-                                        placeholder="Enter description"
-                                        rows="6"
-                                        v-model="event.description"
-                                        :class="{
-                                            'is-invalid ':
-                                                submitted && !event.description,
-                                        }"
-                                    ></textarea> -->
                                 </div>
                             </b-col>
                         </b-row>

@@ -2,9 +2,13 @@
 export default {
     props: ["currentTab", "switchTab"],
     data() {
-        return {};
+        return {
+            product_id: null,
+        };
     },
-    async mounted() {},
+    async mounted() {
+        this.product_id = this.$route.params.product_id;
+    },
     setup() {},
     computed: {},
     watch: {},
@@ -39,6 +43,14 @@ export default {
             <i class="ph-image"></i>
             <p class="m-0 p-0">Images</p>
         </div>
+
+        <router-link
+            :to="`/product/${product_id}/view`"
+            class="btn btn-secondary w-100"
+        >
+            <i class="ph-eye me-1 align-middle"></i>
+            Overview
+        </router-link>
     </div>
 </template>
 
