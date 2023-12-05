@@ -39,6 +39,20 @@ Here QR-codes which we use:
 
 This QR code is used for Packing Slip function.
 
+### 2.3 Add rule
+
+To start the shipment methode add also rules:
+
+Pick point POST NL:
+1 Verzendlabel(s)
+1 Tyraps voldoende voor elke kist
+
+Afhalen bij Huurbijdaniek:
+1 Tyraps voldoende voor elke kist
+
+Laten Bezorgen door Huurbijdaniek:
+1 Tyraps voldoende voor elke kist
+
 ## 3. Installation
 
 1. Clone the repository: `git clone https://github.com/your-username/project-name.git`

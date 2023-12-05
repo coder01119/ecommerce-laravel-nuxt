@@ -23,7 +23,7 @@ class StoreOrderRequest extends BaseRequest
         ];
     }
 
-    public function messages() : array
+    public function messages(): array
     {
         return [
             "billing_customer_id.required" => "You forgot to add id of billing customer",

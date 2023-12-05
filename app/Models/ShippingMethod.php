@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ShippingMethod extends Model
 {
@@ -19,4 +20,9 @@ class ShippingMethod extends Model
         "admin_amount_days_before",
         "admin_amount_days_after",
     ];
+
+    public function packing_items(): HasMany
+    {
+        return $this->hasMany(ShippingMethodPackingItem::class, "shipping_method_id");
+    }
 }
