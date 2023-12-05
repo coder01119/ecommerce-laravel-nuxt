@@ -447,6 +447,28 @@ export default {
                                 class="px-4"
                             ></div>
                         </div>
+
+                        <div class="mt-4">
+                            <h5 class="fs-md mb-3">QR Code URL:</h5>
+                            <div class="d-flex px-4 align-items-center">
+                                <img
+                                    :src="product?.qr_code_url"
+                                    alt=""
+                                    width="100"
+                                    height="100"
+                                />
+                                <p class="m-0">{{ product?.qr_code_url }}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5 class="fs-md mb-3">Packing Slip Format:</h5>
+
+                            <div
+                                v-html="product?.packing_slip"
+                                class="px-4"
+                            ></div>
+                        </div>
                     </b-card-body>
                 </b-card>
             </b-col>
