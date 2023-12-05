@@ -15,6 +15,7 @@ use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ShippingMethodController;
+use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
 use Automattic\WooCommerce\Client;
 
@@ -134,6 +135,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("shipping_methods")->group(function () {
         Route::controller(ShippingMethodController::class)->group(function () {
             Route::post("{shipping_method}/calculate", "calculateCost");
+        });
+
+        Route::controller(ShippingMethodPackingItemController::class)->group(function () {
+            Route::get("{shipping_method}/packing_items", "index");
+            Route::post('{shipping_method}/packing_items', "store");
+            Route::get("{shipping_method}/packing_items/{packing_item}", "show");
+            Route::put("{shipping_method}/packing_items/{packing_item}", "update");
+            Route::delete("{shipping_method}/packing_items/{packing_item}", "destroy");
         });
     });
 
