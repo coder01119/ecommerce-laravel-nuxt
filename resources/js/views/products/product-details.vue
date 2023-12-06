@@ -462,12 +462,20 @@ export default {
                         </div>
 
                         <div class="mt-4">
-                            <h5 class="fs-md mb-3">Packing Slip Format:</h5>
+                            <h5 class="fs-md mb-3">Packing Items:</h5>
 
-                            <div
-                                v-html="product?.packing_slip"
-                                class="px-4"
-                            ></div>
+                            <div class="px-4">
+                                <div
+                                    v-for="item in product?.packing_items.sort(
+                                        (a, b) => a.sort - b.sort
+                                    )"
+                                >
+                                    {{ item.count }} {{ item.name }}
+                                    <span v-if="item?.linked_product">
+                                        ( {{ item?.linked_product?.name }} )
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </b-card-body>
                 </b-card>

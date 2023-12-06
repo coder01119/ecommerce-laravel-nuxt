@@ -61,4 +61,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductPrice::class, "product_id")->orderBy("price", "DESC");
     }
+
+    public function packingItems(): HasMany
+    {
+        return $this->hasMany(ProductPackingItem::class, "product_id");
+    }
 }

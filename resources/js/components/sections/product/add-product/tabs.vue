@@ -1,53 +1,21 @@
 <script>
 export default {
-    props: ["currentTab", "switchTab"],
-    data() {
-        return {
-            product_id: null,
-        };
-    },
-    async mounted() {
-        this.product_id = this.$route.params.product_id;
-    },
-    setup() {},
-    computed: {},
-    watch: {},
-    methods: {},
-    components: {},
+    props: ["tabs", "currentTab", "switchTab", "overviewLink"],
 };
 </script>
 
 <template>
-    <div class="sticky-side-div">
-        <div
-            class="tab"
-            :class="{ active: currentTab == 'information' }"
-            @click="switchTab('information')"
-        >
-            <i class="ph-house"></i>
-            <p class="m-0 p-0">Information</p>
-        </div>
-        <div
-            class="tab"
-            :class="{ active: currentTab == 'attributes' }"
-            @click="switchTab('attributes')"
-        >
-            <i class="ph-dots-nine"></i>
-            <p class="m-0 p-0">Attributes</p>
-        </div>
-        <div
-            class="tab"
-            :class="{ active: currentTab == 'images' }"
-            @click="switchTab('images')"
-        >
-            <i class="ph-image"></i>
-            <p class="m-0 p-0">Images</p>
-        </div>
-
-        <router-link
-            :to="`/product/${product_id}/view`"
-            class="btn btn-secondary w-100"
-        >
+    <div
+        v-for="tab of tabs"
+        class="tab"
+        :class="{ active: currentTab == tab.slug }"
+        @click="switchTab(tab.slug)"
+    >
+        <i :class="tab.icon"></i>
+        <p class="m-0 p-0">{{ tab.name }}</p>
+    </div>
+    <div v-if="overviewLink">
+        <router-link :to="overviewLink" class="btn btn-secondary w-100">
             <i class="ph-eye me-1 align-middle"></i>
             Overview
         </router-link>

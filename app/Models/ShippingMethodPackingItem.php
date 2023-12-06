@@ -20,7 +20,7 @@ class ShippingMethodPackingItem extends Model
         "shipping_method_id"
     ];
 
-    public function shipping_method(): BelongsTo
+    public function shippingMethod(): BelongsTo
     {
         return $this->belongsTo(ShippingMethod::class, "shipping_method_id");
     }

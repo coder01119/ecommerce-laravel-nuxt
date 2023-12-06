@@ -13,6 +13,7 @@ use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductPackingItemController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
@@ -78,6 +79,14 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{product}/prices", "store");
             Route::put("{product}/prices/{product_price}", "update");
             Route::delete("{product}/prices/{product_price}", "destroy");
+        });
+
+        Route::controller(ProductPackingItemController::class)->group(function () {
+            Route::get("{product}/packing_items", "index");
+            Route::post('{product}/packing_items', "store");
+            Route::get("{product}/packing_items/{packing_item}", "show");
+            Route::put("{product}/packing_items/{packing_item}", "update");
+            Route::delete("{product}/packing_items/{packing_item}", "destroy");
         });
     });
 

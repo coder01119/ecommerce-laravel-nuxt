@@ -21,7 +21,7 @@ class ShippingMethod extends Model
         "admin_amount_days_after",
     ];
 
-    public function packing_items(): HasMany
+    public function packingItems(): HasMany
     {
         return $this->hasMany(ShippingMethodPackingItem::class, "shipping_method_id");
     }
