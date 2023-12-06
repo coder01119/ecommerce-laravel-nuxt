@@ -21,7 +21,7 @@ class ShippingMethodPackingItemController extends Controller
     public function show(ShippingMethod $shipping_method, ShippingMethodPackingItem $packing_item)
     {
         if (ShippingMethod::where('id', "=", $shipping_method->id)->exists()) {
-            return response()->json($packing_item->load(['shipping_method']), 201);
+            return response()->json($packing_item->load(['shippingMethod']), 201);
         } else {
             return response()->json("This product attribute was not found", 400);
         }
@@ -31,7 +31,7 @@ class ShippingMethodPackingItemController extends Controller
     {
         $validated = $request->validated();
 
-        $packing_item = $shipping_method->packing_items()->create($validated);
+        $packing_item = $shipping_method->packingItems()->create($validated);
 
         return response()->json($packing_item, 201);
     }

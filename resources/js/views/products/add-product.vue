@@ -2,10 +2,12 @@
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
-import attributes from "../../components/sections/product/add-product/attributes.vue";
-import information from "../../components/sections/product/add-product/information.vue";
-import tabs from "../../components/sections/product/add-product/tabs.vue";
-import gallery from "../../components/sections/product/add-product/gallery.vue";
+import Tabs from "../../components/sections/product/add-product/tabs.vue";
+import Information from "../../components/sections/product/add-product/information.vue";
+import Attributes from "../../components/sections/product/add-product/attributes.vue";
+import Gallery from "../../components/sections/product/add-product/gallery.vue";
+import PackingItems from "../../components/sections/product/add-product/packing_items.vue";
+
 import api from "../../utils/api";
 
 export default {
@@ -15,19 +17,47 @@ export default {
             product_id: null,
             product: null,
             loading: false,
+            tabs: [
+                {
+                    name: "Information",
+                    slug: "information",
+                    icon: "ph-house",
+                    dataRequire: true,
+                },
+                {
+                    name: "Attributes",
+                    slug: "attributes",
+                    icon: "ph-dots-nine",
+                },
+                {
+                    name: "Images",
+                    slug: "images",
+                    icon: "ph-image",
+                },
+                {
+                    name: "Packing Items",
+                    slug: "packing_items",
+                    icon: "ph-package",
+                },
+            ],
         };
     },
     async mounted() {
         this.product_id = this.$route.params.product_id;
+        if (this.$route.params?.step) {
+            this.currentTab = this.$route.params.step;
+        }
     },
     setup() {},
     computed: {},
     watch: {
         product_id() {
-            console.log("this product_id", this.product_id);
             if (this.product_id) {
                 this.getProduct(this.product_id);
             }
+        },
+        $route(to, from) {
+            this.currentTab = to.params.step;
         },
     },
     methods: {
@@ -36,7 +66,10 @@ export default {
         },
         switchTab(tabName) {
             if (tabName == "information" || this.product?.id) {
-                this.setCurrentTab(tabName);
+                // this.setCurrentTab(tabName);
+                this.$router.push(
+                    `/product/${this.product.id}/edit/${tabName}`
+                );
             }
         },
         setProduct(data) {
@@ -59,10 +92,11 @@ export default {
     components: {
         Layout,
         PageHeader,
-        attributes,
-        information,
-        tabs,
-        gallery,
+        Tabs,
+        Information,
+        Attributes,
+        Gallery,
+        PackingItems,
     },
 };
 </script>
@@ -85,30 +119,41 @@ export default {
 
         <b-row>
             <b-col lg="2">
-                <tabs :currentTab="currentTab" :switchTab="switchTab" />
+                <Tabs
+                    :tabs="tabs"
+                    :currentTab="currentTab"
+                    :switchTab="switchTab"
+                    :overviewLink="'/product/' + product_id + '/view'"
+                />
             </b-col>
             <b-col lg="10">
                 <div v-if="loading">
                     <p class="text-center">Loading</p>
                 </div>
                 <div v-else>
-                    <information
+                    <Information
                         :switchTab="switchTab"
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'information'"
                     />
-                    <attributes
+                    <Attributes
                         :switchTab="switchTab"
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'attributes'"
                     />
-                    <gallery
+                    <Gallery
                         :switchTab="switchTab"
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'images'"
+                    />
+                    <PackingItems
+                        :switchTab="switchTab"
+                        :product="product"
+                        :setProduct="setProduct"
+                        v-if="currentTab == 'packing_items'"
                     />
                 </div>
             </b-col>

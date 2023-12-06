@@ -34,7 +34,14 @@ class ProductController extends Controller
 
         $product->setAttribute("attributes", $attributes->unique()->values());
 
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
+        return response()->json($product->load([
+            "category",
+            "parentProduct",
+            "childrenProducts",
+            "images",
+            "attributeValues",
+            "packingItems"
+        ]), 201);
     }
 
     public function store(StoreProductRequest $request)
@@ -51,7 +58,14 @@ class ProductController extends Controller
 
         $product = Product::create($validated);
 
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
+        return response()->json($product->load([
+            "category",
+            "parentProduct",
+            "childrenProducts",
+            "images",
+            "attributeValues",
+            "packingItems"
+        ]), 201);
     }
 
     public function update(UpdateProductRequest $request, Product $product)
@@ -74,7 +88,14 @@ class ProductController extends Controller
 
         $product->fill($validated)->save();
 
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
+        return response()->json($product->load([
+            "category",
+            "parentProduct",
+            "childrenProducts",
+            "images",
+            "attributeValues",
+            "packingItems"
+        ]), 201);
     }
 
     public function destroy(Product $product)
@@ -126,7 +147,14 @@ class ProductController extends Controller
 
         $product->setAttribute("attributes", $attributes->unique()->values());
 
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
+        return response()->json($product->load([
+            "category",
+            "parentProduct",
+            "childrenProducts",
+            "images",
+            "attributeValues",
+            "packingItems"
+        ]), 201);
     }
 
     public function removeAttributeValue(Product $product, AttributeValue $attribute_value)
@@ -150,7 +178,14 @@ class ProductController extends Controller
             ]));
         }
 
-        return response()->json($product->load(["category", "parentProduct", "childrenProducts", "images", "attributeValues"]), 201);
+        return response()->json($product->load([
+            "category",
+            "parentProduct",
+            "childrenProducts",
+            "images",
+            "attributeValues",
+            "packingItems"
+        ]), 201);
     }
 
     public function removeImage(Product $product, ProductImage $product_image)

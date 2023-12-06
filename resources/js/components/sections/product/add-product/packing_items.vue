@@ -1,63 +1,51 @@
 <script>
-import { SimpleBar } from "simplebar-vue3";
 import { toast } from "vue3-toastify";
 
-import Layout from "../../../layouts/main.vue";
-import PageHeader from "../../../components/page-header.vue";
-import delete_modal from "../../../components/delete_modal.vue";
-import api from "../../../utils/api";
+import DeleteModal from "../../../../components/delete_modal.vue";
+import api from "../../../../utils/api";
 
 export default {
+    setup() {},
+    props: ["switchTab", "product", "setProduct"],
     data() {
         return {
-            title: "Shipping Methods",
-            items: [
-                {
-                    text: "Settings",
-                    href: "/settings",
-                },
-                {
-                    text: "Shipping Methods",
-                    active: true,
-                },
-            ],
-            methods: [],
-
             page: 1,
             perPage: 10,
             pages: [],
+            packingItems: [],
+
+            overviewDetails: null,
+
             //
             submitted: false,
-            methodModal: false,
+            editModal: false,
             dataEdit: false,
             deleteModal: false,
             searchQuery: null,
             editData: "",
             event: {
+                id: "",
                 name: "",
-                cost: "",
-                amount_days_before: 1,
-                amount_days_after: 1,
-                admin_amount_days_before: 1,
-                admin_amount_days_after: 1,
+                count: 1,
+                linked_product_id: null,
+                sort_id: null,
             },
         };
     },
     async mounted() {
-        this.getShippingMethods();
+        this.packingItems = this.product.packing_items.sort(
+            (a, b) => a.sort - b.sort
+        );
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.methods);
+            return this.paginate(this.packingItems);
         },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
-                    return (
-                        data.name.toLowerCase().includes(search) ||
-                        data.cost.toLowerCase().includes(search)
-                    );
+                    return data.value.toLowerCase().includes(search);
                 });
             } else {
                 return this.displayedPosts;
@@ -65,73 +53,71 @@ export default {
         },
     },
     watch: {
-        categories: {},
+        packingItems() {
+            this.setPages();
+        },
+        selectedMethod() {
+            this.getPackingItems();
+        },
     },
     created() {
         this.setPages();
     },
     methods: {
-        async getShippingMethods() {
-            await api
-                .get("/shipping_methods")
-                .then(({ data }) => {
-                    this.methods = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
-
-        // overview-card
-        viewDetails(data) {
-            this.overviewDetails = data;
+        async getPackingItems() {
+            if (this.product?.id) {
+                await api
+                    .get(`/products/${this.product.id}/packing_items`)
+                    .then(({ data }) => {
+                        this.packingItems = data.sort(
+                            (a, b) => a.sort - b.sort
+                        );
+                    })
+                    .catch(({ response: { data } }) => {})
+                    .finally(() => {});
+            } else {
+                this.packingItems = [];
+            }
         },
         setPages() {
-            let numberOfPages = Math.ceil(this.methods.length / this.perPage);
+            let numberOfPages = Math.ceil(
+                this.packingItems.length / this.perPage
+            );
             this.pages = [];
             for (let index = 1; index <= numberOfPages; index++) {
                 this.pages.push(index);
             }
         },
-        paginate(methods) {
+        paginate(packingItems) {
             let page = this.page;
             let perPage = this.perPage;
             let from = page * perPage - perPage;
             let to = page * perPage;
-            return methods.slice(from, to);
+            return packingItems.slice(from, to);
         },
-        //
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.cost &&
-                    this.event.amount_days_before &&
-                    this.event.amount_days_after &&
-                    this.event.admin_amount_days_before &&
-                    this.event.admin_amount_days_after
-                ) {
-                    const method = {
+                if (this.submitted && this.event.name && this.event.count) {
+                    const packingItem = {
                         ...this.event,
                     };
 
-                    // Update category data
-                    api.put("/shipping_methods/" + this.event.id, method)
+                    // Update Packing Item
+                    api.put(
+                        `/products/${this.product.id}/packing_items/${packingItem.id}`,
+                        packingItem
+                    )
                         .then(async ({ data }) => {
-                            toast.success("Success.");
-                            this.getShippingMethods();
-                            this.methodModal = false;
+                            toast.success(
+                                "Packing item was updated successfully."
+                            );
+
+                            this.getPackingItems();
+                            this.editModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
                             console.log("Error", data);
-                            for (let key in data) {
-                                let values = data[key];
-
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`${values[i]}`);
-                                }
-                            }
                         })
                         .finally(() => {
                             //
@@ -139,35 +125,23 @@ export default {
                 }
             } else {
                 this.submitted = true;
-                if (
-                    this.submitted &&
-                    this.event.name &&
-                    this.event.cost &&
-                    this.event.amount_days_before &&
-                    this.event.amount_days_after &&
-                    this.event.admin_amount_days_before &&
-                    this.event.admin_amount_days_after
-                ) {
-                    const method = {
+                if (this.submitted && this.event.name && this.event.count) {
+                    const packingItem = {
                         ...this.event,
                     };
 
-                    // Add customer data
-                    api.post("/shipping_methods", method)
+                    // Add Packing Item
+                    api.post(
+                        `/products/${this.product.id}/packing_items`,
+                        packingItem
+                    )
                         .then(async ({ data }) => {
                             toast.success("Success.");
-                            this.getShippingMethods();
-                            this.methodModal = false;
+                            this.getPackingItems();
+                            this.editModal = false;
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
-                            for (let key in data) {
-                                let values = data[key];
-
-                                for (let i = 0; i < values.length; i++) {
-                                    toast.error(`${values[i]}`);
-                                }
-                            }
                         })
                         .finally(() => {
                             //
@@ -178,13 +152,13 @@ export default {
 
         editDetails(data) {
             this.dataEdit = true;
-            this.methodModal = true;
+            this.editModal = true;
             this.event = { ...data };
             this.submitted = false;
         },
 
         toggleModal() {
-            this.methodModal = true;
+            this.editModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
@@ -194,13 +168,19 @@ export default {
             this.deleteModal = true;
             this.event.id = data.id;
         },
+
         deleteData() {
             if (this.event.id) {
-                // Delete category data
-                api.delete(`/shipping_methods/${this.event.id}`)
+                // Add customer data
+                api.delete(
+                    `/products/${this.product.id}/packing_items/${this.event.id}`
+                )
                     .then(async ({ data }) => {
                         toast.success(data.message);
-                        this.getShippingMethods();
+
+                        this.packingItems = this.packingItems.filter((item) => {
+                            return item.id != this.event.id;
+                        });
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
@@ -212,42 +192,26 @@ export default {
                     });
             }
         },
-
-        formatDate(date) {
-            const newDate = new Date(date);
-            // Formatting options
-            const options = {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-            };
-
-            const formattedDate = newDate.toLocaleDateString("en-US", options);
-            return formattedDate;
-            // Do something with the formatted date
-        },
         setDeleteModal(value) {
             this.deleteModal = value;
         },
     },
     components: {
-        Layout,
-        PageHeader,
-        SimpleBar,
-        delete_modal,
+        DeleteModal,
     },
 };
 </script>
 
 <template>
-    <Layout>
-        <PageHeader :title="title" :items="items" />
-
-        <b-row class="justify-content-start">
-            <b-col :xxl="12" class="m-auto">
+    <div>
+        <b-row id="attributes-list">
+            <b-col class="m-auto">
                 <b-card no-body>
                     <b-card-body>
                         <b-row>
+                            <h5 class="">Packing Items</h5>
+                        </b-row>
+                        <b-row class="mt-2">
                             <b-col lg="8">
                                 <b-row>
                                     <b-col xl="9" lg="7" md="5">
@@ -255,7 +219,7 @@ export default {
                                             <input
                                                 type="text"
                                                 class="form-control search"
-                                                placeholder="Search name and cost"
+                                                placeholder="Search name and count"
                                                 v-model="searchQuery"
                                             />
                                             <i
@@ -267,11 +231,12 @@ export default {
                                         <b-button
                                             variant="subtle-primary"
                                             class="w-100"
-                                            ><i
+                                        >
+                                            <i
                                                 class="bi bi-funnel align-baseline me-1"
                                             ></i>
-                                            Filter</b-button
-                                        >
+                                            Filter
+                                        </b-button>
                                     </b-col>
                                 </b-row>
                             </b-col>
@@ -284,32 +249,19 @@ export default {
                                     ><i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Method</b-button
-                                >
+                                    Add Packing Item
+                                </b-button>
                             </b-col>
                         </b-row>
-                    </b-card-body>
-                </b-card>
-
-                <b-card no-body>
-                    <b-card-body>
                         <div class="p-4 mt-4">
                             <div class="table-responsive table-card">
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
                                             <th>Name</th>
-                                            <th>Cost</th>
-                                            <th>
-                                                Amount Days Before
-                                                <br />
-                                                (Customer/Admin)
-                                            </th>
-                                            <th>
-                                                Amount Days After
-                                                <br />
-                                                (Customer/Admin)
-                                            </th>
+                                            <th>Count</th>
+                                            <th>Linked Product</th>
+                                            <th>Sort</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -322,25 +274,31 @@ export default {
                                                 <b-link
                                                     href="#"
                                                     class="fw-medium link-primary"
-                                                    >0{{ data.id }}</b-link
                                                 >
+                                                    0{{ data.id }}
+                                                </b-link>
                                             </td>
                                             <td>{{ data.name }}</td>
-                                            <td>{{ data.cost }}</td>
+                                            <td>{{ data.count }}</td>
                                             <td>
-                                                {{ data.amount_days_before }} /
-
-                                                {{
-                                                    data.admin_amount_days_before
-                                                }}
+                                                <div
+                                                    v-if="data?.linked_product"
+                                                >
+                                                    <img
+                                                        :src="
+                                                            data?.linked_product
+                                                                ?.thumbnail
+                                                        "
+                                                        alt=""
+                                                        height="30"
+                                                    />
+                                                    {{
+                                                        data?.linked_product
+                                                            ?.name
+                                                    }}
+                                                </div>
                                             </td>
-                                            <td>
-                                                {{ data.amount_days_after }} /
-
-                                                {{
-                                                    data.admin_amount_days_after
-                                                }}
-                                            </td>
+                                            <td>{{ data.sort }}</td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link
@@ -397,7 +355,7 @@ export default {
                                         </span>
                                         of
                                         <span class="fw-semibold">
-                                            {{ methods.length }}
+                                            {{ packingItems.length }}
                                         </span>
                                         Results
                                     </div>
@@ -409,8 +367,9 @@ export default {
                                             href="#"
                                             :disabled="page <= 1"
                                             @click="page--"
-                                            >Previous</b-link
                                         >
+                                            Previous
+                                        </b-link>
                                         <ul
                                             class="pagination listjs-pagination mb-0"
                                         >
@@ -440,8 +399,9 @@ export default {
                                             href="#"
                                             @click="page++"
                                             :disabled="page >= pages.length"
-                                            >Next</b-link
                                         >
+                                            Next
+                                        </b-link>
                                     </div>
                                 </b-col>
                             </b-row>
@@ -450,16 +410,16 @@ export default {
                 </b-card>
             </b-col>
         </b-row>
-    </Layout>
+    </div>
 
     <!-- modal Show -->
     <b-modal
         class="fade"
-        v-model="methodModal"
+        v-model="editModal"
         hide-footer
         header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Shipping Mehtod' : 'Add Shipping Method'"
-        id="methodModal"
+        :title="dataEdit ? 'Edit Packing Item' : 'Add Packing Item'"
+        id="editModal"
         centered
     >
         <b-form
@@ -476,84 +436,49 @@ export default {
                     class="form-control"
                     placeholder="Enter name"
                     v-model="event.name"
-                    :class="{
-                        'is-invalid': submitted && !event.name,
-                    }"
+                    :class="{ 'is-invalid': submitted && !event.name }"
                 />
             </div>
             <div class="mb-3">
-                <label for="cost-field" class="form-label">Cost</label>
-                <input
-                    type="text"
-                    id="cost-field"
-                    class="form-control"
-                    placeholder="Enter cost"
-                    v-model="event.cost"
-                    :class="{
-                        'is-invalid': submitted && !event.cost,
-                    }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="adb-field" class="form-label">
-                    Amount Days Before (Customer)
-                </label>
+                <label for="count-field" class="form-label">Count</label>
                 <input
                     type="number"
-                    id="adb-field"
+                    id="count-field"
                     class="form-control"
-                    placeholder="Enter amount days before"
-                    v-model="event.amount_days_before"
-                    :class="{
-                        'is-invalid': submitted && !event.amount_days_before,
-                    }"
+                    placeholder="Enter count"
+                    v-model="event.count"
+                    :class="{ 'is-invalid': submitted && !event.count }"
                 />
             </div>
             <div class="mb-3">
-                <label for="ada-field" class="form-label">
-                    Amount Days After (Customer)
+                <label for="count-field" class="form-label">
+                    Linked Product
                 </label>
-                <input
-                    type="number"
-                    id="ada-field"
-                    class="form-control"
-                    placeholder="Enter amount days after"
-                    v-model="event.amount_days_after"
-                    :class="{
-                        'is-invalid': submitted && !event.amount_days_after,
-                    }"
-                />
+
+                <b-form-select
+                    class="form-select"
+                    aria-label=".form-select-sm example"
+                    v-model="event.linked_product_id"
+                >
+                    <option></option>
+                    <option
+                        v-for="chProduct of product.children_products"
+                        :key="chProduct.id"
+                        :value="chProduct.id"
+                    >
+                        {{ chProduct.name }}
+                    </option>
+                </b-form-select>
             </div>
             <div class="mb-3">
-                <label for="adb-field" class="form-label">
-                    Amount Days Before (Admin)
-                </label>
+                <label for="sort-field" class="form-label">Sort</label>
                 <input
                     type="number"
-                    id="adb-field"
+                    id="sort-field"
                     class="form-control"
-                    placeholder="Enter amount days before"
-                    v-model="event.admin_amount_days_before"
-                    :class="{
-                        'is-invalid':
-                            submitted && !event.admin_amount_days_before,
-                    }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="ada-field" class="form-label">
-                    Amount Days After (Admin)
-                </label>
-                <input
-                    type="number"
-                    id="ada-field"
-                    class="form-control"
-                    placeholder="Enter amount days after"
-                    v-model="event.admin_amount_days_after"
-                    :class="{
-                        'is-invalid':
-                            submitted && !event.admin_amount_days_after,
-                    }"
+                    placeholder="Enter sort number"
+                    v-model="event.sort"
+                    :class="{ 'is-invalid': submitted && !event.sort }"
                 />
             </div>
             <div>
@@ -561,12 +486,12 @@ export default {
                     <b-button
                         type="button"
                         variant="light"
-                        @click="methodModal = false"
+                        @click="editModal = false"
                     >
                         Close
                     </b-button>
                     <b-button type="submit" variant="success" id="add-btn">
-                        {{ dataEdit ? "Update" : "Add Shipping Method" }}
+                        {{ dataEdit ? "Update" : "Add Packing Item" }}
                     </b-button>
                 </div>
             </div>
@@ -574,7 +499,7 @@ export default {
     </b-modal>
 
     <!-- delete modal -->
-    <delete_modal
+    <DeleteModal
         :delete-data="deleteData"
         :delete-modal="deleteModal"
         :set-delete-modal="setDeleteModal"
