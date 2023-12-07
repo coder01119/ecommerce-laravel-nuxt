@@ -145,11 +145,11 @@
         text-align: right;
         font-weight: bold;
       ">
-            H6513
+            {{ $order->order_number }}
         </p>
         <div style="border: 1px solid black; padding: 6pt">
             <table>
-                <tr>
+                <tr style="align-items: start;">
                     <td style="width: 100%;">
                         <p
                             style="
@@ -200,11 +200,15 @@
                     <td>
                         <img src="https://chart.googleapis.com/chart?cht=qr&chl=http%3A%2F%2Fsurl.li%2Ffhgkb&chs=180x180&choe=UTF-8&chld=L|2"
                             width="110" height="110" />
-
                     </td>
                 </tr>
             </table>
+        </div>
 
+        <div style="width: 100%; margin-top: -50px;">
+            <p style="text-align: center; font-size: 90px; font-weight: bold; opacity: 0.3;">
+                {{ $order->shippingMethod->watermark }}
+            </p>
         </div>
     </div>
 </body>
