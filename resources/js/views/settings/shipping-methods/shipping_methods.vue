@@ -28,6 +28,7 @@ export default {
                 amount_days_after: 1,
                 admin_amount_days_before: 1,
                 admin_amount_days_after: 1,
+                watermark: "",
             },
         };
     },
@@ -43,8 +44,9 @@ export default {
                 const search = this.searchQuery.toLowerCase();
                 return this.displayedPosts.filter((data) => {
                     return (
-                        data.name.toLowerCase().includes(search) ||
-                        data.cost.toLowerCase().includes(search)
+                        data?.name.toLowerCase().includes(search) ||
+                        data?.cost.toLowerCase().includes(search) ||
+                        data?.watermark?.toLowerCase().includes(search)
                     );
                 });
             } else {
@@ -284,7 +286,9 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
-                                            <th>Name</th>
+                                            <th style="max-width: 100px">
+                                                Name
+                                            </th>
                                             <th>Cost</th>
                                             <th class="text-center">
                                                 Amount Days Before
@@ -304,6 +308,7 @@ export default {
                                                     (Customer/Admin)
                                                 </p>
                                             </th>
+                                            <th>Watermark</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -319,8 +324,17 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
-                                            <td>{{ data.name }}</td>
-                                            <td>{{ data.cost }}</td>
+                                            <td>
+                                                {{ data.name }}
+                                            </td>
+                                            <td
+                                                style="
+                                                    max-width: 100px;
+                                                    text-wrap: wrap;
+                                                "
+                                            >
+                                                {{ data.cost }}
+                                            </td>
                                             <td class="text-center">
                                                 {{ data.amount_days_before }} /
 
@@ -334,6 +348,9 @@ export default {
                                                 {{
                                                     data.admin_amount_days_after
                                                 }}
+                                            </td>
+                                            <td>
+                                                {{ data.watermark }}
                                             </td>
                                             <td>
                                                 <div class="d-flex">
@@ -559,6 +576,18 @@ export default {
                         'is-invalid':
                             submitted && !event.admin_amount_days_after,
                     }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="watermark-field" class="form-label">
+                    Watermark
+                </label>
+                <input
+                    type="text"
+                    id="watermark-field"
+                    class="form-control"
+                    placeholder="Enter watermark"
+                    v-model="event.watermark"
                 />
             </div>
             <div>
