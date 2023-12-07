@@ -31,7 +31,7 @@ class ProductPackingItemController extends Controller
     {
         $validated = $request->validated();
 
-        $packing_item = $product->packing_items()->create($validated);
+        $packing_item = $product->packingItems()->create($validated);
 
         return response()->json($packing_item, 201);
     }

@@ -116,12 +116,7 @@ export default {
                     )
                         .then(async ({ data }) => {
                             toast.success("Success.");
-
-                            this.packingItems = this.packingItems.map((item) =>
-                                item.id.toString() == this.event.id.toString()
-                                    ? { ...item, ...this.event }
-                                    : item
-                            );
+                            this.getPackingItems();
                             this.editModal = false;
                         })
                         .catch(({ response: { data, status } }) => {
@@ -145,7 +140,7 @@ export default {
                     )
                         .then(async ({ data }) => {
                             toast.success("Success.");
-                            this.packingItems.unshift(data);
+                            this.getPackingItems();
                             this.editModal = false;
                         })
                         .catch(({ response: { data } }) => {
@@ -189,10 +184,7 @@ export default {
                 )
                     .then(async ({ data }) => {
                         toast.success(data.message);
-
-                        this.packingItems = this.packingItems.filter((item) => {
-                            return item.id != this.event.id;
-                        });
+                        this.getPackingItems();
                         this.deleteModal = false;
                     })
                     .catch(({ response: { data } }) => {
