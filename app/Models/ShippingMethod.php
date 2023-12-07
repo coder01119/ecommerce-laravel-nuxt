@@ -22,6 +22,11 @@ class ShippingMethod extends Model
         "watermark"
     ];
 
+
+    protected $with = [
+        'packingItems',
+    ];
+
     public function packingItems(): HasMany
     {
         return $this->hasMany(ShippingMethodPackingItem::class, "shipping_method_id");

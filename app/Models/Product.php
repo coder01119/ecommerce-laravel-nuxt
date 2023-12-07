@@ -25,6 +25,10 @@ class Product extends Model
         "qr_code_url"
     ];
 
+    protected $with = [
+        "packingItems"
+    ];
+
     protected function thumbnail(): Attribute
     {
         return Attribute::make(

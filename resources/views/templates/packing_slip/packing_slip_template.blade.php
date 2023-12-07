@@ -125,15 +125,30 @@
             border-bottom: 1px solid #cccccc;
             padding: 0px 10pt 9pt 10pt;
         ">
-            <p class="s4" style="padding-top: 9pt; text-indent: 0pt; text-align: left">
-                1 Karaoke set
-            </p>
-            <p class="s4" style="padding-top: 9pt; text-indent: 0pt; text-align: left">
-                1 Karaoke set
-            </p>
-            <p class="s4" style="padding-top: 9pt; text-indent: 0pt; text-align: left">
-                1 Karaoke set
-            </p>
+
+            @foreach ($order->items as $orderItem)
+                @if (!$orderItem->product->parent_id)
+                    @foreach ($orderItem->product->packingItems as $item)
+                        <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                            @if ($item->linked_product_id)
+                                @foreach ($order->items as $orderSubItem)
+                                    @if ($orderSubItem->product_id == $item->linked_product_id)
+                                        {{ $orderSubItem->quantity }} {{ $item->name }}
+                                    @endif
+                                @endforeach
+                            @else
+                                {{ $item->count }} {{ $item->name }}
+                            @endif
+                        </p>
+                    @endforeach
+                @endif
+            @endforeach
+
+            @foreach ($order->shippingMethod->method->packingItems as $item)
+                <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                    {{ $item->count }} {{ $item->name }}
+                </p>
+            @endforeach
         </div>
         <p style="text-indent: 0pt; text-align: left"><br /></p>
 
@@ -207,7 +222,7 @@
 
         <div style="width: 100%; margin-top: -50px;">
             <p style="text-align: center; font-size: 90px; font-weight: bold; opacity: 0.3;">
-                {{ $order->shippingMethod->watermark }}
+                {{ $order->shippingMethod->method->watermark }}
             </p>
         </div>
     </div>
