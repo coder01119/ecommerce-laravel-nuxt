@@ -17,7 +17,7 @@ class StoreProductPackingItemRequest extends FormRequest
             "name" => "required|string",
             "count" => "integer",
             "sort" => "integer",
-            "linked_product_id" => "integer",
+            "linked_product_id" => "",
         ];
     }
 

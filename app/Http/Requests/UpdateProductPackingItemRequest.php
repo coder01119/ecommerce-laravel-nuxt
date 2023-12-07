@@ -17,7 +17,7 @@ class UpdateProductPackingItemRequest extends BaseRequest
             "name" => "required|string",
             "count" => "integer",
             "sort" => "integer",
-            "linked_product_id" => "integer|nullable",
+            "linked_product_id" => "",
         ];
     }
 
