@@ -13,7 +13,7 @@ class ShippingMethodPackingItemController extends Controller
 {
     public function index(ShippingMethod $shipping_method)
     {
-        $packing_items = $shipping_method->packing_items;
+        $packing_items = $shipping_method->packingItems;
 
         return response()->json($packing_items, 201);
     }
