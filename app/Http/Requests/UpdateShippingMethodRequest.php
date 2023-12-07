@@ -17,7 +17,8 @@ class UpdateShippingMethodRequest extends BaseRequest
             "amount_days_before" => "integer",
             "amount_days_after" => "integer",
             "admin_amount_days_before" => "integer",
-            "admin_amount_days_after" => "integer"
+            "admin_amount_days_after" => "integer",
+            "watermark" => "string|nullable",
         ];
     }
 
