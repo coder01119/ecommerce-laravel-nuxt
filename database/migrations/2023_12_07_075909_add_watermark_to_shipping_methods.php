@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('shipping_methods', function (Blueprint $table) {
-            $table->text("watermark")->unique()->nullable();
+            $table->text("watermark")->nullable();
         });
     }
 
