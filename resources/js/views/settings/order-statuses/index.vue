@@ -47,7 +47,9 @@ export default {
                 name: "",
                 slug: "",
                 color: "",
+                show_in_calendar: 1,
             },
+            enabledFlag: true,
             selectedImage: null,
         };
     },
@@ -71,6 +73,12 @@ export default {
     },
     watch: {
         categories: {},
+        "event.show_in_calendar"(newValue, oldValue) {
+            this.enabledFlag = this.event.show_in_calendar == 1 ? true : false;
+        },
+        enabledFlag() {
+            this.event.show_in_calendar = this.enabledFlag ? 1 : 0;
+        },
     },
     created() {
         this.setPages();
@@ -118,6 +126,10 @@ export default {
 
                     formData.append("name", this.event.name);
                     formData.append("slug", this.event.slug);
+                    formData.append(
+                        "show_in_calendar",
+                        this.event.show_in_calendar
+                    );
                     formData.append("color", this.event.color);
                     formData.append("_method", "PUT");
 
@@ -172,6 +184,10 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("slug", this.event.slug);
                     formData.append("color", this.event.color);
+                    formData.append(
+                        "show_in_calendar",
+                        this.event.show_in_calendar
+                    );
 
                     // Add customer data
                     api.post("/order_statuses", formData)
@@ -328,6 +344,7 @@ export default {
                                             <th>Slug</th>
                                             <th>Name</th>
                                             <th>Color</th>
+                                            <th>Show in Calendar</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -356,6 +373,19 @@ export default {
                                                     }"
                                                 ></div>
                                                 {{ data.color }}
+                                            </td>
+                                            <td>
+                                                <div
+                                                    v-if="
+                                                        data?.show_in_calendar ==
+                                                        1
+                                                    "
+                                                    class="circle green-circle m-auto"
+                                                ></div>
+                                                <div
+                                                    v-else
+                                                    class="circle red-circle m-auto"
+                                                ></div>
                                             </td>
                                             <td>
                                                 <div class="d-flex">
@@ -461,16 +491,6 @@ export default {
             </div>
             <div class="mb-3">
                 <label for="slug-field" class="form-label">Color</label>
-                <!-- <input
-                    type="text"
-                    id="name-field"
-                    class="form-control"
-                    placeholder="Enter name"
-                    v-model="event.name"
-                    :class="{
-                        'is-invalid': submitted && !event.name,
-                    }"
-                /> -->
                 <b-form-input
                     type="color"
                     class="w-100"
@@ -481,6 +501,29 @@ export default {
                     id="colorPicker"
                 ></b-form-input>
             </div>
+            <b-row class="mb-3">
+                <b-col md="4">
+                    <label for="productName" class="form-label">
+                        Show in Calendar
+                    </label>
+                </b-col>
+                <b-col md="8">
+                    <b-form-group class="form-radio-success mb-3">
+                        <b-form-checkbox
+                            class=""
+                            id="SwitchCheck3"
+                            switch
+                            variant="success"
+                            v-model="enabledFlag"
+                        >
+                            <span class="text-success" v-if="enabledFlag">
+                                Show
+                            </span>
+                            <span class="text-danger" v-else> Hide </span>
+                        </b-form-checkbox>
+                    </b-form-group>
+                </b-col>
+            </b-row>
             <div>
                 <div class="hstack gap-2 justify-content-end">
                     <b-button
@@ -505,3 +548,19 @@ export default {
         :set-delete-modal="setDeleteModal"
     />
 </template>
+
+<style>
+.circle {
+    width: 16px; /* Adjust the size of the circles */
+    height: 16px; /* Adjust the size of the circles */
+    border-radius: 50%;
+}
+
+.green-circle {
+    background: linear-gradient(to bottom right, #00ff00, #008000);
+}
+
+.red-circle {
+    background: linear-gradient(to bottom right, #ff0000, #800000);
+}
+</style>

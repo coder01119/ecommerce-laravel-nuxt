@@ -15,7 +15,7 @@ class UpdateOrderStatusRequest extends BaseRequest
     {
         $order_status_id = null;
 
-        if($this->route("order_status")){
+        if ($this->route("order_status")) {
             $order_status_id = $this->route("order_status")->id;
         }
 
@@ -24,7 +24,8 @@ class UpdateOrderStatusRequest extends BaseRequest
                 Rule::unique("orders_statuses", "slug")->ignore($order_status_id),
             ],
             "name" => "",
-            "color" => ""
+            "color" => "",
+            "show_in_calendar" => ""
         ];
     }
 
