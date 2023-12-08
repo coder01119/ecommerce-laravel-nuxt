@@ -15,18 +15,21 @@ class OrderStatus extends Model
     protected $fillable = [
         'slug',
         'name',
-        'color'
+        'color',
+        "show_in_calendar"
     ];
 
     protected $appends = [
         'orders_amount'
     ];
 
-    public function orders(): HasMany{
+    public function orders(): HasMany
+    {
         return $this->hasMany(Order::class, "status_id");
     }
 
-    public function getOrdersAmountAttribute(){
+    public function getOrdersAmountAttribute()
+    {
         return $this->orders()->count();
     }
 }

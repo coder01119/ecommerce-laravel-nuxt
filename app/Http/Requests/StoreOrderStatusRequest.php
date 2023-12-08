@@ -16,11 +16,12 @@ class StoreOrderStatusRequest extends BaseRequest
         return [
             "slug" => "required|unique:orders_statuses,slug",
             "name" => "required",
-            "color" => ""
+            "color" => "",
+            "show_in_calendar" => ""
         ];
     }
 
-    public function messages() : array
+    public function messages(): array
     {
         return [
             "slug.required" => "A slug is required",
