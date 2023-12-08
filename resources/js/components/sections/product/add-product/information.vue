@@ -30,6 +30,7 @@ export default {
                 attributes_values: [],
                 extra_day_price: 0,
                 qr_code_url: null,
+                packing_name: null,
             },
             submitted: false,
             dataEdit: false,
@@ -161,12 +162,15 @@ export default {
                         formData.append("category_id", this.event?.category_id);
                     formData.append("stock", this.event.stock);
                     formData.append("price", this.event.price);
-                    formData.append("qr_code_url", this.event.qr_code_url);
+                    if (this.event.qr_code_url) {
+                        formData.append("qr_code_url", this.event.qr_code_url);
+                    }
                     formData.append("description", this.event.description);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
                     );
+                    formData.append("packing_name", this.event.packing_name);
                     formData.append("_method", "PUT");
 
                     if (this.event.parent_id) {
@@ -224,7 +228,10 @@ export default {
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
                     formData.append("description", this.event.description);
-                    formData.append("qr_code_url", this.event.qr_code_url);
+                    if (this.event.qr_code_url) {
+                        formData.append("qr_code_url", this.event.qr_code_url);
+                    }
+                    formData.append("packing_name", this.event.packing_name);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
@@ -325,8 +332,8 @@ export default {
                                     </b-form-select>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="productName" class="form-label"
-                                        >Product Name
+                                    <label for="productName" class="form-label">
+                                        Product Name
                                         <span class="text-danger"> * </span>
                                     </label>
                                     <input
@@ -343,11 +350,25 @@ export default {
                                 </div>
                                 <div class="mb-3">
                                     <label
+                                        for="productPackingName"
+                                        class="form-label"
+                                    >
+                                        Product Packing Name
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="productPackingName"
+                                        placeholder="Enter product packing name"
+                                        v-model="event.packing_name"
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label
                                         for="productCategories"
                                         class="form-label"
                                     >
                                         Categories
-                                        <span class="text-danger">* </span>
                                     </label>
 
                                     <b-form-select
@@ -472,11 +493,6 @@ export default {
                                                     id="productStock"
                                                     placeholder="Enter stock"
                                                     v-model="event.qr_code_url"
-                                                    :class="{
-                                                        'is-invalid':
-                                                            submitted &&
-                                                            !event.qr_code_url,
-                                                    }"
                                                 />
                                             </div>
                                             <img

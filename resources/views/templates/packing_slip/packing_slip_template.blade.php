@@ -127,18 +127,16 @@
         ">
 
             @foreach ($order->items as $orderItem)
-                @if (!$orderItem->product->parent_id)
-                    @foreach ($orderItem->product->packingItems as $item)
+                @if ($orderItem->product->packing_name)
+                    <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                        {{ $orderItem->quantity }} {{ $orderItem->product->packing_name }}
+                    </p>
+                @endif
+
+                @if ($orderItem->product->packingItems)
+                    @foreach ($orderItem->product->packingItems as $packing_item)
                         <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
-                            @if ($item->linked_product_id)
-                                @foreach ($order->items as $orderSubItem)
-                                    @if ($orderSubItem->product_id == $item->linked_product_id)
-                                        {{ $orderSubItem->quantity }} {{ $item->name }}
-                                    @endif
-                                @endforeach
-                            @else
-                                {{ $item->count }} {{ $item->name }}
-                            @endif
+                            {{ $packing_item->count }} {{ $packing_item->name }}
                         </p>
                     @endforeach
                 @endif

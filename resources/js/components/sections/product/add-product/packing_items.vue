@@ -27,7 +27,6 @@ export default {
                 id: "",
                 name: "",
                 count: 1,
-                linked_product_id: null,
                 sort_id: null,
             },
         };
@@ -260,7 +259,6 @@ export default {
                                         <tr>
                                             <th>Name</th>
                                             <th>Count</th>
-                                            <th>Linked Product</th>
                                             <th>Sort</th>
                                             <th>Action</th>
                                         </tr>
@@ -280,24 +278,6 @@ export default {
                                             </td>
                                             <td>{{ data.name }}</td>
                                             <td>{{ data.count }}</td>
-                                            <td>
-                                                <div
-                                                    v-if="data?.linked_product"
-                                                >
-                                                    <img
-                                                        :src="
-                                                            data?.linked_product
-                                                                ?.thumbnail
-                                                        "
-                                                        alt=""
-                                                        height="30"
-                                                    />
-                                                    {{
-                                                        data?.linked_product
-                                                            ?.name
-                                                    }}
-                                                </div>
-                                            </td>
                                             <td>{{ data.sort }}</td>
                                             <td>
                                                 <div class="d-flex">
@@ -449,30 +429,6 @@ export default {
                     v-model="event.count"
                     :class="{ 'is-invalid': submitted && !event.count }"
                 />
-            </div>
-            <div class="mb-3">
-                <label for="count-field" class="form-label">
-                    Linked Product
-                </label>
-
-                <b-form-select
-                    class="form-select"
-                    aria-label=".form-select-sm example"
-                    v-model="event.linked_product_id"
-                >
-                    <option></option>
-
-                    <option :value="product.id">
-                        {{ product.name }}
-                    </option>
-                    <option
-                        v-for="chProduct of product.children_products"
-                        :key="chProduct.id"
-                        :value="chProduct.id"
-                    >
-                        {{ chProduct.name }}
-                    </option>
-                </b-form-select>
             </div>
             <div class="mb-3">
                 <label for="sort-field" class="form-label">Sort</label>

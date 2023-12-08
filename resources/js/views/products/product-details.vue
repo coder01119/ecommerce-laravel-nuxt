@@ -456,11 +456,16 @@ export default {
                                     alt=""
                                     width="100"
                                     height="100"
+                                    v-if="product?.qr_code_url"
                                 />
                                 <p class="m-0">{{ product?.qr_code_url }}</p>
                             </div>
                         </div>
 
+                        <div class="mt-4">
+                            <h5 class="fs-md mb-3">Packing Name:</h5>
+                            <p class="px-4">{{ product?.packing_name }}</p>
+                        </div>
                         <div class="mt-4">
                             <h5 class="fs-md mb-3">Packing Items:</h5>
 
@@ -471,9 +476,6 @@ export default {
                                     )"
                                 >
                                     {{ item.count }} {{ item.name }}
-                                    <span v-if="item?.linked_product">
-                                        ( {{ item?.linked_product?.name }} )
-                                    </span>
                                 </div>
                             </div>
                         </div>
