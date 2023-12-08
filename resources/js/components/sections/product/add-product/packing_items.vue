@@ -461,6 +461,10 @@ export default {
                     v-model="event.linked_product_id"
                 >
                     <option></option>
+
+                    <option :value="product.id">
+                        {{ product.name }}
+                    </option>
                     <option
                         v-for="chProduct of product.children_products"
                         :key="chProduct.id"
