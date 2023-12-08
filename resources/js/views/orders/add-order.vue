@@ -125,6 +125,7 @@ export default {
                     :tabs="tabs"
                     :currentTab="currentTab"
                     :switchTab="switchTab"
+                    :overviewLink="'/order/' + order_id + '/view'"
                 />
             </b-col>
             <b-col lg="10">

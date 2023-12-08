@@ -22,7 +22,8 @@ class UpdateProductRequest extends BaseRequest
             "description" => "",
             "thumbnail" => "file|image",
             "extra_day_price" => "decimal:0,2",
-            "qr_code_url" => "url|nullable"
+            "qr_code_url" => "url|nullable",
+            "packing_name" => "",
         ];
     }
 

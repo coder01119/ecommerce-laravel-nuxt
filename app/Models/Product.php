@@ -22,7 +22,8 @@ class Product extends Model
         'thumbnail',
         'description',
         "extra_day_price",
-        "qr_code_url"
+        "qr_code_url",
+        "packing_name"
     ];
 
     protected $with = [

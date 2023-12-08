@@ -1,6 +1,6 @@
 <script>
 export default {
-    props: ["tabs", "currentTab", "switchTab"],
+    props: ["tabs", "currentTab", "switchTab", "overviewLink"],
 };
 </script>
 
@@ -13,6 +13,13 @@ export default {
     >
         <i :class="tab.icon"></i>
         <p class="m-0 p-0">{{ tab.name }}</p>
+    </div>
+
+    <div v-if="overviewLink">
+        <router-link :to="overviewLink" class="btn btn-secondary w-100">
+            <i class="ph-eye me-1 align-middle"></i>
+            Overview
+        </router-link>
     </div>
 </template>
 

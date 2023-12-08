@@ -18,21 +18,11 @@ class ProductPackingItem extends Model
         "name",
         "count",
         "product_id",
-        "linked_product_id",
         "sort"
-    ];
-
-    protected $with = [
-        'linkedProduct',
     ];
 
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, "product_id");
-    }
-
-    public function linkedProduct(): BelongsTo
-    {
-        return $this->belongsTo(Product::class, "linked_product_id");
     }
 }
