@@ -50,7 +50,7 @@ export default {
                 editable: false,
                 selectable: true,
                 selectMirror: true,
-                dayMaxEvents: true,
+                dayMaxEvents: false,
                 weekends: true,
                 eventClick: this.editEventDetails,
             },
@@ -80,6 +80,7 @@ export default {
             },
             order: null,
             orders: [],
+            order_statuses: [],
             filter: {
                 date_start: null,
                 date_end: null,
@@ -102,6 +103,7 @@ export default {
         this.$refs.fullCalendar
             .getApi()
             .on("datesSet", this.handleDatesRendered);
+        this.getOrderStatuses();
         this.getOrders();
     },
     computed: {
@@ -121,41 +123,13 @@ export default {
     },
     watch: {
         orders() {
-            if (this.orders) {
-                var items = [];
-
-                this.orders.map((order) => {
-                    const data = {
-                        id: order.id,
-                        orderNumber: order.order_number,
-                        title: `#${order.order_number}-${order.billing_customer.first_name} ${order.billing_customer.last_name}`,
-                        start: this.calculateDiffDate(
-                            order?.date_start,
-                            -order?.shipping_method?.method
-                                ?.admin_amount_days_before
-                        ),
-                        end: this.calculateDiffDate(
-                            order?.date_end,
-                            order?.shipping_method?.method
-                                ?.admin_amount_days_after
-                        ),
-                        backgroundColor: order.status.color + "E0",
-                        textColor: "black",
-                    };
-                    console.log(
-                        "data",
-                        data,
-                        order?.date_start,
-                        -order?.shipping_method?.method
-                            ?.admin_amount_days_before,
-                        order?.date_end,
-                        order?.shipping_method?.method?.admin_amount_days_after
-                    );
-
-                    items.push(data);
-                });
-
-                this.calendarOptions.events = items;
+            if (this.orders && this.order_statuses) {
+                this.setEvents();
+            }
+        },
+        order_statuses() {
+            if (this.orders && this.order_statuses) {
+                this.setEvents();
             }
         },
     },
@@ -189,6 +163,48 @@ export default {
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
+        },
+        async getOrderStatuses() {
+            await api
+                .get(`/order_statuses`)
+                .then(({ data }) => {
+                    this.order_statuses = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        setEvents() {
+            var items = [];
+
+            const filteredOrders = this.orders.filter((order) => {
+                const status = this.order_statuses.find(
+                    (status) => status.id === order.status_id
+                );
+                return status && status.show_in_calendar == 1;
+            });
+
+            filteredOrders.map((order) => {
+                const data = {
+                    id: order.id,
+                    orderNumber: order.order_number,
+                    title: `#${order.order_number}-${order.billing_customer.first_name} ${order.billing_customer.last_name}`,
+                    start: this.calculateDiffDate(
+                        order?.date_start,
+                        -order?.shipping_method?.method
+                            ?.admin_amount_days_before
+                    ),
+                    end: this.calculateDiffDate(
+                        order?.date_end,
+                        order?.shipping_method?.method?.admin_amount_days_after
+                    ),
+                    backgroundColor: order.status.color + "E0",
+                    textColor: "black",
+                };
+
+                items.push(data);
+            });
+
+            this.calendarOptions.events = items;
         },
         formatDate(date) {
             var monthNames = [
