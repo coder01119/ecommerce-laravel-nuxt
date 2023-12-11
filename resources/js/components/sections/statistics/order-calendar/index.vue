@@ -855,6 +855,11 @@ export default {
             </b-row>
 
             <b-row>
+                <b-card-header class="d-flex align-items-center">
+                    <b-card-title title-tag="h6" class="mb-2 flex-grow-1">
+                        Order Status
+                    </b-card-title>
+                </b-card-header>
                 <b-card-body class="d-flex gap-2 flex-wrap">
                     <div
                         v-for="status in order_statuses"
