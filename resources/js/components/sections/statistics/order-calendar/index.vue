@@ -699,7 +699,10 @@ export default {
                                     <td class="fw-medium text-end">
                                         {{ formatPrice(item.total) }}
                                     </td>
-                                    <td class="fw-medium text-end">
+                                    <td
+                                        class="fw-medium text-end"
+                                        style="color: rgb(180, 180, 180)"
+                                    >
                                         {{ formatPrice(item.tax_total) }}
                                     </td>
                                 </tr>
@@ -717,14 +720,14 @@ export default {
                                                     class="avatar-sm"
                                                 />
                                             </div>
-                                            <div class="flex-grow-1">
-                                                <h6 class="fs-md">
+                                            <div class="">
+                                                <h6 class="fs-md m-0">
                                                     {{
                                                         order?.shipping_method
                                                             ?.method?.name
                                                     }}
                                                 </h6>
-                                                <div class="d-flex gap-1">
+                                                <!-- <div class="d-flex gap-1">
                                                     <p class="m-0">
                                                         Artikelen:
                                                     </p>
@@ -741,7 +744,7 @@ export default {
                                                             {{ item.quantity }}
                                                         </p>
                                                     </div>
-                                                </div>
+                                                </div> -->
                                             </div>
                                         </div>
                                     </td>
@@ -754,7 +757,10 @@ export default {
                                             )
                                         }}
                                     </td>
-                                    <td class="fw-medium text-end">
+                                    <td
+                                        class="fw-medium text-end"
+                                        style="color: rgb(180, 180, 180)"
+                                    >
                                         {{
                                             formatPrice(
                                                 order?.shipping_method
@@ -806,12 +812,12 @@ export default {
                 </b-col>
                 <b-col xxl="3" lg="3">
                     <b-card no-body>
-                        <b-card-header>
+                        <!-- <b-card-header>
                             <b-card-title title-tag="h6" class="mb-0">
                                 Total order amount
                             </b-card-title>
-                        </b-card-header>
-                        <b-card-body class="pt-4">
+                        </b-card-header> -->
+                        <b-card-body class="pt-0">
                             <div class="table-responsive table-card">
                                 <table class="table table-borderless mb-0">
                                     <tbody>

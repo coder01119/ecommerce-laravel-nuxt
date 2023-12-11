@@ -324,9 +324,11 @@
                             <p>€ {{ number_format($order->shippingMethod->total, 2, ',', '.') }}</p>
                         </td>
                         <td>
-                            <p class="text-right">
-                                {{ ceil(($order->shippingMethod->tax_total * 100) / $order->shippingMethod->total) }}%
-                            </p>
+                            @if ($order->shippingMethod->total > 0)
+                                <p class="text-right">
+                                    {{ ceil(($order->shippingMethod->tax_total * 100) / $order->shippingMethod->total) }}%
+                                </p>
+                            @endif
                         </td>
                     </tr>
                 @endif
