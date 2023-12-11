@@ -392,36 +392,38 @@
                     </div>
                 </td>
                 <td style="width: 50%;">
-                    <p style="color: #0093dd; font-size: 18px; font-weight: 700;">Verwachte bezorgadres:</p>
-                    <br />
-                    <table style="width: 100%">
-                        <tr>
-                            <td style="width: 245px;">
-                                <div style="border-left: 4px solid #f9af00; padding: 3px 0px 3px 15px;">
-                                    <p class="s3">
-                                        {{ $order->shippingMethod->data->sjoeff_pickup_point->name }}
-                                    </p>
-                                    <p>
-                                        {{ $order->shippingMethod->data->sjoeff_pickup_point->address }}
-                                        {{ $order->shippingMethod->data->sjoeff_pickup_point->house_number }}
-                                    </p>
-                                    <p>
-                                        {{ $order->shippingMethod->data->sjoeff_pickup_point->postal_code }}
-                                        {{ $order->shippingMethod->data->sjoeff_pickup_point->city }}
-                                    </p>
-                                </div>
-                            </td>
-                            <td style="text-align: right;">
-                                <img src="https://cdn.iconscout.com/icon/free/png-512/free-postnl-1-283439.png?f=webp&w=256"
-                                    alt="" height="65" />
-                            </td>
-                        </tr>
-                    </table>
-                    <br />
-                    <div>
-                        <p>Track & trace wordt verstuurd naar:</p>
-                        <p>{{ $order->shippingCustomer->email }}</p>
-                    </div>
+                    @if ($order->shippingMethod->data)
+                        <p style="color: #0093dd; font-size: 18px; font-weight: 700;">Verwachte bezorgadres:</p>
+                        <br />
+                        <table style="width: 100%">
+                            <tr>
+                                <td style="width: 245px;">
+                                    <div style="border-left: 4px solid #f9af00; padding: 3px 0px 3px 15px;">
+                                        <p class="s3">
+                                            {{ $order->shippingMethod->data->sjoeff_pickup_point->name }}
+                                        </p>
+                                        <p>
+                                            {{ $order->shippingMethod->data->sjoeff_pickup_point->address }}
+                                            {{ $order->shippingMethod->data->sjoeff_pickup_point->house_number }}
+                                        </p>
+                                        <p>
+                                            {{ $order->shippingMethod->data->sjoeff_pickup_point->postal_code }}
+                                            {{ $order->shippingMethod->data->sjoeff_pickup_point->city }}
+                                        </p>
+                                    </div>
+                                </td>
+                                <td style="text-align: right;">
+                                    <img src="https://cdn.iconscout.com/icon/free/png-512/free-postnl-1-283439.png?f=webp&w=256"
+                                        alt="" height="65" />
+                                </td>
+                            </tr>
+                        </table>
+                        <br />
+                        <div>
+                            <p>Track & trace wordt verstuurd naar:</p>
+                            <p>{{ $order->shippingCustomer->email }}</p>
+                        </div>
+                    @endif
                 </td>
             </tr>
         </table>
