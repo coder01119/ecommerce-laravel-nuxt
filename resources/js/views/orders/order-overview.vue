@@ -437,6 +437,7 @@ export default {
                                         ?.sjoeff_pickup_point?.country
                                 }}
                             </p>
+                            <p class="text-muted mb-0" v-else><br /></p>
                         </div>
                     </b-card-body>
                 </b-card>

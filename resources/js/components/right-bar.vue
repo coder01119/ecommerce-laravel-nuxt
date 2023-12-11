@@ -398,7 +398,7 @@ export default {
             <i class="bi bi-caret-up fs-3xl"></i>
         </b-button>
 
-        <div class="customizer-setting d-print-none d-none d-md-block">
+        <!-- <div class="customizer-setting d-print-none d-none d-md-block">
             <div
                 class="btn btn-info p-2 text-uppercase rounded-end-0 shadow-lg"
                 data-bs-toggle="offcanvas"
@@ -408,7 +408,7 @@ export default {
             >
                 <i class="bi bi-gear mb-1"></i> Customizer
             </div>
-        </div>
+        </div> -->
         <div
             class="offcanvas offcanvas-end border-0"
             tabindex="-1"
