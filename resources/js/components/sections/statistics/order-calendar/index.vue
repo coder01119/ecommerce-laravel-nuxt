@@ -53,6 +53,7 @@ export default {
                 dayMaxEvents: false,
                 weekends: true,
                 eventClick: this.editEventDetails,
+                contentHeight: "auto", // Set the contentHeight to auto to occupy full size
             },
             ShippingLogo,
             submitted: false,
@@ -855,10 +856,3 @@ export default {
         </div>
     </b-modal>
 </template>
-
-<style>
-.fc-scroller {
-    overflow: hidden !important; /* Hide scrollbar */
-    height: 100% !important; /* Set height to 100% of the container */
-}
-</style>
