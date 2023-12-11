@@ -14,6 +14,7 @@ import calendar from "../../../../../images/calendar.png";
 import api from "../../../../utils/api";
 
 import ShippingLogo from "../../../../../images/shipping-method.png";
+import { toast } from "vue3-toastify";
 
 export default {
     data() {
@@ -388,6 +389,23 @@ export default {
             }
 
             return updatedDate;
+        },
+        changeOrderStatus(order, status) {
+            if (order.status.slug !== status.slug) {
+                const data = {
+                    status_id: status.id,
+                };
+
+                api.put("/orders/" + order.id, data)
+                    .then(({ data }) => {
+                        toast.success(
+                            `Updated order from ${order.status.name} to ${status.name}.`
+                        );
+                        this.order = data;
+                    })
+                    .catch(({ response: { data } }) => {})
+                    .finally(() => {});
+            }
         },
     },
     components: {
@@ -782,9 +800,7 @@ export default {
                         v-if="order?.note"
                     >
                         <b-col sm="4">
-                            <div
-                                class="text-left border border-dashed p-3 rounded"
-                            >
+                            <div class="text-lef">
                                 <p class="text-muted mb-2">Order Note</p>
                                 <h6 class="fs-md mb-0">
                                     {{ order?.note }}
@@ -792,32 +808,10 @@ export default {
                             </div>
                         </b-col>
                     </b-row>
-                    <b-row class="gy-1 justify-content-end">
-                        <b-col sm="4">
-                            <div
-                                class="text-center border border-dashed p-3 rounded"
-                            >
-                                <p class="text-muted mb-2">Order Status</p>
-                                <h6
-                                    class="fs-md mb-0"
-                                    :style="{
-                                        color: order?.status?.color,
-                                    }"
-                                >
-                                    {{ order?.status?.name }}
-                                </h6>
-                            </div>
-                        </b-col>
-                    </b-row>
                 </b-col>
                 <b-col xxl="3" lg="3">
-                    <b-card no-body>
-                        <!-- <b-card-header>
-                            <b-card-title title-tag="h6" class="mb-0">
-                                Total order amount
-                            </b-card-title>
-                        </b-card-header> -->
-                        <b-card-body class="pt-0">
+                    <b-card no-body class="m-0">
+                        <b-card-body class="p-0">
                             <div class="table-responsive table-card">
                                 <table class="table table-borderless mb-0">
                                     <tbody>
@@ -858,6 +852,29 @@ export default {
                         </b-card-body>
                     </b-card>
                 </b-col>
+            </b-row>
+
+            <b-row>
+                <b-card-body class="d-flex gap-2 flex-wrap">
+                    <div
+                        v-for="status in order_statuses"
+                        class="py-1 px-2 cursor-pointer"
+                        :style="{
+                            border: `1px solid ${status.color}A0`,
+                            background:
+                                status.slug == order?.status?.slug
+                                    ? status.color
+                                    : 'transparent',
+                            color:
+                                status.slug == order?.status?.slug
+                                    ? 'white'
+                                    : 'black',
+                        }"
+                        v-on:click="changeOrderStatus(order, status)"
+                    >
+                        {{ status.name }}
+                    </div>
+                </b-card-body>
             </b-row>
         </div>
     </b-modal>
