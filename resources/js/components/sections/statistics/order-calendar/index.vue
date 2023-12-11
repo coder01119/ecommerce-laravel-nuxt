@@ -855,3 +855,10 @@ export default {
         </div>
     </b-modal>
 </template>
+
+<style>
+.fc-scroller {
+    overflow: hidden !important; /* Hide scrollbar */
+    height: 100% !important; /* Set height to 100% of the container */
+}
+</style>
