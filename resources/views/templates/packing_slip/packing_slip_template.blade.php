@@ -79,6 +79,24 @@
     </style>
 </head>
 
+
+<?php
+function renderReserveItemList($reserveList, $productCount)
+{
+    $reserveItems = [];
+
+    foreach ($reserveList as $reserve) {
+        if ($productCount >= $reserve['start_threshold'] && ($reserve['end_threshold'] === null || $productCount <= $reserve['end_threshold'])) {
+            $rule = str_replace('n', $productCount, $reserve['rule']);
+            $reserveCount = eval("return $rule;");
+            $reserveItems[] = floor($reserveCount) . ' ' . $reserve['reserve_name'];
+        }
+    }
+
+    return $reserveItems;
+}
+?>
+
 <body>
     <div style="padding: 38px 77px 40px 77px;">
 
@@ -125,14 +143,16 @@
             border-bottom: 1px solid #cccccc;
             padding: 0px 10pt 9pt 10pt;
         ">
-
+            {{-- Product Packing Items --}}
             @foreach ($order->items as $orderItem)
+                {{-- Product Item --}}
                 @if ($orderItem->product->packing_name)
                     <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
                         {{ $orderItem->quantity }} {{ $orderItem->product->packing_name }}
                     </p>
                 @endif
 
+                {{-- Product Packing Items --}}
                 @if ($orderItem->product->packingItems)
                     @foreach ($orderItem->product->packingItems as $packing_item)
                         <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
@@ -140,8 +160,17 @@
                         </p>
                     @endforeach
                 @endif
+
+                {{-- Product Reserve Items --}}
+                <?php $reserveItems = renderReserveItemList($orderItem->product->reserveItems, $orderItem->quantity); ?>
+                @foreach ($reserveItems as $reserveItem)
+                    <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                        {{ $reserveItem }}
+                    </p>
+                @endforeach
             @endforeach
 
+            {{-- Shipping Method Packing Items --}}
             @foreach ($order->shippingMethod->method->packingItems as $item)
                 <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
                     {{ $item->count }} {{ $item->name }}
