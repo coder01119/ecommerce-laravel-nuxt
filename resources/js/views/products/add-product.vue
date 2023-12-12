@@ -3,10 +3,12 @@ import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
 import Tabs from "../../components/sections/product/add-product/tabs.vue";
+
 import Information from "../../components/sections/product/add-product/information.vue";
 import Attributes from "../../components/sections/product/add-product/attributes.vue";
 import Gallery from "../../components/sections/product/add-product/gallery.vue";
 import PackingItems from "../../components/sections/product/add-product/packing_items.vue";
+import ReserveItems from "../../components/sections/product/add-product/reserve_items.vue";
 
 import api from "../../utils/api";
 
@@ -38,6 +40,11 @@ export default {
                     name: "Packing Items",
                     slug: "packing_items",
                     icon: "ph-package",
+                },
+                {
+                    name: "Reserve Items",
+                    slug: "reserve_items",
+                    icon: "ph-arrows-clockwise",
                 },
             ],
         };
@@ -97,6 +104,7 @@ export default {
         Attributes,
         Gallery,
         PackingItems,
+        ReserveItems,
     },
 };
 </script>
@@ -154,6 +162,12 @@ export default {
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'packing_items'"
+                    />
+                    <ReserveItems
+                        :switchTab="switchTab"
+                        :product="product"
+                        :setProduct="setProduct"
+                        v-if="currentTab == 'reserve_items'"
                     />
                 </div>
             </b-col>

@@ -27,7 +27,8 @@ class Product extends Model
     ];
 
     protected $with = [
-        "packingItems"
+        "packingItems",
+        "reserveItems",
     ];
 
     protected function thumbnail(): Attribute
@@ -70,5 +71,10 @@ class Product extends Model
     public function packingItems(): HasMany
     {
         return $this->hasMany(ProductPackingItem::class, "product_id");
+    }
+
+    public function reserveItems(): HasMany
+    {
+        return $this->hasMany(ProductReserveItem::class, "product_id");
     }
 }
