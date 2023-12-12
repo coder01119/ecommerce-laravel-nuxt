@@ -57,9 +57,9 @@ class OrderObserver
         if($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()){
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
-                "status" => $order->status()->first()->slug
-            ), 'PUT');
+            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, array(
+                "status" => $order->status()->first()->id
+            ), 'POST');
         }
     }
 
