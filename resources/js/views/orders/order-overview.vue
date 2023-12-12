@@ -737,7 +737,7 @@ export default {
                         </b-card-title>
                     </b-card-header>
                     <b-card-body>
-                        <div class="d-flex justify-start gap-2">
+                        <div class="d-flex flex-wrap justify-start gap-2">
                             <b-link
                                 href="#"
                                 class="py-3 px-4 text-white"
