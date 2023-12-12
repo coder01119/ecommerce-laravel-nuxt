@@ -27,7 +27,7 @@ class OrderObserver
                 "status" => $order->status()->first()->slug,
                 "date_start" => $order->date_start,
                 "date_end" => $order->date_end,
-                "order_note" => $order->order_noter
+                "order_note" => $order->order_note
             );    
 
             $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
