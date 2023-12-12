@@ -203,6 +203,8 @@ export default {
                     textColor: "black",
                 };
 
+                console.log("---------------", data);
+
                 items.push(data);
             });
 

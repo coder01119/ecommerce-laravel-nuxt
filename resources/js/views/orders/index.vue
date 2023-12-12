@@ -509,7 +509,7 @@ export default {
                                         <td
                                             class="customer"
                                             style="
-                                                max-width: 100px;
+                                                max-width: 110px;
                                                 text-wrap: wrap;
                                             "
                                         >
@@ -528,7 +528,7 @@ export default {
                                         <td
                                             class="customer"
                                             style="
-                                                max-width: 100px;
+                                                max-width: 110px;
                                                 text-wrap: wrap;
                                             "
                                         >
