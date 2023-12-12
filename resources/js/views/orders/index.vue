@@ -506,7 +506,13 @@ export default {
                                                 </small>
                                             </p>
                                         </td>
-                                        <td class="customer">
+                                        <td
+                                            class="customer"
+                                            style="
+                                                max-width: 100px;
+                                                text-wrap: wrap;
+                                            "
+                                        >
                                             <router-link
                                                 :to="`/customers/view/${data.billing_customer.id}`"
                                             >
@@ -519,7 +525,13 @@ export default {
                                                 }}
                                             </router-link>
                                         </td>
-                                        <td class="customer">
+                                        <td
+                                            class="customer"
+                                            style="
+                                                max-width: 100px;
+                                                text-wrap: wrap;
+                                            "
+                                        >
                                             <router-link
                                                 :to="`/customers/view/${data.shipping_customer.id}`"
                                             >
