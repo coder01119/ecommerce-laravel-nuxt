@@ -33,12 +33,6 @@ use Automattic\WooCommerce\Client;
 |
 */
 
-Route::get('/test', function (Request $request) {
-    $order = Order::find(1864);
-    
-    ddd( $order->status()->first()->slug );
-});
-
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
