@@ -30,7 +30,8 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end"]));
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end"]))
+            ->orderBy('created_at', 'desc');
 
         if ($request->exists('payment_status')) {
             $payment_status = $request->input('payment_status');
