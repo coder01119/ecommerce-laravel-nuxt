@@ -203,8 +203,6 @@ export default {
                     textColor: "black",
                 };
 
-                console.log("---------------", data);
-
                 items.push(data);
             });
 
@@ -387,6 +385,10 @@ export default {
             updatedDate.setDate(updatedDate.getDate() + diff);
 
             if (updatedDate.getDay() === 0) {
+                updatedDate.setDate(updatedDate.getDate() + 1);
+            }
+
+            if (diff > 0) {
                 updatedDate.setDate(updatedDate.getDate() + 1);
             }
 
