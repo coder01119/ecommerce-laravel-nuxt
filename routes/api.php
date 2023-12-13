@@ -19,6 +19,7 @@ use App\Http\Controllers\ProductReserveItemController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
+use App\Models\Order;
 use Automattic\WooCommerce\Client;
 
 /*
