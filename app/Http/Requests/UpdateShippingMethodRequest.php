@@ -18,8 +18,7 @@ class UpdateShippingMethodRequest extends BaseRequest
             "amount_days_after" => "integer",
             "admin_amount_days_before" => "integer",
             "admin_amount_days_after" => "integer",
-            "watermark" => "string|nullable",
-            "show_in_calendar" => "boolean"
+            "watermark" => "string|nullable"
         ];
     }
 
@@ -30,7 +29,6 @@ class UpdateShippingMethodRequest extends BaseRequest
             'amount_days_after.integer' => "The amount of days after(Customer) has to be integer",
             'admin_amount_days_before.integer' => "The amount of days before(Admin) has to be integer",
             'admin_amount_days_after.integer' => "The amount of days after(Admin) has to be integer",
-            "show_in_calendar.boolean" => "The 'show in calendar' should be boolean",
         ];
     }
 }
