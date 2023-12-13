@@ -20,7 +20,6 @@ class ShippingMethod extends Model
         "admin_amount_days_before",
         "admin_amount_days_after",
         "watermark",
-        "show_in_calendar"
     ];
 
 
