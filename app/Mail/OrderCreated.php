@@ -11,8 +11,8 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-use Illuminate\Support\Facades\Storage;
-use Milon\Barcode\DNS1D;
+// use Illuminate\Support\Facades\Storage;
+// use Milon\Barcode\DNS1D;
 
 class OrderCreated extends Mailable
 {
@@ -30,10 +30,10 @@ class OrderCreated extends Mailable
     ) {
         $this->invoicePDF = $invoicePDF;
 
-        $barcode = new DNS1D();
-        $barcode->setStorPath(public_path('storage/barcodes/')); // Set the storage path
+        // $barcode = new DNS1D();
+        // $barcode->setStorPath(public_path('storage/barcodes/')); // Set the storage path
 
-        $this->barcodePath = str_replace('\\', '', $barcode->getBarcodePNGPath($order->order_number, 'C128'));
+        // $this->barcodePath = str_replace('\\', '', $barcode->getBarcodePNGPath($order->order_number, 'C128'));
     }
 
     /**
@@ -42,7 +42,7 @@ class OrderCreated extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Order Created',
+            subject: 'Thank you for your purchase!',
         );
     }
 
@@ -55,7 +55,6 @@ class OrderCreated extends Mailable
             view: 'email.order.order_created',
             with: [
                 'order' => $this->order,
-                'barcodePath' => $this->barcodePath,
             ],
         );
     }
@@ -68,7 +67,7 @@ class OrderCreated extends Mailable
     public function attachments(): array
     {
         return [
-            Attachment::fromData(fn () => $this->invoicePDF, 'Invoice.pdf')
+            Attachment::fromData(fn () => $this->invoicePDF, 'Factuur-' . $this->order->order_number . '.pdf')
                 ->withMime('application/pdf'),
         ];
     }
