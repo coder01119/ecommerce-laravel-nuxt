@@ -102,13 +102,13 @@
                                                 https://youtu.be/eylJKVyvbws
                                             </a>
                                         </div>
-
+                                        {{-- \
                                         <div style="margin-top: 20px;">
                                             <img src="{{ $message->embed($barcodePath) }}">
                                             <div style="width: 158px; text-align: center;">
                                                 {{ $order->order_number }}
                                             </div>
-                                        </div>
+                                        </div> --}}
 
 
                                         <div style="padding-left: 30px;">
