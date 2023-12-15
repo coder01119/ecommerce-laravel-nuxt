@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Order;
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Attachment;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
+
+use Illuminate\Support\Facades\Storage;
+use Milon\Barcode\DNS1D;
+
+class OrderCreated extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public $invoicePDF;
+    public $barcodePath;
+
+    /**
+     * Create a new message instance.
+     */
+    public function __construct(
+        public Order $order,
+        $invoicePDF
+    ) {
+        $this->invoicePDF = $invoicePDF;
+
+        $barcode = new DNS1D();
+        $barcode->setStorPath(public_path('storage/barcodes/')); // Set the storage path
+
+        $this->barcodePath = str_replace('\\', '', $barcode->getBarcodePNGPath($order->order_number, 'C128'));
+    }
+
+    /**
+     * Get the message envelope.
+     */
+    public function envelope(): Envelope
+    {
+        return new Envelope(
+            subject: 'Order Created',
+        );
+    }
+
+    /**
+     * Get the message content definition.
+     */
+    public function content(): Content
+    {
+        return new Content(
+            view: 'email.order.order_created',
+            with: [
+                'order' => $this->order,
+                'barcodePath' => $this->barcodePath,
+            ],
+        );
+    }
+
+    /**
+     * Get the attachments for the message.
+     *
+     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
+     */
+    public function attachments(): array
+    {
+        return [
+            Attachment::fromData(fn () => $this->invoicePDF, 'Invoice.pdf')
+                ->withMime('application/pdf'),
+        ];
+    }
+}
