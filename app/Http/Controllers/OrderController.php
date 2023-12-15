@@ -7,6 +7,8 @@ use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use App\Mail\OrderCompleted;
+use App\Mail\OrderCreated;
 use App\Models\Order;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
@@ -19,9 +21,9 @@ use DateTimeZone;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
-use Milon\Barcode\Facades\DNS1DFacade as DNS1D;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
-
+use Illuminate\Support\Facades\Mail;
+use Milon\Barcode\DNS1D;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
@@ -160,7 +162,6 @@ class OrderController extends Controller
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
-
 
     public function update(UpdateOrderRequest $request, Order $order)
     {
@@ -443,5 +444,46 @@ class OrderController extends Controller
 
         // Generate and return the PDF as a response
         return $dompdf->stream('packing_slip.pdf');
+    }
+
+    public function sendEmail(Order $order)
+    {
+
+        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+        if (isset($order->shippingMethod->data)) {
+            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+        }
+
+        // Load the HTML template
+        $html = view('templates.invoice.invoice_template', compact('order'))->render();
+
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        // Create a new Dompdf instance
+        $dompdf = new Dompdf($options);
+        $dompdf->setPaper('A4', 'portrait'); // Replace 'A4' with your desired paper size ('letter', 'legal', etc.)
+        // Set the PDF content
+        $dompdf->loadHtml($html);
+
+        // (Optional) Set any additional configuration options for Dompdf
+
+        // Render the PDF
+        $dompdf->render();
+
+        $pdf = $dompdf->output();
+
+        try {
+            Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
+
+            return response()->json([
+                "message" => "Email sent"
+            ], Response::HTTP_CREATED);
+        } catch (\Throwable $th) {
+            Log::error($th);
+            return response()->json([
+                "message" => "Email failed"
+            ], Response::HTTP_BAD_REQUEST);
+        }
     }
 }
