@@ -96,7 +96,7 @@
 
                                         <div>
                                             <p>
-                                                <b>Alvast eeen video om je voor te bereiden op je reserverlng</b>
+                                                <b>Alvast een video om je voor te bereiden op je reserverlng</b>
                                             </p>
                                             <a href="https://youtu.be/eylJKVyvbws" target="_blank">
                                                 https://youtu.be/eylJKVyvbws

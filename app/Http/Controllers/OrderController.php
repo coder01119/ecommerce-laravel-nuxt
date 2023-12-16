@@ -455,35 +455,37 @@ class OrderController extends Controller
             $order->shippingMethod->data = json_decode($order->shippingMethod->data);
         }
 
-        // Load the HTML template
-        $html = view('templates.invoice.invoice_template', compact('order'))->render();
+        switch ($order->status->slug) {
+            case "on-hold":
+            case "processing":
+            case "pending-payment":
+                $html = view('templates.invoice.invoice_template', compact('order'))->render();
+                $options = new Options();
+                $options->set('isRemoteEnabled', true);
+                $dompdf = new Dompdf($options);
+                $dompdf->setPaper('A4', 'portrait');
+                $dompdf->loadHtml($html);
+                $dompdf->render();
+                $pdf = $dompdf->output();
 
-        $options = new Options();
-        $options->set('isRemoteEnabled', true);
-        // Create a new Dompdf instance
-        $dompdf = new Dompdf($options);
-        $dompdf->setPaper('A4', 'portrait'); // Replace 'A4' with your desired paper size ('letter', 'legal', etc.)
-        // Set the PDF content
-        $dompdf->loadHtml($html);
+                try {
+                    Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
 
-        // (Optional) Set any additional configuration options for Dompdf
-
-        // Render the PDF
-        $dompdf->render();
-
-        $pdf = $dompdf->output();
-
-        try {
-            Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
-
-            return response()->json([
-                "message" => "Email sent"
-            ], Response::HTTP_CREATED);
-        } catch (\Throwable $th) {
-            Log::error($th);
-            return response()->json([
-                "message" => "Email failed"
-            ], Response::HTTP_BAD_REQUEST);
+                    return response()->json([
+                        "message" => "Email sent"
+                    ], Response::HTTP_CREATED);
+                } catch (\Throwable $th) {
+                    Log::error($th);
+                    return response()->json([
+                        "message" => "Email failed"
+                    ], Response::HTTP_BAD_REQUEST);
+                }
+                break;
+            default:
+                return response()->json([
+                    "message" => "Order is not created one."
+                ], Response::HTTP_CREATED);
+                break;
         }
     }
 }
