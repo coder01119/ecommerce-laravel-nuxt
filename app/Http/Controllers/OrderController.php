@@ -469,7 +469,7 @@ class OrderController extends Controller
                 $pdf = $dompdf->output();
 
                 try {
-                    Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
+                    Mail::to("test-0pjvin1iu@srv1.mail-tester.com")->send(new OrderCreated($order, $pdf));
 
                     return response()->json([
                         "message" => "Email sent"

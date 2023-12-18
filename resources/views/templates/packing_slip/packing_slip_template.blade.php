@@ -152,6 +152,14 @@ function renderReserveItemList($reserveList, $productCount)
                     </p>
                 @endif
 
+                {{-- Product Reserve Items --}}
+                <?php $reserveItems = renderReserveItemList($orderItem->product->reserveItems, $orderItem->quantity); ?>
+                @foreach ($reserveItems as $reserveItem)
+                    <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                        {{ $reserveItem }}
+                    </p>
+                @endforeach
+
                 {{-- Product Packing Items --}}
                 @if ($orderItem->product->packingItems)
                     @foreach ($orderItem->product->packingItems as $packing_item)
@@ -160,14 +168,6 @@ function renderReserveItemList($reserveList, $productCount)
                         </p>
                     @endforeach
                 @endif
-
-                {{-- Product Reserve Items --}}
-                <?php $reserveItems = renderReserveItemList($orderItem->product->reserveItems, $orderItem->quantity); ?>
-                @foreach ($reserveItems as $reserveItem)
-                    <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
-                        {{ $reserveItem }}
-                    </p>
-                @endforeach
             @endforeach
 
             {{-- Shipping Method Packing Items --}}
