@@ -151,16 +151,20 @@ function renderReserveItemList($reserveList, $productCount)
                         {{ $orderItem->quantity }} {{ $orderItem->product->packing_name }}
                     </p>
                 @endif
+            @endforeach
 
-                {{-- Product Reserve Items --}}
+            {{-- Product Reserve Items --}}
+            @foreach ($order->items as $orderItem)
                 <?php $reserveItems = renderReserveItemList($orderItem->product->reserveItems, $orderItem->quantity); ?>
                 @foreach ($reserveItems as $reserveItem)
                     <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
                         {{ $reserveItem }}
                     </p>
                 @endforeach
+            @endforeach
 
-                {{-- Product Packing Items --}}
+            {{-- Product Packing Items --}}
+            @foreach ($order->items as $orderItem)
                 @if ($orderItem->product->packingItems)
                     @foreach ($orderItem->product->packingItems as $packing_item)
                         <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
