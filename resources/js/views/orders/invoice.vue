@@ -106,14 +106,6 @@ export default {
 
             return this.formatDateYMD(updatedDate);
         },
-        formatPrice(price) {
-            if (!price) price = 0;
-            const formattedPrice = price.toLocaleString("en-US", {
-                style: "currency",
-                currency: "EUR",
-            });
-            return formattedPrice;
-        },
         print() {
             var elementToPrint = document.getElementById("invoice");
             var printWindow = window.open("", "_blank");
@@ -281,10 +273,10 @@ export default {
                                             </div>
                                         </td>
                                         <td class="text-end">
-                                            {{ formatPrice(item.total) }}
+                                            {{ formatPriceToEUR(item.total) }}
                                         </td>
                                         <td class="text-end">
-                                            {{ formatPrice(item.total) }}
+                                            {{ formatPriceToEUR(item.total) }}
                                         </td>
                                         <td class="text-end">
                                             {{
@@ -309,7 +301,7 @@ export default {
                                         </td>
                                         <td class="text-end">
                                             {{
-                                                formatPrice(
+                                                formatPriceToEUR(
                                                     order?.shipping_method
                                                         ?.total
                                                 )
@@ -317,7 +309,7 @@ export default {
                                         </td>
                                         <td class="text-end">
                                             {{
-                                                formatPrice(
+                                                formatPriceToEUR(
                                                     order?.shipping_method
                                                         ?.total
                                                 )
@@ -346,14 +338,14 @@ export default {
                                 <tr class="border-top border-bottom">
                                     <td class="p-2"><b>Subtotaal:</b></td>
                                     <td class="text-end p-2">
-                                        {{ formatPrice(total) }}
+                                        {{ formatPriceToEUR(total) }}
                                     </td>
                                 </tr>
                                 <tr class="border-dark border-bottom">
                                     <td class="p-2"><b>BTW:</b></td>
                                     <td class="text-end p-2">
                                         {{
-                                            formatPrice(
+                                            formatPriceToEUR(
                                                 order?.shipping_method?.total
                                             )
                                         }}
@@ -362,13 +354,17 @@ export default {
                                 <tr class="border-top border-bottom">
                                     <td class="p-2"><b>Totaal:</b></td>
                                     <td class="text-end p-2">
-                                        <b> {{ formatPrice(order?.total) }}</b>
+                                        <b>
+                                            {{
+                                                formatPriceToEUR(order?.total)
+                                            }}</b
+                                        >
                                     </td>
                                 </tr>
                                 <tr class="border-top border-bottom">
                                     <td class="p-2"><b>Borg:</b></td>
                                     <td class="text-end p-2">
-                                        {{ formatPrice(0) }}
+                                        {{ formatPriceToEUR(0) }}
                                     </td>
                                 </tr>
                             </tbody>

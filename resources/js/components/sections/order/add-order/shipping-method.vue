@@ -77,13 +77,6 @@ export default {
             }
             this.switchTab("payment-method");
         },
-        formatPrice(price) {
-            const formattedPrice = price.toLocaleString("en-US", {
-                style: "currency",
-                currency: "EUR",
-            });
-            return formattedPrice;
-        },
     },
     components: {},
 };
@@ -168,20 +161,24 @@ export default {
                                     <tr>
                                         <td>Sub Total :</td>
                                         <td class="text-end">
-                                            {{ formatPrice(total) }}
+                                            {{ formatPriceToEUR(total) }}
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>Shipping Charge :</td>
                                         <td class="text-end">
-                                            {{ formatPrice(shipping_charge) }}
+                                            {{
+                                                formatPriceToEUR(
+                                                    shipping_charge
+                                                )
+                                            }}
                                         </td>
                                     </tr>
                                     <tr class="border-top border-top-dashed">
                                         <th scope="row">Total :</th>
                                         <th class="text-end">
                                             {{
-                                                formatPrice(
+                                                formatPriceToEUR(
                                                     total + shipping_charge
                                                 )
                                             }}
