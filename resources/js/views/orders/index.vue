@@ -169,23 +169,6 @@ export default {
                     });
             }
         },
-        formatPrice(price) {
-            const formattedPrice = price.toLocaleString("en-US", {
-                style: "currency",
-                currency: "EUR",
-            });
-            return formattedPrice;
-        },
-        formatDateYMD(date) {
-            const newDate = new Date(date);
-            const year = newDate.getFullYear();
-            const month = newDate.getMonth() + 1;
-            const day = newDate.getDate();
-            const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${
-                day < 10 ? "0" : ""
-            }${day}`;
-            return formattedDate;
-        },
         setDeleteModal(value) {
             this.deleteModal = value;
         },
@@ -482,13 +465,25 @@ export default {
                                             </router-link>
                                         </td>
                                         <td class="order_date">
-                                            {{ formatDateYMD(data.created_at) }}
+                                            {{
+                                                formatShortDateYMD(
+                                                    data.created_at
+                                                )
+                                            }}
                                         </td>
                                         <td class="order_date">
-                                            {{ formatDateYMD(data.date_start) }}
+                                            {{
+                                                formatShortDateYMD(
+                                                    data.date_start
+                                                )
+                                            }}
                                         </td>
                                         <td class="delivery_date">
-                                            {{ formatDateYMD(data.date_end) }}
+                                            {{
+                                                formatShortDateYMD(
+                                                    data.date_end
+                                                )
+                                            }}
                                         </td>
                                         <td class="products">
                                             <p
@@ -546,7 +541,9 @@ export default {
                                         </td>
                                         <td class="amount">
                                             <span class="fw-medium">
-                                                {{ formatPrice(data.total) }}
+                                                {{
+                                                    formatPriceToEUR(data.total)
+                                                }}
                                             </span>
                                         </td>
                                         <td class="paid text-center">

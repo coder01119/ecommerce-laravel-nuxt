@@ -172,13 +172,6 @@ export default {
                     });
             }
         },
-        formatPrice(price) {
-            const formattedPrice = price.toLocaleString("en-US", {
-                style: "currency",
-                currency: "EUR",
-            });
-            return formattedPrice;
-        },
     },
     components: {
         Layout,
@@ -464,7 +457,7 @@ export default {
                                     class="d-flex justify-content-between align-items-center"
                                 >
                                     <h5 class="fs-lg mb-3">
-                                        {{ formatPrice(data.price) }}
+                                        {{ formatPriceToEUR(data.price) }}
                                     </h5>
                                     <h5 class="fs-lg mb-3">
                                         {{ data.stock }}

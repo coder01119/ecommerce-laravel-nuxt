@@ -9,8 +9,8 @@ export default {
         return {
             event: {
                 order_number: null,
-                date_start: this.formatDateYMD(new Date()),
-                date_end: this.formatDateYMD(new Date()),
+                date_start: this.formatDateToISO(new Date()),
+                date_end: this.formatDateToISO(new Date()),
                 shipping_customer_id: null,
                 billing_customer_id: null,
                 status_id: null,
@@ -27,8 +27,8 @@ export default {
         if (this.order) {
             this.dataEdit = true;
             this.event = this.order;
-            this.event.date_start = this.formatDateYMD(this.order.date_start);
-            this.event.date_end = this.formatDateYMD(this.order.date_end);
+            this.event.date_start = this.formatDateToISO(this.order.date_start);
+            this.event.date_end = this.formatDateToISO(this.order.date_end);
         }
     },
     computed: {},
@@ -124,16 +124,6 @@ export default {
                         });
                 }
             }
-        },
-        formatDateYMD(date) {
-            const newDate = new Date(date);
-            const year = newDate.getFullYear();
-            const month = newDate.getMonth() + 1;
-            const day = newDate.getDate();
-            const formattedDate = `${year}-${month < 10 ? "0" : ""}${month}-${
-                day < 10 ? "0" : ""
-            }${day}`;
-            return formattedDate;
         },
     },
     components: {

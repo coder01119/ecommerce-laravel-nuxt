@@ -125,14 +125,6 @@ export default {
             return formattedDate;
             // Do something with the formatted date
         },
-        formatPrice(price) {
-            if (!price) price = 0;
-            const formattedPrice = price.toLocaleString("en-US", {
-                style: "currency",
-                currency: "EUR",
-            });
-            return formattedPrice;
-        },
     },
     components: {
         Layout,
@@ -251,7 +243,7 @@ export default {
                                         <span>
                                             Price:
                                             {{
-                                                formatPrice(
+                                                formatPriceToEUR(
                                                     product?.parent_product
                                                         ?.price
                                                 )
@@ -291,7 +283,7 @@ export default {
                                             <span>
                                                 Price:
                                                 {{
-                                                    formatPrice(
+                                                    formatPriceToEUR(
                                                         childProduct?.price
                                                     )
                                                 }}
@@ -340,7 +332,9 @@ export default {
                                             </p>
                                             <h6 class="fs-lg">
                                                 {{
-                                                    formatPrice(product?.price)
+                                                    formatPriceToEUR(
+                                                        product?.price
+                                                    )
                                                 }}
                                             </h6>
                                         </div>
@@ -374,7 +368,7 @@ export default {
                                             </p>
                                             <h6 class="fs-lg">
                                                 {{
-                                                    formatPrice(
+                                                    formatPriceToEUR(
                                                         product?.extra_day_price
                                                     )
                                                 }}

@@ -223,13 +223,6 @@ export default {
                     });
             }
         },
-        formatPrice(price) {
-            const formattedPrice = price.toLocaleString("en-US", {
-                style: "currency",
-                currency: "EUR",
-            });
-            return formattedPrice;
-        },
     },
     components: {},
 };
@@ -304,10 +297,10 @@ export default {
                                         {{ data.quantity }}
                                     </td>
                                     <td>
-                                        {{ formatPrice(data.total) }}
+                                        {{ formatPriceToEUR(data.total) }}
                                     </td>
                                     <td>
-                                        {{ formatPrice(data.tax_total) }}
+                                        {{ formatPriceToEUR(data.tax_total) }}
                                     </td>
                                     <td>{{ data.parent_id }}</td>
                                     <td>

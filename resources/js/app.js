@@ -11,6 +11,7 @@ import App from "../js/App.vue";
 import BootstrapVueNext from "bootstrap-vue-next";
 import i18n from "./i18n";
 import layout from "./mixins/layouts.mixin";
+import helper from "./mixins/helper";
 import VueApexCharts from "vue3-apexcharts";
 import { vMaska } from "maska";
 
@@ -52,3 +53,4 @@ app.use(BootstrapVueNext);
 
 app.mount("#app");
 app.mixin(layout);
+app.mixin(helper);

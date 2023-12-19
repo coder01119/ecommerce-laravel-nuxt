@@ -28,7 +28,7 @@ export default {
                     this.isLoading = false;
                 });
         },
-        formatPrice(price) {
+        formatPriceToEUR(price) {
             if (!price) price = 0;
             const formattedPrice = price.toLocaleString("en-US", {
                 style: "currency",
