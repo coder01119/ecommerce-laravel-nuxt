@@ -25,7 +25,7 @@ class OrderObserver
         try {
             switch ($order->status->slug) {
                 case 'onderweg':
-                    Mail::to("be1512t6@gmail.com")->send(new \App\Mail\OrderCompleted($order));
+                    Mail::to("daniek@huurbijdaniek.nl")->send(new \App\Mail\OrderCompleted($order));
                     break;
                 default:
                     // default case
