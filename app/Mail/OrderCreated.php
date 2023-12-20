@@ -56,6 +56,7 @@ class OrderCreated extends Mailable
             with: [
                 'order' => $this->order,
             ],
+            text: 'email.order.order_created_plain',
         );
     }
 
