@@ -95,8 +95,8 @@ trait OrderTrait
 
     public function addItemToOrder(Order $order, $product_id, $quantity, $parent = null){
         $order_item_data = array(
-            "product_id" => $product_id,
-            "quantity" => $quantity,
+            "product_id" => intval($product_id),
+            "quantity" => intval($quantity),
             "parent_id" => $parent
         );
 
