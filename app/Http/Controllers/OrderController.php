@@ -557,16 +557,20 @@ class OrderController extends Controller
                         $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
     
                         if(count($item['components'])){
-                            $this->addItemToOrder($order_object, $item['product_id'], $item['quantity'], $order_item->id);
+                            foreach($item['components'] as $component_item){
+                                $this->addItemToOrder($order_object, $component_item['product_id'], $component_item['quantity'], $order_item->id);
+                            }
                         }
                     }
 
                     $woocommerce->sendRequest("orders/" . $order_id, array(
                         "meta_data" => array(
-                            "key" => "huurbijdaniek_admin_order_id",
-                            "value" => $order_object->id
+                            array(
+                                "key" => "huurbijdaniek_admin_order_id",
+                                "value" => $order_object->id
+                            )
                         )
-                    ), 'POST');
+                    ), 'PUT');
                 }
 
             }
