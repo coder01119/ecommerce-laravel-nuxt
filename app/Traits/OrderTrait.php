@@ -204,6 +204,8 @@ trait OrderTrait
                 "tax_total" => $tax_total
             ]
         );
+
+        $order->saveQuietly();
     }
 
     public function addPaymentToOrder(Order $order, $payment_method_id, $transaction_id, $paid){
