@@ -554,10 +554,10 @@ class OrderController extends Controller
                     $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
                     
                     foreach( $order['items'] as $item){
-                        $order_item_id = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
+                        $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
     
                         if(count($item['components'])){
-                            $this->addItemToOrder($order_object, $item['product_id'], $item['quantity'], $order_item_id);
+                            $this->addItemToOrder($order_object, $item['product_id'], $item['quantity'], $order_item->id);
                         }
                     }
 
