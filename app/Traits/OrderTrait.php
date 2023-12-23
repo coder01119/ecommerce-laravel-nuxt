@@ -173,11 +173,11 @@ trait OrderTrait
                 $order->saveQuietly();
             }
         }else{
-            $validated['total'] = 0;
-            $validated['tax_total'] = 0;
-            $validated['price'] = 0;
+            $order_item_data['total'] = 0;
+            $order_item_data['tax_total'] = 0;
+            $order_item_data['price'] = 0;
 
-            $order_item = new OrderItem($validated);
+            $order_item = new OrderItem($order_item_data);
             $order->items()->save($order_item);
         }
         
