@@ -499,12 +499,34 @@ class OrderController extends Controller
             $woocommerce = resolve("woocommerce");
 
             foreach($orders as $order_id => $order){
-                $billing_customer = new Customer($order['billing_data']);
+                $billing_customer = Customer::firstOrCreate([
+                    "email" => $order['billing_data']['email'],
+                    "phone" => $order['billing_data']['phone']
+                ], [
+                    "first_name" => $order['billing_data']['first_name'],
+                    "last_name" => $order['billing_data']['last_name'],
+                    "address_1" => $order['billing_data']['address_1'],
+                    "address_2" => $order['billing_data']['address_2'],
+                    "city" => $order['billing_data']['city'],
+                    "state" => $order['billing_data']['state'],
+                    "phone" => $order['billing_data']['phone']
+                ]);
 
                 $shipping_customer = $billing_customer;
                 if($order['billing_data']['email'] != $order['shipping_data']['email'] 
                 && $order['billing_data']['phone'] != $order['shipping_data']['phone']){
-                    $shipping_customer = new Customer($order['shipping_data']);
+                    $shipping_customer = Customer::firstOrCreate([
+                        "email" => $order['shipping_data']['email'],
+                        "phone" => $order['shipping_data']['phone']
+                    ], [
+                        "first_name" => $order['shipping_data']['first_name'],
+                        "last_name" => $order['shipping_data']['last_name'],
+                        "address_1" => $order['shipping_data']['address_1'],
+                        "address_2" => $order['shipping_data']['address_2'],
+                        "city" => $order['shipping_data']['city'],
+                        "state" => $order['shipping_data']['state'],
+                        "phone" => $order['shipping_data']['phone']
+                    ]);;
                 }
 
                 $order_object = Order::create([
