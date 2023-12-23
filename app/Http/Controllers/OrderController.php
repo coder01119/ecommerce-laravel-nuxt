@@ -536,7 +536,7 @@ class OrderController extends Controller
                     "date_end" => $order['date_end'],
                     "status_id" => $order["status_id"],
                     "total" => 0,
-                    "order_number" => $order_id,
+                    "order_number" => $order["number"],
                     "invoice_number" => $order['invoice_number']
                 ]);
 
