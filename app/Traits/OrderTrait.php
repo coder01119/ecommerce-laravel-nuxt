@@ -1,0 +1,221 @@
+<?php
+
+namespace App\Traits;
+
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Product;
+use App\Models\ShippingMethod;
+use DateTime;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+trait OrderTrait
+{
+    public function convertFileToArray(Request  $request){
+        if($request->hasFile("orders")){
+            $orders = collect(array());
+
+            $file = $request->file("orders");
+            $fileContents = file($file->getPathname());
+
+            foreach ($fileContents as $line){
+
+                if(!empty($line)){
+                    $data = str_getcsv($line);
+
+                    if(!$orders->has($data[0])){
+                        $orders->put($data[0], array(
+                            "number" => $data[1],
+                            "woocommerce_order_id" => $data[0],
+                            "date_start" => $data[20],
+                            "date_end" => $data[21],
+                            "status_id" => $data[28],
+                            "invoice_number" => $data[22],
+                            "billing_data" => array(
+                                'first_name' => $data[2],
+                                'last_name' => $data[3], 
+                                'email' => $data[4], 
+                                'address_1' => $data[5], 
+                                'address_2' => $data[6],
+                                'city' => $data[7],
+                                'state' => $data[8],
+                                'zipcode' => $data[9],
+                                'phone' => $data[10]
+                            ),
+                            "shipping_data" => array(
+                                'first_name' => $data[11],
+                                'last_name' => $data[12], 
+                                'email' => $data[13], 
+                                'address_1' => $data[14], 
+                                'address_2' => $data[15],
+                                'city' => $data[16],
+                                'state' => $data[17],
+                                'zipcode' => $data[18],
+                                'phone' => $data[19]
+                            ),
+                            "payment" => array(
+                                "payment_method_id" => $data[23],
+                                "transaction_id" => $data[24],
+                                "paid" => $data[25]
+                            ),
+                            "shipping" => array(
+                                "shipping_method_id" => $data[26],
+                                "data" => $data[27]
+                            ),
+                            "items" => collect(array(
+                                
+                            ))
+                        ));
+                    }
+
+                    if(!empty($data[29]) && !$orders[$data[0]]["items"]->has($data[29])){
+                        $item_data = array(
+                            "product_id" => $data[31],
+                            "quantity" => $data[32],
+                            "components" => collect(array())
+                        );
+
+                        $orders[$data[0]]["items"]->put($data[29], $item_data);
+                    }else if(!empty($data[30]) && $orders[$data[0]]["items"]->has($data[30])){
+                        $item_data = array(
+                            "product_id" => $data[31],
+                            "quantity" => $data[32],
+                        );
+
+                        $orders[$data[0]]["items"][$data[30]]['components']->push($item_data);
+                    }
+                }
+                
+            }
+
+            return $orders;
+        }
+    }
+
+    public function addItemToOrder(Order $order, $product_id, $quantity, $parent = null){
+        $order_item_data = array(
+            "product_id" => $product_id,
+            "quantity" => $quantity,
+            "parent_id" => $parent
+        );
+
+        $order_item = null;
+        if($order->items()->where("product_id", $product_id)->exists()){
+            $order_item = $order->items()->where("product_id", $product_id)->first(); 
+
+            $order_item_data["quantity"] = $order_item->quantity + $quantity;
+        }
+
+        $product = Product::find($product_id);
+
+        if(count($product->childrenProducts) == 0){
+            $product_price = $product->price;
+            if(count($product->prices)){
+                $new_price = 0;
+                foreach($product->prices as $price){
+                    if($order_item_data["quantity"] >= $price->min_count){
+                        $new_price = $price->price;
+                        continue;
+                    }
+                }
+    
+                if($new_price > 0) $product_price = $new_price;
+            }
+
+            $order_item_data["price"] = $product_price;
+    
+            $order_item_final_price = $order_item_data["quantity"] * $order_item_data["price"];
+            $order_item_total = $order_item_final_price;
+    
+            $date_start = new DateTime($order->date_start);
+            $date_end = new DateTime($order->date_end);
+    
+            while($date_start < $date_end){
+                if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                    $order_item_total += $product->extra_day_price;	
+                }else{
+                    $order_item_total += $order_item_final_price / 2;	
+                }
+    
+                $date_start->modify("+1 day");
+            }
+    
+            $order_item_data['total'] = $order_item_total;
+            $order_item_data['tax_total'] = ( $order_item_data['total'] / 1.21) * 0.21;
+    
+            if(!empty($order_item_data['parent_id'])){
+                $parent_order_item = OrderItem::find($order_item_data['parent_id']);
+    
+                if(!empty($order_item)){
+                    $parent_order_item->total += $order_item_total - $order_item->total;
+                    $parent_order_item->price += $order_item_data["price"] - $order_item->price;
+                    $parent_order_item->tax_total += $order_item_data['tax_total'] - $order_item->tax_total;
+                }else{
+                    $parent_order_item->total += $order_item_data['total'];
+                    $parent_order_item->price += $order_item_data['price'];
+                    $parent_order_item->tax_total += $order_item_data['tax_total'];
+                }
+    
+                $parent_order_item->saveQuietly();
+            }
+    
+            if(!empty($order_item)){
+                $order->total += $order_item_total - $order_item->total;
+                $order->saveQuietly();
+    
+                $order_item->fill($order_item_data)->save();
+            }else{
+                $order_item = new OrderItem($order_item_data);
+                $order->items()->save($order_item);
+    
+                $order->total += $order_item->total;
+                $order->saveQuietly();
+            }
+        }else{
+            $validated['total'] = 0;
+            $validated['tax_total'] = 0;
+            $validated['price'] = 0;
+
+            $order_item = new OrderItem($validated);
+            $order->items()->save($order_item);
+        }
+        
+        return $order_item;
+    }
+
+    public function addShippingToOrder(Order $order, $shipping_method_id, $data = null){
+        $shipping_method = ShippingMethod::find($shipping_method_id);
+        $shipping_cost_str = $shipping_method->cost;
+
+        $total = $this->costCalculation($shipping_cost_str, $order->shippingCustomer->full_address);
+        $tax_total = ($total / 1.21) * 0.21;
+
+        $order->total += $total - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
+
+        $order->shippingMethod()->updateOrCreate(
+            [
+                "order_id" => $order->id
+            ],
+            [
+                "shipping_method_id" => $shipping_method_id,
+                "data" => $data,
+                "total" => $total,
+                "tax_total" => $tax_total
+            ]
+        );
+    }
+
+    public function addPaymentToOrder(Order $order, $payment_method_id, $transaction_id, $paid){
+        $order->paymentMethod()->updateOrCreate(
+            [
+                "order_id" => $order->id
+            ],
+            [
+                "payment_method_id" => $payment_method_id,
+                "transaction_id" => $transaction_id,
+                "paid" => $paid
+            ]
+        );
+    }
+}

@@ -9,11 +9,13 @@ use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Models\WoocommerceOrder;
+use App\Traits\OrderTrait;
 use App\Traits\ShippingCalculationTrait;
 use Carbon\Carbon;
 use DateTime;
@@ -28,7 +30,7 @@ use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
-    use ShippingCalculationTrait;
+    use ShippingCalculationTrait, OrderTrait;
 
     public function index(Request $request)
     {
@@ -486,6 +488,70 @@ class OrderController extends Controller
                     "message" => "Order is not created one."
                 ], Response::HTTP_CREATED);
                 break;
+        }
+    }
+
+    public function importOrders(Request $request)
+    {
+        if($request->hasFile("orders")){
+            $orders = $this->convertFileToArray($request);
+
+            $woocommerce = resolve("woocommerce");
+
+            foreach($orders as $order_id => $order){
+                $billing_customer = new Customer($order['billing_data']);
+
+                $shipping_customer = $billing_customer;
+                if($order['billing_data']['email'] != $order['shipping_data']['email'] 
+                && $order['billing_data']['phone'] != $order['shipping_data']['phone']){
+                    $shipping_customer = new Customer($order['shipping_data']);
+                }
+
+                $order_object = Order::create([
+                    "billing_customer_id" => $billing_customer->id,
+                    "shipping_customer_id" => $shipping_customer->id,
+                    "date_start" => $order['date_start'],
+                    "date_end" => $order['date_end'],
+                    "status_id" => $order["status_id"],
+                    "total" => 0,
+                    "order_number" => $order_id,
+                    "invoice_number" => $order['invoice_number']
+                ]);
+
+                if(!empty($order_object)){
+                    OrderStatusHistory::create([
+                        "order_id" => $order_object->id,
+                        "status_id" => $order["status_id"]
+                    ]);
+            
+                    $order_object->woocommerceOrder()->save(new WoocommerceOrder([
+                        "woocommerce_order_id" => $order_id
+                    ]));
+
+                    $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
+                    $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
+                    
+                    foreach( $order['items'] as $item){
+                        $order_item_id = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
+    
+                        if(count($item['components'])){
+                            $this->addItemToOrder($order_object, $item['product_id'], $item['quantity'], $order_item_id);
+                        }
+                    }
+
+                    $woocommerce->sendRequest("orders/" . $order_id, array(
+                        "meta_data" => array(
+                            "key" => "huurbijdaniek_admin_order_id",
+                            "value" => $order_object->id
+                        )
+                    ), 'POST');
+                }
+
+            }
+        }else{
+            return response()->json([
+                "message" => "Don`t have any files"
+            ], 503);
         }
     }
 }
