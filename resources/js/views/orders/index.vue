@@ -145,7 +145,26 @@ export default {
                     this.isLoading = false;
                 });
         },
+        handleImportOrders() {
+            this.$refs.ordersFileInput.click(); // Programmatically trigger a click on the file input
+        },
+        handleFileChange(event) {
+            const selectedFile = event.target.files[0];
+            if (selectedFile) {
+                const formData = new FormData();
+                formData.append("orders", selectedFile);
 
+                api.post(`/orders/import`, formData).then(
+                    ({ data }) => {
+                        toast.success(data.message);
+                        this.getOrders();
+                    },
+                    (error) => {
+                        toast.error(error.response.data.message);
+                    }
+                );
+            }
+        },
         deleteModalToggle(data) {
             this.event.id = data.id;
             this.deleteModal = true;
@@ -340,6 +359,24 @@ export default {
                                         onClick="deleteMultiple()"
                                         ><i class="ri-delete-bin-2-line"></i
                                     ></b-button>
+
+                                    <b-button
+                                        type="button"
+                                        variant="primary"
+                                        class="add-btn ms-auto"
+                                        v-on:click="handleImportOrders"
+                                    >
+                                        <i
+                                            class="bi bi-upload align-baseline me-1"
+                                        ></i>
+                                        Import Orders
+                                    </b-button>
+                                    <input
+                                        type="file"
+                                        ref="ordersFileInput"
+                                        @change="handleFileChange"
+                                        style="display: none"
+                                    />
 
                                     <router-link :to="`/order/new`">
                                         <b-button
