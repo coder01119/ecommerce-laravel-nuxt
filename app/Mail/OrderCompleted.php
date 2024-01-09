@@ -28,7 +28,7 @@ class OrderCompleted extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Order Completed',
+            subject: 'Er is een pakket naar je onderweg!',
         );
     }
 

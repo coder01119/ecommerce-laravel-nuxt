@@ -41,11 +41,12 @@
                             <table>
                                 <tr>
                                     <td class="content">
-                                        <h1>Er is een zending naar je onderweg! 🚛 </h1>
+                                        <h2>Er is een zending naar je onderweg! 🚛 </h2>
 
                                         <div role="separator" class="separator">‌</div>
 
-                                        <p>Beste {{ $order->shippingCustomer->email }},</p>
+                                        <p>Beste {{ $order->shippingCustomer->first_name }}
+                                            {{ $order->shippingCustomer->last_name }},</p>
 
                                         <p>
                                             Vandaag hebben we jouw reservering {{ $order->order_number }} meegeven aan
