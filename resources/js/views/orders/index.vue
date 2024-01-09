@@ -371,6 +371,7 @@ export default {
                                         variant="primary"
                                         class="add-btn ms-auto"
                                         v-on:click="handleImportOrders"
+                                        :disabled="importLoading"
                                     >
                                         <i
                                             class="bi bi-upload align-baseline me-1"
