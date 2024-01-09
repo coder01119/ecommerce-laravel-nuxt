@@ -52,6 +52,7 @@ export default {
                 searchQuery: null,
             },
             unpaidCount: 0,
+            importLoading: false,
         };
     },
     async mounted() {
@@ -153,16 +154,21 @@ export default {
             if (selectedFile) {
                 const formData = new FormData();
                 formData.append("orders", selectedFile);
+                this.importLoading = true;
 
-                api.post(`/orders/import`, formData).then(
-                    ({ data }) => {
-                        toast.success(data.message);
-                        this.getOrders();
-                    },
-                    (error) => {
-                        toast.error(error.response.data.message);
-                    }
-                );
+                api.post(`/orders/import`, formData)
+                    .then(
+                        ({ data }) => {
+                            toast.success(data.message);
+                            this.getOrders();
+                        },
+                        (error) => {
+                            toast.error(error.response.data.message);
+                        }
+                    )
+                    .finally(() => {
+                        this.importLoading = false;
+                    });
             }
         },
         deleteModalToggle(data) {
@@ -365,9 +371,16 @@ export default {
                                         variant="primary"
                                         class="add-btn ms-auto"
                                         v-on:click="handleImportOrders"
+                                        :disabled="importLoading"
                                     >
                                         <i
                                             class="bi bi-upload align-baseline me-1"
+                                            v-if="!importLoading"
+                                        ></i>
+                                        <i
+                                            class="spinner-border spinner-border-sm me-1"
+                                            role="status"
+                                            v-if="importLoading"
                                         ></i>
                                         Import Orders
                                     </b-button>
