@@ -47,24 +47,19 @@
                                 <tr>
                                     <td class="content">
                                         <p>Hallo {{ $order->shippingCustomer->first_name }},</p>
+                                        <p style="font-weight: bold;">
+                                            Yes gelukt! Je reservering is geplaatst!
+                                        </p>
                                         <p>
-                                            Bedankt voor je bestelling. Hij staat in de wacht tot we bevestigen dat de
-                                            betagling is ontvangen.
+                                            Je hebt gereserveerd voor:
+                                            <span style="font-weight: bold">
+                                                {{ \Carbon\Carbon::now()->format('d-m-Y') }}
+                                            </span>
                                         </p>
 
-                                        <h3 style="color: #0093DD;">Onze bankgegevens</h3>
+                                        <br />
 
-                                        <h3 style="margin: 0px;">Madebydaniek:</h3>
-                                        <ul>
-                                            <li>
-                                                <p style="margin:0;">Bank: <b>Knab</b></p>
-                                            </li>
-                                            <li>
-                                                <p style="margin:0;">IBAN: <b>NL29KNAB025967330</b></p>
-                                            </li>
-                                        </ul>
-
-                                        <p style="margin: 0;"><b>Jouw reserverlng #{{ $order->order_number }}</b></p>
+                                        <p style="margin: 0;"><b>Jouw reserverlng {{ $order->order_number }}</b></p>
 
                                         <table>
                                             <tbody>
@@ -94,45 +89,12 @@
                                             </tbody>
                                         </table>
 
-                                        <div>
-                                            <p>
-                                                <b>Alvast een video om je voor te bereiden op je reserverlng</b>
-                                            </p>
-                                            <a href="https://youtu.be/eylJKVyvbws" target="_blank">
-                                                https://youtu.be/eylJKVyvbws
-                                            </a>
-                                        </div>
-                                        {{-- \
-                                        <div style="margin-top: 20px;">
-                                            <img src="{{ $message->embed($barcodePath) }}">
-                                            <div style="width: 158px; text-align: center;">
-                                                {{ $order->order_number }}
-                                            </div>
-                                        </div> --}}
+                                        <br />
 
-
-                                        <div style="padding-left: 30px;">
-                                            <h3>Factuuradres</h3>
-                                            <p style="margin: 0; font-style: italic;">
-                                                {{ $order->billingCustomer->first_name }}
-                                                {{ $order->billingCustomer->last_name }}
-                                            </p>
-                                            <p style="margin: 0; font-style: italic;">
-                                                {{ $order->billingCustomer->address_1 }}
-                                                {{ $order->billingCustomer->address_2 }}
-                                            </p>
-                                            <p style="margin: 0; font-style: italic;">
-                                                {{ $order->billingCustomer->zipcode }}
-                                                {{ $order->billingCustomer->city }}
-                                            </p>
-
-                                            <br />
-
-                                            <p style="margin: 0; font-style: italic;">
-                                                {{ $order->billingCustomer->phone }}
-                                                {{ $order->billingCustomer->email }}
-                                            </p>
-                                        </div>
+                                        <p>De factuur kan je vinden in de bijlage van deze mail.</p>
+                                        <p>Als er nog vragen zijn kan je ons altijd bereiken op 085-0600996.</p>
+                                        <p>Met vriendelijke groet,</p>
+                                        <p>Team HuurbijDaniek</p>
 
                                     </td>
                                 </tr>

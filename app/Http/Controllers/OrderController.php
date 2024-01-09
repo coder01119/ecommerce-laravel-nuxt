@@ -471,7 +471,7 @@ class OrderController extends Controller
                 $pdf = $dompdf->output();
 
                 try {
-                    Mail::to("test-0pjvin1iu@srv1.mail-tester.com")->send(new OrderCreated($order, $pdf));
+                    Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
 
                     return response()->json([
                         "message" => "Email sent"
@@ -493,12 +493,12 @@ class OrderController extends Controller
 
     public function importOrders(Request $request)
     {
-        if($request->hasFile("orders")){
+        if ($request->hasFile("orders")) {
             $orders = $this->convertFileToArray($request);
 
             $woocommerce = resolve("woocommerce");
 
-            foreach($orders as $order_id => $order){
+            foreach ($orders as $order_id => $order) {
                 $billing_customer = Customer::firstOrCreate([
                     "email" => $order['billing_data']['email'],
                     "phone" => $order['billing_data']['phone']
@@ -514,8 +514,10 @@ class OrderController extends Controller
                 ]);
 
                 $shipping_customer = $billing_customer;
-                if($order['billing_data']['email'] != $order['shipping_data']['email'] 
-                && $order['billing_data']['phone'] != $order['shipping_data']['phone']){
+                if (
+                    $order['billing_data']['email'] != $order['shipping_data']['email']
+                    && $order['billing_data']['phone'] != $order['shipping_data']['phone']
+                ) {
                     $shipping_customer = Customer::firstOrCreate([
                         "email" => $order['shipping_data']['email'],
                         "phone" => $order['shipping_data']['phone']
@@ -542,24 +544,24 @@ class OrderController extends Controller
                     "invoice_number" => $order['invoice_number']
                 ]);
 
-                if(!empty($order_object)){
+                if (!empty($order_object)) {
                     OrderStatusHistory::create([
                         "order_id" => $order_object->id,
                         "status_id" => $order["status_id"]
                     ]);
-            
+
                     $order_object->woocommerceOrder()->save(new WoocommerceOrder([
                         "woocommerce_order_id" => $order_id
                     ]));
 
                     $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
                     $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
-                    
-                    foreach( $order['items'] as $item){
+
+                    foreach ($order['items'] as $item) {
                         $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
-    
-                        if(count($item['components'])){
-                            foreach($item['components'] as $component_item){
+
+                        if (count($item['components'])) {
+                            foreach ($item['components'] as $component_item) {
                                 $this->addItemToOrder($order_object, $component_item['product_id'], $component_item['quantity'], $order_item->id);
                             }
                         }
@@ -574,9 +576,8 @@ class OrderController extends Controller
                         )
                     ), 'PUT');
                 }
-
             }
-        }else{
+        } else {
             return response()->json([
                 "message" => "Don`t have any files"
             ], 503);
