@@ -28,7 +28,7 @@ class OrderCompleted extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Order Completed',
+            subject: 'Er is een pakket naar je onderweg!',
         );
     }
 
@@ -39,6 +39,7 @@ class OrderCompleted extends Mailable
     {
         return new Content(
             view: 'email.order.order_completed',
+            text: 'email.order.order_completed_plain',
         );
     }
 

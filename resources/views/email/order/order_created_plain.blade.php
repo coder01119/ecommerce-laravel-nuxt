@@ -1,39 +1,24 @@
 Hallo {{ $order->shippingCustomer->first_name }},
 
-Bedankt voor je bestelling. Hij staat in de wacht tot we bevestigen dat de betaling is ontvangen.
+Yes gelukt! Je reservering is geplaatst!
 
-Onze bankgegevens
-Madebydaniek:
-- Bank: Knab
-- IBAN: NL29KNAB025967330
+Je hebt gereserveerd voor: {{ \Carbon\Carbon::now()->format('d-m-Y') }}
 
-Jouw reserverlng #{{ $order->order_number }}
+Jouw reserverlng {{ $order->order_number }}
 
-{{ $order->items->map(function ($item) use ($order) {
-        if (!$item->product->parent_id) {
-            $subItems = $order->items->filter(function ($subItem) use ($item) {
-                return $subItem->product->parent_id === $item->product->id;
-            });
-            $subItemsText = $subItems->map(function ($subItem) {
-                    return $subItem->quantity . ' ' . $subItem->product->name;
-                })->implode(', ');
+@foreach ($order->items as $item)
+    @if (!$item->product->parent_id)
+        {{ $item->quantity }} × {{ $item->product->name }}
+        @foreach ($order->items as $subItem)
+            @if ($subItem->product->parent_id === $item->product->id)
+                {{ $subItem->quantity }} {{ $subItem->product->name }}
+            @endif
+        @endforeach
+        € {{ number_format($item->total, 2, ',', '.') }}
+    @endif
+@endforeach
 
-            return $item->quantity .
-                'x ' .
-                $item->product->name .
-                ' (' .
-                $subItemsText .
-                ') - € ' .
-                number_format($item->total, 2, ',', '.');
-        }
-    })->implode("\n") }}
-
-Alvast een video om je voor te bereiden op je reserverlng
-https://youtu.be/eylJKVyvbws
-
-Factuuradres:
-{{ $order->billingCustomer->first_name }} {{ $order->billingCustomer->last_name }}
-{{ $order->billingCustomer->address_1 }} {{ $order->billingCustomer->address_2 }}
-{{ $order->billingCustomer->zipcode }} {{ $order->billingCustomer->city }}
-
-{{ $order->billingCustomer->phone }} {{ $order->billingCustomer->email }}
+De factuur kan je vinden in de bijlage van deze mail.
+Als er nog vragen zijn kan je ons altijd bereiken op 085-0600996.
+Met vriendelijke groet,
+Team HuurbijDaniek

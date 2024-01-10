@@ -42,7 +42,7 @@ class OrderCreated extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Thank you for your purchase!',
+            subject: 'Je bestelling bij HuurbijDaniek.nl is ontvangen✅',
         );
     }
 
