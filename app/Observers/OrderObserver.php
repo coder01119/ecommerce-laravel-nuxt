@@ -21,11 +21,13 @@ class OrderObserver
      */
     public function updated(Order $order): void
     {
+        Log::info("Order updated: " . $order->id . " - " . $order->status->slug);
+
         // Send email to customer
         try {
             switch ($order->status->slug) {
                 case 'onderweg':
-                    Mail::to("daniek@huurbijdaniek.nl")->send(new \App\Mail\OrderCompleted($order));
+                    Mail::to("be1512t6@gmail.com")->send(new \App\Mail\OrderCompleted($order));
                     break;
                 default:
                     // default case
