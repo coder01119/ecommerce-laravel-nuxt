@@ -11,11 +11,6 @@
             background-color: #efefef;
         }
 
-        p,
-        a {
-            font-size: 14px;
-        }
-
         .container {
             width: 600px;
         }
@@ -46,11 +41,14 @@
                             <table>
                                 <tr>
                                     <td class="content">
+                                        <h2>Je bestelling bij HuurbijDaniek.nl is ontvangen✅</h2>
+
                                         <p>Hallo {{ $order->shippingCustomer->first_name }},</p>
-                                        <p style="font-weight: bold;">
-                                            Yes gelukt! Je reservering is geplaatst!
-                                        </p>
                                         <p>
+                                            <span style="font-weight: bold">
+                                                Yes gelukt! Je reservering is geplaatst!
+                                            </span>
+                                            <br />
                                             Je hebt gereserveerd voor:
                                             <span style="font-weight: bold">
                                                 {{ \Carbon\Carbon::now()->format('d-m-Y') }}
@@ -67,13 +65,18 @@
                                                     @if (!$item->product->parent_id)
                                                         <tr>
                                                             <td>
-                                                                <p style="margin: 0 0 5px 0">
+                                                                <p style="margin: 0 0 5px 0; display:flex">
                                                                     {{ $item->quantity }}<small>&times;</small>
                                                                     {{ $item->product->name }}
-                                                                    (@foreach ($order->items as $subItem)
+                                                                    (@foreach ($order->items as $key => $subItem)
                                                                         @if ($subItem->product->parent_id === $item->product->id)
-                                                                            {{ $subItem->quantity }}
-                                                                            {{ $subItem->product->name }}
+                                                                            <span>
+                                                                                {{ $subItem->quantity }}
+                                                                                {{ $subItem->product->name }}
+                                                                            </span>
+                                                                            @if ($key !== count($order->items) - 1)
+                                                                                <span>&nbsp;</span>
+                                                                            @endif
                                                                         @endif
                                                                     @endforeach)
                                                                 </p>

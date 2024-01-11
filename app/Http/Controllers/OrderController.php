@@ -471,7 +471,7 @@ class OrderController extends Controller
                 $pdf = $dompdf->output();
 
                 try {
-                    Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
+                    Mail::to("daniek@huurbijdaniek.nl")->send(new OrderCreated($order, $pdf));
 
                     return response()->json([
                         "message" => "Email sent"
