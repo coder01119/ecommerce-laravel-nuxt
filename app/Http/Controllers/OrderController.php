@@ -23,6 +23,7 @@ use DateTimeZone;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Exception;
 use Illuminate\Support\Facades\Mail;
 use Milon\Barcode\DNS1D;
 use Illuminate\Http\Response;
@@ -499,82 +500,89 @@ class OrderController extends Controller
             $woocommerce = resolve("woocommerce");
 
             foreach ($orders as $order_id => $order) {
-                $billing_customer = Customer::firstOrCreate([
-                    "email" => $order['billing_data']['email'],
-                    "phone" => $order['billing_data']['phone']
-                ], [
-                    "first_name" => $order['billing_data']['first_name'],
-                    "last_name" => $order['billing_data']['last_name'],
-                    "address_1" => $order['billing_data']['address_1'],
-                    "address_2" => $order['billing_data']['address_2'],
-                    "city" => $order['billing_data']['city'],
-                    "state" => $order['billing_data']['state'],
-                    "zipcode" => $order['billing_data']['zipcode'],
-                    "phone" => $order['billing_data']['phone']
-                ]);
+                if(!Order::where("order_number", $order["number"])->exists()){
 
-                $shipping_customer = $billing_customer;
-                if (
-                    $order['billing_data']['email'] != $order['shipping_data']['email']
-                    && $order['billing_data']['phone'] != $order['shipping_data']['phone']
-                ) {
-                    $shipping_customer = Customer::firstOrCreate([
-                        "email" => $order['shipping_data']['email'],
-                        "phone" => $order['shipping_data']['phone']
-                    ], [
-                        "first_name" => $order['shipping_data']['first_name'],
-                        "last_name" => $order['shipping_data']['last_name'],
-                        "address_1" => $order['shipping_data']['address_1'],
-                        "address_2" => $order['shipping_data']['address_2'],
-                        "city" => $order['shipping_data']['city'],
-                        "state" => $order['shipping_data']['state'],
-                        "zipcode" => $order['shipping_data']['zipcode'],
-                        "phone" => $order['shipping_data']['phone']
-                    ]);;
-                }
-
-                $order_object = Order::create([
-                    "billing_customer_id" => $billing_customer->id,
-                    "shipping_customer_id" => $shipping_customer->id,
-                    "date_start" => $order['date_start'],
-                    "date_end" => $order['date_end'],
-                    "status_id" => $order["status_id"],
-                    "total" => 0,
-                    "order_number" => $order["number"],
-                    "invoice_number" => $order['invoice_number']
-                ]);
-
-                if (!empty($order_object)) {
-                    OrderStatusHistory::create([
-                        "order_id" => $order_object->id,
-                        "status_id" => $order["status_id"]
-                    ]);
-
-                    $order_object->woocommerceOrder()->save(new WoocommerceOrder([
-                        "woocommerce_order_id" => $order_id
-                    ]));
-
-                    $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
-                    $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
-
-                    foreach ($order['items'] as $item) {
-                        $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
-
-                        if (count($item['components'])) {
-                            foreach ($item['components'] as $component_item) {
-                                $this->addItemToOrder($order_object, $component_item['product_id'], $component_item['quantity'], $order_item->id);
-                            }
+                    try{
+                        $billing_customer = Customer::firstOrCreate([
+                            "email" => $order['billing_data']['email'],
+                            "phone" => $order['billing_data']['phone']
+                        ], [
+                            "first_name" => $order['billing_data']['first_name'],
+                            "last_name" => $order['billing_data']['last_name'],
+                            "address_1" => $order['billing_data']['address_1'],
+                            "address_2" => $order['billing_data']['address_2'],
+                            "city" => $order['billing_data']['city'],
+                            "state" => $order['billing_data']['state'],
+                            "zipcode" => $order['billing_data']['zipcode'],
+                            "phone" => $order['billing_data']['phone']
+                        ]);
+        
+                        $shipping_customer = $billing_customer;
+                        if (
+                            $order['billing_data']['email'] != $order['shipping_data']['email']
+                            && $order['billing_data']['phone'] != $order['shipping_data']['phone']
+                        ) {
+                            $shipping_customer = Customer::firstOrCreate([
+                                "email" => $order['shipping_data']['email'],
+                                "phone" => $order['shipping_data']['phone']
+                            ], [
+                                "first_name" => $order['shipping_data']['first_name'],
+                                "last_name" => $order['shipping_data']['last_name'],
+                                "address_1" => $order['shipping_data']['address_1'],
+                                "address_2" => $order['shipping_data']['address_2'],
+                                "city" => $order['shipping_data']['city'],
+                                "state" => $order['shipping_data']['state'],
+                                "zipcode" => $order['shipping_data']['zipcode'],
+                                "phone" => $order['shipping_data']['phone']
+                            ]);
                         }
-                    }
 
-                    $woocommerce->sendRequest("orders/" . $order_id, array(
-                        "meta_data" => array(
-                            array(
-                                "key" => "huurbijdaniek_admin_order_id",
-                                "value" => $order_object->id
-                            )
-                        )
-                    ), 'PUT');
+                        $order_object = Order::create([
+                            "billing_customer_id" => $billing_customer->id,
+                            "shipping_customer_id" => $shipping_customer->id,
+                            "date_start" => $order['date_start'],
+                            "date_end" => $order['date_end'],
+                            "status_id" => $order["status_id"],
+                            "total" => 0,
+                            "order_number" => $order["number"],
+                            "invoice_number" => $order['invoice_number']
+                        ]);
+        
+                        if (!empty($order_object)) {
+                            OrderStatusHistory::create([
+                                "order_id" => $order_object->id,
+                                "status_id" => $order["status_id"]
+                            ]);
+        
+                            $order_object->woocommerceOrder()->save(new WoocommerceOrder([
+                                "woocommerce_order_id" => $order_id
+                            ]));
+        
+                            $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
+                            $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
+        
+                            foreach ($order['items'] as $item) {
+                                $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
+        
+                                if (count($item['components'])) {
+                                    foreach ($item['components'] as $component_item) {
+                                        $this->addItemToOrder($order_object, $component_item['product_id'], $component_item['quantity'], $order_item->id);
+                                    }
+                                }
+                            }
+        
+                            $woocommerce->sendRequest("orders/" . $order_id, array(
+                                "meta_data" => array(
+                                    array(
+                                        "key" => "huurbijdaniek_admin_order_id",
+                                        "value" => $order_object->id
+                                    )
+                                )
+                            ), 'PUT');
+                        }
+                    } catch (Exception $e) {
+                        continue;
+                    }
                 }
             }
         } else {

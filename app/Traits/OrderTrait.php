@@ -109,7 +109,7 @@ trait OrderTrait
 
         $product = Product::find($product_id);
 
-        if(is_array($product->childrenProducts) && count($product->childrenProducts) == 0){
+        if(count($product->childrenProducts) == 0){
             $product_price = $product->price;
             if(count($product->prices)){
                 $new_price = 0;
