@@ -63,9 +63,12 @@
                                             </p>
                                             <h4>Levering</h4>
                                             <ul>
-                                                <li>Test na aankomst direct alle artikelen uit, zo kunnen we je op tijd
+                                                <li>
+                                                    <span style="font-weight: bold">Test na aankomst direct alle
+                                                        artikelen uit,</span> zo kunnen we je op tijd
                                                     helpen met eventuele vragen of opmerkingen (wij zijn in het weekend
-                                                    gesloten).</li>
+                                                    gesloten).
+                                                </li>
                                                 <li>Controleer of de materialen op de pakbon zijn meegeleverd.</li>
                                                 <li>Liggen de materialen al ruim op tijd klaar bij een PostNL-punt? Haal
                                                     ze
@@ -124,9 +127,8 @@
                                                 gemaakt.
                                             </p>
                                             <p>
-                                                Kom je hem afhalen maak dan een afspraak via onderstaande link:
                                                 <a href="https://koalendar.com/e/afhalen-bij-huurbijdanieknl"
-                                                    target="_blank">Koalendar</a>
+                                                    target="_blank">Maak hier een afhaal afspraak</a>
                                             </p>
 
                                             <p>

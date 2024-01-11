@@ -21,21 +21,23 @@ class OrderObserver
      */
     public function updated(Order $order): void
     {
-        Log::info("Order updated: " . $order->id . " - " . $order->status->slug);
+        if ($order->isDirty('status_id')) {
+            Log::info("Order updated: " . $order->id . " - " . $order->status->slug);
 
-        // Send email to customer
-        try {
-            switch ($order->status->slug) {
-                case 'onderweg':
-                    Mail::to("be1512t6@gmail.com")->send(new \App\Mail\OrderCompleted($order));
-                    break;
-                default:
-                    // default case
-                    break;
+            // Send email to customer
+            try {
+                switch ($order->status->slug) {
+                    case 'onderweg':
+                        Mail::to("daniek@huurbijdaniek.nl")->send(new \App\Mail\OrderCompleted($order));
+                        break;
+                    default:
+                        // default case
+                        break;
+                }
+            } catch (\Throwable $th) {
+                //throw $th;
+                Log::info($th->getMessage());
             }
-        } catch (\Throwable $th) {
-            //throw $th;
-            Log::info($th->getMessage());
         }
 
         $woocommerce = resolve("woocommerce");
