@@ -15,6 +15,7 @@ import helper from "./mixins/helper";
 import VueApexCharts from "vue3-apexcharts";
 import { vMaska } from "maska";
 
+import LoadingIndicator from "./components/LoadingIndicator.vue";
 import "bootstrap-vue-next/dist/bootstrap-vue-next.css";
 import "bootstrap/dist/js/bootstrap";
 
@@ -26,7 +27,10 @@ import "bootstrap/dist/js/bootstrap";
 
 const app = createApp({});
 
-app.component("example-component", App);
+app.component("example-component", App).component(
+    "LoadingIndicator",
+    LoadingIndicator
+);
 app.use(routes);
 app.use(VueApexCharts);
 app.use(i18n);
@@ -38,7 +42,7 @@ app.use(BootstrapVueNext);
  * Vue components. It will recursively scan this directory for the Vue
  * components and automatically register them with their "basename".
  *
- * Eg. ./components/ExampleComponent.vue -> <example-component></example-component>
+ * Eg. ./components/ExampleComponent.vue -> <example-component></example-component>y
  */
 
 // Object.entries(import.meta.glob('./**/*.vue', { eager: true })).forEach(([path, definition]) => {

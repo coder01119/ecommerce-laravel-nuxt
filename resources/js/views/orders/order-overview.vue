@@ -29,6 +29,7 @@ export default {
             deleteModal: false,
             restoreModal: false,
             ShippingLogo,
+            isLoading: false,
         };
     },
     async mounted() {
@@ -59,7 +60,7 @@ export default {
     },
     methods: {
         async getOrder(order_id) {
-            this.loading = true;
+            this.isLoading = true;
             await api
                 .get("/orders/" + order_id)
                 .then(({ data }) => {
@@ -73,7 +74,7 @@ export default {
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {
-                    this.loading = false;
+                    this.isLoading = false;
                 });
         },
         async getOrderStatuses() {
@@ -756,5 +757,7 @@ export default {
             :restore-modal="restoreModal"
             :set-restore-modal="setrestoreModal"
         />
+
+        <LoadingIndicator :isLoading="isLoading" />
     </Layout>
 </template>

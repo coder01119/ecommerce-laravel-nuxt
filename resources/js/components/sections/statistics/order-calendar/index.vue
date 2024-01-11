@@ -87,6 +87,7 @@ export default {
                 date_start: null,
                 date_end: null,
             },
+            isLoading: false,
         };
     },
     async mounted() {
@@ -156,6 +157,7 @@ export default {
             this.getOrders();
         },
         async getOrders() {
+            this.isLoading = true;
             await api
                 .get(
                     `/orders?date_start=${this.filter.date_start}&date_end=${this.filter.date_end}`
@@ -164,7 +166,9 @@ export default {
                     this.orders = data;
                 })
                 .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .finally(() => {
+                    this.isLoading = false;
+                });
         },
         async getOrderStatuses() {
             await api
@@ -874,4 +878,6 @@ export default {
             </b-row>
         </div>
     </b-modal>
+
+    <LoadingIndicator :isLoading="isLoading" />
 </template>

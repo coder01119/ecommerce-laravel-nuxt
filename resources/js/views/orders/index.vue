@@ -602,11 +602,18 @@ export default {
                                                     data?.payment_method
                                                         ?.paid == 1
                                                 "
-                                                class="circle green-circle m-auto"
+                                                :title="
+                                                    data?.payment_method
+                                                        ?.payment_method?.name +
+                                                    ' - ' +
+                                                    data?.payment_method
+                                                        ?.transaction_id
+                                                "
+                                                class="circle green-circle m-auto cursor-pointer"
                                             ></div>
                                             <div
                                                 v-else
-                                                class="circle red-circle m-auto"
+                                                class="circle red-circle m-auto cursor-pointer"
                                             ></div>
                                         </td>
                                         <td class="status">
@@ -766,6 +773,8 @@ export default {
             :set-delete-modal="setDeleteModal"
         />
     </Layout>
+
+    <LoadingIndicator :isLoading="isLoading" />
 </template>
 
 <style>

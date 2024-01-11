@@ -1,16 +1,16 @@
 <template>
-        <router-view />
+    <router-view />
 </template>
-  
+
 <script>
 export default {
     data() {
         return {
-            loading: false
+            loading: false,
         };
     },
     created() {
         setTimeout(() => (this.loading = false), 600);
-    }
+    },
 };
 </script>
