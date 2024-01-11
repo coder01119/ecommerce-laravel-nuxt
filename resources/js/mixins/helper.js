@@ -97,6 +97,15 @@ export default {
             };
             return newDate.toLocaleDateString("en-US", options);
         },
+        formatDateHMS(date) {
+            const newDate = new Date(date);
+            const options = {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+            };
+            return newDate.toLocaleTimeString("en-US", options);
+        },
         formatShortDateYMD(date) {
             const newDate = new Date(date);
             const options = {
