@@ -681,6 +681,53 @@ export default {
                         </b-card>
                     </b-col>
                 </b-row>
+
+                <b-row>
+                    <b-col lg="12">
+                        <b-card no-body>
+                            <b-card-header
+                                class="d-flex align-items-center gap-3"
+                            >
+                                <b-card-title
+                                    title-tag="h6"
+                                    class="mb-0 flex-grow-1"
+                                >
+                                    Order Status History
+                                </b-card-title>
+                            </b-card-header>
+                            <b-card-body>
+                                <div
+                                    class="py-2 px-3 mb-1 text-white d-flex justify-content-between align-items-center"
+                                    :style="{
+                                        background:
+                                            history?.order_status?.color,
+                                    }"
+                                    v-for="history of order?.statuses_history"
+                                >
+                                    <h5 class="text-white m-0">
+                                        {{ history?.order_status?.name }}
+                                    </h5>
+                                    <div style="text-align: right">
+                                        <p class="m-0">
+                                            {{
+                                                formatDateYMD(
+                                                    history?.updated_at
+                                                )
+                                            }}
+                                        </p>
+                                        <p class="m-0 w-100">
+                                            {{
+                                                formatDateHMS(
+                                                    history?.updated_at
+                                                )
+                                            }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </b-card-body>
+                        </b-card>
+                    </b-col>
+                </b-row>
             </b-col>
         </b-row>
 
@@ -694,37 +741,6 @@ export default {
                     </b-card-header>
                     <b-card-body>
                         <p>{{ order?.note }}</p>
-                    </b-card-body>
-                </b-card>
-            </b-col>
-        </b-row>
-
-        <b-row>
-            <b-col lg="12">
-                <b-card no-body>
-                    <b-card-header class="d-flex align-items-center gap-3">
-                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1">
-                            Order Status History
-                        </b-card-title>
-                    </b-card-header>
-                    <b-card-body>
-                        <div class="d-flex flex-wrap justify-start gap-2">
-                            <b-link
-                                href="#"
-                                class="py-3 px-4 text-white"
-                                :style="{
-                                    background: history?.order_status?.color,
-                                }"
-                                v-for="history of order?.statuses_history"
-                            >
-                                <h4 class="text-white">
-                                    {{ history?.order_status?.name }}
-                                </h4>
-                                <p class="m-0">
-                                    {{ formatDateYMD(history?.updated_at) }}
-                                </p>
-                            </b-link>
-                        </div>
                     </b-card-body>
                 </b-card>
             </b-col>
