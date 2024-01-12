@@ -500,7 +500,7 @@ class OrderController extends Controller
             $woocommerce = resolve("woocommerce");
 
             foreach ($orders as $order_id => $order) {
-                if(!Order::where("order_number", $order["number"])->exists()){
+                if(!Order::where("order_number", $order["number"])->exists() && $order['items']->count() > 0){
 
                     try{
                         $billing_customer = Customer::firstOrCreate([
