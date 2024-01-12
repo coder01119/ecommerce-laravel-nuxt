@@ -15,5 +15,7 @@ yarn-error.log
 /.idea
 /.vscode
 /.history
-/public
+/public/storage
+/public/build
+/public/hot
 /storage/app/public/images

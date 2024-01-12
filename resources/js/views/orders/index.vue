@@ -428,6 +428,20 @@ export default {
                             >
                                 <thead class="text-muted table-light">
                                     <tr>
+                                        <th>
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    value="option"
+                                                    id="checkAll"
+                                                />
+                                                <label
+                                                    class="form-check-label"
+                                                    for="checkAll"
+                                                ></label>
+                                            </div>
+                                        </th>
                                         <th
                                             scope="col"
                                             class="sort cursor-pointer"
@@ -517,6 +531,18 @@ export default {
                                             .data"
                                         :key="index"
                                     >
+                                        <td>
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    name="chk_child"
+                                                />
+                                                <label
+                                                    class="form-check-label"
+                                                ></label>
+                                            </div>
+                                        </td>
                                         <td class="order_id">
                                             {{ data.order_number }}
                                         </td>

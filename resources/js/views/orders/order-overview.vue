@@ -131,6 +131,7 @@ export default {
             }
         },
         printInvoice() {
+            this.isLoading = true;
             api.get(`/orders/${this.order?.id}/invoice`, {
                 responseType: "blob",
             })
@@ -154,9 +155,13 @@ export default {
                 })
                 .catch((error) => {
                     // Handle error
+                })
+                .finally(() => {
+                    this.isLoading = false;
                 });
         },
         printPackingSlip() {
+            this.isLoading = true;
             api.get(`/orders/${this.order?.id}/packingslip`, {
                 responseType: "blob",
             })
@@ -180,6 +185,9 @@ export default {
                 })
                 .catch((error) => {
                     // Handle error
+                })
+                .finally(() => {
+                    this.isLoading = false;
                 });
         },
     },
