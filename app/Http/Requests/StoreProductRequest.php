@@ -18,7 +18,7 @@ class StoreProductRequest extends BaseRequest
             "price" => "decimal:0,2",
             "parent_id" => "",
             "description" => "",
-            "thumbnail" => "file|image",
+            "thumbnail" => "file|image|nullable",
             "extra_day_price" => "decimal:0,2",
             "qr_code_url" => "url|nullable",
             "packing_name" => "",
