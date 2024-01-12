@@ -7,6 +7,7 @@ import "flatpickr/dist/flatpickr.css";
 import { toast } from "vue3-toastify";
 
 import DeleteModal from "./../../components/delete_modal.vue";
+import PaymentStatusSwitcherDropdown from "./../../components/sections/order/PaymentStatusSwitcherDropdown.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
@@ -35,6 +36,7 @@ export default {
                 data: [],
             },
             deleteRecordModal: false,
+            changePaymentMethodModal: false,
 
             statuses: [],
 
@@ -175,7 +177,10 @@ export default {
             this.event.id = data.id;
             this.deleteModal = true;
         },
-
+        openChangePaymentMethodModal(data) {
+            this.event.id = data.id;
+            this.changePaymentMethodModal = true;
+        },
         deleteData() {
             if (this.event.id) {
                 // Add customer data
@@ -206,6 +211,14 @@ export default {
         filterQuery() {
             this.getOrders();
         },
+        updateOrder(order) {
+            this.orders.data = this.orders.data.map((item) => {
+                if (item.id === order.id) {
+                    return order;
+                }
+                return item;
+            });
+        },
     },
     components: {
         Layout,
@@ -213,6 +226,7 @@ export default {
         CountTo,
         flatPickr,
         DeleteModal,
+        PaymentStatusSwitcherDropdown,
     },
 };
 </script>
@@ -597,17 +611,10 @@ export default {
                                             </span>
                                         </td>
                                         <td class="paid text-center">
-                                            <div
-                                                v-if="
-                                                    data?.payment_method
-                                                        ?.paid == 1
-                                                "
-                                                class="circle green-circle m-auto"
-                                            ></div>
-                                            <div
-                                                v-else
-                                                class="circle red-circle m-auto"
-                                            ></div>
+                                            <PaymentStatusSwitcherDropdown
+                                                :data="data"
+                                                @update-order="updateOrder"
+                                            />
                                         </td>
                                         <td class="status">
                                             <span
@@ -766,20 +773,6 @@ export default {
             :set-delete-modal="setDeleteModal"
         />
     </Layout>
+
+    <LoadingIndicator :isLoading="isLoading" />
 </template>
-
-<style>
-.circle {
-    width: 16px; /* Adjust the size of the circles */
-    height: 16px; /* Adjust the size of the circles */
-    border-radius: 50%;
-}
-
-.green-circle {
-    background: linear-gradient(to bottom right, #00ff00, #008000);
-}
-
-.red-circle {
-    background: linear-gradient(to bottom right, #ff0000, #800000);
-}
-</style>
