@@ -5,6 +5,8 @@
         toggle-class="text-decoration-none"
         no-caret
         auto-close="outside"
+        left
+        text="Right-aligned, left-aligned sm"
     >
         <template #button-content>
             <div
@@ -80,7 +82,7 @@
                                 </b-form-select-option>
                             </template>
                             <b-form-select-option
-                                v-for="method of methods"
+                                v-for="method of paymentMethods"
                                 :key="method.id"
                                 :value="method.id"
                             >
@@ -137,6 +139,10 @@ export default {
             type: Object,
             required: true,
         },
+        paymentMethods: {
+            type: Array,
+            required: true,
+        },
     },
     data() {
         return {
@@ -147,7 +153,6 @@ export default {
             },
 
             submitted: false,
-            methods: [],
             isUpdating: false,
         };
     },
@@ -157,19 +162,8 @@ export default {
             this.data?.payment_method?.payment_method_id;
         this.event.transaction_id = this.data?.payment_method?.transaction_id;
     },
-    async mounted() {
-        this.getPaymentMethods();
-    },
+    async mounted() {},
     methods: {
-        async getPaymentMethods() {
-            await api
-                .get("/payment_methods")
-                .then(({ data }) => {
-                    this.methods = data;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
-        },
         async handleSubmit() {
             this.submitted = true;
             if (

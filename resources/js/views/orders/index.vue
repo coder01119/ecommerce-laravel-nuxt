@@ -5,6 +5,7 @@ import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
 import { toast } from "vue3-toastify";
+import Swal from "sweetalert2";
 
 import DeleteModal from "./../../components/delete_modal.vue";
 import PaymentStatusSwitcherDropdown from "./../../components/sections/order/PaymentStatusSwitcherDropdown.vue";
@@ -39,6 +40,7 @@ export default {
             changePaymentMethodModal: false,
 
             statuses: [],
+            paymentMethods: [],
 
             submitted: false,
             orderModal: false,
@@ -55,9 +57,13 @@ export default {
             },
             unpaidCount: 0,
             importLoading: false,
+
+            isSelectAll: false,
+            selectedOrders: [],
         };
     },
     async mounted() {
+        this.getPaymentMethods();
         this.getOrders();
         this.getOrderStatuses();
         this.getUnpaidCount();
@@ -89,8 +95,17 @@ export default {
     },
     watch: {
         "orders.current_page"(newValue, oldValue) {
-            console.log("current_page", newValue, oldValue);
             this.getOrders();
+        },
+        "orders.data"(newValue, oldValue) {
+            this.isSelectAll = true;
+            newValue.forEach((order) => {
+                if (
+                    !this.selectedOrders.some((sOrder) => sOrder.id == order.id)
+                ) {
+                    this.isSelectAll = false;
+                }
+            });
         },
         selectedStatusId() {
             this.getOrders();
@@ -101,6 +116,15 @@ export default {
     },
     created() {},
     methods: {
+        async getPaymentMethods() {
+            await api
+                .get("/payment_methods")
+                .then(({ data }) => {
+                    this.paymentMethods = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
         async getOrderStatuses() {
             await api
                 .post("/orders/order_statuses_with_count")
@@ -198,6 +222,140 @@ export default {
                         //
                     });
             }
+        },
+        selectAllOrders() {
+            this.isSelectAll = !this.isSelectAll;
+            this.orders.data.forEach((order) => {
+                if (this.isSelectAll) {
+                    if (
+                        !this.selectedOrders.some(
+                            (sOrder) => sOrder.id == order.id
+                        )
+                    ) {
+                        this.selectedOrders.push(order);
+                    }
+                } else {
+                    if (
+                        this.selectedOrders.some(
+                            (sOrder) => sOrder.id == order.id
+                        )
+                    ) {
+                        this.selectedOrders = this.selectedOrders.filter(
+                            (item) => item.id !== order.id
+                        );
+                    }
+                }
+            });
+        },
+        selectOrder(order) {
+            if (this.selectedOrders.some((sOrder) => sOrder.id == order.id)) {
+                this.selectedOrders = this.selectedOrders.filter(
+                    (item) => item.id !== order.id
+                );
+            } else {
+                this.selectedOrders.push(order);
+            }
+
+            this.isSelectAll = true;
+            this.orders.data.forEach((order) => {
+                if (
+                    !this.selectedOrders.some((sOrder) => sOrder.id == order.id)
+                ) {
+                    this.isSelectAll = false;
+                }
+            });
+        },
+        async deleteSelectedOrders() {
+            Swal.fire({
+                title: "Are you sure?",
+                text: "You won't be able to revert this!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#f46a6a",
+                cancelButtonColor: "#ADB5BD",
+                confirmButton: "me-2",
+                confirmButtonText: "Yes, delete it!",
+            }).then(async (result) => {
+                if (result.value) {
+                    this.isLoading = true;
+
+                    for (let i = 0; i < this.selectedOrders.length; i++) {
+                        await api
+                            .delete(`/orders/${this.selectedOrders[i].id}`)
+                            .then(async ({ data }) => {})
+                            .catch(({ response: { data } }) => {
+                                console.log("Error", data);
+                                toast.error(data.message);
+                            })
+                            .finally(() => {
+                                //
+                            });
+                    }
+
+                    this.getOrders();
+                    this.isLoading = false;
+                }
+            });
+        },
+        async printInvoice() {
+            this.isLoading = true;
+
+            for (let i = 0; i < this.selectedOrders.length; i++) {
+                await api
+                    .get(`/orders/${this.selectedOrders[i].id}/invoice`, {
+                        responseType: "blob",
+                    })
+                    .then((response) => {
+                        const blob = new Blob([response.data], {
+                            type: "application/pdf",
+                        });
+
+                        const url = window.URL.createObjectURL(blob);
+
+                        // Create a temporary anchor element
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = `Factuur_${this.selectedOrders[i].invoice_number}.pdf`; // Set the filename for the downloaded file
+                        a.click();
+
+                        window.URL.revokeObjectURL(url);
+                    })
+                    .catch(({ response: { data } }) => {
+                        // toast.error(data.message);
+                    });
+            }
+
+            this.isLoading = false;
+        },
+        async printPackingSlip() {
+            this.isLoading = true;
+
+            for (let i = 0; i < this.selectedOrders.length; i++) {
+                await api
+                    .get(`/orders/${this.selectedOrders[i].id}/packingslip`, {
+                        responseType: "blob",
+                    })
+                    .then((response) => {
+                        const blob = new Blob([response.data], {
+                            type: "application/pdf",
+                        });
+
+                        const url = window.URL.createObjectURL(blob);
+
+                        // Create a temporary anchor element
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = `Packing Slip ${this.selectedOrders[i].order_number}.pdf`; // Set the filename for the downloaded file
+                        a.click();
+
+                        window.URL.revokeObjectURL(url);
+                    })
+                    .catch((error) => {
+                        // Handle error
+                    })
+                    .finally(() => {});
+            }
+            this.isLoading = false;
         },
         setDeleteModal(value) {
             this.deleteModal = value;
@@ -373,12 +531,34 @@ export default {
                                     class="d-flex flex-wrap align-items-center gap-2"
                                 >
                                     <b-button
-                                        variant="subtle-danger"
-                                        class="d-none"
+                                        variant="danger"
                                         id="remove-actions"
-                                        onClick="deleteMultiple()"
-                                        ><i class="ri-delete-bin-2-line"></i
-                                    ></b-button>
+                                        v-if="selectedOrders.length > 0"
+                                        @click="deleteSelectedOrders"
+                                    >
+                                        <i class="bi bi-trash"></i>
+                                        Delete Orders
+                                    </b-button>
+                                    <b-button
+                                        variant="primary"
+                                        @click="printInvoice"
+                                        v-if="selectedOrders.length > 0"
+                                    >
+                                        <i
+                                            class="ph-file-pdf align-middle me-1"
+                                        ></i>
+                                        Invoice
+                                    </b-button>
+                                    <b-button
+                                        variant="primary"
+                                        @click="printPackingSlip"
+                                        v-if="selectedOrders.length > 0"
+                                    >
+                                        <i
+                                            class="ph-file-pdf align-middle me-1"
+                                        ></i>
+                                        Packing Slip
+                                    </b-button>
 
                                     <b-button
                                         type="button"
@@ -435,6 +615,8 @@ export default {
                                                     type="checkbox"
                                                     value="option"
                                                     id="checkAll"
+                                                    :checked="isSelectAll"
+                                                    @click="selectAllOrders"
                                                 />
                                                 <label
                                                     class="form-check-label"
@@ -522,10 +704,7 @@ export default {
                                         <th scope="col">Actie</th>
                                     </tr>
                                 </thead>
-                                <tbody
-                                    class="list form-check-all"
-                                    v-if="!isLoading"
-                                >
+                                <tbody class="list form-check-all">
                                     <tr
                                         v-for="(data, index) of this.orders
                                             .data"
@@ -537,6 +716,16 @@ export default {
                                                     class="form-check-input"
                                                     type="checkbox"
                                                     name="chk_child"
+                                                    :checked="
+                                                        this.selectedOrders.some(
+                                                            (order) =>
+                                                                order.id ===
+                                                                data.id
+                                                        )
+                                                    "
+                                                    v-on:click="
+                                                        selectOrder(data)
+                                                    "
                                                 />
                                                 <label
                                                     class="form-check-label"
@@ -546,13 +735,8 @@ export default {
                                         <td class="order_id">
                                             {{ data.order_number }}
                                         </td>
-                                        <td class="order_id">
-                                            <router-link
-                                                :to="`/order/${data.id}/invoice`"
-                                                class="fw-medium link-primary"
-                                            >
-                                                {{ data.invoice_number }}
-                                            </router-link>
+                                        <td class="invoice_number">
+                                            {{ data.invoice_number }}
                                         </td>
                                         <td class="order_date">
                                             {{
@@ -640,6 +824,9 @@ export default {
                                             <PaymentStatusSwitcherDropdown
                                                 :data="data"
                                                 @update-order="updateOrder"
+                                                :payment-methods="
+                                                    paymentMethods
+                                                "
                                             />
                                         </td>
                                         <td class="status">
@@ -693,9 +880,6 @@ export default {
                                     </tr>
                                 </tbody>
                             </table>
-                            <div v-if="isLoading">
-                                <p class="text-center py-3">Loading ...</p>
-                            </div>
                             <div
                                 class="noresult"
                                 v-if="!isLoading && orders.data.length < 1"
