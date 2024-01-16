@@ -49,6 +49,10 @@ class OrderController extends Controller
             }
         }
 
+        if (!$request->exists('status_id')) {
+            $orders = $orders->where('status_id', '!=', 10);
+        }
+
         if ($request->exists("query_string")) {
             $query_string = $request->input("query_string");
             $orders = $orders->where(function ($q) use ($query_string) {
@@ -500,9 +504,9 @@ class OrderController extends Controller
             $woocommerce = resolve("woocommerce");
 
             foreach ($orders as $order_id => $order) {
-                if(!Order::where("order_number", $order["number"])->exists() && $order['items']->count() > 0){
+                if (!Order::where("order_number", $order["number"])->exists() && $order['items']->count() > 0) {
 
-                    try{
+                    try {
                         $billing_customer = Customer::firstOrCreate([
                             "email" => $order['billing_data']['email'],
                             "phone" => $order['billing_data']['phone']
@@ -516,7 +520,7 @@ class OrderController extends Controller
                             "zipcode" => $order['billing_data']['zipcode'],
                             "phone" => $order['billing_data']['phone']
                         ]);
-        
+
                         $shipping_customer = $billing_customer;
                         if (
                             $order['billing_data']['email'] != $order['shipping_data']['email']
@@ -547,30 +551,30 @@ class OrderController extends Controller
                             "order_number" => $order["number"],
                             "invoice_number" => $order['invoice_number']
                         ]);
-        
+
                         if (!empty($order_object)) {
                             OrderStatusHistory::create([
                                 "order_id" => $order_object->id,
                                 "status_id" => $order["status_id"]
                             ]);
-        
+
                             $order_object->woocommerceOrder()->save(new WoocommerceOrder([
                                 "woocommerce_order_id" => $order_id
                             ]));
-        
+
                             $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
                             $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
-        
+
                             foreach ($order['items'] as $item) {
                                 $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
-        
+
                                 if (count($item['components'])) {
                                     foreach ($item['components'] as $component_item) {
                                         $this->addItemToOrder($order_object, $component_item['product_id'], $component_item['quantity'], $order_item->id);
                                     }
                                 }
                             }
-        
+
                             $woocommerce->sendRequest("orders/" . $order_id, array(
                                 "meta_data" => array(
                                     array(

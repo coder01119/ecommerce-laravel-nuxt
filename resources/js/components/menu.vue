@@ -319,6 +319,15 @@ export default {
                                 {{ $t("t-integrations") }}
                             </router-link>
                         </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/settings/emails"
+                                class="nav-link"
+                                data-key="t-emails"
+                            >
+                                {{ $t("t-emails") }}
+                            </router-link>
+                        </li>
                     </ul>
                 </div>
             </li>

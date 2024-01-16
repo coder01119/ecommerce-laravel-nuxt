@@ -72,6 +72,12 @@ const routes = [
         meta: { title: "integrations", authRequired: true },
         component: () => import("../views/settings/integrations/index.vue"),
     },
+    {
+        path: "/settings/emails",
+        name: "Emails",
+        meta: { title: "Emails", authRequired: true },
+        component: () => import("../views/settings/emails/index.vue"),
+    },
 
     {
         path: "/order-calendar",
