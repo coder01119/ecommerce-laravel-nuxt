@@ -7,6 +7,7 @@ use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IntegrationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
@@ -173,6 +174,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("/", "index");
             Route::get("/{slug}", "show");
             Route::post("/{slug}", "setSettings");
+        });
+    });
+
+    Route::prefix("emails")->group(function () {
+        Route::controller(EmailController::class)->group(function () {
+            Route::get("{email_slug}/template", "getTemplate");
         });
     });
 });
