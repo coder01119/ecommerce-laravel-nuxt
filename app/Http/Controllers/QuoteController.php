@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreQuoteRequest;
+use App\Models\Quote;
+use App\Models\QuoteProductItem;
+use Illuminate\Support\Facades\Log;
+
+class QuoteController extends Controller
+{
+
+    public function store(StoreQuoteRequest $request)
+    {
+        $validated = $request->validated();
+
+        // Create the quote
+        $quote = Quote::create([
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'zipcode' => $validated['zipcode']
+        ]);
+
+        // Create quote product items
+        foreach ($validated['products'] as $product) {
+            QuoteProductItem::create([
+                'quote_id' => $quote->id,
+                'product_id' => $product['product_id'],
+                'quantity' => $product['quantity'],
+                'price' => $product['price']
+            ]);
+        }
+
+        $quote->load(["products"]);
+
+        return response()->json($quote, 201);
+    }
+
+    public function show(Quote $quote)
+    {
+        $quote->load(["products"]);
+        return response()->json($quote, 201);
+    }
+}

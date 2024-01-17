@@ -7,11 +7,13 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderPaymentMethod;
 use App\Models\OrderShipping;
+use App\Models\Quote;
 use App\Observers\CustomerObserver;
 use App\Observers\OrderItemObserver;
 use App\Observers\OrderObserver;
 use App\Observers\OrderPaymentMethodObserver;
 use App\Observers\OrderShippingObserver;
+use App\Observers\QuoteObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -40,6 +42,7 @@ class EventServiceProvider extends ServiceProvider
         OrderItem::observe(OrderItemObserver::class);
         OrderShipping::observe(OrderShippingObserver::class);
         OrderPaymentMethod::observe(OrderPaymentMethodObserver::class);
+        Quote::observe(QuoteObserver::class);
     }
 
     /**

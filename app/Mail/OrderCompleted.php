@@ -38,8 +38,8 @@ class OrderCompleted extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'email.order.order_completed',
-            text: 'email.order.order_completed_plain',
+            view: 'emails.order.order_completed',
+            text: 'emails.order.order_completed_plain',
         );
     }
 

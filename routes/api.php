@@ -17,6 +17,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPackingItemController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ProductReserveItemController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
@@ -180,6 +181,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("emails")->group(function () {
         Route::controller(EmailController::class)->group(function () {
             Route::get("{email_slug}/template", "getTemplate");
+        });
+    });
+
+    Route::prefix("quotes")->group(function () {
+        Route::controller(QuoteController::class)->group(function () {
+            Route::get("{quote}", "show");
+            Route::post("/", "store");
         });
     });
 });

@@ -52,11 +52,11 @@ class OrderCreated extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'email.order.order_created',
+            view: 'emails.order.order_created',
             with: [
                 'order' => $this->order,
             ],
-            text: 'email.order.order_created_plain',
+            text: 'emails.order.order_created_plain',
         );
     }
 
