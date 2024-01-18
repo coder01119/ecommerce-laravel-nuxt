@@ -45,7 +45,6 @@ class OrderObserver
             $woocommerce_order = $order->woocommerceOrder()->first();
 
             $woocommerce_data = array(
-                "status" => $order->status()->first()->id,
                 "date_start" => $order->date_start,
                 "date_end" => $order->date_end,
                 "order_note" => $order->order_note
