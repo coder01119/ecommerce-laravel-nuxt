@@ -25,4 +25,9 @@ class OrderStatusHistory extends Model
     {
         return $this->belongsTo(OrderStatus::class, "status_id");
     }
+
+    public function order() : BelongsTo
+    {
+        return $this->belongsTo(Order::class, "order_id");
+    }
 }
