@@ -51,6 +51,8 @@ export default {
             filterCategory: {
                 id: null,
             },
+
+            visibleSubProduct: false,
         };
     },
     async mounted() {
@@ -59,9 +61,13 @@ export default {
     },
     computed: {
         filteredProducts() {
-            var tempProducts = this.products.filter((product) => {
-                return !product?.parent_id;
-            });
+            var tempProducts = this.products;
+
+            if (!this.visibleSubProduct) {
+                tempProducts = tempProducts.filter((product) => {
+                    return !product?.parent_id;
+                });
+            }
 
             if (this.filterCategory?.id) {
                 const availableCategories = this.categories.filter((cat) => {
@@ -102,6 +108,9 @@ export default {
     },
     watch: {
         products() {
+            this.setPages();
+        },
+        visibleSubProduct() {
             this.setPages();
         },
     },
@@ -199,8 +208,9 @@ export default {
                                 href="#!"
                                 class="text-reset text-decoration-underline"
                                 @click="resetFilter"
-                                >Clear All</b-link
                             >
+                                Clear All
+                            </b-link>
                         </div>
                     </b-card-header>
                     <b-card-body>
@@ -219,6 +229,60 @@ export default {
                             class="accordion accordion-flush filter-panel"
                             id="accordionExample"
                         >
+                            <div class="accordion-item">
+                                <h2
+                                    class="accordion-header"
+                                    id="priceAccordion"
+                                >
+                                    <b-button
+                                        variant="none"
+                                        class="accordion-button"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapsePrice"
+                                        aria-expanded="true"
+                                        aria-controls="collapsePrice"
+                                    >
+                                        Sub Products
+                                    </b-button>
+                                </h2>
+                                <div
+                                    id="collapsePrice"
+                                    class="accordion-collapse collapse show"
+                                    aria-labelledby="priceAccordion"
+                                    data-bs-parent="#priceFilters"
+                                >
+                                    <div class="accordion-body">
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <p class="m-0">
+                                                Sub Products Visible
+                                            </p>
+                                            <p
+                                                class="m-0 h4 fw-bold cursor-pointer"
+                                            >
+                                                <i
+                                                    class="ph ph-eye-slash-thin"
+                                                    v-if="!visibleSubProduct"
+                                                    @click="
+                                                        visibleSubProduct =
+                                                            !visibleSubProduct
+                                                    "
+                                                ></i>
+                                                <i
+                                                    v-else
+                                                    class="ph ph-eye-thin"
+                                                    @click="
+                                                        visibleSubProduct =
+                                                            !visibleSubProduct
+                                                    "
+                                                ></i>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="accordion-item">
                                 <h2
                                     class="accordion-header"
@@ -432,8 +496,18 @@ export default {
                         md="6"
                         v-for="(data, index) of resultQuery"
                         :key="index"
+                        class="mb-2"
                     >
-                        <b-card no-body class="ribbon-box ribbon-fill">
+                        <b-card
+                            no-body
+                            class="ribbon-box ribbon-fill h-100"
+                            :style="{
+                                borderColor: data?.parent_id
+                                    ? '#ff000040'
+                                    : '#00ffff80',
+                                borderWidth: '1px',
+                            }"
+                        >
                             <b-card-body
                                 class="d-flex justify-content-center align-items-center"
                             >
