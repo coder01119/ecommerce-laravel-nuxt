@@ -226,14 +226,14 @@ class OrderController extends Controller
             }
         }
 
+        $order->fill($validated)->save();
+        
         if ($request->has("status_id")) {
             OrderStatusHistory::create([
                 "order_id" => $order->id,
                 "status_id" => $validated['status_id']
             ]);
         }
-
-        $order->fill($validated)->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
