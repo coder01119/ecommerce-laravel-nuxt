@@ -14,15 +14,11 @@ import api from "../../utils/api";
 export default {
     data() {
         return {
-            title: "Product",
+            title: "Products",
             items: [
                 {
-                    text: "Product",
-                    href: "/",
-                },
-                {
                     text: "Products",
-                    active: true,
+                    href: "/",
                 },
             ],
             // MultiSelect

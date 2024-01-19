@@ -62,6 +62,7 @@ export default {
             selectedOrders: [],
         };
     },
+    async created() {},
     async mounted() {
         this.getPaymentMethods();
         this.getOrders();
@@ -94,6 +95,9 @@ export default {
         },
     },
     watch: {
+        "$route.query.offsets"(newOffsets, oldOffsets) {
+            this.getOrders();
+        },
         "orders.current_page"(newValue, oldValue) {
             this.getOrders();
         },
@@ -160,9 +164,12 @@ export default {
                 ? "&query_string=" + this.filter.searchQuery
                 : "";
 
+            const offsets =
+                this.$route.query.offsets &&
+                "&start_date_offsets=" + this.$route.query.offsets;
             await api
                 .get(
-                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}`
+                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
@@ -392,7 +399,10 @@ export default {
 <template>
     <Layout>
         <PageHeader :title="title" :items="items" />
-        <div class="d-flex gap-2 overflow-auto flex-wrap mb-2">
+        <div
+            class="d-flex gap-2 overflow-auto flex-wrap mb-2"
+            v-if="!this.$route.query.offsets"
+        >
             <div>
                 <b-card
                     no-body
