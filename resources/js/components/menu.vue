@@ -113,7 +113,7 @@ export default {
 
     methods: {
         onRoutechange(ele) {
-            this.initActiveMenu(ele.path);
+            this.initActiveMenu(ele.href);
             setTimeout(() => {
                 const sidebarMenu = document.getElementById("navbar-nav");
                 if (sidebarMenu) {
@@ -130,15 +130,15 @@ export default {
                                 ".simplebar-content-wrapper"
                             )
                         ) {
-                            if (offset === 330) {
-                                verticalMenu.querySelector(
-                                    ".simplebar-content-wrapper"
-                                ).scrollTop = offset + 85;
-                            } else {
-                                verticalMenu.querySelector(
-                                    ".simplebar-content-wrapper"
-                                ).scrollTop = offset;
-                            }
+                            // if (offset === 330) {
+                            //     verticalMenu.querySelector(
+                            //         ".simplebar-content-wrapper"
+                            //     ).scrollTop = offset + 85;
+                            // } else {
+                            //     verticalMenu.querySelector(
+                            //         ".simplebar-content-wrapper"
+                            //     ).scrollTop = offset;
+                            // }
                         }
                     }
                 }
@@ -152,7 +152,16 @@ export default {
                         .querySelector("#navbar-nav")
                         .querySelector('[href="' + ele + '"]');
                     if (a) {
+                        var activeItem = document.querySelector(
+                            "#navbar-nav .active"
+                        );
+                        // Remove the "active" class if the element is found
+                        if (activeItem) {
+                            activeItem.classList.remove("active");
+                        }
+
                         a.classList.add("active");
+
                         let parentCollapseDiv = a.closest(
                             ".collapse.menu-dropdown"
                         );
@@ -231,10 +240,53 @@ export default {
             </li>
 
             <li class="nav-item">
-                <router-link to="/orders" class="nav-link menu-link">
+                <b-link
+                    href="#sidebarOrders"
+                    class="nav-link menu-link"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    aria-expanded="false"
+                    aria-controls="sidebarOrders"
+                >
                     <i class="ph-list"></i>
                     <span data-key="t-orders">{{ $t("t-orders") }}</span>
-                </router-link>
+                </b-link>
+                <div class="menu-dropdown" id="sidebarOrders">
+                    <ul class="nav nav-sm flex-column">
+                        <li class="nav-item">
+                            <router-link to="/orders" class="nav-link">
+                                All
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders?offsets=4,5"
+                                class="nav-link"
+                                data-key="t-d54"
+                            >
+                                5 or 4 days before
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders?offsets=2,3"
+                                class="nav-link"
+                                data-key="t-d32"
+                            >
+                                3 or 2 days before
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders?offsets=1"
+                                class="nav-link"
+                                data-key="t-d1"
+                            >
+                                1 day before
+                            </router-link>
+                        </li>
+                    </ul>
+                </div>
             </li>
 
             <li class="nav-item">

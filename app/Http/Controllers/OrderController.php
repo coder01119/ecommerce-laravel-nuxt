@@ -35,7 +35,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end"]))
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets"]))
             ->orderBy('created_at', 'desc');
 
         if ($request->exists('payment_status')) {
@@ -51,6 +51,23 @@ class OrderController extends Controller
 
         if (!$request->exists('status_id')) {
             $orders = $orders->where('status_id', '!=', 10);
+        }
+
+
+        // For filtering start date with date offsets like 4,5
+        if ($request->exists('start_date_offsets')) {
+            $startOffsets = array_map('intval', explode(',', $request->input('start_date_offsets')));
+            $startDateFilters = collect($startOffsets)->map(function ($offset) {
+                return Carbon::now()->addDays($offset)->startOfDay();
+            })->toArray();
+
+            $orders = $orders->where(function ($query) use ($startDateFilters) {
+                foreach ($startDateFilters as $startDate) {
+                    $query->orWhere(function ($q) use ($startDate) {
+                        $q->whereDate('date_start', '=', $startDate->toDateString());
+                    });
+                }
+            });
         }
 
         if ($request->exists("query_string")) {
