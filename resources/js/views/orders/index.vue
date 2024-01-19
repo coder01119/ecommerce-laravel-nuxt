@@ -167,6 +167,7 @@ export default {
             const offsets =
                 this.$route.query.offsets &&
                 "&start_date_offsets=" + this.$route.query.offsets;
+
             await api
                 .get(
                     `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}`
@@ -770,20 +771,24 @@ export default {
                                             }}
                                         </td>
                                         <td class="products">
-                                            <p
-                                                class="p-0 m-0"
-                                                v-for="product of data.items"
-                                            >
-                                                <router-link
-                                                    :to="`/product/${product.product.id}/view`"
+                                            <div v-for="product of data.items">
+                                                <p
+                                                    class="p-0 m-0"
+                                                    v-if="product.quantity > 0"
                                                 >
-                                                    {{ product.product.name }}
-                                                </router-link>
-                                                x
-                                                <small>
-                                                    {{ product.quantity }}
-                                                </small>
-                                            </p>
+                                                    <router-link
+                                                        :to="`/product/${product.product.id}/view`"
+                                                    >
+                                                        {{
+                                                            product.product.name
+                                                        }}
+                                                    </router-link>
+                                                    x
+                                                    <small>
+                                                        {{ product.quantity }}
+                                                    </small>
+                                                </p>
+                                            </div>
                                         </td>
                                         <td
                                             class="customer"
