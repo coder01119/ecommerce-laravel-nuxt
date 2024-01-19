@@ -164,9 +164,9 @@ export default {
                 ? "&query_string=" + this.filter.searchQuery
                 : "";
 
-            const offsets =
-                this.$route.query.offsets &&
-                "&start_date_offsets=" + this.$route.query.offsets;
+            const offsets = this.$route.query.offsets
+                ? "&start_date_offsets=" + this.$route.query.offsets
+                : "";
 
             await api
                 .get(
