@@ -68,6 +68,9 @@ class OrderController extends Controller
                     });
                 }
             });
+
+            // Don't show order status is Onderweg
+            $orders = $orders->where('status_id', '!=', 9);
         }
 
         if ($request->exists("query_string")) {
