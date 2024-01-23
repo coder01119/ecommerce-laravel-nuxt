@@ -1,5 +1,6 @@
 <script>
 import { CountTo } from "vue3-count-to";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
@@ -307,62 +308,90 @@ export default {
         },
         async printInvoice() {
             this.isLoading = true;
+            const mergedPdf = await PDFDocument.create();
 
             for (let i = 0; i < this.selectedOrders.length; i++) {
-                await api
-                    .get(`/orders/${this.selectedOrders[i].id}/invoice`, {
-                        responseType: "blob",
-                    })
-                    .then((response) => {
-                        const blob = new Blob([response.data], {
-                            type: "application/pdf",
-                        });
+                const response = await api.get(
+                    `/orders/${this.selectedOrders[i].id}/invoice`,
+                    {
+                        responseType: "arraybuffer",
+                    }
+                );
 
-                        const url = window.URL.createObjectURL(blob);
-
-                        // Create a temporary anchor element
-                        const a = document.createElement("a");
-                        a.href = url;
-                        a.download = `Factuur_${this.selectedOrders[i].invoice_number}.pdf`; // Set the filename for the downloaded file
-                        a.click();
-
-                        window.URL.revokeObjectURL(url);
-                    })
-                    .catch(({ response: { data } }) => {
-                        // toast.error(data.message);
-                    });
+                const pdfBytes = response.data;
+                const pdf = await PDFDocument.load(pdfBytes);
+                const copiedPages = await mergedPdf.copyPages(
+                    pdf,
+                    pdf.getPageIndices()
+                );
+                copiedPages.forEach((page) => {
+                    mergedPdf.addPage(page);
+                });
             }
+
+            const mergedPdfBytes = await mergedPdf.save();
+
+            const url = window.URL.createObjectURL(
+                new Blob([mergedPdfBytes], { type: "application/pdf" })
+            );
+
+            // Open PDF in a new tab
+            const newTab = window.open();
+            newTab.document.open();
+            newTab.document.write(`
+                <style>
+                    body {
+                        margin: 0;
+                    }
+                </style>
+                <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
+            `);
+            newTab.document.close();
 
             this.isLoading = false;
         },
         async printPackingSlip() {
             this.isLoading = true;
+            const mergedPdf = await PDFDocument.create();
 
             for (let i = 0; i < this.selectedOrders.length; i++) {
-                await api
-                    .get(`/orders/${this.selectedOrders[i].id}/packingslip`, {
-                        responseType: "blob",
-                    })
-                    .then((response) => {
-                        const blob = new Blob([response.data], {
-                            type: "application/pdf",
-                        });
+                const response = await api.get(
+                    `/orders/${this.selectedOrders[i].id}/packingslip`,
+                    {
+                        responseType: "arraybuffer",
+                    }
+                );
 
-                        const url = window.URL.createObjectURL(blob);
-
-                        // Create a temporary anchor element
-                        const a = document.createElement("a");
-                        a.href = url;
-                        a.download = `Packing Slip ${this.selectedOrders[i].order_number}.pdf`; // Set the filename for the downloaded file
-                        a.click();
-
-                        window.URL.revokeObjectURL(url);
-                    })
-                    .catch((error) => {
-                        // Handle error
-                    })
-                    .finally(() => {});
+                const pdfBytes = response.data;
+                const pdf = await PDFDocument.load(pdfBytes);
+                const copiedPages = await mergedPdf.copyPages(
+                    pdf,
+                    pdf.getPageIndices()
+                );
+                copiedPages.forEach((page) => {
+                    mergedPdf.addPage(page);
+                });
             }
+
+            const mergedPdfBytes = await mergedPdf.save();
+
+            const url = window.URL.createObjectURL(
+                new Blob([mergedPdfBytes], { type: "application/pdf" })
+            );
+
+            // Open PDF in a new tab
+            const newTab = window.open();
+            newTab.document.open();
+            newTab.document.write(`
+                <style>
+                    body {
+                        margin: 0;
+                    }
+                </style>
+                <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
+            `);
+            newTab.document.close();
+
             this.isLoading = false;
         },
         setDeleteModal(value) {
