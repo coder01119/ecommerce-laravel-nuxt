@@ -140,6 +140,7 @@ export default {
             this.filterCategory = null;
         },
         setPages() {
+            this.page = 1;
             let numberOfPages = Math.ceil(
                 this.filteredProducts.length / this.perPage
             );

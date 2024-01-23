@@ -97,6 +97,7 @@ export default {
     },
     watch: {
         "$route.query.offsets"(newOffsets, oldOffsets) {
+            this.selectedOrders = [];
             this.getOrders();
         },
         "orders.current_page"(newValue, oldValue) {
