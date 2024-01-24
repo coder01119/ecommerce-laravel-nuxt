@@ -22,7 +22,9 @@ class EmailController extends Controller
                 $templatePath = 'emails.order.order_created';
 
                 if (View::exists($templatePath)) {
-                    $order = Order::find(1871);
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['processing', 'pending_payment', "on-hold"]);
+                    })->first();
                     $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
                     $template = View::make($templatePath, ['order' => $order])->render();
@@ -31,6 +33,16 @@ class EmailController extends Controller
                 break;
             case 'order-completed':
                 $templatePath = 'emails.order.order_completed';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['onderweg']);
+                    })->first();
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
                 break;
             case 'quote-created':
                 $templatePath = 'emails.quote.quote_created';

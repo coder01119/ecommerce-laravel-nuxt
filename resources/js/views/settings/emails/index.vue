@@ -50,6 +50,7 @@ export default {
     methods: {
         async getEmailTemplate() {
             if (this.selectedEmailTemplate?.slug) {
+                this.renderedTemplate = null;
                 await api
                     .get(`/emails/${this.selectedEmailTemplate?.slug}/template`)
                     .then(({ data }) => {
@@ -111,12 +112,12 @@ export default {
                     <b-card-body>
                         <b-row>
                             <h5 class="">
-                                Email Templates
                                 <span v-if="selectedEmailTemplate">
                                     (
                                     {{ selectedEmailTemplate?.title }}
                                     )
                                 </span>
+                                Email Template
                             </h5>
                             <div class="mt-2">
                                 <div v-html="renderedTemplate"></div>
