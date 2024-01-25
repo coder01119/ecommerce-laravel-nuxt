@@ -34,6 +34,10 @@ export default {
                     title: "Quote Created",
                     slug: "quote-created",
                 },
+                {
+                    title: "Interested in Product",
+                    slug: "interested-in-product",
+                },
             ],
             selectedEmailTemplate: null,
             renderedTemplate: null,
