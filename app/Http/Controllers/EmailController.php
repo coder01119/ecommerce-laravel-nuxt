@@ -56,7 +56,18 @@ class EmailController extends Controller
                 }
 
                 break;
-                // Add more cases for other email templates as needed
+            case 'confirm-quote-request':
+                $templatePath = 'emails.quote.confirm_quote_request';
+
+                if (View::exists($templatePath)) {
+                    $quote = Quote::find(1);
+                    $quote->load(["products"]);
+
+                    $template = View::make($templatePath, ['quote' => $quote])->render();
+                    return response()->json(['template' => $template]);
+                }
+
+                break;
             case 'interested-in-product':
                 $templatePath = 'emails.product.interested_in_product';
 

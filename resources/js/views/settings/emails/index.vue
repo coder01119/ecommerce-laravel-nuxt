@@ -35,6 +35,10 @@ export default {
                     slug: "quote-created",
                 },
                 {
+                    title: "Confirm Quote Requet",
+                    slug: "confirm-quote-request",
+                },
+                {
                     title: "Interested in Product",
                     slug: "interested-in-product",
                 },
