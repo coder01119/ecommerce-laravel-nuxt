@@ -77,7 +77,7 @@ trait OrderTrait
                             "components" => collect(array())
                         );
 
-                        $orders[$data[0]]["items"]->put($data[29], $item_data);
+                        $orders[$data[0]]["items"]->put($data[30], $item_data);
                     }else if(!empty($data[31]) && $orders[$data[0]]["items"]->has($data[31])){
                         $item_data = array(
                             "product_id" => $data[32],
