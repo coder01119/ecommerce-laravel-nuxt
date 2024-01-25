@@ -57,6 +57,22 @@ class EmailController extends Controller
 
                 break;
                 // Add more cases for other email templates as needed
+            case 'interested-in-product':
+                $templatePath = 'emails.product.interested_in_product';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['onderweg']);
+                    })->first();
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
+
+                break;
+                // Add more cases for other email templates as needed
             default:
                 return response()->json(['error' => 'Template not found'], 404);
         }
