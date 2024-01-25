@@ -23,7 +23,8 @@ class Order extends Model
         "total",
         "order_number",
         "invoice_number",
-        "order_note"
+        "order_note",
+        "created_at"
     ];
 
     protected $with = [

@@ -31,6 +31,7 @@ trait OrderTrait
                             "date_start" => $data[20],
                             "date_end" => $data[21],
                             "status_id" => $data[28],
+                            "created_at" => $data[29],
                             "invoice_number" => $data[22],
                             "billing_data" => array(
                                 'first_name' => $data[2],
@@ -69,21 +70,21 @@ trait OrderTrait
                         ));
                     }
 
-                    if(!empty($data[29]) && !$orders[$data[0]]["items"]->has($data[29])){
+                    if(!empty($data[30]) && !$orders[$data[0]]["items"]->has($data[30])){
                         $item_data = array(
-                            "product_id" => $data[31],
-                            "quantity" => $data[32],
+                            "product_id" => $data[32],
+                            "quantity" => $data[33],
                             "components" => collect(array())
                         );
 
                         $orders[$data[0]]["items"]->put($data[29], $item_data);
-                    }else if(!empty($data[30]) && $orders[$data[0]]["items"]->has($data[30])){
+                    }else if(!empty($data[31]) && $orders[$data[0]]["items"]->has($data[31])){
                         $item_data = array(
-                            "product_id" => $data[31],
-                            "quantity" => $data[32],
+                            "product_id" => $data[32],
+                            "quantity" => $data[33],
                         );
 
-                        $orders[$data[0]]["items"][$data[30]]['components']->push($item_data);
+                        $orders[$data[0]]["items"][$data[31]]['components']->push($item_data);
                     }
                 }
                 
