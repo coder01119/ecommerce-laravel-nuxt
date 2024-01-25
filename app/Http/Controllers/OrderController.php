@@ -384,8 +384,8 @@ class OrderController extends Controller
 
         $current_date = $start_date;
         while ($current_date <= $end_date) {
-            $counts[] = Order::whereDate('date_start', $current_date->format('Y-m-d'))->count();
-            $totals[] = Order::whereDate('date_start', $current_date->format('Y-m-d'))->sum('total');
+            $counts[] = Order::whereDate('created_at', $current_date->format('Y-m-d'))->count();
+            $totals[] = Order::whereDate('created_at', $current_date->format('Y-m-d'))->sum('total');
 
             $dates[] = $current_date->format('Y-m-d');
             $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
