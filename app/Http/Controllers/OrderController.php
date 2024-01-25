@@ -569,7 +569,8 @@ class OrderController extends Controller
                             "status_id" => $order["status_id"],
                             "total" => 0,
                             "order_number" => $order["number"],
-                            "invoice_number" => $order['invoice_number']
+                            "invoice_number" => $order['invoice_number'],
+                            "created_at" => $order['created_at']
                         ]);
 
                         if (!empty($order_object)) {
