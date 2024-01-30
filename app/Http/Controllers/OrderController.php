@@ -49,11 +49,6 @@ class OrderController extends Controller
             }
         }
 
-        if (!$request->exists('status_id')) {
-            $orders = $orders->where('status_id', '!=', 10);
-        }
-
-
         // For filtering start date with date offsets like 4,5
         if ($request->exists('start_date_offsets')) {
             $startOffsets = array_map('intval', explode(',', $request->input('start_date_offsets')));
