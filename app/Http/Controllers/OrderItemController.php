@@ -68,7 +68,7 @@ class OrderItemController extends Controller
             }
     
             $validated['total'] = $order_item_total;
-            $validated['tax_total'] = ( $validated['total'] / 1.21) * 0.21;
+            $validated['tax_total'] = $validated['total'] - ( $validated['total'] / 1.21 );
     
             if(!empty($validated['parent_id'])){
                 $parent_order_item = OrderItem::find($validated['parent_id']);
@@ -141,14 +141,14 @@ class OrderItemController extends Controller
                 $parent_order_item = $order_item->parent;
 
                 $parent_order_item->total += $item_total_diff;
-                $parent_order_item->tax_total += ($item_total_diff / 1.21) * 0.21;
+                $parent_order_item->tax_total += $parent_order_item->total - ($parent_order_item->total / 1.21);
 
                 $parent_order_item->saveQuietly();
             }
 
             $request->merge([
                 "total" => $new_total,
-                "tax_total" => ($new_total / 1.21) * 0.21
+                "tax_total" => $new_total - ($new_total / 1.21)
             ]);
         }
         
