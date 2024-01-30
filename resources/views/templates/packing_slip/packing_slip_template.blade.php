@@ -146,7 +146,7 @@ function renderReserveItemList($reserveList, $productCount)
             {{-- Product Packing Items --}}
             @foreach ($order->items as $orderItem)
                 {{-- Product Item --}}
-                @if ($orderItem->product->packing_name)
+                @if ($orderItem->product->packing_name && $orderItem->quantity > 0)
                     <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
                         {{ $orderItem->quantity }} {{ $orderItem->product->packing_name }}
                     </p>
@@ -167,18 +167,22 @@ function renderReserveItemList($reserveList, $productCount)
             @foreach ($order->items as $orderItem)
                 @if ($orderItem->product->packingItems)
                     @foreach ($orderItem->product->packingItems as $packing_item)
-                        <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
-                            {{ $packing_item->count }} {{ $packing_item->name }}
-                        </p>
+                        @if ($packing_item->count > 0)
+                            <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                                {{ $packing_item->count }} {{ $packing_item->name }}
+                            </p>
+                        @endif
                     @endforeach
                 @endif
             @endforeach
 
             {{-- Shipping Method Packing Items --}}
             @foreach ($order->shippingMethod->method->packingItems as $item)
-                <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
-                    {{ $item->count }} {{ $item->name }}
-                </p>
+                @if ($item->count > 0)
+                    <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                        {{ $item->count }} {{ $item->name }}
+                    </p>
+                @endif
             @endforeach
         </div>
         <p style="text-indent: 0pt; text-align: left"><br /></p>
