@@ -1,0 +1,70 @@
+version: "3.7"
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: huurbijdaniek-admin.dev/laravel
+        container_name: huurbijdaniek-admin-app
+        ports:
+            - "8000:8000" # Map port 8000 of the container to port 8000 on the host
+        networks:
+            - huurbijdaniek-admin
+        depends_on:
+            - db
+        volumes:
+            - ./:/var/www/html
+
+    # vue:
+    #     build:
+    #         context: .
+    #         dockerfile: Dockerfile.node
+    #     image: "huurbijdaniek-admin.dev/vue"
+    #     container_name: huurbijdaniek-admin-vue-app
+    #     ports:
+    #         - "5173:5173"
+    #     networks:
+    #         - huurbijdaniek-admin
+    #     depends_on:
+    #         - app
+    #     volumes:
+    #         - ./:/var/www/html
+
+    db:
+        image: mysql:8.0
+        container_name: huurbijdaniek-admin-db
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_USER: ${DB_USERNAME} # Make sure this is not set to 'root'
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD} # Add this line to set a password for the root user
+            MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+            - "3306:3306"
+        volumes:
+            - dbdata:/var/lib/mysql
+        networks:
+            - huurbijdaniek-admin
+
+    phpmyadmin:
+        image: phpmyadmin
+        restart: always
+        expose:
+            - "40001"
+        ports:
+            - "40001:80"
+        environment:
+            - PMA_HOST=db
+            - PMA_PORT=3306
+            - UPLOAD_LIMIT=64M
+        networks:
+            - huurbijdaniek-admin
+
+networks:
+    huurbijdaniek-admin:
+        driver: bridge
+
+volumes:
+    dbdata:

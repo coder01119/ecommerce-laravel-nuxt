@@ -1,0 +1,12 @@
+FROM node:18.18.0
+
+WORKDIR /var/www/html
+COPY . .
+
+RUN yarn install
+
+RUN npm run build
+
+CMD npm run dev
+
+EXPOSE 5173

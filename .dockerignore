@@ -1,0 +1,27 @@
+# Exclude development specific directories
+/node_modules
+/vendor
+/public/build
+/public/hot
+/public/storage
+
+# Exclude environment-specific files
+# .env
+.env.example
+
+# Exclude version control system files
+.git
+.gitignore
+
+# Exclude Docker-specific files
+.dockerignore
+Dockerfile
+
+# Exclude IDE-specific files
+.idea
+*.iml
+
+# Exclude server-specific configuration files
+Homestead.yaml
+Homestead.json
+
