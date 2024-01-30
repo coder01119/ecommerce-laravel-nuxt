@@ -1,9 +1,16 @@
 <script>
+import api from "../utils/api";
+
 export default {
     data() {
         return {
             settings: {
                 minScrollbarLength: 60,
+            },
+            orderCounts: {
+                count45: 0,
+                count23: 0,
+                count1: 0,
             },
         };
     },
@@ -14,7 +21,9 @@ export default {
             deep: true,
         },
     },
-    mounted() {
+    async mounted() {
+        await this.getOrderCounts();
+
         if (document.querySelectorAll(".navbar-nav .collapse")) {
             let collapses = document.querySelectorAll(".navbar-nav .collapse");
 
@@ -214,6 +223,19 @@ export default {
                 }
             }, 0);
         },
+
+        async getOrderCounts() {
+            const getOrders = async (offsets) => {
+                const res = await api.get(
+                    `/orders?limit=10&page=1&start_date_offsets=${offsets}`
+                );
+                return res.data.total;
+            };
+
+            this.orderCounts.count45 = await getOrders("4,5");
+            this.orderCounts.count23 = await getOrders("2,3");
+            this.orderCounts.count1 = await getOrders("1");
+        },
     },
 };
 </script>
@@ -265,6 +287,13 @@ export default {
                                 data-key="t-d54"
                             >
                                 5 or 4 days before
+
+                                <span
+                                    class="badge bg-danger"
+                                    v-if="orderCounts.count45 > 0"
+                                >
+                                    {{ orderCounts.count45 }}
+                                </span>
                             </router-link>
                         </li>
                         <li class="nav-item">
@@ -274,6 +303,13 @@ export default {
                                 data-key="t-d32"
                             >
                                 3 or 2 days before
+
+                                <span
+                                    class="badge bg-danger"
+                                    v-if="orderCounts.count23 > 0"
+                                >
+                                    {{ orderCounts.count23 }}
+                                </span>
                             </router-link>
                         </li>
                         <li class="nav-item">
@@ -283,6 +319,13 @@ export default {
                                 data-key="t-d1"
                             >
                                 1 day before
+
+                                <span
+                                    class="badge bg-danger"
+                                    v-if="orderCounts.count1 > 0"
+                                >
+                                    {{ orderCounts.count1 }}
+                                </span>
                             </router-link>
                         </li>
                     </ul>
