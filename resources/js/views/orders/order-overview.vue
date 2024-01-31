@@ -649,7 +649,9 @@ export default {
                                                 <td>Subtotaal:</td>
                                                 <td class="text-end">
                                                     {{
-                                                        formatPriceToEUR(total)
+                                                        formatPriceToEUR(
+                                                            total / 1.21
+                                                        )
                                                     }}
                                                 </td>
                                             </tr>
@@ -658,9 +660,8 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            order
-                                                                ?.shipping_method
-                                                                ?.total
+                                                            (total * 0.21) /
+                                                                1.21
                                                         )
                                                     }}
                                                 </td>
