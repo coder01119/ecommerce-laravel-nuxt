@@ -146,11 +146,13 @@
     {
         $updatedDate = strtotime("$date $diff days");
     
-        while (date('w', $updatedDate) == 0) {
-            if ($diff > 0) {
-                $updatedDate = strtotime('+1 day', $updatedDate);
-            } elseif ($diff < 0) {
-                $updatedDate = strtotime('-1 day', $updatedDate);
+        if ($diff != 0) {
+            while (date('w', $updatedDate) == 0) {
+                if ($diff > 0) {
+                    $updatedDate = strtotime('+1 day', $updatedDate);
+                } elseif ($diff < 0) {
+                    $updatedDate = strtotime('-1 day', $updatedDate);
+                }
             }
         }
     
