@@ -650,7 +650,7 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            total / 1.21
+                                                            order?.total / 1.21
                                                         )
                                                     }}
                                                 </td>
@@ -660,7 +660,7 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            (total * 0.21) /
+                                                            (order?.total * 0.21) /
                                                                 1.21
                                                         )
                                                     }}
