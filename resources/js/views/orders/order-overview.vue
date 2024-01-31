@@ -190,6 +190,20 @@ export default {
                     this.isLoading = false;
                 });
         },
+        sendMissingPaymentInvoiceEmail() {
+            this.isLoading = true;
+            api.post(`/orders/${this.order?.id}/email/missing_payment_invoice`)
+                .then(({ data }) => {
+                    toast.success(data.message);
+                })
+                .catch(({ response: { data } }) => {
+                    console.log("Error", data);
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
     },
     components: {
         Layout,
@@ -250,6 +264,13 @@ export default {
                                 Invoice
                             </router-link> -->
 
+                            <b-button
+                                variant="primary"
+                                @click="sendMissingPaymentInvoiceEmail"
+                            >
+                                <i class="ph-envelope align-middle me-1"></i>
+                                Send Email
+                            </b-button>
                             <b-button variant="primary" @click="printInvoice">
                                 <i class="ph-file-pdf align-middle me-1"></i>
                                 Invoice
@@ -660,7 +681,8 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            (order?.total * 0.21) /
+                                                            (order?.total *
+                                                                0.21) /
                                                                 1.21
                                                         )
                                                     }}
