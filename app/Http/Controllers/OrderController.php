@@ -7,6 +7,7 @@ use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use App\Mail\MissingPaymentInvoice;
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
 use App\Models\Customer;
@@ -466,6 +467,30 @@ class OrderController extends Controller
 
         // Generate and return the PDF as a response
         return $dompdf->stream('packing_slip.pdf');
+    }
+
+    public function sendMissingPaymentInvoiceEmail(Order $order)
+    {
+        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+        if (isset($order->shippingMethod->data)) {
+            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+        }
+
+        $html = view('templates.invoice.invoice_template', compact('order'))->render();
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        $dompdf = new Dompdf($options);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->loadHtml($html);
+        $dompdf->render();
+        $pdf = $dompdf->output();
+
+        Mail::to($order->billingCustomer->email)->send(new MissingPaymentInvoice($order, $pdf));
+
+        return response()->json([
+            "message" => "Email sent"
+        ], Response::HTTP_CREATED);
     }
 
     public function sendEmail(Order $order)

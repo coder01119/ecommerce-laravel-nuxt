@@ -137,6 +137,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("count/filter", "indexOrderCount")->withTrashed();
 
             Route::post("{order}/send-email", "sendEmail");
+            Route::post("{order}/email/missing_payment_invoice", "sendMissingPaymentInvoiceEmail");
             Route::post("import", "importOrders");
         });
 
