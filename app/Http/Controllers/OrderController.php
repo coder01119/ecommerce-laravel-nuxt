@@ -628,7 +628,13 @@ class OrderController extends Controller
                             ), 'PUT');
                         }
                     } catch (Exception $e) {
-                        continue;
+                        if($order_id == 6763){
+                            return response()->json([
+                                "message" => $e->getMessage()
+                            ], 503);
+                        }else{
+                            continue;
+                        }
                     }
                 }
             }
