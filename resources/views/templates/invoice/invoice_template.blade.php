@@ -301,9 +301,10 @@
                                 <p>€ {{ number_format($item->total, 2, ',', '.') }}</p>
                             </td>
                             <td>
-                                <p class="text-right">
+                                <p class="text-right">21%</p>
+                                {{-- <p class="text-right">
                                     {{ ceil(($item->tax_total * 100) / $item->total) }}%
-                                </p>
+                                </p> --}}
                             </td>
                         </tr>
                     @endif
@@ -324,11 +325,12 @@
                             <p>€ {{ number_format($order->shippingMethod->total, 2, ',', '.') }}</p>
                         </td>
                         <td>
-                            @if ($order->shippingMethod->total > 0)
+                            <p class="text-right">21%</p>
+                            {{-- @if ($order->shippingMethod->total > 0)
                                 <p class="text-right">
                                     {{ ceil(($order->shippingMethod->tax_total * 100) / $order->shippingMethod->total) }}%
                                 </p>
-                            @endif
+                            @else --}}
                         </td>
                     </tr>
                 @endif
@@ -343,12 +345,12 @@
                     <tr>
                         <td class="s3">Subtotaal:</td>
                         <td class="s4 text-right">€
-                            {{ number_format($order->total - $order->shippingMethod->total, 2, ',', '.') }}</td>
+                            {{ number_format($order->total / 1.21, 2, ',', '.') }}</td>
                     </tr>
                     <tr>
                         <td class="s3">BTW:</td>
                         <td class="s4 text-right">€
-                            {{ number_format($order->shippingMethod->total, 2, ',', '.') }}</td>
+                            {{ number_format(($order->total * 0.21) / 1.21, 2, ',', '.') }}</td>
                     </tr>
                     <tr style="border-top: 2px solid black;">
                         <td class="s3">Totaal:</td>
