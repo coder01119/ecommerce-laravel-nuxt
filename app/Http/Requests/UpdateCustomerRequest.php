@@ -14,12 +14,6 @@ class UpdateCustomerRequest extends BaseRequest
      */
     public function rules(): array
     {
-        $customer_id = null;
-
-        if($this->route("customer")){
-            $customer_id = $this->route("customer")->id;
-        }
-
         return [
             "first_name" => "",
             "last_name" => "",
@@ -29,13 +23,8 @@ class UpdateCustomerRequest extends BaseRequest
             "state" => "",
             "zipcode" => "",
             "note" => "",
-            'email' => [
-                'email',
-                Rule::unique("customers", "email")->ignore($customer_id),
-            ],
-            'phone' => [
-                Rule::unique("customers", "phone")->ignore($customer_id),
-            ]
+            'email' => 'email',
+            'phone' => ""
         ];
     }
 
@@ -48,8 +37,6 @@ class UpdateCustomerRequest extends BaseRequest
     {
         return [
             'email.email' => "Customer`s email have a wrong format",
-            'email.unique' => "This email is already used",
-            'phone.unique' => "This phone is already used",
         ];
     }
 }
