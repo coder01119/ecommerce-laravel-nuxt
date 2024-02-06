@@ -341,6 +341,7 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
+                                            <th>ID</th>
                                             <th>Slug</th>
                                             <th>Name</th>
                                             <th>Color</th>
@@ -353,12 +354,8 @@ export default {
                                             v-for="(data, index) of resultQuery"
                                             :key="index"
                                         >
-                                            <td class="id d-none">
-                                                <b-link
-                                                    href="#"
-                                                    class="fw-medium link-primary"
-                                                    >0{{ data.id }}</b-link
-                                                >
+                                            <td>
+                                                {{ data.id }}
                                             </td>
                                             <td>{{ data.slug }}</td>
                                             <td>{{ data.name }}</td>
