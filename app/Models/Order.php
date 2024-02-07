@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -34,7 +35,8 @@ class Order extends Model
         'items',
         'paymentMethod',
         'statusesHistory',
-        "shippingMethod"
+        "shippingMethod",
+        "coupons"
     ];
 
     public function status(): BelongsTo
@@ -75,5 +77,10 @@ class Order extends Model
     public function woocommerceOrder(): HasOne
     {
         return $this->hasOne(WoocommerceOrder::class, "order_id");
+    }
+
+    public function coupons(): BelongsToMany
+    {
+        return $this->belongsToMany(Coupon::class, "order_coupons");
     }
 }

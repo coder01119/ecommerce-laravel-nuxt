@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class OrderCoupon extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'coupon_id',
+        'order_id'
+    ];
 }

@@ -66,6 +66,14 @@ class OrderItemController extends Controller
     
                 $date_start->modify("+1 day");
             }
+
+            $validated['subtotal'] = $order_item_total;
+
+            foreach($order->coupons as $coupon){
+                if($coupon->is_percentage){
+                    $order_item_total -= $order_item_total * ($coupon->amount / 100);
+                }
+            }
     
             $validated['total'] = $order_item_total;
             $validated['tax_total'] = $validated['total'] - ( $validated['total'] / 1.21 );
@@ -98,6 +106,8 @@ class OrderItemController extends Controller
                 $order->total += $order_item->total;
                 $order->saveQuietly();
             }
+
+            $order->saveQuietly();
         }else{
             $validated['total'] = 0;
             $validated['tax_total'] = 0;
@@ -134,6 +144,14 @@ class OrderItemController extends Controller
                 $date_start->modify("+1 day");
             }
 
+            $new_subtotal = $new_total;
+
+            foreach($order->coupons as $coupon){
+                if($coupon->is_percentage){
+                    $new_total -= $new_total * ($coupon->amount / 100);
+                }
+            }
+
             $item_total_diff = $new_total - $order_item->total;
             $order->total += $item_total_diff;
 
@@ -148,6 +166,7 @@ class OrderItemController extends Controller
 
             $request->merge([
                 "total" => $new_total,
+                "subtotal" => $new_subtotal,
                 "tax_total" => $new_total - ($new_total / 1.21)
             ]);
         }

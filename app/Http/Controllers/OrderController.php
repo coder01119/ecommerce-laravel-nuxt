@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AttachCouponOrderRequest;
 use App\Http\Requests\GetOrderVolumeByDateRequest;
 use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
@@ -10,8 +11,10 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Mail\MissingPaymentInvoice;
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
+use App\Models\Coupon;
 use App\Models\Customer;
 use App\Models\Order;
+use App\Models\OrderCoupon;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
@@ -172,6 +175,8 @@ class OrderController extends Controller
 
         $order = Order::create($validated);
 
+        $order->saveQuietly();
+
         OrderStatusHistory::create([
             "order_id" => $order->id,
             "status_id" => $validated['status_id']
@@ -279,6 +284,64 @@ class OrderController extends Controller
         return response()->json([
             "message" => "Order is restored"
         ], 201);
+    }
+
+    public function attachCoupon(AttachCouponOrderRequest $request, Order $order){
+        $validated = $request->validated();
+
+        if(!OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists()){
+            $coupon = Coupon::find($validated['coupon_id']);
+            
+            if(empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()){
+                $order->coupons()->attach($coupon);
+
+                if($coupon->is_percentage){
+                    foreach($order->items as $item){
+                        $item->total -= $item->subtotal * ($coupon->amount / 100);
+                        $order->total -= $item->subtotal * ($coupon->amount / 100);
+
+                        $item->saveQuietly();
+                    }
+                }else{
+                    $order->total -= $coupon->amount;
+                }
+
+                $order->saveQuietly();
+
+            }else{
+                return response()->json([
+                    "message" => "The usage limit is exceeded"
+                ], 201);
+            }
+            
+        }
+
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod", 'coupons']), 201);
+    }
+
+    public function detachCoupon(AttachCouponOrderRequest $request, Order $order){
+        $validated = $request->validated();
+
+        if(OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists()){
+            $coupon = Coupon::find($validated['coupon_id']);
+
+            if($coupon->is_percentage){
+                foreach($order->items as $item){
+                    $item->total += $item->subtotal * ($coupon->amount / 100);
+                    $order->total += $item->subtotal * ($coupon->amount / 100);
+
+                    $item->saveQuietly();
+                }
+            }else{
+                $order->total += $coupon->amount;
+            }
+
+            $order->saveQuietly();
+            
+            $order->coupons()->detach($coupon);
+        }
+
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod", 'coupons']), 201);
     }
 
     public function indexShippingMethod(Order $order)

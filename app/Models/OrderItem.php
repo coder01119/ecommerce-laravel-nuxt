@@ -17,6 +17,7 @@ class OrderItem extends Model
         'product_id',
         'quantity',
         'total',
+        'subtotal',
         'tax_total',
         'price'
     ];
