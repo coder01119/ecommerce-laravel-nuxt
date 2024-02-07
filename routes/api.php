@@ -6,6 +6,7 @@ use App\Http\Controllers\APIController;
 use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IntegrationController;
@@ -58,7 +59,8 @@ Route::middleware('auth:sanctum')->group(function () {
         "order_statuses" => OrderStatusController::class,
         "orders" => OrderController::class,
         "shipping_methods" => ShippingMethodController::class,
-        "payment_methods" => PaymentMethodController::class
+        "payment_methods" => PaymentMethodController::class,
+        "coupons" => CouponController::class
     ]);
 
     Route::prefix("categories")->group(function () {
@@ -142,6 +144,9 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/send-email", "sendEmail");
             Route::post("{order}/email/missing_payment_invoice", "sendMissingPaymentInvoiceEmail")->withTrashed();
             Route::post("import", "importOrders");
+
+            Route::post("{order}/coupons/attach", "attachCoupon");
+            Route::post("{order}/coupons/detach", "detachCoupon");
         });
 
         Route::controller(OrderItemController::class)->group(function () {

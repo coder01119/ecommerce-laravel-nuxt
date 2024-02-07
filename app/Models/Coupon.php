@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Coupon extends Model
 {
@@ -16,4 +17,8 @@ class Coupon extends Model
         'usage_limit',
         'experied_at'
     ];
+
+    public function orders() : BelongsToMany{
+        return $this->belongsToMany(Order::class, "order_coupons");
+    }
 }

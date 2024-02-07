@@ -30,7 +30,7 @@ class UpdateOrderRequest extends BaseRequest
                 "nullable",
                 Rule::unique("orders", "invoice_number")->ignore($order_id),
             ],
-            "order_note" => ""
+            "order_note" => "",
         ];
     }
 
@@ -42,7 +42,7 @@ class UpdateOrderRequest extends BaseRequest
             "status_id.exists" => "This id is not exists",
             "date_start.date" => "It has to be date",
             "date_end.date" => "It has to be date",
-            "invoice_number.unique" => "This invoice number is already used"
+            "invoice_number.unique" => "This invoice number is already used",
         ];
     }
 }
