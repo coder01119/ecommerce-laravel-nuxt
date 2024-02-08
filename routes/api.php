@@ -145,6 +145,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/email/missing_payment_invoice", "sendMissingPaymentInvoiceEmail")->withTrashed();
             Route::post("import", "importOrders");
 
+            Route::post("invoice_numbers_sync", "syncInvoiceNumbers");
+
             Route::post("{order}/coupons/attach", "attachCoupon");
             Route::post("{order}/coupons/detach", "detachCoupon");
         });
