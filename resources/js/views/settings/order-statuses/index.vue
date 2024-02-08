@@ -310,11 +310,12 @@ export default {
                                         <b-button
                                             variant="subtle-primary"
                                             class="w-100"
-                                            ><i
+                                        >
+                                            <i
                                                 class="bi bi-funnel align-baseline me-1"
                                             ></i>
-                                            Filter</b-button
-                                        >
+                                            Filter
+                                        </b-button>
                                     </b-col>
                                 </b-row>
                             </b-col>
@@ -324,11 +325,12 @@ export default {
                                     variant="primary"
                                     class="add-btn"
                                     @click="toggleModal"
-                                    ><i
+                                >
+                                    <i
                                         class="bi bi-plus-circle align-baseline me-1"
                                     ></i>
-                                    Add Status</b-button
-                                >
+                                    Add Status
+                                </b-button>
                             </b-col>
                         </b-row>
                     </b-card-body>
@@ -336,7 +338,7 @@ export default {
 
                 <b-card no-body>
                     <b-card-body>
-                        <div class="p-4 mt-4">
+                        <div class="">
                             <div class="table-responsive table-card">
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
