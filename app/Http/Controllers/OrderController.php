@@ -699,4 +699,25 @@ class OrderController extends Controller
             ], 503);
         }
     }
+
+    public function syncInvoiceNumbers(Request $request){
+        if ($request->hasFile("orders")) {
+            $orders = $this->convertFileToArray($request);
+
+            foreach ($orders as $order_id => $order) {
+                if (Order::where("order_number", $order["number"])->exists()) {
+                    $order_obj = Order::where("order_number", $order["number"])->first();
+
+                    if($order_obj->invoice_number != $order['invoice_number']){
+                        $order_obj->invoice_number = $order['invoice_number'];
+                        $order_obj->saveQuietly();
+                    }
+                }
+            }
+        } else {
+            return response()->json([
+                "message" => "Don`t have any files"
+            ], 503);
+        }
+    }
 }
