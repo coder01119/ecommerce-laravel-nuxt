@@ -714,7 +714,7 @@ class OrderController extends Controller
 
                         if(Order::where("invoice_number", $order["invoice_number"])->exists()){
                             $invoice_duplicate = Order::where("invoice_number", $order["invoice_number"])->first();
-                            $invoice_duplicate = $order_obj->invoice_number;
+                            $invoice_duplicate->invoice_number = $order_obj->invoice_number;
 
                             $order_obj->invoice_number = 0;
                             $order_obj->saveQuietly();
