@@ -319,12 +319,8 @@ class OrderController extends Controller
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod", 'coupons']), 201);
     }
 
-    public function detachCoupon(AttachCouponOrderRequest $request, Order $order){
-        $validated = $request->validated();
-
-        if(OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists()){
-            $coupon = Coupon::find($validated['coupon_id']);
-
+    public function detachCoupon(Order $order, Coupon $coupon){
+        if(OrderCoupon::where('order_id', $order->id)->where('coupon_id', $coupon->id)->exists()){
             if($coupon->is_percentage){
                 foreach($order->items as $item){
                     $item->total += $item->subtotal * ($coupon->amount / 100);

@@ -148,7 +148,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("invoice_numbers_sync", "syncInvoiceNumbers");
 
             Route::post("{order}/coupons/attach", "attachCoupon");
-            Route::post("{order}/coupons/detach", "detachCoupon");
+            Route::post("{order}/coupons/detach/{coupon}", "detachCoupon");
         });
 
         Route::controller(OrderItemController::class)->group(function () {
