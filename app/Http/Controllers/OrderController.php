@@ -29,7 +29,6 @@ use Dompdf\Dompdf;
 use Dompdf\Options;
 use Exception;
 use Illuminate\Support\Facades\Mail;
-use Milon\Barcode\DNS1D;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 

@@ -15,7 +15,7 @@ class Coupon extends Model
         'amount',
         'is_percentage',
         'usage_limit',
-        'experied_at'
+        'expired_at'
     ];
 
     public function orders() : BelongsToMany{
