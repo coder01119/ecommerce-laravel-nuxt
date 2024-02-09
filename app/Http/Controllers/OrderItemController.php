@@ -110,6 +110,7 @@ class OrderItemController extends Controller
             $order->saveQuietly();
         }else{
             $validated['total'] = 0;
+            $validated['subtotal'] = 0;
             $validated['tax_total'] = 0;
             $validated['price'] = 0;
 
