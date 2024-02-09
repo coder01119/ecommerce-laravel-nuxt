@@ -343,6 +343,13 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/coupons" class="nav-link menu-link">
+                    <i class="ph-percent"></i>
+                    <span data-key="t-coupons">{{ $t("t-coupons") }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <b-link
                     href="#sidebarSettings"
                     class="nav-link menu-link"
