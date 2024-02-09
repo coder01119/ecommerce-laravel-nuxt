@@ -2,15 +2,78 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
+use App\Models\Order;
+use App\Models\OrderStatus;
+use App\Models\OrderStatusHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class WebhookController extends Controller
 {
+
     public function handle_sjoeff_webhook(Request $request)
     {
         $data = $request->all();
-        Log::info('*********** Webhook received', ['data' => $data]);
-        return response()->json(['message' => 'Webhook received']);
+        Log::info('*********** Webhook received');
+
+        // Retrieve the type from the received data
+        $type = $data['type'];
+
+        // Use switch statement to handle different types
+        switch ($type) {
+            case 'label-updated':
+            case 'label-created':
+                Log::info('*************** Webhook type' . $type);
+                $value = $data['value'];
+                $currentStatus = $value['package']['current_status'];
+                $statusId = $this->mapSjoeffStatusIdToSelfId($currentStatus);
+
+                if ($statusId) {
+                    $orderNumber = $value['package']['order_number'];
+                    $order = Order::where('order_number', $orderNumber)->first();
+                    if ($order && $order->status_id != $statusId) {
+                        $order->status_id = $statusId;
+                        $order->save();
+
+                        OrderStatusHistory::create([
+                            "order_id" => $order->id,
+                            "status_id" => $statusId
+                        ]);
+                        Log::info('*************** Updated order status to ' . $statusId);
+                    }
+                }
+
+                break;
+            default:
+                break;
+        }
+
+        return response()->json(['message' => 'Webshook received']);
+    }
+
+
+    private function mapSjoeffStatusIdToSelfId($statusId)
+    {
+        // Define the mapping of status IDs to slugs
+        $statusMapping = [
+            2 => 'onderweg',
+            3 => 'onderweg',
+            4 => 'cancelled',
+            7 => 'onderweg-terug',
+            9 => 'onderweg-terug',
+            9 => 'gecontroleerd',
+        ];
+
+        // Check if the status ID exists in the mapping
+        if (isset($statusMapping[$statusId])) {
+            $status = OrderStatus::where('slug', $statusMapping[$statusId])->first();
+
+            if ($status) {
+                return $status->id;
+            }
+        }
+
+        return null;
     }
 }

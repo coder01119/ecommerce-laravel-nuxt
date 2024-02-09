@@ -31,6 +31,12 @@ const routes = [
         meta: { title: "Home", authRequire: true },
         component: () => import("../views/home/index.vue"),
     },
+    {
+        path: "/coupons",
+        name: "Coupons",
+        meta: { title: "Coupons", authRequire: true },
+        component: () => import("../views/coupons/index.vue"),
+    },
 
     // Settings
     {
@@ -55,7 +61,7 @@ const routes = [
     },
 
     {
-        path: "/settings//shipping-methods",
+        path: "/settings/shipping-methods",
         name: "Shipping Methods",
         meta: { title: "Shipping Methods", authRequired: true },
         component: () => import("../views/settings/shipping-methods/index.vue"),
