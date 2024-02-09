@@ -27,7 +27,7 @@ class UpdateCouponRequest extends BaseRequest
             "amount" => "numeric",
             "is_percentage" => "boolean",
             "usage_limit" => "numeric|nullable",
-            'experied_at' => "date|nullable"
+            'expired_at' => "date|nullable"
         ];
     }
 
@@ -38,7 +38,7 @@ class UpdateCouponRequest extends BaseRequest
             "amount.numeric" => "Coupon`s amount should be numeric",
             "is_percentage.boolean" => "The attribute is_precentage should be boolean",
             "usage_limit.numeric" => "Coupon`s usage limit should be numeric",
-            "experied_at.date" => "Coupon`s experied date should be date",
+            "expired_at.date" => "Coupon`s experied date should be date",
         ];
     }
 }
