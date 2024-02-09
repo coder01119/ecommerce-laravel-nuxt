@@ -18,7 +18,8 @@ class StoreCouponRequest extends BaseRequest
             "amount" => "required|numeric",
             "is_percentage" => "boolean",
             "usage_limit" => "numeric|nullable",
-            'expired_at' => "date|nullable"
+            'expired_at' => "date|nullable",
+            "woocommerce_id" => "unique:woocommerce_coupons,coupon_id|nullable"
         ];
     }
 
@@ -32,6 +33,7 @@ class StoreCouponRequest extends BaseRequest
             "is_percentage.boolean" => "The attribute is_precentage should be boolean",
             "usage_limit.numeric" => "Coupon`s usage limit should be numeric",
             "expired_at.date" => "Coupon`s experied date should be date",
+            "woocommerce_id.unique" => "This woocommerce id is already used"
         ];
     }
 }
