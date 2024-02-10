@@ -20,8 +20,10 @@ class CouponObserver
                 "date_experies" => $coupon->expired_at,
                 "usage_limit" => $coupon->usage_limit,
                 "meta_data" => [
-                    "key" => "huurbijdaniek_admin_panel_coupon_id",
-                    "value" => $coupon->id
+                    [
+                        "key" => "huurbijdaniek_admin_panel_coupon_id",
+                        "value" => $coupon->id
+                    ]
                 ]
             ];
 
