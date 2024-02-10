@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Coupon;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -9,6 +10,7 @@ use App\Models\OrderPaymentMethod;
 use App\Models\OrderShipping;
 use App\Models\OrderStatusHistory;
 use App\Models\Quote;
+use App\Observers\CouponObserver;
 use App\Observers\CustomerObserver;
 use App\Observers\OrderItemObserver;
 use App\Observers\OrderObserver;
@@ -46,6 +48,7 @@ class EventServiceProvider extends ServiceProvider
         OrderPaymentMethod::observe(OrderPaymentMethodObserver::class);
         OrderStatusHistory::observe(OrderStatusHistoryObserver::class);
         Quote::observe(QuoteObserver::class);
+        Coupon::observe(CouponObserver::class);
     }
 
     /**
