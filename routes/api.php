@@ -23,7 +23,9 @@ use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\WebhookController;
+use App\Models\Coupon;
 use App\Models\Order;
+use App\Models\WoocommerceCoupon;
 use Automattic\WooCommerce\Client;
 
 /*
@@ -39,6 +41,41 @@ use Automattic\WooCommerce\Client;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
+});
+
+Route::post("/test", function(){
+    $coupon = Coupon::find(50);
+
+    $woocommerce = resolve("woocommerce");
+
+        if($woocommerce->getEnabled()){
+            $coupon_data = [
+                "code" => $coupon->code,
+                "amount" => $coupon->amount,
+                "discount_type" => $coupon->is_percentage ? "percent" : "fixed_cart",
+                "date_experies" => $coupon->expired_at,
+                "usage_limit" => $coupon->usage_limit,
+                "meta_data" => [
+                    "key" => "huurbijdaniek_admin_panel_coupon_id",
+                    "value" => $coupon->id
+                ]
+            ];
+
+            try{
+                $woocommerce_coupon = $woocommerce->sendRequest("coupons/", $coupon_data, "POST");
+
+                if(!empty($woocommerce_coupon->id)){
+                    $coupon->woocommerceCoupon()->save(new WoocommerceCoupon([
+                        "woocommerce_coupon_id" => $woocommerce_coupon->id
+                    ]));
+                }
+            }catch(Exception $e){
+                return response()->json([
+                    "message" => $e->getMessage()
+                ], 501);
+            }
+            
+        }
 });
 
 Route::post('/login', [APIController::class, 'login']);
