@@ -13,7 +13,7 @@ class CouponObserver
     {
         $woocommerce = resolve("woocommerce");
 
-        if($woocommerce->getEnabled()){
+        if($woocommerce->getEnabled() && !$coupon->woocommerceCoupon()->exists()){
             $coupon_data = [
                 "code" => $coupon->code,
                 "amount" => strval($coupon->amount),
