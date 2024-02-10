@@ -288,15 +288,10 @@ class OrderController extends Controller
     public function attachCoupon(AttachCouponOrderRequest $request, Order $order){
         $validated = $request->validated();
 
-        if(!OrderCoupon::where('order_id', $order->id)->
-        where('coupon_id', $validated['coupon_id'])->
-        where(function ($query){
-            return $query->whereDate('expired_at' ,'<=' , Carbon::today()->format('Y-m-d'))->
-            whereOr('expired_at', "=", null);
-        })->
-        exists()){
-            $coupon = Coupon::find($validated['coupon_id']);
-            
+        $coupon = Coupon::find($validated['coupon_id']);
+
+        if(!OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists() 
+        && (empty($coupon->expired_at) || $coupon->expired_at->gte(Carbon::today()->format('Y-m-d')))){
             if(empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()){
                 $order->coupons()->attach($coupon);
 
