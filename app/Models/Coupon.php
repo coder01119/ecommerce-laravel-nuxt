@@ -19,6 +19,8 @@ class Coupon extends Model
         'expired_at'
     ];
 
+    protected $dates = ['expired_at'];
+
     public function orders() : BelongsToMany
     {
         return $this->belongsToMany(Order::class, "order_coupons");
