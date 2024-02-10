@@ -293,12 +293,8 @@ class OrderController extends Controller
         $today = Carbon::today();
         $coupon_expired_at = Carbon::parse($coupon->expired_at);
 
-        return response()->json([
-            "message" => empty($coupon->expired_at) || $coupon_expired_at->gte($today)
-        ], 201);
-
         if(!OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists() 
-        && (empty($coupon->expired_at) || $coupon->expired_at->gte(Carbon::today()->format('Y-m-d')))){
+        && (empty($coupon->expired_at) || $coupon_expired_at->gte($today))){
             if(empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()){
                 $order->coupons()->attach($coupon);
 
