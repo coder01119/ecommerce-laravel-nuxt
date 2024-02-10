@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCouponRequest;
 use App\Http\Requests\UpdateCouponRequest;
 use App\Models\Coupon;
+use App\Models\WoocommerceCoupon;
 
 class CouponController extends Controller
 {
@@ -23,6 +24,13 @@ class CouponController extends Controller
         $validated = $request->validated();
 
         $coupon = Coupon::create($validated);
+
+        if($request->exists("woocommerce_id") && !empty($validated['woocommerce_id'])){
+            $coupon->woocommerceCoupon()->save(new WoocommerceCoupon([
+                "woocommerce_coupon_id" => $validated['woocommerce_id']
+            ]));
+        }
+
         return response()->json($coupon, 201);
     }
 
