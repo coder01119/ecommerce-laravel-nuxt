@@ -27,7 +27,8 @@ class UpdateCouponRequest extends BaseRequest
             "amount" => "numeric",
             "is_percentage" => "boolean",
             "usage_limit" => "numeric|nullable",
-            'expired_at' => "date|nullable"
+            'expired_at' => "date|nullable",
+            "save_quietly" => "boolean"
         ];
     }
 
