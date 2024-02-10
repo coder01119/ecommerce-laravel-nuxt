@@ -50,7 +50,7 @@ class CouponObserver
         if($woocommerce->getEnabled() && $coupon->woocommerceCoupon()->exists()){
             $coupon_data = [
                 "code" => $coupon->code,
-                "amount" => $coupon->amount,
+                "amount" => strval($coupon->amount),
                 "discount_type" => $coupon->is_percentage ? "percent" : "fixed_cart",
                 "date_experies" => $coupon->expired_at,
                 "usage_limit" => $coupon->usage_limit,
@@ -59,7 +59,7 @@ class CouponObserver
             $woocommerce_coupon = $coupon->woocommerceCoupon()->first();
 
             try{
-                $woocommerce->sendRequest("coupons/" . $woocommerce_coupon->woocommerce_coupon_idrr, $coupon_data, "PUT");
+                $woocommerce->sendRequest("coupons/" . $woocommerce_coupon->woocommerce_coupon_id, $coupon_data, "PUT");
             }catch(Exception $e){
                 
             }
