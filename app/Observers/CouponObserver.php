@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Coupon;
 use App\Models\WoocommerceCoupon;
 use Exception;
+use Illuminate\Support\Facades\Log;
 
 class CouponObserver
 {
@@ -15,7 +16,7 @@ class CouponObserver
         if($woocommerce->getEnabled()){
             $coupon_data = [
                 "code" => $coupon->code,
-                "amount" => $coupon->amount,
+                "amount" => strval($coupon->amount),
                 "discount_type" => $coupon->is_percentage ? "percent" : "fixed_cart",
                 "date_experies" => $coupon->expired_at,
                 "usage_limit" => $coupon->usage_limit,
@@ -36,7 +37,7 @@ class CouponObserver
                     ]));
                 }
             }catch(Exception $e){
-                
+                Log::error($e->getMessage());
             }
             
         }
