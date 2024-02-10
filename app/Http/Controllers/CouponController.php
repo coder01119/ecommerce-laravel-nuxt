@@ -23,7 +23,15 @@ class CouponController extends Controller
     public function store(StoreCouponRequest $request){
         $validated = $request->validated();
 
-        $coupon = Coupon::create($validated);
+        if($request->exists("save_quietly") && $validated['save_quietly']){
+            $coupon = Coupon::withoutEvents(function () use ($validated) {
+                $new_coupon = Coupon::create($validated);
+                
+                return $new_coupon;
+            });
+        }else{
+            $coupon = Coupon::create($validated);
+        }
 
         if($request->exists("woocommerce_id") && !empty($validated['woocommerce_id'])){
             $coupon->woocommerceCoupon()->save(new WoocommerceCoupon([
@@ -37,7 +45,12 @@ class CouponController extends Controller
     public function update(UpdateCouponRequest $request, Coupon $coupon){
         $validated = $request->validated();
 
-        $coupon->fill($validated)->save();
+        if($request->exists("save_quietly") && $validated['save_quietly']){
+            $coupon->fill($validated)->saveQuietly();
+        }else{
+            $coupon->fill($validated)->save();
+        }
+
         return response()->json($coupon, 201);
     }
 

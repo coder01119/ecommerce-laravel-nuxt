@@ -19,7 +19,8 @@ class StoreCouponRequest extends BaseRequest
             "is_percentage" => "boolean",
             "usage_limit" => "numeric|nullable",
             'expired_at' => "date|nullable",
-            "woocommerce_id" => "unique:woocommerce_coupons,coupon_id|nullable"
+            "woocommerce_id" => "unique:woocommerce_coupons,coupon_id|nullable",
+            "save_quietly" => "boolean"
         ];
     }
 
