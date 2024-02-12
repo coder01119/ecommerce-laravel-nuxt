@@ -607,6 +607,8 @@ class OrderController extends Controller
         if ($request->hasFile("orders")) {
             $orders = $this->convertFileToArray($request);
 
+            return response()->json($orders, 503);
+
             $woocommerce = resolve("woocommerce");
 
             foreach ($orders as $order_id => $order) {
