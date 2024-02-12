@@ -142,6 +142,7 @@ trait OrderTrait
                 $date_start->modify("+1 day");
             }
     
+            $order_item_data['subtotal'] = $order_item_total;
             $order_item_data['total'] = $order_item_total;
             $order_item_data['tax_total'] = ( $order_item_data['total'] / 1.21) * 0.21;
     
@@ -150,10 +151,12 @@ trait OrderTrait
     
                 if(!empty($order_item)){
                     $parent_order_item->total += $order_item_total - $order_item->total;
+                    $parent_order_item->subtotal += $order_item_total - $order_item->total;
                     $parent_order_item->price += $order_item_data["price"] - $order_item->price;
                     $parent_order_item->tax_total += $order_item_data['tax_total'] - $order_item->tax_total;
                 }else{
                     $parent_order_item->total += $order_item_data['total'];
+                    $parent_order_item->subtotal += $order_item_data['total'];
                     $parent_order_item->price += $order_item_data['price'];
                     $parent_order_item->tax_total += $order_item_data['tax_total'];
                 }
@@ -175,6 +178,7 @@ trait OrderTrait
             }
         }else{
             $order_item_data['total'] = 0;
+            $order_item_data['subtotal'] = 0;
             $order_item_data['tax_total'] = 0;
             $order_item_data['price'] = 0;
 
