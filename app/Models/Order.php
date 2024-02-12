@@ -22,6 +22,7 @@ class Order extends Model
         "status_id",
         "prev_status_id",
         "total",
+        "subtotal",
         "order_number",
         "invoice_number",
         "order_note",
