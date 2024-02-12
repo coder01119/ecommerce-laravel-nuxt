@@ -151,6 +151,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("{order}/coupons/attach", "attachCoupon");
             Route::post("{order}/coupons/detach/{coupon}", "detachCoupon");
+
+            Route::post("/subtotal_fill", "fillSubtotalOrdersItems");
         });
 
         Route::controller(OrderItemController::class)->group(function () {

@@ -166,6 +166,7 @@ class OrderController extends Controller
     {
         $validated = $request->validated();
 
+        $validated['subtotal'] = 0.0;
         $validated['total'] = 0.0;
 
         if (!$request->exists("invoice_number")) {
@@ -206,40 +207,35 @@ class OrderController extends Controller
                 $new_date_end = new DateTime(($request->has("date_end") ? $request["date_end"] : $order->date_end));
                 $new_interval = $new_date_start->diff($new_date_end);
 
-                $current_new_interval_diff = $new_interval->d - $current_interval->d;
-
-                if ($current_new_interval_diff != 0) {
+                if ($new_interval->d - $current_interval->d != 0) {
                     foreach ($order_items as $order_item) {
                         $product = $order_item->product;
+                        $product_price = $order_item->price;
 
-                        $product_extra_day_price = $product->extra_day_price;
-                        if (empty($product_extra_day_price) || $product_extra_day_price == 0) {
-                            $product_price = $product->price;
-                            if (count($product->prices)) {
-                                $new_price = 0;
-                                foreach ($product->prices as $price) {
-                                    if ($order_item->quantity >= $price->min_count) {
-                                        $new_price = $price->price;
-                                        continue;
-                                    }
-                                }
-
-                                if ($new_price > 0) $product_price = $new_price;
-                            }
-
-                            $product_extra_day_price = ($product_price * $order_item->quantity) / 2;
+                        $product_extra_day_price = (($product_price * $order_item->quantity) / 2);
+                        if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                            $product_extra_day_price = $product->extra_day_price;	
                         }
+                        
+                        $new_item_subtotal = ($product_price * $order_item->quantity) + $product_extra_day_price * $new_interval->d;
+                        $new_item_total = $new_item_subtotal;
 
-                        $new_item_total = $order_item->total + $product_extra_day_price * $current_new_interval_diff;
+                        foreach($order->coupons as $coupon){
+                            if($coupon->is_percentage){
+                                $new_item_total -= $new_item_subtotal * ($coupon->amount / 100);
+                            }
+                        }
 
                         $order->items()->updateOrCreate([
                             "id" => $order_item->id
                         ], [
+                            "subtotal" => $new_item_subtotal,
                             "total" => $new_item_total,
-                            "tax_total" => $new_item_total * 0.21,
+                            "tax_total" => $new_item_total - ($new_item_total / 1.21),
                         ]);
 
-                        $order->total += $product_extra_day_price * $current_new_interval_diff;
+                        $order->subtotal += $new_item_subtotal - $order_item->subtotal;
+                        $order->total += $new_item_total - $order_item->total;
                         $order->save();
                     }
                 }
@@ -740,6 +736,50 @@ class OrderController extends Controller
             return response()->json([
                 "message" => "Don`t have any files"
             ], 503);
+        }
+    }
+
+    public function fillSubtotalOrdersItems(){
+        $orders = Order::where("subtotal", 0)->get();
+
+        foreach($orders as $order){
+            $subtotal = 0;
+
+            $date_start = new DateTime($order->date_start);
+            $date_end = new DateTime($order->date_end);
+            $days_interval = $date_start->diff($date_end);
+
+            foreach($order->items as $item){
+                if($item->subtotal == 0){
+                    $item_subtotal = 0;
+                    $product = $item->product;
+
+                    $item_price = $item->quantity * $item->price;
+                    $item_subtotal += $item_price;
+
+                    if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                        $item_subtotal += $days_interval->d * $product->extra_day_price;	
+                    }else{
+                        $item_subtotal += $days_interval->d * ($item_price / 2);	
+                    }
+
+                    $item->subtotal = $item_subtotal;
+                    $item->saveQuietly();
+
+                    $subtotal += $item_subtotal;
+
+                    if(!empty($item->parent)){
+                        $parent_order_item = $item->parent;
+                        $parent_order_item->subtotal += $item_subtotal;
+                        $parent_order_item->saveQuietly();
+                    }
+                }else{
+                    $subtotal += $item->subtotal;
+                }
+            }
+
+            $order->subtotal = $subtotal;
+            $order->saveQuietly();
         }
     }
 }

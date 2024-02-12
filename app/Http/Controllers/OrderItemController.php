@@ -52,22 +52,20 @@ class OrderItemController extends Controller
             $validated["price"] = $product_price;
     
             $order_item_final_price = $validated["quantity"] * $validated["price"];
-            $order_item_total = $order_item_final_price;
+            $order_item_subtotal = $order_item_final_price;
     
             $date_start = new DateTime($order->date_start);
             $date_end = new DateTime($order->date_end);
+            $days_interval = $date_start->diff($date_end);
     
-            while($date_start < $date_end){
-                if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                    $order_item_total += $product->extra_day_price;	
-                }else{
-                    $order_item_total += $order_item_final_price / 2;	
-                }
-    
-                $date_start->modify("+1 day");
+            if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                $order_item_subtotal += $days_interval->d * $product->extra_day_price;	
+            }else{
+                $order_item_subtotal += $days_interval->d * ($order_item_final_price / 2);	
             }
 
-            $validated['subtotal'] = $order_item_total;
+            $validated['subtotal'] = $order_item_subtotal;
+            $order_item_total = $order_item_subtotal;
 
             foreach($order->coupons as $coupon){
                 if($coupon->is_percentage){
@@ -76,16 +74,18 @@ class OrderItemController extends Controller
             }
     
             $validated['total'] = $order_item_total;
-            $validated['tax_total'] = $validated['total'] - ( $validated['total'] / 1.21 );
+            $validated['tax_total'] = $order_item_total - ( $order_item_total / 1.21 );
     
             if(!empty($validated['parent_id'])){
                 $parent_order_item = OrderItem::find($validated['parent_id']);
     
                 if(!empty($order_item)){
+                    $parent_order_item->subtotal += $order_item_subtotal - $order_item->subtotal;
                     $parent_order_item->total += $order_item_total - $order_item->total;
                     $parent_order_item->price += $validated["price"] - $order_item->price;
                     $parent_order_item->tax_total += $validated['tax_total'] - $order_item->tax_total;
                 }else{
+                    $parent_order_item->subtotal += $validated['subtotal'];
                     $parent_order_item->total += $validated['total'];
                     $parent_order_item->price += $validated['price'];
                     $parent_order_item->tax_total += $validated['tax_total'];
@@ -95,16 +95,16 @@ class OrderItemController extends Controller
             }
     
             if(!empty($order_item)){
+                $order->subtotal += $order_item_subtotal - $order_item->subtotal;
                 $order->total += $order_item_total - $order_item->total;
-                $order->saveQuietly();
     
                 $order_item->fill($validated)->save();
             }else{
                 $order_item = new OrderItem($validated);
                 $order->items()->save($order_item);
     
+                $order->subtotal += $order_item->subtotal;
                 $order->total += $order_item->total;
-                $order->saveQuietly();
             }
 
             $order->saveQuietly();
@@ -130,22 +130,19 @@ class OrderItemController extends Controller
             else $product = $order_item->product;
 
             $new_final_price = $request->get("quantity") * $order_item->price;
-            $new_total = $new_final_price;
+            $new_subtotal = $new_final_price;
 
             $date_start = new DateTime($order->date_start);
             $date_end = new DateTime($order->date_end);
+            $days_interval = $date_start->diff($date_end);
 
-            while($date_start < $date_end){
-                if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                    $new_total += $product->extra_day_price;	
-                }else{
-                    $new_total += $new_final_price / 2;	
-                }
-
-                $date_start->modify("+1 day");
+            if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                $new_subtotal += $days_interval->d * $product->extra_day_price;	
+            }else{
+                $new_subtotal += $days_interval->d * ($new_final_price / 2);	
             }
 
-            $new_subtotal = $new_total;
+            $new_total = $new_subtotal;
 
             foreach($order->coupons as $coupon){
                 if($coupon->is_percentage){
@@ -154,11 +151,15 @@ class OrderItemController extends Controller
             }
 
             $item_total_diff = $new_total - $order_item->total;
+            $item_subtotal_diff = $new_subtotal - $order_item->subtotal;
+
+            $order->subtotal += $item_subtotal_diff;
             $order->total += $item_total_diff;
 
             if(!empty($order_item->parent)){
                 $parent_order_item = $order_item->parent;
 
+                $parent_order_item->subtotal += $item_subtotal_diff;
                 $parent_order_item->total += $item_total_diff;
                 $parent_order_item->tax_total += $parent_order_item->total - ($parent_order_item->total / 1.21);
 
@@ -182,6 +183,7 @@ class OrderItemController extends Controller
     }
 
     public function destroy(Order $order, OrderItem $order_item){
+        $order->subtotal -= $order_item->subtotal;
         $order->total -= $order_item->total;
 
         $order_item->delete();
