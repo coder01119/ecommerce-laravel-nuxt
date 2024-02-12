@@ -750,31 +750,33 @@ class OrderController extends Controller
             $days_interval = $date_start->diff($date_end);
 
             foreach($order->items as $item){
-                if($item->subtotal == 0){
-                    $item_subtotal = 0;
-                    $product = $item->product;
-
-                    $item_price = $item->quantity * $item->price;
-                    $item_subtotal += $item_price;
-
-                    if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                        $item_subtotal += $days_interval->d * $product->extra_day_price;	
+                if($item->children()->count() == 0){
+                    if($item->subtotal == 0){
+                        $item_subtotal = 0;
+                        $product = $item->product;
+    
+                        $item_price = $item->quantity * $item->price;
+                        $item_subtotal += $item_price;
+    
+                        if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
+                            $item_subtotal += $days_interval->d * $product->extra_day_price;	
+                        }else{
+                            $item_subtotal += $days_interval->d * ($item_price / 2);	
+                        }
+    
+                        $item->subtotal = $item_subtotal;
+                        $item->saveQuietly();
+    
+                        $subtotal += $item_subtotal;
+    
+                        if(!empty($item->parent)){
+                            $parent_order_item = $item->parent;
+                            $parent_order_item->subtotal += $item_subtotal;
+                            $parent_order_item->saveQuietly();
+                        }
                     }else{
-                        $item_subtotal += $days_interval->d * ($item_price / 2);	
+                        $subtotal += $item->subtotal;
                     }
-
-                    $item->subtotal = $item_subtotal;
-                    $item->saveQuietly();
-
-                    $subtotal += $item_subtotal;
-
-                    if(!empty($item->parent)){
-                        $parent_order_item = $item->parent;
-                        $parent_order_item->subtotal += $item_subtotal;
-                        $parent_order_item->saveQuietly();
-                    }
-                }else{
-                    $subtotal += $item->subtotal;
                 }
             }
 
