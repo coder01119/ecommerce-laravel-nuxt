@@ -201,15 +201,8 @@ export default {
             >
                 Back
             </b-button>
-            <div class="d-flex justify-content-end gap-2">
-                <div>
-                    <router-link :to="`/order/${order.id}/view`">
-                        <b-button variant="secondary">View</b-button>
-                    </router-link>
-                </div>
-                <div>
-                    <b-button type="submit" variant="primary">Update</b-button>
-                </div>
+            <div>
+                <b-button type="submit" variant="primary">Update</b-button>
             </div>
         </div>
     </b-form>

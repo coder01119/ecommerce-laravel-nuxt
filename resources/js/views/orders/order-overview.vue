@@ -652,6 +652,56 @@ export default {
                         </div>
                     </b-card-body>
                 </b-card>
+                <b-card no-body>
+                    <b-card-header class="d-flex align-items-center gap-3">
+                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1">
+                            Coupons
+                        </b-card-title>
+                    </b-card-header>
+                    <b-card-body>
+                        <div class="table-responsive">
+                            <table
+                                class="table align-middle table-nowrap table-borderless"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                        <th>Usage Limit</th>
+                                        <th>Expired At</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="list">
+                                    <tr
+                                        v-for="(data, index) of order?.coupons"
+                                        :key="index"
+                                    >
+                                        <td>
+                                            {{ data.code }}
+                                        </td>
+                                        <td>
+                                            {{ formatPriceToEUR(data.amount) }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                data.is_percentage == 1
+                                                    ? "Percentage"
+                                                    : "Fixed"
+                                            }}
+                                        </td>
+                                        <td>
+                                            {{ data.usage_limit }}
+                                        </td>
+                                        <td>
+                                            {{ formatDateYMD(data.expired_at) }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </b-card-body>
+                </b-card>
             </b-col>
             <b-col xxl="3">
                 <b-row>
@@ -678,6 +728,18 @@ export default {
                                             </tr>
                                             <tr>
                                                 <td>BTW:</td>
+                                                <td class="text-end">
+                                                    {{
+                                                        formatPriceToEUR(
+                                                            (order?.total *
+                                                                0.21) /
+                                                                1.21
+                                                        )
+                                                    }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Discount:</td>
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(

@@ -410,20 +410,13 @@ export default {
         >
             Back
         </b-button>
-        <div class="d-flex justify-content-end gap-2">
-            <div>
-                <router-link :to="`/order/${order.id}/view`">
-                    <b-button variant="secondary">View</b-button>
-                </router-link>
-            </div>
-            <b-button
-                type="submit"
-                variant="primary"
-                v-on:click="switchTab('shipping-method')"
-            >
-                Next
-            </b-button>
-        </div>
+        <b-button
+            type="submit"
+            variant="primary"
+            v-on:click="switchTab('shipping-method')"
+        >
+            Next
+        </b-button>
     </div>
     <!-- modal Show -->
     <b-modal
@@ -531,16 +524,18 @@ export default {
                 variant="light"
                 class="w-sm btn-hover"
                 @click="deleteModal = false"
-                >Close</b-button
             >
+                Close
+            </b-button>
             <b-button
                 type="button"
                 variant="danger"
                 class="w-sm btn-hover"
                 id="delete-record"
                 @click="deleteData"
-                >Yes,Delete It!</b-button
             >
+                Yes,Delete It!
+            </b-button>
         </div>
     </b-modal>
 </template>
