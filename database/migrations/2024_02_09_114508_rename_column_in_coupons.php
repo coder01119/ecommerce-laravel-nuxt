@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -11,8 +12,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('coupons', function (Blueprint $table) {
-            $table->renameColumn("experied_at", "expired_at");
+        Schema::table('coupons', function ($table) {
+            $table->string('expired_at')->nullable();
+        });
+
+        DB::table('coupons')->update([
+            'expired_at' => DB::raw('experied_at')
+        ]);
+
+        Schema::table('coupons', function ($table) {
+            $table->dropColumn('experied_at');
         });
     }
 

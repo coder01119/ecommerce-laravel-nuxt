@@ -4,6 +4,7 @@ import PageHeader from "../../components/page-header.vue";
 
 import Tabs from "../../components/sections/order/add-order/tabs.vue";
 import Items from "../../components/sections/order/add-order/items.vue";
+import Coupons from "../../components/sections/order/add-order/Coupons.vue";
 import Order from "../../components/sections/order/add-order/order.vue";
 import ShippingMethod from "../../components/sections/order/add-order/shipping-method.vue";
 import PaymentMethod from "../../components/sections/order/add-order/payment-method.vue";
@@ -42,6 +43,12 @@ export default {
                     slug: "payment-method",
                     icon: "ph-money",
                     component: Order,
+                },
+                {
+                    name: "Coupons",
+                    slug: "coupons",
+                    icon: "ph-percent",
+                    component: Coupons,
                 },
             ],
         };
@@ -98,6 +105,7 @@ export default {
         Order,
         ShippingMethod,
         PaymentMethod,
+        Coupons,
         Tabs,
     },
 };
@@ -156,6 +164,12 @@ export default {
                         :order="order"
                         :setOrder="setOrder"
                         v-if="currentTab == 'payment-method'"
+                    />
+                    <Coupons
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        v-if="currentTab == 'coupons'"
                     />
                 </div>
             </b-col>

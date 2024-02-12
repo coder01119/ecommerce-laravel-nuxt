@@ -20,6 +20,9 @@ export default {
                 },
             ],
             coupons: [],
+            page: 1,
+            perPage: 10,
+            pages: [],
 
             submitted: false,
             couponModal: false,
@@ -40,6 +43,9 @@ export default {
         this.getCoupons();
     },
     computed: {
+        displayedPosts() {
+            return this.paginate(this.resultQuery);
+        },
         resultQuery() {
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
@@ -58,7 +64,14 @@ export default {
             }
         },
     },
-    watch: {},
+    watch: {
+        coupons() {
+            this.setPages();
+        },
+        searchQuery() {
+            this.setPages();
+        },
+    },
     created() {},
     methods: {
         async getCoupons() {
@@ -70,14 +83,25 @@ export default {
                     console.error(error);
                 });
         },
+        setPages() {
+            let numberOfPages = Math.ceil(
+                this.resultQuery.length / this.perPage
+            );
+            this.pages = [];
+            for (let index = 1; index <= numberOfPages; index++) {
+                this.pages.push(index);
+            }
+        },
+        paginate(customers) {
+            let page = this.page;
+            let perPage = this.perPage;
+            let from = page * perPage - perPage;
+            let to = page * perPage;
+            return customers.slice(from, to);
+        },
         handleSubmit() {
             this.submitted = true;
-            if (
-                this.submitted &&
-                this.event.code &&
-                this.event.amount &&
-                this.event.is_percentage
-            ) {
+            if (this.submitted && this.event.code && this.event.amount) {
                 if (this.dataEdit) {
                     if (this.event.id) {
                         const reqData = {
@@ -247,153 +271,181 @@ export default {
                         </b-row>
                     </b-card-body>
                 </b-card>
+            </b-col>
+        </b-row>
 
-                <b-card no-body>
+        <b-row id="customer-list">
+            <b-col xl="12">
+                <b-card no-body class="p-4">
                     <b-card-body>
-                        <ul class="list-unstyled mb-0 filter-list p-1">
-                            <li
-                                v-for="coupon in resultQuery.filter((cat) => {
-                                    return cat.parent_id == null;
-                                })"
-                                :key="coupon.id"
-                                class="border py-1 px-3"
-                            >
-                                <div
-                                    class="d-flex justify-content-between py-2 align-items-center shadow-2"
-                                >
-                                    <div
-                                        class="d-flex justify-content-between align-items-center gap-3"
+                        <div class="table-responsive table-card">
+                            <table class="table align-middle table-nowrap">
+                                <thead class="list">
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Code</th>
+                                        <th>Amount</th>
+                                        <th>Usage Limit</th>
+                                        <th>Created At</th>
+                                        <th>Expired At</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="list">
+                                    <tr
+                                        v-for="(data, index) of displayedPosts"
+                                        :key="index"
                                     >
-                                        <p class="p-0 m-0">
-                                            {{ coupon.id }}
-                                        </p>
-
-                                        <img
-                                            :src="coupon.thumbnail"
-                                            alt=""
-                                            class="rounded-circle"
-                                            width="50"
-                                            height="50"
-                                        />
-                                        <div>
-                                            <h5 class="m-0 p-0">
-                                                {{ coupon.name }}
-                                            </h5>
-                                            <h5 class="fs-sm m-0 mt-1 p-0">
-                                                {{ coupon.slug }}
-                                            </h5>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex">
-                                        <b-link
-                                            class="dropdown-item edit-item-btn"
-                                            href="javascript: void(0);"
-                                            @click="editDetails(coupon)"
-                                        >
-                                            <i
-                                                class="ri-pencil-fill align-bottom me-2 text-muted"
-                                            ></i>
-                                        </b-link>
-                                        <b-link
-                                            class="dropdown-item remove-item-btn"
-                                            @click="deleteModalToggle(coupon)"
-                                            href="javascript: void(0);"
-                                            ><i
-                                                class="ri-delete-bin-fill align-bottom me-2 text-muted"
-                                            ></i>
-                                        </b-link>
-                                    </div>
-                                </div>
-
-                                <div class="pl-3">
-                                    <ul
-                                        class="list-unstyled"
-                                        style="padding-left: 30px"
-                                    >
-                                        <li
-                                            v-for="subCategroy in coupons.filter(
-                                                (subCat) => {
-                                                    return (
-                                                        subCat.parent_id ==
-                                                        coupon.id
-                                                    );
-                                                }
-                                            )"
-                                            :key="subCategroy.id"
-                                        >
-                                            <div
-                                                class="d-flex justify-content-between py-2 align-items-center shadow-2"
+                                        <td class="id d-none">
+                                            <b-link
+                                                href="#"
+                                                class="fw-medium link-primary"
+                                                >0{{ data.id }}</b-link
                                             >
-                                                <div
-                                                    class="d-flex justify-content-between align-items-center gap-3"
+                                        </td>
+                                        <td>
+                                            {{
+                                                data.is_percentage
+                                                    ? "Percentage"
+                                                    : "Fixed"
+                                            }}
+                                        </td>
+                                        <td>{{ data.code }}</td>
+                                        <td>
+                                            {{ formatPriceToEUR(data.amount) }}
+                                        </td>
+                                        <td>{{ data.usage_limit }}</td>
+                                        <td class="date">
+                                            {{
+                                                formatShortDateYMD(
+                                                    new Date(data.expired_at)
+                                                )
+                                            }}
+                                        </td>
+                                        <td class="date">
+                                            {{
+                                                formatShortDateYMD(
+                                                    new Date(data.expired_at)
+                                                )
+                                            }}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex">
+                                                <b-link
+                                                    class="dropdown-item view-item-btn"
+                                                    href="javascript: void(0);"
+                                                    @click="viewDetails(data)"
                                                 >
-                                                    <p class="p-0 m-0">
-                                                        {{ subCategroy.id }}
-                                                    </p>
-
-                                                    <img
-                                                        :src="
-                                                            subCategroy.thumbnail
-                                                        "
-                                                        alt=""
-                                                        class="rounded-circle"
-                                                        width="50"
-                                                        height="50"
-                                                    />
-                                                    <div>
-                                                        <h5 class="m-0 p-0">
-                                                            {{
-                                                                subCategroy.name
-                                                            }}
-                                                        </h5>
-                                                        <h5
-                                                            class="fs-sm m-0 mt-1 p-0"
-                                                        >
-                                                            {{
-                                                                subCategroy.slug
-                                                            }}
-                                                        </h5>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex">
-                                                    <b-link
-                                                        class="dropdown-item edit-item-btn"
-                                                        href="javascript: void(0);"
-                                                        @click="
-                                                            editDetails(
-                                                                subCategroy
-                                                            )
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="ri-pencil-fill align-bottom me-2 text-muted"
-                                                        ></i>
-                                                    </b-link>
-                                                    <b-link
-                                                        class="dropdown-item remove-item-btn"
-                                                        @click="
-                                                            deleteModalToggle(
-                                                                subCategroy
-                                                            )
-                                                        "
-                                                        href="javascript: void(0);"
-                                                        ><i
-                                                            class="ri-delete-bin-fill align-bottom me-2 text-muted"
-                                                        ></i>
-                                                    </b-link>
-                                                </div>
+                                                    <i
+                                                        class="ri-eye-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                </b-link>
+                                                <b-link
+                                                    class="dropdown-item edit-item-btn"
+                                                    href="javascript: void(0);"
+                                                    @click="editDetails(data)"
+                                                >
+                                                    <i
+                                                        class="ri-pencil-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                </b-link>
+                                                <b-link
+                                                    class="dropdown-item remove-item-btn"
+                                                    @click="
+                                                        deleteModalToggle(data)
+                                                    "
+                                                    href="javascript: void(0);"
+                                                    ><i
+                                                        class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                </b-link>
                                             </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                        </ul>
-                        <div class="noresult" v-if="resultQuery.length < 1">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div v-if="isLoading">
+                            <p class="text-cpi[pme py-5">Loading ...</p>
+                        </div>
+                        <div
+                            class="noresult"
+                            v-if="!isLoading && resultQuery.length < 1"
+                        >
                             <div class="text-center py-4">
                                 <i
                                     class="ph-magnifying-glass fs-1 text-primary"
                                 ></i>
                                 <h5 class="mt-2">Sorry! No Result Found</h5>
+                                <p class="text-muted mb-0">
+                                    We've searched more than 150+ customers We
+                                    did not find any customers for you search.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="d-flex justify-content-center justify-content-sm-end mt-2"
+                            v-if="resultQuery.length >= 1"
+                        >
+                            <div class="pagination-wrap hstack gap-2">
+                                <b-link
+                                    class="page-item pagination-prev"
+                                    href="#"
+                                    :disabled="page <= 1"
+                                    @click="page = 1"
+                                >
+                                    1
+                                </b-link>
+                                <b-link
+                                    class="page-item pagination-prev"
+                                    href="#"
+                                    :disabled="page <= 1"
+                                    @click="page--"
+                                >
+                                    <i
+                                        class="mdi mdi-chevron-left align-middle"
+                                    ></i>
+                                </b-link>
+                                <ul class="pagination listjs-pagination mb-0">
+                                    <li
+                                        :class="{
+                                            active: pageNumber == page,
+                                            disabled: pageNumber == '...',
+                                        }"
+                                        v-for="(
+                                            pageNumber, index
+                                        ) in visiblePages"
+                                        :key="index"
+                                        @click="page = pageNumber"
+                                    >
+                                        <b-link
+                                            class="page"
+                                            href="#"
+                                            data-i="1"
+                                            data-page="10"
+                                        >
+                                            {{ pageNumber }}
+                                        </b-link>
+                                    </li>
+                                </ul>
+                                <b-link
+                                    class="page-item pagination-next"
+                                    href="#"
+                                    :disabled="page >= pages.length"
+                                    @click="page++"
+                                >
+                                    <i
+                                        class="mdi mdi-chevron-right align-middle"
+                                    ></i>
+                                </b-link>
+                                <b-link
+                                    class="page-item pagination-next"
+                                    href="#"
+                                    :disabled="page >= pages.length"
+                                    @click="page = pages.length"
+                                >
+                                    {{ pages.length }}
+                                </b-link>
                             </div>
                         </div>
                     </b-card-body>
