@@ -778,7 +778,7 @@ class OrderController extends Controller
                 }
             }
 
-            $subtotal += $order->shippingMethod->total;
+            $subtotal += $order->shipping_method->total;
 
             $order->subtotal = $subtotal;
             $order->saveQuietly();
