@@ -670,6 +670,7 @@ class OrderController extends Controller
                             "date_end" => $order['date_end'],
                             "status_id" => $order["status_id"],
                             "total" => 0,
+                            "subtotal" => 0,
                             "order_number" => $order["number"],
                             "invoice_number" => $order['invoice_number'],
                             "created_at" => $order['created_at']
@@ -794,8 +795,9 @@ class OrderController extends Controller
                 }
             }
 
-            if (!empty($order->shipping_method)) {
-                $subtotal += $order->shipping_method->total;
+
+            if(!empty($order->shippingMethod)){
+                $subtotal += $order->shippingMethod->total;
             }
 
             $order->subtotal = $subtotal;
