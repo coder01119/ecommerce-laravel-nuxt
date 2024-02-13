@@ -781,8 +781,8 @@ class OrderController extends Controller
                 }
             }
 
-            if(!empty($order->shipping_method)){
-                $subtotal += $order->shipping_method->total;
+            if(!empty($order->shippingMethod)){
+                $subtotal += $order->shippingMethod->total;
             }
             
             $order->subtotal = $subtotal;
