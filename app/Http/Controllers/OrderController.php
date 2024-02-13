@@ -309,7 +309,7 @@ class OrderController extends Controller
 
                 if ($coupon->is_percentage) {
                     foreach ($order->items as $item) {
-                        if(count($item->children()->get()) == 0)
+                        if(count($item->children()->get()) != 0)
                             continue;
                         
                         $item->total -= $item->subtotal * ($coupon->amount / 100);
@@ -339,7 +339,7 @@ class OrderController extends Controller
         if (OrderCoupon::where('order_id', $order->id)->where('coupon_id', $coupon->id)->exists()) {
             if ($coupon->is_percentage) {
                 foreach ($order->items as $item) {
-                    if(count($item->children()->get()) == 0)
+                    if(count($item->children()->get()) != 0)
                         continue;
 
                     $item->total += $item->subtotal * ($coupon->amount / 100);
