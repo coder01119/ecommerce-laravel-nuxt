@@ -213,15 +213,15 @@ class OrderController extends Controller
                         $product_price = $order_item->price;
 
                         $product_extra_day_price = (($product_price * $order_item->quantity) / 2);
-                        if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                            $product_extra_day_price = $product->extra_day_price;	
+                        if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
+                            $product_extra_day_price = $product->extra_day_price;
                         }
-                        
+
                         $new_item_subtotal = ($product_price * $order_item->quantity) + $product_extra_day_price * $new_interval->d;
                         $new_item_total = $new_item_subtotal;
 
-                        foreach($order->coupons as $coupon){
-                            if($coupon->is_percentage){
+                        foreach ($order->coupons as $coupon) {
+                            if ($coupon->is_percentage) {
                                 $new_item_total -= $new_item_subtotal * ($coupon->amount / 100);
                             }
                         }
@@ -281,7 +281,18 @@ class OrderController extends Controller
         ], 201);
     }
 
-    public function attachCoupon(AttachCouponOrderRequest $request, Order $order){
+    public function publish(Order $order)
+    {
+        $order->is_published = true;
+        $order->save();
+
+        return response()->json([
+            "message" => "Order is published"
+        ], 201);
+    }
+
+    public function attachCoupon(AttachCouponOrderRequest $request, Order $order)
+    {
         $validated = $request->validated();
 
         $coupon = Coupon::find($validated['coupon_id']);
@@ -289,13 +300,15 @@ class OrderController extends Controller
         $today = Carbon::today();
         $coupon_expired_at = Carbon::parse($coupon->expired_at);
 
-        if(!OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists() 
-        && (empty($coupon->expired_at) || $coupon_expired_at->gte($today))){
-            if(empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()){
+        if (
+            !OrderCoupon::where('order_id', $order->id)->where('coupon_id', $validated['coupon_id'])->exists()
+            && (empty($coupon->expired_at) || $coupon_expired_at->gte($today))
+        ) {
+            if (empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()) {
                 $order->coupons()->attach($coupon);
 
-                if($coupon->is_percentage){
-                    foreach($order->items as $item){
+                if ($coupon->is_percentage) {
+                    foreach ($order->items as $item) {
                         $item->total -= $item->subtotal * ($coupon->amount / 100);
                         $item->tax_total = $item->total - ($item->total / 1.21);
 
@@ -303,27 +316,26 @@ class OrderController extends Controller
 
                         $item->saveQuietly();
                     }
-                }else{
+                } else {
                     $order->total -= $coupon->amount;
                 }
 
                 $order->saveQuietly();
-
-            }else{
+            } else {
                 return response()->json([
                     "message" => "The usage limit is exceeded"
                 ], 201);
             }
-            
         }
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod", 'coupons']), 201);
     }
 
-    public function detachCoupon(Order $order, Coupon $coupon){
-        if(OrderCoupon::where('order_id', $order->id)->where('coupon_id', $coupon->id)->exists()){
-            if($coupon->is_percentage){
-                foreach($order->items as $item){
+    public function detachCoupon(Order $order, Coupon $coupon)
+    {
+        if (OrderCoupon::where('order_id', $order->id)->where('coupon_id', $coupon->id)->exists()) {
+            if ($coupon->is_percentage) {
+                foreach ($order->items as $item) {
                     $item->total += $item->subtotal * ($coupon->amount / 100);
                     $item->tax_total = $item->total - ($item->total / 1.21);
 
@@ -331,12 +343,12 @@ class OrderController extends Controller
 
                     $item->saveQuietly();
                 }
-            }else{
+            } else {
                 $order->total += $coupon->amount;
             }
 
             $order->saveQuietly();
-            
+
             $order->coupons()->detach($coupon);
         }
 
@@ -643,7 +655,7 @@ class OrderController extends Controller
                             ]);
                         }
 
-                        if(Order::where("invoice_number", $order["invoice_number"])->exists()){
+                        if (Order::where("invoice_number", $order["invoice_number"])->exists()) {
                             $invoice_duplicate = Order::where("invoice_number", $order["invoice_number"])->first();
 
                             $invoice_duplicate->invoice_number = Order::max("invoice_number") + 1;
@@ -707,7 +719,8 @@ class OrderController extends Controller
         }
     }
 
-    public function syncInvoiceNumbers(Request $request){
+    public function syncInvoiceNumbers(Request $request)
+    {
         if ($request->hasFile("orders")) {
             $orders = $this->convertFileToArray($request);
 
@@ -715,8 +728,8 @@ class OrderController extends Controller
                 if (Order::where("order_number", $order["number"])->exists()) {
                     $order_obj = Order::where("order_number", $order["number"])->first();
 
-                    if($order_obj->invoice_number != $order['invoice_number']){
-                        if(Order::where("invoice_number", $order["invoice_number"])->exists()){
+                    if ($order_obj->invoice_number != $order['invoice_number']) {
+                        if (Order::where("invoice_number", $order["invoice_number"])->exists()) {
                             $invoice_duplicate = Order::where("invoice_number", $order["invoice_number"])->first();
 
                             $invoice_duplicate->invoice_number = $order_obj->invoice_number;
@@ -739,51 +752,52 @@ class OrderController extends Controller
         }
     }
 
-    public function fillSubtotalOrdersItems(){
+    public function fillSubtotalOrdersItems()
+    {
         $orders = Order::where("subtotal", 0)->get();
 
-        foreach($orders as $order){
+        foreach ($orders as $order) {
             $subtotal = 0;
 
             $date_start = new DateTime($order->date_start);
             $date_end = new DateTime($order->date_end);
             $days_interval = $date_start->diff($date_end);
 
-            foreach($order->items as $item){
-                if($item->children()->count() == 0){
-                    if($item->subtotal == 0){
+            foreach ($order->items as $item) {
+                if ($item->children()->count() == 0) {
+                    if ($item->subtotal == 0) {
                         $item_subtotal = 0;
                         $product = $item->product;
-    
+
                         $item_price = $item->quantity * $item->price;
                         $item_subtotal += $item_price;
-    
-                        if(!empty($product->extra_day_price) && ($product->extra_day_price > 0)){
-                            $item_subtotal += $days_interval->d * $product->extra_day_price;	
-                        }else{
-                            $item_subtotal += $days_interval->d * ($item_price / 2);	
+
+                        if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
+                            $item_subtotal += $days_interval->d * $product->extra_day_price;
+                        } else {
+                            $item_subtotal += $days_interval->d * ($item_price / 2);
                         }
-    
+
                         $item->subtotal = $item_subtotal;
                         $item->saveQuietly();
-    
+
                         $subtotal += $item_subtotal;
-    
-                        if(!empty($item->parent)){
+
+                        if (!empty($item->parent)) {
                             $parent_order_item = $item->parent;
                             $parent_order_item->subtotal += $item_subtotal;
                             $parent_order_item->saveQuietly();
                         }
-                    }else{
+                    } else {
                         $subtotal += $item->subtotal;
                     }
                 }
             }
 
-            if(!empty($order->shipping_method)){
+            if (!empty($order->shipping_method)) {
                 $subtotal += $order->shipping_method->total;
             }
-            
+
             $order->subtotal = $subtotal;
             $order->saveQuietly();
         }
