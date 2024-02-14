@@ -679,7 +679,8 @@ class OrderController extends Controller
                             "subtotal" => 0,
                             "order_number" => $order["number"],
                             "invoice_number" => $order['invoice_number'],
-                            "created_at" => $order['created_at']
+                            "created_at" => $order['created_at'],
+                            "is_published" => 0
                         ]);
 
                         if (!empty($order_object)) {
@@ -704,6 +705,9 @@ class OrderController extends Controller
                                     }
                                 }
                             }
+
+                            $order_object->is_published = 1;
+                            $order_object->save();
 
                             $woocommerce->sendRequest("orders/" . $order_id, array(
                                 "meta_data" => array(
