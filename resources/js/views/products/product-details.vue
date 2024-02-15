@@ -10,8 +10,6 @@ import "swiper/swiper-bundle.css";
 
 SwiperCore.use([Pagination, Navigation]);
 
-import { reviews } from "@/common/data";
-
 import api from "../../utils/api";
 
 export default {
@@ -63,22 +61,9 @@ export default {
             ],
             product_id: null,
             product: null,
-            reviews: reviews,
-            //
-            submitted: false,
             addReviewModal: false,
             dataEdit: false,
             deleteModal: false,
-
-            event: {
-                id: "",
-                rating: null,
-                name: "",
-                date: "",
-                title: "",
-                decs: "",
-                img: [],
-            },
         };
     },
     async mounted() {
@@ -212,6 +197,65 @@ export default {
                         </swiper>
                     </div>
                 </b-card>
+
+                <b-row>
+                    <b-col>
+                        <b-card no-body class="border shadow-none mb-0">
+                            <b-card-body class="p-2">
+                                <div class="text-center">
+                                    <p class="text-muted text-truncate mb-2">
+                                        Width
+                                    </p>
+                                    <h6 class="fs-lg">
+                                        {{ product?.width }}
+                                    </h6>
+                                </div>
+                            </b-card-body>
+                        </b-card>
+                    </b-col>
+                    <b-col>
+                        <b-card no-body class="border shadow-none mb-0">
+                            <b-card-body class="p-2">
+                                <div class="text-center">
+                                    <p class="text-muted text-truncate mb-2">
+                                        Height
+                                    </p>
+                                    <h6 class="fs-lg">
+                                        {{ product?.height }}
+                                    </h6>
+                                </div>
+                            </b-card-body>
+                        </b-card>
+                    </b-col>
+                    <b-col>
+                        <b-card no-body class="border shadow-none mb-0">
+                            <b-card-body class="p-2">
+                                <div class="text-center">
+                                    <p class="text-muted text-truncate mb-2">
+                                        Length
+                                    </p>
+                                    <h6 class="fs-lg">
+                                        {{ product?.length }}
+                                    </h6>
+                                </div>
+                            </b-card-body>
+                        </b-card>
+                    </b-col>
+                    <b-col>
+                        <b-card no-body class="border shadow-none mb-0">
+                            <b-card-body class="p-2">
+                                <div class="text-center">
+                                    <p class="text-muted text-truncate mb-2">
+                                        Weight
+                                    </p>
+                                    <h6 class="fs-lg">
+                                        {{ product?.weight }}
+                                    </h6>
+                                </div>
+                            </b-card-body>
+                        </b-card>
+                    </b-col>
+                </b-row>
 
                 <b-card
                     no-body
@@ -418,7 +462,10 @@ export default {
                             </b-col>
                         </b-row>
 
-                        <div class="mt-4">
+                        <div
+                            class="mt-4"
+                            v-if="product?.attribute_values.length > 0"
+                        >
                             <h5 class="fs-md mb-3">Attributes :</h5>
                             <div class="d-flex flex-wrap gap-2 px-4">
                                 <p
@@ -426,9 +473,6 @@ export default {
                                     class="btn btn-secondary p-0 px-1"
                                 >
                                     {{ value.value }}
-                                </p>
-                                <p v-if="product?.attribute_values.length == 0">
-                                    No attribute
                                 </p>
                             </div>
                         </div>
@@ -442,7 +486,7 @@ export default {
                             ></div>
                         </div>
 
-                        <div class="mt-4">
+                        <div class="mt-4" v-if="product?.qr_code_url">
                             <h5 class="fs-md mb-3">QR Code URL:</h5>
                             <div class="d-flex px-4 align-items-center">
                                 <img
@@ -456,11 +500,25 @@ export default {
                             </div>
                         </div>
 
-                        <div class="mt-4">
+                        <dov class="mt-4" v-if="product?.youtube_url">
+                            <h5 class="fs-md mb-3">Youtube URL:</h5>
+                            <div class="d-flex px-4 align-items-center">
+                                <p class="m-0">{{ product?.youtube_url }}</p>
+                            </div>
+                        </dov>
+
+                        <div class="mt-4" v-if="product?.packing_name">
                             <h5 class="fs-md mb-3">Packing Name:</h5>
                             <p class="px-4">{{ product?.packing_name }}</p>
                         </div>
-                        <div class="mt-4">
+
+                        <div
+                            class="mt-4"
+                            v-if="
+                                product?.packing_items &&
+                                product?.packing_items.length > 0
+                            "
+                        >
                             <h5 class="fs-md mb-3">Packing Items:</h5>
 
                             <div class="px-4">

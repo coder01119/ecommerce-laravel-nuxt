@@ -31,6 +31,11 @@ export default {
                 extra_day_price: 0,
                 qr_code_url: null,
                 packing_name: null,
+                width: null,
+                height: null,
+                length: null,
+                weight: null,
+                youtube_url: null,
             },
             submitted: false,
             dataEdit: false,
@@ -181,6 +186,12 @@ export default {
                         formData.append("thumbnail", this.dropzoneFile);
                     }
 
+                    formData.append("height", this.event.height);
+                    formData.append("width", this.event.width);
+                    formData.append("length", this.event.length);
+                    formData.append("weight", this.event.weight);
+                    formData.append("youtube_url", this.event.youtube_url);
+
                     // Add customer data
                     api.post("/products/" + this.event.id, formData)
                         .then(async ({ data }) => {
@@ -240,6 +251,12 @@ export default {
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
                     }
+
+                    formData.append("height", this.event.height);
+                    formData.append("width", this.event.width);
+                    formData.append("length", this.event.length);
+                    formData.append("weight", this.event.weight);
+                    formData.append("youtube_url", this.event.youtube_url);
 
                     // Add customer data
                     api.post("/products", formData)
@@ -499,6 +516,91 @@ export default {
                                                 :src="event.qr_code_url"
                                                 alt=""
                                                 height="74"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="3">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Weight
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter weight"
+                                                v-model="event.weight"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="3">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Width
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter width"
+                                                v-model="event.width"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="3">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Height
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter height"
+                                                v-model="event.height"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="3">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Length
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter length"
+                                                v-model="event.length"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="12">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Youtube URL
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter youtube url"
+                                                v-model="event.youtube_url"
                                             />
                                         </div>
                                     </b-col>
