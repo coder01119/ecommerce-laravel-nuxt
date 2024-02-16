@@ -25,7 +25,7 @@ class StoreProductRequest extends BaseRequest
             "height" => "nullable",
             "length" => "nullable",
             "weight" => "nullable",
-            "youtube_url" => "url|nullable",
+            "youtube_url" => "nullable",
             "packing_name" => "",
         ];
     }
@@ -41,7 +41,6 @@ class StoreProductRequest extends BaseRequest
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
             "qr_code_url.url" => "QR code should be url",
-            "youtube_url.url" => "Youtube url should be url",
         ];
     }
 }
