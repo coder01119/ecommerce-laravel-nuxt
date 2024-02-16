@@ -720,7 +720,7 @@ export default {
                                             {{ formatDateYMD(data.expired_at) }}
                                         </td>
                                     </tr>
-                                    <tr v-if="!order?.coupons.length">
+                                    <tr v-if="!order?.coupons?.length">
                                         <td colspan="5" class="text-center">
                                             No coupons found.
                                         </td>
