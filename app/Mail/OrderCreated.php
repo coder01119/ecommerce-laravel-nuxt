@@ -10,6 +10,8 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 
 // use Illuminate\Support\Facades\Storage;
 // use Milon\Barcode\DNS1D;
@@ -26,9 +28,21 @@ class OrderCreated extends Mailable
      */
     public function __construct(
         public Order $order,
-        $invoicePDF
     ) {
-        $this->invoicePDF = $invoicePDF;
+
+        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+        if (isset($order->shippingMethod->data)) {
+            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+        }
+        $html = view('templates.invoice.invoice_template', compact('order'))->render();
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        $dompdf = new Dompdf($options);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->loadHtml($html);
+        $dompdf->render();
+
+        $this->invoicePDF = $dompdf->output();
 
         // $barcode = new DNS1D();
         // $barcode->setStorPath(public_path('storage/barcodes/')); // Set the storage path

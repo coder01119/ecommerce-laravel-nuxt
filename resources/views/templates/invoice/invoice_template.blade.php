@@ -145,7 +145,7 @@
     function calculateDiffDate($date, $diff)
     {
         $updatedDate = strtotime("$date $diff days");
-    
+
         if ($diff != 0) {
             while (date('w', $updatedDate) == 0) {
                 if ($diff > 0) {
@@ -155,7 +155,7 @@
                 }
             }
         }
-    
+
         return date('d F Y', $updatedDate);
     }
     ?>
@@ -371,7 +371,7 @@
         <br />
         <br />
 
-        <div style="page-break-after: always"></div>
+        {{-- <div style="page-break-after: always"></div> --}}
 
         <table style="margin-top: 30px;">
             <tr>

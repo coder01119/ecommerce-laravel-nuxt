@@ -720,6 +720,11 @@ export default {
                                             {{ formatDateYMD(data.expired_at) }}
                                         </td>
                                     </tr>
+                                    <tr v-if="!order?.coupons.length">
+                                        <td colspan="5" class="text-center">
+                                            No coupons found.
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -766,9 +771,8 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            (order?.total *
-                                                                0.21) /
-                                                                1.21
+                                                            order?.total -
+                                                                order?.subtotal
                                                         )
                                                     }}
                                                 </td>

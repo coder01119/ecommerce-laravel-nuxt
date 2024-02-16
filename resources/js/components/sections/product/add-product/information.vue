@@ -31,11 +31,11 @@ export default {
                 extra_day_price: 0,
                 qr_code_url: null,
                 packing_name: null,
-                width: null,
-                height: null,
-                length: null,
-                weight: null,
-                youtube_url: null,
+                width: 0,
+                height: 0,
+                length: 0,
+                weight: 0,
+                youtube_url: "",
             },
             submitted: false,
             dataEdit: false,
@@ -185,11 +185,19 @@ export default {
                     if (this.dropzoneFile) {
                         formData.append("thumbnail", this.dropzoneFile);
                     }
+                    if (this.event.height) {
+                        formData.append("height", this.event.height);
+                    }
+                    if (this.event.width) {
+                        formData.append("width", this.event.width);
+                    }
+                    if (this.event.length) {
+                        formData.append("length", this.event.length);
+                    }
+                    if (this.event.weight) {
+                        formData.append("weight", this.event.weight);
+                    }
 
-                    formData.append("height", this.event.height);
-                    formData.append("width", this.event.width);
-                    formData.append("length", this.event.length);
-                    formData.append("weight", this.event.weight);
                     formData.append("youtube_url", this.event.youtube_url);
 
                     // Add customer data
@@ -252,10 +260,19 @@ export default {
                         formData.append("parent_id", this.event.parent_id);
                     }
 
-                    formData.append("height", this.event.height);
-                    formData.append("width", this.event.width);
-                    formData.append("length", this.event.length);
-                    formData.append("weight", this.event.weight);
+                    if (this.event.height) {
+                        formData.append("height", this.event.height);
+                    }
+                    if (this.event.width) {
+                        formData.append("width", this.event.width);
+                    }
+                    if (this.event.length) {
+                        formData.append("length", this.event.length);
+                    }
+                    if (this.event.weight) {
+                        formData.append("weight", this.event.weight);
+                    }
+
                     formData.append("youtube_url", this.event.youtube_url);
 
                     // Add customer data
