@@ -28,7 +28,7 @@ class UpdateProductRequest extends BaseRequest
             "height" => "nullable",
             "length" => "nullable",
             "weight" => "nullable",
-            "youtube_url" => "url|nullable",
+            "youtube_url" => "nullable",
         ];
     }
 
@@ -42,7 +42,6 @@ class UpdateProductRequest extends BaseRequest
             "thumbnail.image" => "Thumbnail has to be a image",
             "extra_day_price.decimal" => "The extra day price has to be in decimal with 2 digits after the decimal point",
             "qr_code_url.url" => "QR code should be url",
-            "youtube_url.url" => "Youtube url should be url",
         ];
     }
 }
