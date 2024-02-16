@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\Integrations\SjoeffIntegration;
 use App\Models\Order;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -38,6 +39,12 @@ class OrderObserver
                 //throw $th;
                 Log::info($th->getMessage());
             }
+        }
+
+        if ($order->isDirty('is_published')) {
+            Log::info("Order updated: " . $order->id . " - " . $order->is_published);
+            $sjoeffIntegration = new SjoeffIntegration();
+            $sjoeffIntegration->sendPackage($order);
         }
 
         $woocommerce = resolve("woocommerce");
