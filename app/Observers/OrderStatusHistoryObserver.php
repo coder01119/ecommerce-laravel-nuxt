@@ -2,7 +2,11 @@
 
 namespace App\Observers;
 
+use App\Mail\OrderCompleted;
+use App\Mail\OrderCreated;
 use App\Models\OrderStatusHistory;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class OrderStatusHistoryObserver
 {
@@ -12,6 +16,26 @@ class OrderStatusHistoryObserver
     public function created(OrderStatusHistory $order_history): void
     {
         $order = $order_history->order()->first();
+
+        // Send email to customer
+        try {
+            switch ($order->status->slug) {
+                case 'onderweg':
+                    Log::info("Send OrderCompleted Mail:" . json_encode($order));
+                    Mail::to("be1512t6@gmail.com")->send(new OrderCompleted($order));
+                    break;
+                case 'processing':
+                    Log::info("Send OrderCreated Mail:" . json_encode($order));
+                    Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order));
+                    break;
+                default:
+                    // default case
+                    break;
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::info($th->getMessage());
+        }
 
         $woocommerce = resolve("woocommerce");
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
