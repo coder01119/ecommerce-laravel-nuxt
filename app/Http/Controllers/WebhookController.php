@@ -15,7 +15,7 @@ class WebhookController extends Controller
     public function handle_sjoeff_webhook(Request $request)
     {
         $data = $request->all();
-        Log::info('*********** Webhook received');
+        Log::info('*********** Webhook received' . json_encode($data));
 
         // Retrieve the type from the received data
         $type = $data['type'];
