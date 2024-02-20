@@ -637,7 +637,8 @@ class OrderController extends Controller
                             "city" => $order['billing_data']['city'],
                             "state" => $order['billing_data']['state'],
                             "zipcode" => $order['billing_data']['zipcode'],
-                            "phone" => $order['billing_data']['phone']
+                            "phone" => $order['billing_data']['phone'],
+                            "company" => $order['billing_data']['company']
                         ]);
 
                         $shipping_customer = $billing_customer;
@@ -655,7 +656,8 @@ class OrderController extends Controller
                                 "city" => $order['shipping_data']['city'],
                                 "state" => $order['shipping_data']['state'],
                                 "zipcode" => $order['shipping_data']['zipcode'],
-                                "phone" => $order['shipping_data']['phone']
+                                "phone" => $order['shipping_data']['phone'],
+                                "company" => $order['shipping_data']['company']
                             ]);
                         }
 
