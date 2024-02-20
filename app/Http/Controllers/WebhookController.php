@@ -24,7 +24,7 @@ class WebhookController extends Controller
         switch ($type) {
             case 'label-updated':
             case 'label-created':
-                Log::info('*************** Webhook type' . $type);
+                Log::info('*************** Webhook type: ' . $type);
                 $value = $data['value'];
                 $currentStatus = $value['package']['current_status'];
                 $statusId = $this->mapSjoeffStatusIdToSelfId($currentStatus);
@@ -33,6 +33,7 @@ class WebhookController extends Controller
                     $orderNumber = $value['package']['order_number'];
                     $order = Order::where('order_number', $orderNumber)->first();
                     if ($order && $order->status_id != $statusId) {
+                        Log::info('*************** Updating order status from ' . $order->status_id . " to " . $statusId);
                         $order->status_id = $statusId;
                         $order->save();
 
@@ -61,7 +62,7 @@ class WebhookController extends Controller
             3 => 'onderweg',
             4 => 'cancelled',
             7 => 'onderweg-terug',
-            9 => 'onderweg-terug',
+            8 => 'onderweg-terug',
             9 => 'gecontroleerd',
         ];
 

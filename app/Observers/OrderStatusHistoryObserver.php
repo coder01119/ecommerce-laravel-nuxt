@@ -16,16 +16,17 @@ class OrderStatusHistoryObserver
     public function created(OrderStatusHistory $order_history): void
     {
         $order = $order_history->order()->first();
+        Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " . json_encode($order->status_id));
 
         // Send email to customer
         try {
             switch ($order->status->slug) {
                 case 'onderweg':
-                    Log::info("Send OrderCompleted Mail:" . json_encode($order));
+                    Log::info("Send OrderCompleted Mail: " . json_encode($order));
                     Mail::to("be1512t6@gmail.com")->send(new OrderCompleted($order));
                     break;
                 case 'processing':
-                    Log::info("Send OrderCreated Mail:" . json_encode($order));
+                    Log::info("Send OrderCreated Mail: " . json_encode($order));
                     Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order));
                     break;
                 default:
