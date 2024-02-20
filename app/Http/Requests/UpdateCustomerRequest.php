@@ -24,7 +24,8 @@ class UpdateCustomerRequest extends BaseRequest
             "zipcode" => "",
             "note" => "",
             'email' => 'email',
-            'phone' => ""
+            'phone' => "",
+            'company' => "",
         ];
     }
 

@@ -12,35 +12,36 @@ class Customer extends Model
     use HasFactory;
 
     protected $fillable = [
-        'first_name', 
-        'last_name', 
-        'email', 
-        'address_1', 
+        'first_name',
+        'last_name',
+        'email',
+        'address_1',
         'address_2',
         'city',
         'state',
         'phone',
         'zipcode',
-        'note'
+        'note',
+        'company'
     ];
 
     protected $appends = [
         'full_address'
     ];
 
-    protected function fullAddress() : Attribute
+    protected function fullAddress(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->address_1 . ", " . (!empty($this->address_2)?$this->address_2 . ", " : "") . $this->city . ", " . $this->state . ", " . $this->zipcode . ", NL"
+            get: fn () => $this->address_1 . ", " . (!empty($this->address_2) ? $this->address_2 . ", " : "") . $this->city . ", " . $this->state . ", " . $this->zipcode . ", NL"
         );
     }
 
-    public function billingOrders() : HasMany
+    public function billingOrders(): HasMany
     {
         return $this->hasMany(Order::class, "billing_customer_id");
     }
 
-    public function shippingOrders() : HasMany
+    public function shippingOrders(): HasMany
     {
         return $this->hasMany(Order::class, "shipping_customer_id");
     }
