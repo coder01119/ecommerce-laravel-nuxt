@@ -20,6 +20,7 @@ class StoreCustomerRequest extends BaseRequest
             'city' => "required|string",
             'zipcode' => "required|string",
             'state' => "string|nullable",
+            'company' => "required|string",
             'phone' => 'required',
         ];
     }
@@ -41,6 +42,7 @@ class StoreCustomerRequest extends BaseRequest
             'email.required' => "You forgot to write customer`s email",
             'phone.required' => "You forgot to write customer`s phone",
             'email.email' => "Customer`s email have a wrong format",
+            'company.required' => 'You forgot to write customer`s company name',
         ];
     }
 }

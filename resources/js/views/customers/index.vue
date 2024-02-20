@@ -43,6 +43,7 @@ export default {
                 phone: "",
                 create_date: "",
                 status: "",
+                company: "",
             },
             isLoading: false,
             // Editors
@@ -68,6 +69,7 @@ export default {
                         data?.state?.toLowerCase().includes(search) ||
                         data?.city?.toLowerCase().includes(search) ||
                         data?.email?.toLowerCase().includes(search) ||
+                        data?.company?.toLowerCase().includes(search) ||
                         data?.phone?.toString().includes(search)
                     );
                 });
@@ -159,8 +161,8 @@ export default {
                     this.event.email &&
                     this.event.address_1 &&
                     this.event.city &&
-                    this.event.state &&
                     this.event.zipcode &&
+                    this.event.company &&
                     this.event.phone
                 ) {
                     const customer = {
@@ -205,8 +207,8 @@ export default {
                     this.event.email &&
                     this.event.address_1 &&
                     this.event.city &&
-                    this.event.state &&
                     this.event.zipcode &&
+                    this.event.company &&
                     this.event.phone
                 ) {
                     const customer = {
@@ -412,6 +414,7 @@ export default {
                                         <th>State</th>
                                         <th>Zipcode</th>
                                         <th>Phone Number</th>
+                                        <th>Company</th>
                                         <th>Joined At</th>
                                         <th>Action</th>
                                     </tr>
@@ -465,6 +468,7 @@ export default {
                                         <td class="phone">
                                             {{ data.phone }}
                                         </td>
+                                        <td>{{ data.company }}</td>
                                         <td class="date">
                                             {{
                                                 formatDate(
@@ -661,6 +665,12 @@ export default {
                                         </td>
                                     </tr>
                                     <tr>
+                                        <th>Company</th>
+                                        <td class="overview-contact">
+                                            {{ overviewDetails.company }}
+                                        </td>
+                                    </tr>
+                                    <tr>
                                         <th>Joining Date</th>
                                         <td class="overview-date">
                                             {{ overviewDetails.created_at }}
@@ -795,7 +805,6 @@ export default {
                     class="form-control"
                     placeholder="Enter state"
                     v-model="event.state"
-                    :class="{ 'is-invalid': submitted && !event.state }"
                 />
             </div>
             <div class="mb-3">
@@ -807,6 +816,17 @@ export default {
                     placeholder="Enter zip code"
                     v-model="event.zipcode"
                     :class="{ 'is-invalid': submitted && !event.zipcode }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="company-field" class="form-label">Company</label>
+                <input
+                    type="text"
+                    id="company-field"
+                    class="form-control"
+                    placeholder="Enter company"
+                    v-model="event.company"
+                    :class="{ 'is-invalid': submitted && !event.company }"
                 />
             </div>
             <div class="mb-3">

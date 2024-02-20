@@ -8,33 +8,33 @@ use App\Models\Customer;
 
 class CustomerController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $customers = Customer::all();
         return response()->json($customers, 200);
     }
 
-    public function show(Customer $customer){
-
+    public function show(Customer $customer)
+    {
         return response()->json($customer, 200);
     }
 
-    public function store(StoreCustomerRequest $request){
+    public function store(StoreCustomerRequest $request)
+    {
         $validated = $request->validated();
-
         $customer = Customer::firstOrCreate($validated);
-
         return response()->json($customer, 201);
     }
 
-    public function update(UpdateCustomerRequest $request, Customer $customer){
+    public function update(UpdateCustomerRequest $request, Customer $customer)
+    {
         $customer->fill($request->all())->save();
-
         return response()->json($customer, 201);
     }
 
-    public function destroy(Customer $customer){
+    public function destroy(Customer $customer)
+    {
         $customer->delete();
-
         return response()->json([
             "message" => "Customer is deleted"
         ], 201);
