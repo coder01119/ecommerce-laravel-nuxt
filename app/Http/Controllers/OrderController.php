@@ -629,8 +629,7 @@ class OrderController extends Controller
                     try {
                         $billing_customer = Customer::firstOrCreate([
                             "email" => $order['billing_data']['email'],
-                            "phone" => $order['billing_data']['phone']
-                        ], [
+                            "phone" => $order['billing_data']['phone'],
                             "first_name" => $order['billing_data']['first_name'],
                             "last_name" => $order['billing_data']['last_name'],
                             "address_1" => $order['billing_data']['address_1'],
@@ -648,8 +647,7 @@ class OrderController extends Controller
                         ) {
                             $shipping_customer = Customer::firstOrCreate([
                                 "email" => $order['shipping_data']['email'],
-                                "phone" => $order['shipping_data']['phone']
-                            ], [
+                                "phone" => $order['shipping_data']['phone'],
                                 "first_name" => $order['shipping_data']['first_name'],
                                 "last_name" => $order['shipping_data']['last_name'],
                                 "address_1" => $order['shipping_data']['address_1'],
