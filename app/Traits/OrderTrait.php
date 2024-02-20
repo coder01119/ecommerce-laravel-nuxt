@@ -28,11 +28,11 @@ trait OrderTrait
                         $orders->put($data[0], array(
                             "number" => $data[1],
                             "woocommerce_order_id" => $data[0],
-                            "date_start" => $data[20],
-                            "date_end" => $data[21],
-                            "status_id" => $data[28],
-                            "created_at" => $data[29],
-                            "invoice_number" => $data[22],
+                            "date_start" => $data[22],
+                            "date_end" => $data[23],
+                            "status_id" => $data[30],
+                            "created_at" => $data[31],
+                            "invoice_number" => $data[24],
                             "billing_data" => array(
                                 'first_name' => $data[2],
                                 'last_name' => $data[3], 
@@ -42,27 +42,29 @@ trait OrderTrait
                                 'city' => $data[7],
                                 'state' => $data[8],
                                 'zipcode' => $data[9],
-                                'phone' => $data[10]
+                                'phone' => $data[10],
+                                'company' => $data[11]
                             ),
                             "shipping_data" => array(
-                                'first_name' => $data[11],
-                                'last_name' => $data[12], 
-                                'email' => $data[13], 
-                                'address_1' => $data[14], 
-                                'address_2' => $data[15],
-                                'city' => $data[16],
-                                'state' => $data[17],
-                                'zipcode' => $data[18],
-                                'phone' => $data[19]
+                                'first_name' => $data[12],
+                                'last_name' => $data[13], 
+                                'email' => $data[14], 
+                                'address_1' => $data[15], 
+                                'address_2' => $data[16],
+                                'city' => $data[17],
+                                'state' => $data[18],
+                                'zipcode' => $data[19],
+                                'phone' => $data[20],
+                                'company' => $data[21]
                             ),
                             "payment" => array(
-                                "payment_method_id" => $data[23],
-                                "transaction_id" => $data[24],
-                                "paid" => $data[25]
+                                "payment_method_id" => $data[25],
+                                "transaction_id" => $data[26],
+                                "paid" => $data[27]
                             ),
                             "shipping" => array(
-                                "shipping_method_id" => $data[26],
-                                "data" => $data[27]
+                                "shipping_method_id" => $data[28],
+                                "data" => $data[29]
                             ),
                             "items" => collect(array(
                                 
@@ -70,21 +72,21 @@ trait OrderTrait
                         ));
                     }
 
-                    if(!empty($data[30]) && !$orders[$data[0]]["items"]->has($data[30])){
+                    if(!empty($data[32]) && !$orders[$data[0]]["items"]->has($data[32])){
                         $item_data = array(
-                            "product_id" => $data[32],
-                            "quantity" => $data[33],
+                            "product_id" => $data[34],
+                            "quantity" => $data[35],
                             "components" => collect(array())
                         );
 
-                        $orders[$data[0]]["items"]->put($data[30], $item_data);
-                    }else if(!empty($data[31]) && $orders[$data[0]]["items"]->has($data[31])){
+                        $orders[$data[0]]["items"]->put($data[32], $item_data);
+                    }else if(!empty($data[33]) && $orders[$data[0]]["items"]->has($data[33])){
                         $item_data = array(
-                            "product_id" => $data[32],
-                            "quantity" => $data[33],
+                            "product_id" => $data[34],
+                            "quantity" => $data[35],
                         );
 
-                        $orders[$data[0]]["items"][$data[31]]['components']->push($item_data);
+                        $orders[$data[0]]["items"][$data[33]]['components']->push($item_data);
                     }
                 }
                 

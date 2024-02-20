@@ -20,7 +20,7 @@ class StoreCustomerRequest extends BaseRequest
             'city' => "required|string",
             'zipcode' => "required|string",
             'state' => "string|nullable",
-            'company' => "required|string",
+            'company' => "string|nullable",
             'phone' => 'required',
         ];
     }

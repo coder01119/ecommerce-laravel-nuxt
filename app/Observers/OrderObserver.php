@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Integrations\SjoeffIntegration;
 use App\Models\Order;
+use Exception;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -51,7 +52,11 @@ class OrderObserver
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(), 'DELETE');
+            try{
+                $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(), 'DELETE');
+            }catch(Exception $e){
+
+            }
         }
     }
 
@@ -64,9 +69,13 @@ class OrderObserver
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, array(
-                "status" => $order->status()->first()->id
-            ), 'POST');
+            try{
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, array(
+                    "status" => $order->status()->first()->id
+                ), 'POST');
+            }catch(Exception $e){
+
+            }
         }
     }
 
@@ -79,9 +88,13 @@ class OrderObserver
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
-                "force" => true
-            ), 'DELETE');
+            try{
+                $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
+                    "force" => true
+                ), 'DELETE');
+            }catch(Exception $e){
+
+            }
         }
     }
 }
