@@ -67,9 +67,14 @@ export default {
                     this.order = data;
 
                     if (data?.shipping_method?.data) {
+                        console.log(
+                            "--------------",
+                            data.shipping_method.data
+                        );
                         this.order.shipping_method.data = JSON.parse(
                             data.shipping_method.data
                         );
+                        console.log("--------------", this.order);
                     }
                 })
                 .catch(({ response: { data } }) => {})
@@ -438,10 +443,6 @@ export default {
                             >
                                 {{
                                     order?.shipping_method?.data
-                                        ?.sjoeff_pickup_point?.address
-                                }},
-                                {{
-                                    order?.shipping_method?.data
                                         ?.sjoeff_pickup_point?.house_number
                                 }},
                                 {{
@@ -509,9 +510,9 @@ export default {
             <b-col xxl="9">
                 <b-card no-body>
                     <b-card-header class="d-flex align-items-center gap-3">
-                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1"
-                            >Product Items</b-card-title
-                        >
+                        <b-card-title title-tag="h6" class="mb-0 flex-grow-1">
+                            Product Items
+                        </b-card-title>
                     </b-card-header>
                     <b-card-body>
                         <div class="table-responsive">

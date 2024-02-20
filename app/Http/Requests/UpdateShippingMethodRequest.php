@@ -18,7 +18,8 @@ class UpdateShippingMethodRequest extends BaseRequest
             "amount_days_after" => "integer",
             "admin_amount_days_before" => "integer",
             "admin_amount_days_after" => "integer",
-            "watermark" => "string|nullable"
+            "watermark" => "string|nullable",
+            "service_code" => "string|nullable",
         ];
     }
 
@@ -29,6 +30,8 @@ class UpdateShippingMethodRequest extends BaseRequest
             'amount_days_after.integer' => "The amount of days after(Customer) has to be integer",
             'admin_amount_days_before.integer' => "The amount of days before(Admin) has to be integer",
             'admin_amount_days_after.integer' => "The amount of days after(Admin) has to be integer",
+            'watermark.string' => "The watermark has to be a string",
+            'service_code.string' => "The service code has to be a string",
         ];
     }
 }

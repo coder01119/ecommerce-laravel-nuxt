@@ -7,10 +7,6 @@ import "flatpickr/dist/flatpickr.css";
 
 import { toast } from "vue3-toastify";
 
-import { customers } from "../../common/data";
-
-// Editors
-import { reactive } from "vue";
 import CKEditor from "@ckeditor/ckeditor5-vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import api from "../../utils/api";

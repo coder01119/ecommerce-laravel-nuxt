@@ -29,6 +29,7 @@ export default {
                 admin_amount_days_before: 1,
                 admin_amount_days_after: 1,
                 watermark: "",
+                service_code: "",
             },
         };
     },
@@ -46,6 +47,7 @@ export default {
                     return (
                         data?.name.toLowerCase().includes(search) ||
                         data?.cost.toLowerCase().includes(search) ||
+                        data?.service_code.toLowerCase().includes(search) ||
                         data?.watermark?.toLowerCase().includes(search)
                     );
                 });
@@ -286,12 +288,11 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
-                                            <th style="max-width: 100px">
-                                                Name
-                                            </th>
+                                            <th>Name</th>
+                                            <th>Service Code</th>
                                             <th>Cost</th>
                                             <th class="text-center">
-                                                Amount Days Before
+                                                Days Before
                                                 <p
                                                     class="m-0"
                                                     style="font-size: 11px"
@@ -300,7 +301,7 @@ export default {
                                                 </p>
                                             </th>
                                             <th class="text-center">
-                                                Amount Days After
+                                                Days After
                                                 <p
                                                     class="m-0"
                                                     style="font-size: 11px"
@@ -324,8 +325,16 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
-                                            <td>
+                                            <td
+                                                style="
+                                                    max-width: 150px;
+                                                    text-wrap: wrap;
+                                                "
+                                            >
                                                 {{ data.name }}
+                                            </td>
+                                            <td>
+                                                {{ data.service_code }}
                                             </td>
                                             <td
                                                 style="
@@ -500,6 +509,21 @@ export default {
                     v-model="event.name"
                     :class="{
                         'is-invalid': submitted && !event.name,
+                    }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="service-code-field" class="form-label">
+                    Service Code
+                </label>
+                <input
+                    type="text"
+                    id="service-code-field"
+                    class="form-control"
+                    placeholder="Enter service code"
+                    v-model="event.service_code"
+                    :class="{
+                        'is-invalid': submitted && !event.service_code,
                     }"
                 />
             </div>
