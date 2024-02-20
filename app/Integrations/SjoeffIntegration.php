@@ -83,7 +83,7 @@ class SjoeffIntegration
                 'phone_number' => $order->billingCustomer->phone,
                 'email' => $order->billingCustomer->email,
                 'name' =>  $order->billingCustomer->first_name . ' ' . $order->billingCustomer->last_name,
-                'company_name' => 'quam',
+                'company_name' => '',
                 'address' => [
                     'address' => $order->billingCustomer->address_1,
                     'country' => "NL",
