@@ -28,10 +28,12 @@ class WebhookController extends Controller
                 $value = $data['value'];
                 $currentStatus = $value['package']['current_status'];
                 $statusId = $this->mapSjoeffStatusIdToSelfId($currentStatus);
+                Log::info('*************** Status ID: ' . $statusId);
 
                 if ($statusId) {
                     $orderNumber = $value['package']['order_number'];
                     $order = Order::where('order_number', $orderNumber)->first();
+                    Log::info('*************** Order found: ' . json_encode($order));
                     if ($order && $order->status_id != $statusId) {
                         Log::info('*************** Updating order status from ' . $order->status_id . " to " . $statusId);
                         $order->status_id = $statusId;
