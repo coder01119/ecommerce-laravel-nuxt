@@ -96,8 +96,12 @@ class SjoeffIntegration
             'items' => $items,
             'pickup_point' => $pickupPoint,
             'packing_method' => "none",
-            'service_code' => $order->shippingMethod->method->service_code ?? "",
         ];
+
+        // 'service_code' => $order->shippingMethod->method->service_code ?? "",
+        if ($order->shippingMethod->method->service_code) {
+            $packageData['service_code'] = $order->shippingMethod->method->service_code;
+        }
 
         $packageRData = [
             'order_number' => $order->order_number . "R",
