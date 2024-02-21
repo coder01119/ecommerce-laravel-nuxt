@@ -321,7 +321,7 @@
                                 <p>
                                     {{ $order->shippingMethod->method->name }}
                                 </p>
-                            @else
+                            @endif
                         </td>
                         <td>
                             <p>€ {{ number_format($order->shippingMethod->total, 2, ',', '.') }}</p>
