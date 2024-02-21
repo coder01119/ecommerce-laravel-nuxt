@@ -665,81 +665,37 @@ export default {
                                                 ></label>
                                             </div>
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="order_id"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Ordernum
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="invoice_number"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Factuurnum
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="order_date"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Order datum
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="order_date"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Begindatum
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="delivery_date"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Einddatum
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="products"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Producten
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="customer"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Factuuradres
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="customer"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Bezorgadres
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="amount"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Bedrag
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="paid"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Betaling
                                         </th>
-                                        <th
-                                            scope="col"
-                                            class="sort cursor-pointer"
-                                            data-sort="status"
-                                        >
+                                        <th scope="col" class="cursor-pointer">
                                             Orderstatus
                                         </th>
                                         <th scope="col">Actie</th>
