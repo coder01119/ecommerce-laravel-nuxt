@@ -145,7 +145,7 @@
     function calculateDiffDate($date, $diff)
     {
         $updatedDate = strtotime("$date $diff days");
-
+    
         if ($diff != 0) {
             while (date('w', $updatedDate) == 0) {
                 if ($diff > 0) {
@@ -155,7 +155,7 @@
                 }
             }
         }
-
+    
         return date('d F Y', $updatedDate);
     }
     ?>
@@ -317,8 +317,11 @@
                             <p>1</p>
                         </td>
                         <td>
-                            <p>
-                                {{ $order->shippingMethod->method->name }}</p>
+                            @if (isset($order->shippingMethod->method->name))
+                                <p>
+                                    {{ $order->shippingMethod->method->name }}
+                                </p>
+                            @else
                         </td>
                         <td>
                             <p>€ {{ number_format($order->shippingMethod->total, 2, ',', '.') }}</p>
@@ -380,8 +383,11 @@
                     <br />
                     <div style="border-left: 4px solid #0093dd; padding: 3px 0px 3px 15px;">
                         <p style="color: #bfbfbf;">Uiterlijke levering bij het Post NL punt (vaak eerder)</p>
-                        <p>{{ calculateDiffDate($order->date_start, -$order->shippingMethod->method->amount_days_before) }}
-                        </p>
+                        @if (isset($order->shippingMethod->method->amount_days_before))
+                            <p>
+                                {{ calculateDiffDate($order->date_start, -$order->shippingMethod->method->amount_days_before) }}
+                            </p>
+                        @endif
                     </div>
                     <br />
                     <div style="border-left: 4px solid #00b900; padding: 3px 0px 3px 15px;">
@@ -391,8 +397,10 @@
                     <br />
                     <div style="border-left: 4px solid #0093dd; padding: 3px 0px 3px 15px;">
                         <p style="color: #bfbfbf;">Retour sturen via Post NL punt</p>
-                        <p>{{ calculateDiffDate($order->date_end, $order->shippingMethod->method->amount_days_after) }}
-                        </p>
+                        @if (isset($order->shippingMethod->method->amount_days_after))
+                            <p>{{ calculateDiffDate($order->date_end, $order->shippingMethod->method->amount_days_after) }}
+                            </p>
+                        @endif
                     </div>
                 </td>
                 <td style="width: 50%;">
