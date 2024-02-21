@@ -401,7 +401,7 @@ export default {
 
         <b-row id="customer-list">
             <b-col :xxl="overviewDetails ? 8 : 12">
-                <b-card no-body class="p-4">
+                <b-card no-body>
                     <b-card-body>
                         <div class="table-responsive table-card">
                             <table class="table align-middle table-nowrap">
