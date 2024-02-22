@@ -65,20 +65,23 @@
                                                     @if (!$item->product->parent_id)
                                                         <tr>
                                                             <td>
-                                                                <p style="margin: 0 0 5px 0; display:flex">
+                                                                <p style="margin: 0 0 5px 0;">
                                                                     {{ $item->quantity }}<small>&times;</small>
                                                                     {{ $item->product->name }}
-                                                                    (@foreach ($order->items as $key => $subItem)
-                                                                        @if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0)
-                                                                            <span>
-                                                                                {{ $subItem->quantity }}
-                                                                                {{ $subItem->product->name }}
-                                                                            </span>
-                                                                            @if ($key !== count($order->items) - 1)
-                                                                                <span>&nbsp;</span>
-                                                                            @endif
-                                                                        @endif
-                                                                    @endforeach)
+
+                                                                    @php
+                                                                        $output = '';
+                                                                        foreach ($order->items as $key => $subItem) {
+                                                                            if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
+                                                                                $output .= $subItem->quantity . ' ' . $subItem->product->name;
+                                                                            }
+                                                                        }
+                                                                    @endphp
+                                                                    <span>({{ $output }})</span>
+                                                                    {{-- @if ($key !== count($order->items) - 1)
+                                                                                &nbsp;
+                                                                            @endif --}}
+
                                                                 </p>
                                                             </td>
                                                             <td style="text-align: right; width: 100px;">
@@ -92,16 +95,32 @@
                                             </tbody>
                                         </table>
 
-                                        <p>Een video om je alvast voor te bereiden op je reservering.</p>
-                                        @foreach ($order->items as $item)
-                                            @if (isset($item->product->youtube_url) && $item->product->youtube_url)
-                                                <p>
+                                        <br />
+
+                                        <?php
+                                        $hasYoutubeUrl = false;
+                                        foreach ($order->items as $item) {
+                                            if (isset($item->product->youtube_url) && $item->product->youtube_url) {
+                                                $hasYoutubeUrl = true;
+                                                break;
+                                            }
+                                        }
+                                        ?>
+
+                                        <p>
+                                            @if ($hasYoutubeUrl)
+                                                Een video om je alvast voor te bereiden op je reservering.
+                                            @endif
+
+                                            @foreach ($order->items as $item)
+                                                @if (isset($item->product->youtube_url) && $item->product->youtube_url)
                                                     <a href="{{ $item->product->youtube_url }}" target="_blank">
                                                         {{ $item->product->youtube_url }}
                                                     </a>
-                                                </p>
-                                            @endif
-                                        @endforeach
+                                                    <br />
+                                                @endif
+                                            @endforeach
+                                        </p>
 
                                         <br />
 
