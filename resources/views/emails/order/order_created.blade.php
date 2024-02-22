@@ -92,7 +92,7 @@
                                             </tbody>
                                         </table>
 
-                                        <p>A video to prepare you for your reservation:</p>
+                                        <p>Een video om je alvast voor te bereiden op je reservering.</p>
                                         @foreach ($order->items as $item)
                                             @if (isset($item->product->youtube_url) && $item->product->youtube_url)
                                                 <p>
