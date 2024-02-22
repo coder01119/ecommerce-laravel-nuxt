@@ -575,6 +575,7 @@ class OrderController extends Controller
 
     public function sendEmail(Order $order)
     {
+        Log::info("Sending email to customer by sendEmail function: " . json_encode($order));
 
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 

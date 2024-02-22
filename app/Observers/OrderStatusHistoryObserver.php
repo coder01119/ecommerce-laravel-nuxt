@@ -25,10 +25,10 @@ class OrderStatusHistoryObserver
                     Log::info("Send OrderCompleted Mail: " . json_encode($order));
                     Mail::to("be1512t6@gmail.com")->send(new OrderCompleted($order));
                     break;
-                case 'processing':
-                    Log::info("Send OrderCreated Mail: " . json_encode($order));
-                    Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order));
-                    break;
+                    // case 'processing':
+                    //     Log::info("Send OrderCreated Mail: " . json_encode($order));
+                    //     Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order));
+                    //     break;
                 default:
                     // default case
                     break;
