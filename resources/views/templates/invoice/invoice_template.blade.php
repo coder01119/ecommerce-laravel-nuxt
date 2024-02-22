@@ -286,15 +286,28 @@
                                 <p>1</p>
                             </td>
                             <td>
-                                <p>{{ $item->product->name }}</p>
-                                @foreach ($order->items as $subItem)
+                                <p>
+                                    {{ $item->product->name }}
+
+                                    @php
+                                        $output = '';
+                                        foreach ($order->items as $key => $subItem) {
+                                            if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
+                                                $output .= $subItem->quantity . ' ' . $subItem->product->name;
+                                            }
+                                        }
+                                    @endphp
+                                    <span>({{ $output }})</span>
+
+                                </p>
+                                {{-- @foreach ($order->items as $subItem)
                                     @if ($item->id == $subItem->parent_id)
                                         <p>
                                             {{ $subItem->product->name }}:
                                             {{ $subItem->quantity }}
                                         </p>
                                     @endif
-                                @endforeach
+                                @endforeach --}}
                             </td>
                             <td>
                                 <p>€ {{ number_format($item->total, 2, ',', '.') }}</p>
@@ -344,23 +357,26 @@
 
         <br />
 
-        <div style="text-align: right;">
+        <div style="text-align: right; height: 80px;">
             <table id="calculate-table" style="float: right;">
                 <tbody>
                     <tr>
                         <td class="s3">Subtotaal:</td>
-                        <td class="s4 text-right">€
-                            {{ number_format($order->total / 1.21, 2, ',', '.') }}</td>
+                        <td class="s4 text-right">
+                            €{{ number_format($order->total / 1.21, 2, ',', '.') }}
+                        </td>
                     </tr>
                     <tr>
                         <td class="s3">BTW:</td>
-                        <td class="s4 text-right">€
-                            {{ number_format(($order->total * 0.21) / 1.21, 2, ',', '.') }}</td>
+                        <td class="s4 text-right">
+                            €{{ number_format(($order->total * 0.21) / 1.21, 2, ',', '.') }}
+                        </td>
                     </tr>
                     <tr style="border-top: 2px solid black;">
                         <td class="s3">Totaal:</td>
-                        <td class="s3 text-right">€
-                            {{ number_format($order->total, 2, ',', '.') }}</td>
+                        <td class="s3 text-right">
+                            €{{ number_format($order->total, 2, ',', '.') }}
+                        </td>
                     </tr>
                     <tr style="height: 21pt;">
                         <td class="s3">Borg:</td>
