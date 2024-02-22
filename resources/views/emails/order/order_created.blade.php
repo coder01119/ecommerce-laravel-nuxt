@@ -69,7 +69,7 @@
                                                                     {{ $item->quantity }}<small>&times;</small>
                                                                     {{ $item->product->name }}
                                                                     (@foreach ($order->items as $key => $subItem)
-                                                                        @if ($subItem->product->parent_id === $item->product->id)
+                                                                        @if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0)
                                                                             <span>
                                                                                 {{ $subItem->quantity }}
                                                                                 {{ $subItem->product->name }}
