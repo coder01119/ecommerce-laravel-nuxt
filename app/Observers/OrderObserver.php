@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Integrations\SjoeffIntegration;
+use App\Mail\OrderCreated;
 use App\Models\Order;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -25,6 +26,10 @@ class OrderObserver
     {
         if ($order->isDirty('is_published')) {
             Log::info("Order updated: " . $order->id . " - " . $order->is_published);
+
+            Log::info("Send OrderCreated Mail: " . json_encode($order));
+            Mail::to("daniek@huurbijdaniek.nl")->send(new OrderCreated($order));
+
             $sjoeffIntegration = new SjoeffIntegration();
             $sjoeffIntegration->sendPackage($order);
         }
@@ -52,10 +57,9 @@ class OrderObserver
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            try{
+            try {
                 $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(), 'DELETE');
-            }catch(Exception $e){
-
+            } catch (Exception $e) {
             }
         }
     }
@@ -69,12 +73,11 @@ class OrderObserver
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            try{
+            try {
                 $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, array(
                     "status" => $order->status()->first()->id
                 ), 'POST');
-            }catch(Exception $e){
-
+            } catch (Exception $e) {
             }
         }
     }
@@ -88,12 +91,11 @@ class OrderObserver
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
             $woocommerce_order = $order->woocommerceOrder()->first();
 
-            try{
+            try {
                 $woocommerce->sendRequest("orders/" . $woocommerce_order->woocommerce_order_id, array(
                     "force" => true
                 ), 'DELETE');
-            }catch(Exception $e){
-
+            } catch (Exception $e) {
             }
         }
     }

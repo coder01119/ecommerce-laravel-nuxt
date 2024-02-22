@@ -404,7 +404,7 @@
                     </div>
                 </td>
                 <td style="width: 50%;">
-                    @if ($order->shippingMethod->data)
+                    @if (isset($order->shippingMethod->data))
                         <p style="color: #0093dd; font-size: 18px; font-weight: 700;">Verwachte bezorgadres:</p>
                         <br />
                         <table style="width: 100%">
