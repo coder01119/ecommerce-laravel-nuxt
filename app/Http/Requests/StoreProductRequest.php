@@ -27,6 +27,7 @@ class StoreProductRequest extends BaseRequest
             "weight" => "nullable",
             "youtube_url" => "nullable",
             "packing_name" => "",
+            "short_name" => "nullable",
         ];
     }
 
