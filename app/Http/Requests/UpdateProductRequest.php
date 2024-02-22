@@ -29,6 +29,7 @@ class UpdateProductRequest extends BaseRequest
             "length" => "nullable",
             "weight" => "nullable",
             "youtube_url" => "nullable",
+            "short_name" => "nullable",
         ];
     }
 

@@ -287,17 +287,23 @@
                             </td>
                             <td>
                                 <p>
-                                    {{ $item->product->name }}
 
                                     @php
                                         $output = '';
+                                        $output .= $item->product->name;
+                                        $output .= '(';
+
                                         foreach ($order->items as $key => $subItem) {
                                             if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
-                                                $output .= $subItem->quantity . ' ' . $subItem->product->name;
+                                                $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
+                                                if ($key !== count($order->items) - 1) {
+                                                    $output .= ' ';
+                                                }
                                             }
                                         }
+                                        $output .= ')';
                                     @endphp
-                                    <span>({{ $output }})</span>
+                                    {{ $output }}
 
                                 </p>
                                 {{-- @foreach ($order->items as $subItem)

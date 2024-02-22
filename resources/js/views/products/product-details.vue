@@ -477,6 +477,16 @@ export default {
                             </div>
                         </div>
 
+                        <div class="mt-4" v-if="product?.short_name">
+                            <h5 class="fs-md mb-3">Short Name:</h5>
+                            <p class="px-4">{{ product?.short_name }}</p>
+                        </div>
+
+                        <div class="mt-4" v-if="product?.packing_name">
+                            <h5 class="fs-md mb-3">Packing Name:</h5>
+                            <p class="px-4">{{ product?.packing_name }}</p>
+                        </div>
+
                         <div class="mt-4">
                             <h5 class="fs-md mb-3">Description:</h5>
 
@@ -506,11 +516,6 @@ export default {
                                 <p class="m-0">{{ product?.youtube_url }}</p>
                             </div>
                         </dov>
-
-                        <div class="mt-4" v-if="product?.packing_name">
-                            <h5 class="fs-md mb-3">Packing Name:</h5>
-                            <p class="px-4">{{ product?.packing_name }}</p>
-                        </div>
 
                         <div
                             class="mt-4"

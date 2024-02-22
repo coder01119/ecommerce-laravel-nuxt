@@ -66,29 +66,32 @@
                                                         <tr>
                                                             <td>
                                                                 <p style="margin: 0 0 5px 0;">
-                                                                    {{ $item->quantity }}<small>&times;</small>
-                                                                    {{ $item->product->name }}
-
                                                                     @php
                                                                         $output = '';
+                                                                        $output .= $item->quantity;
+                                                                        $output .= '×';
+                                                                        $output .= $item->product->name;
+                                                                        $output .= '(';
+
                                                                         foreach ($order->items as $key => $subItem) {
                                                                             if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
-                                                                                $output .= $subItem->quantity . ' ' . $subItem->product->name;
+                                                                                $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
+                                                                                if ($key !== count($order->items) - 1) {
+                                                                                    $output .= ' ';
+                                                                                }
                                                                             }
                                                                         }
+                                                                        $output .= ')';
                                                                     @endphp
-                                                                    <span>({{ $output }})</span>
-                                                                    {{-- @if ($key !== count($order->items) - 1)
-                                                                                &nbsp;
-                                                                            @endif --}}
+                                                                    {{ $output }}
 
                                                                 </p>
                                                             </td>
-                                                            <td style="text-align: right; width: 100px;">
+                                                            {{-- <td style="text-align: right; width: 100px;">
                                                                 <p style="text-wrap: nowrap; margin: 0;">
                                                                     {{ '€ ' . number_format($item->total, 2, ',', '.') }}
                                                                 </p>
-                                                            </td>
+                                                            </td> --}}
                                                         </tr>
                                                     @endif
                                                 @endforeach

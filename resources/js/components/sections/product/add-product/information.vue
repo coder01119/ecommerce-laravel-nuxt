@@ -36,6 +36,7 @@ export default {
                 length: 0,
                 weight: 0,
                 youtube_url: "",
+                short_name: "",
             },
             submitted: false,
             dataEdit: false,
@@ -199,6 +200,7 @@ export default {
                     }
 
                     formData.append("youtube_url", this.event.youtube_url);
+                    formData.append("short_name", this.event.short_name);
 
                     // Add customer data
                     api.post("/products/" + this.event.id, formData)
@@ -274,6 +276,7 @@ export default {
                     }
 
                     formData.append("youtube_url", this.event.youtube_url);
+                    formData.append("short_name", this.event.short_name);
 
                     // Add customer data
                     api.post("/products", formData)
@@ -365,23 +368,50 @@ export default {
                                         </option>
                                     </b-form-select>
                                 </div>
-                                <div class="mb-3">
-                                    <label for="productName" class="form-label">
-                                        Product Name
-                                        <span class="text-danger"> * </span>
-                                    </label>
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="productName"
-                                        placeholder="Enter product name"
-                                        v-model="event.name"
-                                        :class="{
-                                            'is-invalid':
-                                                submitted && !event.name,
-                                        }"
-                                    />
-                                </div>
+                                <b-row class="mb-3">
+                                    <b-col lg="6">
+                                        <div>
+                                            <label
+                                                for="productName"
+                                                class="form-label"
+                                            >
+                                                Product Name
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="productName"
+                                                placeholder="Enter product name"
+                                                v-model="event.name"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.name,
+                                                }"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div>
+                                            <label
+                                                for="productShortName"
+                                                class="form-label"
+                                            >
+                                                Short Name
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="productShortName"
+                                                placeholder="Enter short name"
+                                                v-model="event.short_name"
+                                            />
+                                        </div>
+                                    </b-col>
+                                </b-row>
                                 <div class="mb-3">
                                     <label
                                         for="productPackingName"
