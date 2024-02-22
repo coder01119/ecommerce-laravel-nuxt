@@ -77,7 +77,7 @@
                                                                             if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
                                                                                 $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
                                                                                 if ($key !== count($order->items) - 1) {
-                                                                                    $output .= ' ';
+                                                                                    $output .= ', ';
                                                                                 }
                                                                             }
                                                                         }
