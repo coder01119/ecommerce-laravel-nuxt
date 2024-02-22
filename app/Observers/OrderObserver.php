@@ -27,8 +27,8 @@ class OrderObserver
         if ($order->isDirty('is_published')) {
             Log::info("Order updated: " . $order->id . " - " . $order->is_published);
 
-            Log::info("Send OrderCreated Mail: " . json_encode($order));
-            Mail::to("daniek@huurbijdaniek.nl")->send(new OrderCreated($order));
+            Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
+            Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order));
 
             $sjoeffIntegration = new SjoeffIntegration();
             $sjoeffIntegration->sendPackage($order);

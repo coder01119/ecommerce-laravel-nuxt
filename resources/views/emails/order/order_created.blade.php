@@ -69,7 +69,7 @@
                                                                     {{ $item->quantity }}<small>&times;</small>
                                                                     {{ $item->product->name }}
                                                                     (@foreach ($order->items as $key => $subItem)
-                                                                        @if ($subItem->product->parent_id === $item->product->id)
+                                                                        @if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0)
                                                                             <span>
                                                                                 {{ $subItem->quantity }}
                                                                                 {{ $subItem->product->name }}
@@ -92,7 +92,7 @@
                                             </tbody>
                                         </table>
 
-                                        <p>A video to prepare you for your reservation:</p>
+                                        <p>Een video om je alvast voor te bereiden op je reservering.</p>
                                         @foreach ($order->items as $item)
                                             @if (isset($item->product->youtube_url) && $item->product->youtube_url)
                                                 <p>
