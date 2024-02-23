@@ -61,7 +61,7 @@
             padding: 4px 3px 4px 3px;
         }
 
-        #items-table tbody tr {
+        .border-bottom {
             border-bottom-style: solid;
             border-bottom-width: 1pt;
             border-bottom-color: #cccccc;
@@ -191,7 +191,6 @@
                         {{ $order->billingCustomer->last_name }}
                     </p>
                     <p>
-
                         {{ $order->billingCustomer->address_1 }}
                         {{ $order->billingCustomer->address_2 }}
                     </p>
@@ -204,9 +203,11 @@
                         {{ $order->billingCustomer->phone }}
                     </p>
                     <p>
-                        <a href="mailto:suzanvanginkel@yahoo.com" class="a" target="_blank">E-mailadres: </a>
-                        <a href="mailto:suzanvanginkel@yahoo.com" target="_blank">
-                            {{ $order->billingCustomer->email }}</a>
+                        E-mailadres:
+                        <a href="mailto:suzanvanginkel@yahoo.com" target="_blank"
+                            style="margin:0; padding:0; margin-left: -4px;">
+                            {{ $order->billingCustomer->email }}
+                        </a>
                     </p>
                 </td>
                 <td>
@@ -281,7 +282,7 @@
             <tbody>
                 @foreach ($order->items as $item)
                     @if (!$item->parent_id)
-                        <tr>
+                        <tr class="border-bottom">
                             <td>
                                 <p>1</p>
                             </td>
@@ -291,7 +292,7 @@
                                     @php
                                         $output = '';
                                         $output .= $item->product->name;
-                                        $output .= '(';
+                                        $output .= ' (';
 
                                         foreach ($order->items as $key => $subItem) {
                                             if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
