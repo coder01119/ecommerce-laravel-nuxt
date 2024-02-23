@@ -51,7 +51,7 @@
                                             <br />
                                             Je hebt gereserveerd voor:
                                             <span style="font-weight: bold">
-                                                {{ \Carbon\Carbon::now()->format('d-m-Y') }}
+                                                {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }}
                                             </span>
                                         </p>
 
@@ -69,9 +69,9 @@
                                                                     @php
                                                                         $output = '';
                                                                         $output .= $item->quantity;
-                                                                        $output .= '×';
+                                                                        $output .= '× ';
                                                                         $output .= $item->product->name;
-                                                                        $output .= '(';
+                                                                        $output .= ' (';
 
                                                                         foreach ($order->items as $key => $subItem) {
                                                                             if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
