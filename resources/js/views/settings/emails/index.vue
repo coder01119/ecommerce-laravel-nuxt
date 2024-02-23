@@ -42,6 +42,10 @@ export default {
                     title: "Interested in Product",
                     slug: "interested-in-product",
                 },
+                {
+                    title: "Ready to Pick Up",
+                    slug: "pickup-ready",
+                },
             ],
             selectedEmailTemplate: null,
             renderedTemplate: null,
