@@ -427,7 +427,7 @@
                     </div>
                 </td>
                 <td style="width: 50%;">
-                    @if (isset($order->shippingMethod->data))
+                    @if (isset($order->shippingMethod->data) && isset($order->shippingMethod->data->sjoeff_pickup_point))
                         <p style="color: #0093dd; font-size: 18px; font-weight: 700;">Verwachte bezorgadres:</p>
                         <br />
                         <table style="width: 100%">
