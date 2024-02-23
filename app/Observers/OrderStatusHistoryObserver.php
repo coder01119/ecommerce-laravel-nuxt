@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
+use App\Mail\PickupReady;
 use App\Models\OrderStatusHistory;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -29,6 +30,10 @@ class OrderStatusHistoryObserver
                     //     Log::info("Send OrderCreated Mail: " . json_encode($order));
                     //     Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order));
                     //     break;
+                case 'pickup-ready':
+                    Log::info("Send PickupReady Mail: " . json_encode($order));
+                    Mail::to("daniek@huurbijdaniek.nl")->send(new PickupReady($order));
+                    break;
                 default:
                     // default case
                     break;

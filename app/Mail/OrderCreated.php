@@ -21,7 +21,7 @@ class OrderCreated extends Mailable
     use Queueable, SerializesModels;
 
     public $invoicePDF;
-    public $barcodePath;
+    // public $barcodePath;
 
     /**
      * Create a new message instance.
