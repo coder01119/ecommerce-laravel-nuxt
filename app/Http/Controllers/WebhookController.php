@@ -34,16 +34,20 @@ class WebhookController extends Controller
                     $orderNumber = $value['package']['order_number'];
                     $order = Order::where('order_number', $orderNumber)->first();
                     Log::info('*************** Order found: ' . json_encode($order));
-                    if ($order && $order->status_id != $statusId) {
-                        Log::info('*************** Updating order status from ' . $order->status_id . " to " . $statusId);
-                        $order->status_id = $statusId;
-                        $order->save();
 
-                        OrderStatusHistory::create([
-                            "order_id" => $order->id,
-                            "status_id" => $statusId
-                        ]);
-                        Log::info('*************** Updated order status to ' . $statusId);
+                    if ($order) {
+                        Log::info('*************** Order status from ' . $order->status_id . " to " . $statusId);
+                        if ($order->status_id != $statusId) {
+                            Log::info('*************** Different Order Status from ' . $order->status_id . " to " . $statusId);
+                            $order->status_id = $statusId;
+                            $order->save();
+
+                            OrderStatusHistory::create([
+                                "order_id" => $order->id,
+                                "status_id" => $statusId
+                            ]);
+                            Log::info('*************** Updated order status to ' . $statusId);
+                        }
                     }
                 }
 
