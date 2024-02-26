@@ -169,7 +169,7 @@ class OrderController extends Controller
         $validated['subtotal'] = 0.0;
         $validated['total'] = 0.0;
 
-        if (!$request->exists("invoice_number")) {
+        if (!$request->exists("invoice_number") || empty($validated['invoice_number'])) {
             $validated['invoice_number'] = Order::max("invoice_number") + 1;
         }
 
