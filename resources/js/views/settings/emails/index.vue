@@ -27,8 +27,12 @@ export default {
                     slug: "order-created",
                 },
                 {
-                    title: "Order Completed",
-                    slug: "order-completed",
+                    title: "Order Completed(POST NL)",
+                    slug: "order-completed-postnl",
+                },
+                {
+                    title: "Order Completed(Other)",
+                    slug: "order-completed-other",
                 },
                 {
                     title: "Quote Created",

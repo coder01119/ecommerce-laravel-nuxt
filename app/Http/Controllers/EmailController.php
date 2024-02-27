@@ -31,13 +31,38 @@ class EmailController extends Controller
                     return response()->json(['template' => $template]);
                 }
                 break;
-            case 'order-completed':
+            case 'order-completed-postnl':
+                $templatePath = 'emails.order.order_completed';
+
+                if (View::exists($templatePath)) {
+
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['onderweg']);
+                    })->whereHas('shippingMethod', function ($query) {
+                        $query->whereHas('method', function ($query) {
+                            $query->where('id', 3);
+                        });
+                    })->first();
+
+                    if ($order) {
+                        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+                        $template = View::make($templatePath, ['order' => $order])->render();
+                        return response()->json(['template' => $template]);
+                    }
+                }
+                break;
+            case 'order-completed-other':
                 $templatePath = 'emails.order.order_completed';
 
                 if (View::exists($templatePath)) {
                     $order = Order::whereHas('status', function ($query) {
                         $query->whereIn('slug', ['onderweg']);
+                    })->whereHas('shippingMethod', function ($query) {
+                        $query->whereDoesntHave('method', function ($query) {
+                            $query->where('id', 3);
+                        });
                     })->first();
+
                     $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
                     $template = View::make($templatePath, ['order' => $order])->render();
