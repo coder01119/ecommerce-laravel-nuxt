@@ -3,7 +3,6 @@
 namespace App\Observers;
 
 use App\Mail\OrderCompleted;
-use App\Mail\OrderCreated;
 use App\Mail\PickupReady;
 use App\Models\OrderStatusHistory;
 use Illuminate\Support\Facades\Log;

@@ -5,6 +5,8 @@ namespace App\Observers;
 use App\Integrations\SjoeffIntegration;
 use App\Mail\OrderCreated;
 use App\Models\Order;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -27,10 +29,19 @@ class OrderObserver
         if ($order->isDirty('is_published')) {
             Log::info("Order updated: " . $order->id . " - " . $order->is_published);
 
+            $html = view('templates.invoice.invoice_template', compact('order'))->render();
+            $options = new Options();
+            $options->set('isRemoteEnabled', true);
+            $dompdf = new Dompdf($options);
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->loadHtml($html);
+            $dompdf->render();
+            $pdf = $dompdf->output();
+
             Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
-            Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order));
+            Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order, $pdf));
             Log::info("Send OrderCreated Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
-            Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreated($order));
+            Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreated($order, $pdf));
 
             $sjoeffIntegration = new SjoeffIntegration();
             $sjoeffIntegration->sendPackage($order);
