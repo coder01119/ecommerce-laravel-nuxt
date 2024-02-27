@@ -21,33 +21,15 @@ class OrderCreated extends Mailable
     use Queueable, SerializesModels;
 
     public $invoicePDF;
-    // public $barcodePath;
 
     /**
      * Create a new message instance.
      */
     public function __construct(
         public Order $order,
+        $pdf
     ) {
-
-        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
-        if (isset($order->shippingMethod->data)) {
-            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
-        }
-        $html = view('templates.invoice.invoice_template', compact('order'))->render();
-        $options = new Options();
-        $options->set('isRemoteEnabled', true);
-        $dompdf = new Dompdf($options);
-        $dompdf->setPaper('A4', 'portrait');
-        $dompdf->loadHtml($html);
-        $dompdf->render();
-
-        $this->invoicePDF = $dompdf->output();
-
-        // $barcode = new DNS1D();
-        // $barcode->setStorPath(public_path('storage/barcodes/')); // Set the storage path
-
-        // $this->barcodePath = str_replace('\\', '', $barcode->getBarcodePNGPath($order->order_number, 'C128'));
+        $this->invoicePDF = $pdf;
     }
 
     /**
