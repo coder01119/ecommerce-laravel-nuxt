@@ -29,6 +29,7 @@ class OrderObserver
 
             Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
             Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order));
+            Log::info("Send OrderCreated Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
             Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreated($order));
 
             $sjoeffIntegration = new SjoeffIntegration();
