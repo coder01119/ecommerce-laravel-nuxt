@@ -331,15 +331,6 @@ export default {
                                         <td>
                                             <div class="d-flex">
                                                 <b-link
-                                                    class="dropdown-item view-item-btn"
-                                                    href="javascript: void(0);"
-                                                    @click="viewDetails(data)"
-                                                >
-                                                    <i
-                                                        class="ri-eye-fill align-bottom me-2 text-muted"
-                                                    ></i>
-                                                </b-link>
-                                                <b-link
                                                     class="dropdown-item edit-item-btn"
                                                     href="javascript: void(0);"
                                                     @click="editDetails(data)"
