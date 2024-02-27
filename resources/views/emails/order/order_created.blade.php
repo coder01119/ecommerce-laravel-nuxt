@@ -68,23 +68,22 @@
                                                                 <p style="margin: 0 0 5px 0;">
                                                                     @php
                                                                         $output = '';
-                                                                        $output .= $item->quantity;
-                                                                        $output .= '× ';
                                                                         $output .= $item->product->name;
-                                                                        $output .= ' (';
 
-                                                                        foreach ($order->items as $key => $subItem) {
-                                                                            if ($subItem->product->parent_id === $item->product->id && $subItem->quantity > 0) {
+                                                                        $subItems = $order->items->where('product.parent_id', $item->product->id)->where('quantity', '>', 0);
+
+                                                                        if ($subItems->count() > 0) {
+                                                                            $output .= ' (';
+                                                                            foreach ($subItems as $key => $subItem) {
                                                                                 $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
-                                                                                if ($key !== count($order->items) - 1) {
+                                                                                if ($key !== $subItems->count()) {
                                                                                     $output .= ', ';
                                                                                 }
                                                                             }
+                                                                            $output .= ')';
                                                                         }
-                                                                        $output .= ')';
                                                                     @endphp
                                                                     {{ $output }}
-
                                                                 </p>
                                                             </td>
                                                             {{-- <td style="text-align: right; width: 100px;">
