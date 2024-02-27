@@ -9,7 +9,6 @@ use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Mail\MissingPaymentInvoice;
-use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
 use App\Models\Coupon;
 use App\Models\Customer;

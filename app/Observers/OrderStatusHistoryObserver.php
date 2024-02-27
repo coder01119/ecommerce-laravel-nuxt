@@ -23,13 +23,9 @@ class OrderStatusHistoryObserver
         try {
             switch ($order->status->slug) {
                 case 'onderweg':
-                    Log::info("Send OrderCompleted Mail: " . json_encode($order));
-                    Mail::to("be1512t6@gmail.com")->send(new OrderCompleted($order));
+                    Log::info("Send OrderCompleted Mail daniek@huurbijdaniek.nl: " . json_encode($order));
+                    Mail::to("daniek@huurbijdaniek.nl")->send(new OrderCompleted($order));
                     break;
-                    // case 'processing':
-                    //     Log::info("Send OrderCreated Mail: " . json_encode($order));
-                    //     Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order));
-                    //     break;
                 case 'pickup-ready':
                     Log::info("Send PickupReady Mail: " . json_encode($order));
                     Mail::to("daniek@huurbijdaniek.nl")->send(new PickupReady($order));
@@ -45,6 +41,7 @@ class OrderStatusHistoryObserver
 
         $woocommerce = resolve("woocommerce");
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
+            Log::info("OrderStatusHistoryObserver: Send order status to WooCommerce: " . json_encode($order->order_number) . " " . json_encode($order->status_id));
             $woocommerce_order = $order->woocommerceOrder()->first();
 
             $woocommerce_data = array(
