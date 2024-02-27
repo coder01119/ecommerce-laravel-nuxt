@@ -102,7 +102,7 @@
                                         <?php
                                         $hasYoutubeUrl = false;
                                         foreach ($order->items as $item) {
-                                            if (isset($item->product->youtube_url) && $item->product->youtube_url) {
+                                            if (isset($item->product->youtube_url) && $item->product->youtube_url && $item->product->youtube_url !== 'null') {
                                                 $hasYoutubeUrl = true;
                                                 break;
                                             }
@@ -115,7 +115,7 @@
                                             @endif
 
                                             @foreach ($order->items as $item)
-                                                @if (isset($item->product->youtube_url) && $item->product->youtube_url)
+                                                @if (isset($item->product->youtube_url) && $item->product->youtube_url && $item->product->youtube_url != 'null')
                                                     <a href="{{ $item->product->youtube_url }}" target="_blank">
                                                         {{ $item->product->youtube_url }}
                                                     </a>
