@@ -49,9 +49,7 @@
                                             {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }}
                                         </p>
 
-                                        <br />
-
-                                        <p style="margin: 0; font-weight: bold; font-size: 1.2rem">
+                                        <p style="margin: 0; padding: 0; font-weight: bold; font-size: 1.2rem">
                                             Jouw reservering #{{ $order->order_number }}
                                         </p>
 
@@ -107,7 +105,8 @@
                                             style="margin-left: 20px; display: flex; justify-content: space-between; align-items: start">
                                             <tr>
                                                 <td style="padding: 0 10px 0px 0px">
-                                                    <p style="font-weight: bold;">Factuuradres</p>
+                                                    <p style="font-weight: bold; padding: 0; margin: 0;">Factuuradres
+                                                    </p>
 
                                                     <p>
                                                         {{ $order->billingCustomer->first_name }}
@@ -118,16 +117,15 @@
                                                         <br />
                                                         {{ $order->billingCustomer->zipcode }}
                                                         {{ $order->billingCustomer->city }}
-                                                    </p>
-
-                                                    <p>
+                                                        <br />
                                                         {{ $order->billingCustomer->phone }}
                                                         <br />
                                                         {{ $order->billingCustomer->email }}
                                                     </p>
                                                 </td>
                                                 <td>
-                                                    <p style="font-weight: bold;">Verzendadres</p>
+                                                    <p style="font-weight: bold; padding: 0; margin: 0;">Verzendadres
+                                                    </p>
                                                     <p>
                                                         {{ $order->shippingCustomer->first_name }}
                                                         {{ $order->shippingCustomer->last_name }}
@@ -137,9 +135,7 @@
                                                         <br />
                                                         {{ $order->shippingCustomer->zipcode }}
                                                         {{ $order->shippingCustomer->city }}
-                                                    </p>
-
-                                                    <p>
+                                                        <br />
                                                         {{ $order->shippingCustomer->phone }}
                                                         <br />
                                                         <br />
@@ -151,7 +147,8 @@
                                         <br />
 
                                         @if (isset($order->shippingMethod->data) && isset($order->shippingMethod->data->sjoeff_pickup_point))
-                                            <p style="font-weight: bold;">Post NL pickup point:</p>
+                                            <p style="font-weight: bold; padding: 0; margin: 0;">Post NL pickup point:
+                                            </p>
                                             <p class="s3">
                                                 {{ $order->shippingMethod->data->sjoeff_pickup_point->name }}
                                                 <br />
