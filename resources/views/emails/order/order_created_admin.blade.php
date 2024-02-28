@@ -101,9 +101,10 @@
                                             Betaalmethode: {{ $order->paymentMethod->paymentMethod->name }}
                                         </p>
 
-                                        <table style="margin-left: 20px;">
+                                        <table
+                                            style="margin-left: 20px; display: flex; justify-content: space-between; align-items: start">
                                             <tr>
-                                                <td style="padding: 0 5px 0px 0px">
+                                                <td style="padding: 0 10px 0px 0px">
                                                     <p style="font-weight: bold;">Factuuradres</p>
 
                                                     <p>
@@ -113,12 +114,13 @@
                                                         {{ $order->billingCustomer->address_1 }}
                                                         {{ $order->billingCustomer->address_2 }}
                                                         <br />
-                                                        {{ $order->billingCustomer->postal_code }}
+                                                        {{ $order->billingCustomer->zipcode }}
                                                         {{ $order->billingCustomer->city }}
                                                     </p>
 
                                                     <p>
                                                         {{ $order->billingCustomer->phone }}
+                                                        <br />
                                                         {{ $order->billingCustomer->email }}
                                                     </p>
                                                 </td>
@@ -131,18 +133,23 @@
                                                         {{ $order->shippingCustomer->address_1 }}
                                                         {{ $order->shippingCustomer->address_2 }}
                                                         <br />
-                                                        {{ $order->shippingCustomer->postal_code }}
+                                                        {{ $order->shippingCustomer->zipcode }}
                                                         {{ $order->shippingCustomer->city }}
                                                     </p>
 
                                                     <p>
                                                         {{ $order->shippingCustomer->phone }}
+                                                        <br />
+                                                        <br />
                                                     </p>
                                                 </td>
                                             </tr>
                                         </table>
 
+                                        <br />
+
                                         @if (isset($order->shippingMethod->data) && isset($order->shippingMethod->data->sjoeff_pickup_point))
+                                            <p style="font-weight: bold;">Post NL pickup point:</p>
                                             <p class="s3">
                                                 {{ $order->shippingMethod->data->sjoeff_pickup_point->name }}
                                                 <br />
