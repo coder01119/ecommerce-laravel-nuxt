@@ -9,12 +9,6 @@ use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
-use Dompdf\Dompdf;
-use Dompdf\Options;
-
-// use Illuminate\Support\Facades\Storage;
-// use Milon\Barcode\DNS1D;
 
 class OrderCreated extends Mailable
 {

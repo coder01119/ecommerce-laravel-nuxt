@@ -1,0 +1,169 @@
+<html>
+
+<head>
+    <style>
+        .outer {
+            width: 100%;
+            font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        .body {
+            background-color: #efefef;
+        }
+
+        .container {
+            width: 600px;
+        }
+
+        .separator {
+            line-height: 32px;
+        }
+
+        .content {
+            border-radius: 6px;
+            background-color: #fff;
+            padding: 40px;
+            text-align: left;
+            font-size: 16px;
+            color: #404040;
+        }
+    </style>
+</head>
+
+<body>
+    <table class="outer">
+        <tr>
+            <td align="center" class="body">
+                <table class="container">
+                    <tr>
+                        <td>
+                            <div role="separator" class="separator">‌</div>
+                            <table>
+                                <tr>
+                                    <td class="content">
+                                        <p>
+                                            Je hebt de volgende bestelling ontvangen!
+                                        </p>
+                                        <p style="font-weight: bold; color: #0093DD">
+                                            Huurdatum:
+                                            {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }}
+                                        </p>
+
+                                        <br />
+
+                                        <p style="margin: 0; font-weight: bold; font-size: 1.2rem">
+                                            Jouw reserverlng #{{ $order->order_number }}
+                                        </p>
+
+                                        <table>
+                                            <tbody>
+                                                @foreach ($order->items as $item)
+                                                    @if (!$item->product->parent_id)
+                                                        <tr>
+                                                            <td>
+                                                                <p style="margin: 0 0 5px 0;">
+                                                                    @php
+                                                                        $output = '1x ';
+                                                                        $output .= $item->product->name;
+
+                                                                        $subItems = $order->items->where('product.parent_id', $item->product->id)->where('quantity', '>', 0);
+
+                                                                        if ($subItems->count() > 0) {
+                                                                            $output .= ' (';
+                                                                            foreach ($subItems as $key => $subItem) {
+                                                                                $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
+                                                                                if ($key !== $subItems->count()) {
+                                                                                    $output .= ', ';
+                                                                                }
+                                                                            }
+                                                                            $output .= ')';
+                                                                        }
+                                                                    @endphp
+                                                                    {{ $output }}
+                                                                </p>
+                                                            </td>
+                                                            <td style="text-align: right; width: 100px;">
+                                                                <p style="text-wrap: nowrap; margin: 0;">
+                                                                    {{ '€ ' . number_format($item->total, 2, ',', '.') }}
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+
+                                        <br />
+
+                                        <p style="font-weight: 500">
+                                            Verzendmethode: {{ $order->shippingMethod->method->name }}
+                                            <br />
+                                            Betaalmethode: {{ $order->paymentMethod->paymentMethod->name }}
+                                        </p>
+
+                                        <table style="margin-left: 20px;">
+                                            <tr>
+                                                <td style="padding: 0 5px 0px 0px">
+                                                    <p style="font-weight: bold;">Factuuradres</p>
+
+                                                    <p>
+                                                        {{ $order->billingCustomer->first_name }}
+                                                        {{ $order->billingCustomer->last_name }}
+                                                        <br />
+                                                        {{ $order->billingCustomer->address_1 }}
+                                                        {{ $order->billingCustomer->address_2 }}
+                                                        <br />
+                                                        {{ $order->billingCustomer->postal_code }}
+                                                        {{ $order->billingCustomer->city }}
+                                                    </p>
+
+                                                    <p>
+                                                        {{ $order->billingCustomer->phone }}
+                                                        {{ $order->billingCustomer->email }}
+                                                    </p>
+                                                </td>
+                                                <td>
+                                                    <p style="font-weight: bold;">Verzendadres</p>
+                                                    <p>
+                                                        {{ $order->shippingCustomer->first_name }}
+                                                        {{ $order->shippingCustomer->last_name }}
+                                                        <br />
+                                                        {{ $order->shippingCustomer->address_1 }}
+                                                        {{ $order->shippingCustomer->address_2 }}
+                                                        <br />
+                                                        {{ $order->shippingCustomer->postal_code }}
+                                                        {{ $order->shippingCustomer->city }}
+                                                    </p>
+
+                                                    <p>
+                                                        {{ $order->shippingCustomer->phone }}
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        @if (isset($order->shippingMethod->data) && isset($order->shippingMethod->data->sjoeff_pickup_point))
+                                            <p class="s3">
+                                                {{ $order->shippingMethod->data->sjoeff_pickup_point->name }}
+                                                <br />
+                                                {{ $order->shippingMethod->data->sjoeff_pickup_point->address }}
+                                                {{ $order->shippingMethod->data->sjoeff_pickup_point->house_number }}
+                                                <br />
+                                                {{ $order->shippingMethod->data->sjoeff_pickup_point->postal_code }}
+                                                {{ $order->shippingMethod->data->sjoeff_pickup_point->city }}
+                                            </p>
+                                        @endif
+
+                                    </td>
+                                </tr>
+                            </table>
+                            <div role="separator" class="separator">‌</div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -31,6 +31,23 @@ class EmailController extends Controller
                     return response()->json(['template' => $template]);
                 }
                 break;
+            case 'order-created-admin':
+                $templatePath = 'emails.order.order_created_admin';
+
+                if (View::exists($templatePath)) {
+                    // $order = Order::find('1976')->first();
+                    $order = Order::find(8016);
+
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+                    if (isset($order->shippingMethod->data)) {
+                        $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+                    }
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
+                break;
             case 'order-completed-postnl':
                 $templatePath = 'emails.order.order_completed';
 
