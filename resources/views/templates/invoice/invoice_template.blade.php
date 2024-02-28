@@ -296,11 +296,13 @@
 
                                         if ($subItems->count() > 0) {
                                             $output .= ' (';
+                                            $ind = 0;
                                             foreach ($subItems as $key => $subItem) {
                                                 $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
-                                                if ($key !== $subItems->count()) {
+                                                if ($ind !== $subItems->count() - 1) {
                                                     $output .= ', ';
                                                 }
+                                                $ind++;
                                             }
                                             $output .= ')';
                                         }
