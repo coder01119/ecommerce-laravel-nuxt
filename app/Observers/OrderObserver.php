@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Integrations\SjoeffIntegration;
 use App\Mail\OrderCreated;
+use App\Mail\OrderCreatedAdmin;
 use App\Models\Order;
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -29,6 +30,12 @@ class OrderObserver
         if ($order->isDirty('is_published')) {
             Log::info("Order updated: " . $order->id . " - " . $order->is_published);
 
+            $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+            if (isset($order->shippingMethod->data)) {
+                $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+            }
+
             $html = view('templates.invoice.invoice_template', compact('order'))->render();
             $options = new Options();
             $options->set('isRemoteEnabled', true);
@@ -40,8 +47,8 @@ class OrderObserver
 
             Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
             Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order, $pdf));
-            Log::info("Send OrderCreated Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
-            Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreated($order, $pdf));
+            Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
+            Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
 
             $sjoeffIntegration = new SjoeffIntegration();
             $sjoeffIntegration->sendPackage($order);
