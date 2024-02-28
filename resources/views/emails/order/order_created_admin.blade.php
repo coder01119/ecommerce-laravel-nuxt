@@ -52,7 +52,7 @@
                                         <br />
 
                                         <p style="margin: 0; font-weight: bold; font-size: 1.2rem">
-                                            Jouw reserverlng #{{ $order->order_number }}
+                                            Jouw reservering #{{ $order->order_number }}
                                         </p>
 
                                         <table>
