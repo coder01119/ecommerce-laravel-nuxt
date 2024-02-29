@@ -59,7 +59,7 @@
                                                     @if (!$item->product->parent_id)
                                                         <tr>
                                                             <td>
-                                                                <p style="margin: 0 0 5px 0;">
+                                                                <p style="margin: 0;">
                                                                     @php
                                                                         $output = '1x ';
                                                                         $output .= $item->product->name;
@@ -94,13 +94,13 @@
                                                     <tr>
                                                         <td>
                                                             @if (isset($order->shippingMethod->method->name))
-                                                                <p style="margin: 0 0 5px 0;">1x
+                                                                <p style="margin: 0;">1x
                                                                     {{ $order->shippingMethod->method->name }}
                                                                 </p>
                                                             @endif
                                                         </td>
                                                         <td style="text-align: right; width: 100px;">
-                                                            <p style="margin: 0 0 5px 0;">€
+                                                            <p style="margin: 0;">€
                                                                 {{ number_format($order->shippingMethod->total, 2, ',', '.') }}
                                                             </p>
                                                         </td>
@@ -109,9 +109,7 @@
                                                 @if (isset($order->coupons) && $order->coupons->count() > 0)
                                                     <tr>
                                                         <td>
-                                                            <p style="margin: 0 0 5px 0;">1x Kortingscode
-
-
+                                                            <p style="margin: 0; ">1x Kortingscode
                                                                 @php
                                                                     $output = '';
 
@@ -132,12 +130,29 @@
                                                             </p>
                                                         </td>
                                                         <td style="text-align: right; width: 100px;">
-                                                            <p style="margin: 0 0 5px 0;">€
+                                                            <p style="margin: 0;">
+                                                                €
                                                                 -{{ number_format($order->subtotal - $order->total, 2, ',', '.') }}
                                                             </p>
                                                         </td>
                                                     </tr>
                                                 @endif
+                                                <tr>
+                                                    <td>
+                                                        <p style="margin: 0 0 4px 0;"></p>
+                                                    </td>
+                                                </tr>
+
+                                                <tr style="border-top: 1px solid rgb(210, 210, 210); margin-top: 4px;">
+                                                    <td>
+                                                        <p style="font-weight: bold; margin: 0;">Totaal</p>
+                                                    </td>
+                                                    <td style="text-align: right; width: 100px;">
+                                                        <p style="margin: 0;">€
+                                                            {{ number_format($order->total, 2, ',', '.') }}
+                                                        </p>
+                                                    </td>
+                                                </tr>
                                             </tbody>
                                         </table>
 
