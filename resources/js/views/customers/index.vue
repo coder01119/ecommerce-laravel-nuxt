@@ -162,7 +162,6 @@ export default {
                     this.event.address_1 &&
                     this.event.city &&
                     this.event.zipcode &&
-                    this.event.company &&
                     this.event.phone
                 ) {
                     const customer = {
@@ -208,7 +207,6 @@ export default {
                     this.event.address_1 &&
                     this.event.city &&
                     this.event.zipcode &&
-                    this.event.company &&
                     this.event.phone
                 ) {
                     const customer = {
@@ -826,7 +824,6 @@ export default {
                     class="form-control"
                     placeholder="Enter company"
                     v-model="event.company"
-                    :class="{ 'is-invalid': submitted && !event.company }"
                 />
             </div>
             <div class="mb-3">
