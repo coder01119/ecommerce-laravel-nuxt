@@ -8,9 +8,9 @@ export default {
                 minScrollbarLength: 60,
             },
             orderCounts: {
-                count45: 0,
-                count23: 0,
-                count1: 0,
+                count56: 0,
+                count34: 0,
+                count12: 0,
             },
         };
     },
@@ -231,9 +231,9 @@ export default {
                 return res.data.total;
             };
 
-            this.orderCounts.count45 = await getOrders("4,5");
-            this.orderCounts.count23 = await getOrders("2,3");
-            this.orderCounts.count1 = await getOrders("1");
+            this.orderCounts.count56 = await getOrders("5,6");
+            this.orderCounts.count34 = await getOrders("3,4");
+            this.orderCounts.count12 = await getOrders("1,2");
         },
     },
 };
@@ -281,46 +281,46 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=4,5"
+                                to="/orders?offsets=5,6"
                                 class="nav-link"
-                                data-key="t-d54"
+                                data-key="t-d56"
                             >
-                                5 or 4 days before
+                                5 or 6 days before
                                 <span
                                     class="badge bg-danger"
-                                    v-if="orderCounts.count45 > 0"
+                                    v-if="orderCounts.count56 > 0"
                                 >
-                                    {{ orderCounts.count45 }}
+                                    {{ orderCounts.count56 }}
                                 </span>
                             </router-link>
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=2,3"
+                                to="/orders?offsets=3,4"
                                 class="nav-link"
-                                data-key="t-d32"
+                                data-key="t-d34"
                             >
-                                3 or 2 days before
+                                3 or 4 days before
                                 <span
                                     class="badge bg-danger"
-                                    v-if="orderCounts.count23 > 0"
+                                    v-if="orderCounts.count34 > 0"
                                 >
-                                    {{ orderCounts.count23 }}
+                                    {{ orderCounts.count34 }}
                                 </span>
                             </router-link>
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=1"
+                                to="/orders?offsets=1,2"
                                 class="nav-link"
-                                data-key="t-d1"
+                                data-key="t-d12"
                             >
-                                1 day before
+                                1 or 2 days before
                                 <span
                                     class="badge bg-danger"
-                                    v-if="orderCounts.count1 > 0"
+                                    v-if="orderCounts.count12 > 0"
                                 >
-                                    {{ orderCounts.count1 }}
+                                    {{ orderCounts.count12 }}
                                 </span>
                             </router-link>
                         </li>
