@@ -90,6 +90,38 @@
                                                         </tr>
                                                     @endif
                                                 @endforeach
+                                                @if (isset($order->shippingMethod))
+                                                    <tr>
+                                                        <td>
+                                                            @if (isset($order->shippingMethod->method->name))
+                                                                <p style="margin: 0 0 5px 0;">1x
+                                                                    {{ $order->shippingMethod->method->name }}
+                                                                </p>
+                                                            @endif
+                                                        </td>
+                                                        <td style="text-align: right; width: 100px;">
+                                                            <p style="margin: 0 0 5px 0;">€
+                                                                {{ number_format($order->shippingMethod->total, 2, ',', '.') }}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if (isset($order->coupons) && $order->coupons->count() > 0)
+                                                    <tr>
+                                                        <td>
+                                                            <p style="margin: 0 0 5px 0;">1x
+                                                                @foreach ($order->coupons as $coupon)
+                                                                    {{ $coupon->code }}
+                                                                @endforeach
+                                                            </p>
+                                                        </td>
+                                                        <td style="text-align: right; width: 100px;">
+                                                            <p style="margin: 0 0 5px 0;">€
+                                                                -{{ number_format($order->subtotal - $order->total, 2, ',', '.') }}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
                                             </tbody>
                                         </table>
 
