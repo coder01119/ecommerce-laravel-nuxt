@@ -361,6 +361,27 @@
                         </td>
                     </tr>
                 @endif
+                @if (isset($order->coupons) && $order->coupons->count() > 0)
+                    <tr>
+                        <td>
+                            <p>1</p>
+                        </td>
+                        <td>
+                            <p>
+                                @foreach ($order->coupons as $coupon)
+                                    {{ $coupon->code }}
+                                @endforeach
+                            </p>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                            <p>€ -{{ number_format($order->subtotal - $order->total, 2, ',', '.') }}</p>
+                        </td>
+                        <td>
+                        </td>
+                    </tr>
+                @endif
             </tbody>
         </table>
 
