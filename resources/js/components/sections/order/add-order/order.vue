@@ -14,6 +14,7 @@ export default {
                 shipping_customer_id: null,
                 billing_customer_id: null,
                 status_id: null,
+                order_note: "",
             },
             submitted: false,
             dataEdit: false,
@@ -302,6 +303,20 @@ export default {
                                                 {{ status.name }}
                                             </option>
                                         </b-form-select>
+                                    </b-col>
+                                </b-row>
+                                <b-row class="mb-3">
+                                    <b-col>
+                                        <label
+                                            for="productCategories"
+                                            class="form-label"
+                                        >
+                                            Order Note
+                                        </label>
+
+                                        <b-form-textarea
+                                            v-model="event.order_note"
+                                        ></b-form-textarea>
                                     </b-col>
                                 </b-row>
                             </b-col>
