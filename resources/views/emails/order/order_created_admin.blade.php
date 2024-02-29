@@ -109,10 +109,26 @@
                                                 @if (isset($order->coupons) && $order->coupons->count() > 0)
                                                     <tr>
                                                         <td>
-                                                            <p style="margin: 0 0 5px 0;">1x
-                                                                @foreach ($order->coupons as $coupon)
-                                                                    {{ $coupon->code }}
-                                                                @endforeach
+                                                            <p style="margin: 0 0 5px 0;">1x Kortingscode
+
+
+                                                                @php
+                                                                    $output = '';
+
+                                                                    if ($order->coupons->count() > 0) {
+                                                                        $output .= " '";
+                                                                        $ind = 0;
+                                                                        foreach ($order->coupons as $key => $coupon) {
+                                                                            $output .= $coupon->code;
+                                                                            if ($ind !== $order->coupons->count() - 1) {
+                                                                                $output .= ', ';
+                                                                            }
+                                                                            $ind++;
+                                                                        }
+                                                                        $output .= "'";
+                                                                    }
+                                                                @endphp
+                                                                {{ $output }}
                                                             </p>
                                                         </td>
                                                         <td style="text-align: right; width: 100px;">
