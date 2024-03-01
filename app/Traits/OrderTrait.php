@@ -24,8 +24,6 @@ trait OrderTrait
                 if(!empty($line)){
                     $data = str_getcsv($line);
 
-                    return response()->json($data, 500);
-
                     if(!$orders->has($data[0])){
                         $orders->put($data[0], array(
                             "number" => $data[1],
@@ -35,7 +33,7 @@ trait OrderTrait
                             "status_id" => $data[30],
                             "created_at" => $data[31],
                             "invoice_number" => $data[25],
-                            "order_note" => $data[22],
+                            "order_note" => json_decode($data[22]),
                             "billing_data" => array(
                                 'first_name' => $data[2],
                                 'last_name' => $data[3], 
