@@ -23,10 +23,6 @@ use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\WebhookController;
-use App\Models\Coupon;
-use App\Models\Order;
-use App\Models\WoocommerceCoupon;
-use Automattic\WooCommerce\Client;
 
 /*
 |--------------------------------------------------------------------------
