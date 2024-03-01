@@ -12,21 +12,23 @@ This project was developed using Laravel 10 and Vue 3 with Vite.
 
 To initialize statuses table, run the Seeds
 
--   Pending payment
--   Processing
--   Retour ontvangen
--   Gecontroleerd
--   Unfinished order
--   Packed order
--   On hold
--   Onderweg
--   Cancelled
--   Refunded
--   Failed
--   Pending Quote
--   Expired Quote
--   Accepted Quote
--   Rejected Quote
+1 trash : Afval
+2 pending-payment : In afwachting van betaling
+3 processing : Verwerken
+4 retour-ontvangen : Retour ontvangen
+5 gecontroleerd : Gecontroleerd
+6 unfinished-order : Unfinished order
+7 packed-order : Ingepakte bestelling
+9 onderweg : Onderweg
+10 cancelled : Geannuleerd
+11 refunded : Refunded
+12 failed : Failed
+13 pending-quote : Pending Quote
+14 expired-quote : Expired Quote
+15 accepted-quote : Accepted Quote
+16 rejected-quote : Rejected Quote
+17 onderweg-terug : Onderweg terug
+18 pickup-ready : Klaar voor afhalen
 
 ### 2.2 QR Code Links
 
