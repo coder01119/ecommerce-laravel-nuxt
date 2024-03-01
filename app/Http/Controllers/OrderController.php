@@ -763,7 +763,6 @@ class OrderController extends Controller
                             "date_start" => $order['date_start'],
                             "date_end" => $order['date_end'],
                             "order_number" => $order["number"],
-                            "invoice_number" => $order['invoice_number'],
                             "order_note" => $order['order_note']
                         ]);
 
