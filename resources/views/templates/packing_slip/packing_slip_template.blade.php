@@ -258,7 +258,6 @@ function renderReserveItemList($reserveList, $productCount)
 
         <br />
         <br />
-        <br />
 
         {{-- Want to show order_note when order(date_end - date_start) is more then 1 day. --}}
         @if ($order->date_start && $order->date_end)
