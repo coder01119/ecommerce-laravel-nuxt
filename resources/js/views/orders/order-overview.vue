@@ -568,7 +568,9 @@ export default {
                                                             class="text-muted d-flex gap-2"
                                                             v-if="
                                                                 subItem.parent_id ==
-                                                                item.id
+                                                                    item.id &&
+                                                                subItem.quantity >
+                                                                    0
                                                             "
                                                         >
                                                             <p class="m-0">

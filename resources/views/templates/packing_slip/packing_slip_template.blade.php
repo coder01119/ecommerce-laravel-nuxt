@@ -259,7 +259,6 @@ function renderReserveItemList($reserveList, $productCount)
         <br />
         <br />
         <br />
-        <br />
 
         {{-- Want to show order_note when order(date_end - date_start) is more then 1 day. --}}
         @if ($order->date_start && $order->date_end)
@@ -268,7 +267,7 @@ function renderReserveItemList($reserveList, $productCount)
                 $dateEnd = \Carbon\Carbon::parse($order->date_end);
                 $diff = $dateStart->diffInDays($dateEnd);
             @endphp
-            @if ($diff > 1)
+            @if ($diff > 1 || $order->shippingMethod->method->id == 2)
                 <div>
                     <p
                         style="
