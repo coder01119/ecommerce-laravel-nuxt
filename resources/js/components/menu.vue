@@ -11,6 +11,7 @@ export default {
                 count56: 0,
                 count34: 0,
                 count12: 0,
+                countM3456: 0,
             },
         };
     },
@@ -234,6 +235,7 @@ export default {
             this.orderCounts.count56 = await getOrders("5,6");
             this.orderCounts.count34 = await getOrders("3,4");
             this.orderCounts.count12 = await getOrders("1,2");
+            this.orderCounts.countM3456 = await getOrders("-3,-4,-5,-6");
         },
     },
 };
@@ -321,6 +323,21 @@ export default {
                                     v-if="orderCounts.count12 > 0"
                                 >
                                     {{ orderCounts.count12 }}
+                                </span>
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders?offsets=-3,-4,-5,-6"
+                                class="nav-link"
+                                data-key="t-d-3456"
+                            >
+                                3, 4, 5 or 6 days after
+                                <span
+                                    class="badge bg-danger"
+                                    v-if="orderCounts.countM3456 > 0"
+                                >
+                                    {{ orderCounts.countM3456 }}
                                 </span>
                             </router-link>
                         </li>
