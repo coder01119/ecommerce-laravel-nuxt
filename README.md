@@ -67,7 +67,7 @@ Laten Bezorgen door Huurbijdaniek:
 
 ## 4. Usage
 
-1. Access the admin panel by visiting: `http://localhost:8000/`
+1. Access the admin panel by visiting: `http://127.0.0.1:8000/`
 2. Provide your credentials to log in.
 3. Explore and use the various features of the admin panel.
 
