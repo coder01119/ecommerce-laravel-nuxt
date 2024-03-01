@@ -11,6 +11,7 @@ export default {
                 count56: 0,
                 count34: 0,
                 count12: 0,
+                countM3456: 0,
             },
         };
     },
