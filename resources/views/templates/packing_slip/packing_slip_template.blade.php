@@ -255,6 +255,40 @@ function renderReserveItemList($reserveList, $productCount)
                 {{ $order->shippingMethod->method->watermark }}
             </p>
         </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+
+        {{-- Want to show order_note when order(date_end - date_start) is more then 1 day. --}}
+        @if ($order->date_start && $order->date_end)
+            @php
+                $dateStart = \Carbon\Carbon::parse($order->date_start);
+                $dateEnd = \Carbon\Carbon::parse($order->date_end);
+                $diff = $dateStart->diffInDays($dateEnd);
+            @endphp
+            @if ($diff > 1)
+                <div>
+                    <p
+                        style="
+                        text-indent: 0pt;
+                        text-align: left;
+                        color: black;
+                        font-family: 'Arial Black', sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        text-decoration: none;
+                        font-size: 13.5pt;
+                    ">
+                        Opmerkingen:
+                    </p>
+                    <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                        {{ $order->order_note }}
+                    </p>
+                </div>
+            @endif
+        @endif
     </div>
 </body>
 
