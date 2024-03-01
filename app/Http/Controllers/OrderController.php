@@ -762,10 +762,8 @@ class OrderController extends Controller
                         $order_object->fill([
                             "date_start" => $order['date_start'],
                             "date_end" => $order['date_end'],
-                            "status_id" => $order["status_id"],
                             "order_number" => $order["number"],
                             "invoice_number" => $order['invoice_number'],
-                            "created_at" => $order['created_at'],
                             "order_note" => $order['order_note']
                         ]);
 
