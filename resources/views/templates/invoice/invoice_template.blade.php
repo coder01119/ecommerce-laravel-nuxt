@@ -506,10 +506,15 @@
         <br />
         <br />
 
-        <p style="color: #0093dd; font-size: 18px; font-weight: 700">
-            Opmerkingen:
-        </p>
+        <div>
+            <p style="color: #0093dd; font-size: 18px; font-weight: 700">
+                Opmerkingen:
+            </p>
 
+            <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
+                {{ $order->order_note }}
+            </p>
+        </div>
         <br />
         <br />
         <br />
