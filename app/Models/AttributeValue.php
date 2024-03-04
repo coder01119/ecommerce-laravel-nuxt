@@ -17,6 +17,10 @@ class AttributeValue extends Model
         "value",
     ];
 
+    protected $with = [
+        "attribute"
+    ];
+
     public function attribute(): BelongsTo {
         return $this->belongsTo(Attribute::class, "attribute_id");
     }
