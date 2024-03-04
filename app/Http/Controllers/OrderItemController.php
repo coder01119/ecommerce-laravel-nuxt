@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AttachAttributeValueRequest;
 use App\Http\Requests\StoreOrderItemRequest;
 use App\Http\Requests\UpdateOrderItemRequest;
+use App\Models\AttributeValue;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -192,5 +194,25 @@ class OrderItemController extends Controller
         return response()->json($order->load(["items"]), 201, array(
             "Connection" => "close"
         ));
+    }
+
+    public function attachAttributeValue(AttachAttributeValueRequest $request, OrderItem $order_item){
+        $validated = $request->validated();
+
+        $attribute_value = AttributeValue::find($validated['attribute_value_id']);
+
+        $order_item->attributesValues()->attach($attribute_value);
+
+        $order_item->saveQuietly();
+
+        return response()->json($order_item->order()->get(), 201);
+    }
+
+    public function detachAttributeValue(OrderItem $order_item, AttributeValue $attribute_value){
+        $order_item->attributesValues()->detach($attribute_value);
+
+        $order_item->saveQuietly();
+
+        return response()->json($order_item->order()->get(), 201);
     }
 }

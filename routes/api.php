@@ -159,6 +159,9 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/items", "store");
             Route::put("{order}/items/{order_item}", "update");
             Route::delete("{order}/items/{order_item}", "destroy");
+
+            Route::post("items/{order_item}/attributes/attach", "attachAttributeValue");
+            Route::post("items/{order_item}/attributes/{attribute_value}/detach", "detachAttributeValue");
         });
     });
 
