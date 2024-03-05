@@ -6,9 +6,12 @@ use App\Http\Requests\StoreCouponRequest;
 use App\Http\Requests\UpdateCouponRequest;
 use App\Models\Coupon;
 use App\Models\WoocommerceCoupon;
+use App\Traits\OrderTrait;
 
 class CouponController extends Controller
 {
+    use OrderTrait;
+
     public function index()
     {
         $coupons = Coupon::all();
@@ -49,6 +52,10 @@ class CouponController extends Controller
             $coupon->fill($validated)->saveQuietly();
         }else{
             $coupon->fill($validated)->save();
+        }
+
+        foreach($coupon->orders()->get() as $order){
+            $this->recalculateOrderDiscounts($order);
         }
 
         return response()->json($coupon, 201);
