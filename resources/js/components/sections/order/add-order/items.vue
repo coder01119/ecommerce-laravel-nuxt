@@ -1,5 +1,6 @@
 <script>
 import { toast } from "vue3-toastify";
+import Swal from "sweetalert2";
 import api from "../../../../utils/api";
 
 export default {
@@ -26,6 +27,7 @@ export default {
                 quantity: "",
                 total: "",
                 parent_id: "",
+                attribute_value_id: "",
             },
         };
     },
@@ -166,7 +168,6 @@ export default {
                             );
                             this.setOrder(data);
                             this.itemModal = false;
-                            // this.switchTab(2)
                         })
                         .catch(({ response: { data } }) => {
                             console.log("Error", data);
@@ -186,6 +187,7 @@ export default {
         },
 
         editDetails(data) {
+            console.log("data", data);
             this.dataEdit = true;
             this.itemModal = true;
             this.event = { ...data };
@@ -203,7 +205,67 @@ export default {
             this.deleteModal = true;
             this.event.id = data.id;
         },
+        async addAttributeValue(attribute) {
+            await api
+                .post(`/orders/items/${this.event.id}/attributes/attach`, {
+                    attribute_value_id: this.event.attribute_value_id,
+                })
+                .then(({ data }) => {
+                    console.log("data", data);
+                    toast.success("Attributes added successfully.");
+                    this.setOrder(data);
+                    this.event = data.items.find(
+                        (item) => item.id == this.event.id
+                    );
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {});
+        },
+        async detachAttributeValue(value) {
+            console.log("value", value);
 
+            Swal.fire({
+                title: "Are you sure?",
+                text: "You won't be able to revert this!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#34c38f",
+                cancelButtonColor: "#f46a6a",
+                confirmButton: "me-2",
+                confirmButtonText: "Yes, detach it!",
+            }).then((result) => {
+                if (result.value) {
+                    // Add customer data
+                    api.post(
+                        `/orders/items/${this.event.id}/attributes/${value.id}/detach`
+                    )
+                        .then(async ({ data }) => {
+                            toast.success(
+                                "The item has been deleted successfully"
+                            );
+                            this.setOrder(data);
+                            this.event = data.items.find(
+                                (item) => item.id == this.event.id
+                            );
+                        })
+                        .catch(({ response: { data } }) => {
+                            console.log("Error", data);
+                            for (let key in data) {
+                                let values = data[key];
+
+                                for (let i = 0; i < values.length; i++) {
+                                    toast.error(`${values[i]}`);
+                                }
+                            }
+                        })
+                        .finally(() => {
+                            //
+                        });
+                }
+            });
+        },
         deleteData() {
             if (this.event.id) {
                 // Add customer data
@@ -281,6 +343,7 @@ export default {
                                     <th>Quantity</th>
                                     <th>Total</th>
                                     <th>Tax</th>
+                                    <th>Attribute Values</th>
                                     <th>Parent Item</th>
                                     <th>Action</th>
                                 </tr>
@@ -301,6 +364,19 @@ export default {
                                     </td>
                                     <td>
                                         {{ formatPriceToEUR(data.tax_total) }}
+                                    </td>
+                                    <td>
+                                        <div
+                                            class="d-flex justify-content-start flex-wrap gap-1 mt-2"
+                                        >
+                                            <span
+                                                v-for="sav of data?.attributes_values"
+                                                :key="sav.id"
+                                                class="multiselect-tag fs-6 px-2"
+                                            >
+                                                {{ sav.value }}
+                                            </span>
+                                        </div>
                                     </td>
                                     <td>{{ data.parent_id }}</td>
                                     <td>
@@ -382,8 +458,9 @@ export default {
                                             href="#"
                                             data-i="1"
                                             data-page="10"
-                                            >{{ pageNumber }}</b-link
                                         >
+                                            {{ pageNumber }}
+                                        </b-link>
                                     </li>
                                 </ul>
                                 <b-link
@@ -480,6 +557,66 @@ export default {
                     v-model="event.quantity"
                     :class="{ 'is-invalid': submitted && !event.quantity }"
                 />
+            </div>
+            <div class="mb-3" v-if="dataEdit">
+                <label for="total-field" class="form-label">
+                    Atribute Values
+                </label>
+                <div class="d-flex gap-2">
+                    <b-form-select
+                        class="form-select"
+                        aria-label=".form-select-sm example"
+                        v-model="event.attribute_value_id"
+                    >
+                        <option></option>
+                        <option
+                            v-for="attribute of event?.product
+                                ?.attribute_values"
+                            :key="attribute.id"
+                            :value="attribute.id"
+                            :disabled="
+                                event?.attributes_values.some(
+                                    (item) => item.value === attribute.value
+                                )
+                            "
+                        >
+                            {{ attribute.value }}
+                            <small
+                                v-if="
+                                    event?.attributes_values.some(
+                                        (item) => item.value === attribute.value
+                                    )
+                                "
+                            >
+                                (Selected)
+                            </small>
+                        </option>
+                    </b-form-select>
+                    <b-button variant="primary" @click="addAttributeValue()">
+                        Add
+                    </b-button>
+                </div>
+                <div class="d-flex justify-content-start flex-wrap gap-1 mt-2">
+                    <span
+                        v-for="sav of event?.attributes_values"
+                        :key="sav.id"
+                        class="multiselect-tag fs-6"
+                    >
+                        {{ sav.value }}
+                        <span
+                            class="multiselect-tag-remove cursor-pointer"
+                            @click="detachAttributeValue(sav)"
+                        >
+                            <span class="multiselect-tag-remove-icon"> </span>
+                        </span>
+                    </span>
+                    <span
+                        class="p-4"
+                        v-if="this.product?.attribute_values?.length == 0"
+                    >
+                        There is no attribute for this product.
+                    </span>
+                </div>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
