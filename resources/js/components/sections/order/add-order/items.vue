@@ -367,15 +367,12 @@ export default {
                                     </td>
                                     <td>
                                         <div
-                                            class="d-flex justify-content-start flex-wrap gap-1 mt-2"
+                                            v-for="sav of data?.attributes_values"
+                                            :key="sav.id"
+                                            class=""
                                         >
-                                            <span
-                                                v-for="sav of data?.attributes_values"
-                                                :key="sav.id"
-                                                class="multiselect-tag fs-6 px-2"
-                                            >
-                                                {{ sav.value }}
-                                            </span>
+                                            {{ sav.attribute.name }}:
+                                            {{ sav.value }}
                                         </div>
                                     </td>
                                     <td>{{ data.parent_id }}</td>
@@ -441,8 +438,9 @@ export default {
                                     href="#"
                                     :disabled="page <= 1"
                                     @click="page--"
-                                    >Previous</b-link
                                 >
+                                    Previous
+                                </b-link>
                                 <ul class="pagination listjs-pagination mb-0">
                                     <li
                                         :class="{
@@ -546,9 +544,9 @@ export default {
                 </b-form-select>
             </div>
             <div class="mb-3">
-                <label for="quantity-field" class="form-label"
-                    >Quantity *</label
-                >
+                <label for="quantity-field" class="form-label">
+                    Quantity *
+                </label>
                 <input
                     type="number"
                     id="quantity-field"
@@ -602,6 +600,7 @@ export default {
                         :key="sav.id"
                         class="multiselect-tag fs-6"
                     >
+                        {{ sav.attribute.name }}:
                         {{ sav.value }}
                         <span
                             class="multiselect-tag-remove cursor-pointer"
