@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Quote;
 use Illuminate\Support\Facades\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class EmailController extends Controller
 {
@@ -35,15 +36,13 @@ class EmailController extends Controller
                 $templatePath = 'emails.order.order_created_admin';
 
                 if (View::exists($templatePath)) {
-                    // $order = Order::find('1976')->first();
-                    $order = Order::find(8016);
+                    $order = Order::find(8089);
 
                     $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
                     if (isset($order->shippingMethod->data)) {
                         $order->shippingMethod->data = json_decode($order->shippingMethod->data);
                     }
-
                     $template = View::make($templatePath, ['order' => $order])->render();
                     return response()->json(['template' => $template]);
                 }

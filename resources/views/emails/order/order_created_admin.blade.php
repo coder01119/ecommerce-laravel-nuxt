@@ -57,20 +57,29 @@
                                             <tbody>
                                                 @foreach ($order->items as $item)
                                                     @if (!$item->product->parent_id)
-                                                        <tr>
+                                                        <tr style="vertical-align: baseline !important;">
                                                             <td>
                                                                 <p style="margin: 0;">
                                                                     @php
                                                                         $output = '1x ';
                                                                         $output .= $item->product->name;
 
-                                                                        $subItems = $order->items->where('product.parent_id', $item->product->id)->where('quantity', '>', 0);
+                                                                        $subItems = $order->items
+                                                                            ->where(
+                                                                                'product.parent_id',
+                                                                                $item->product->id,
+                                                                            )
+                                                                            ->where('quantity', '>', 0);
 
                                                                         if ($subItems->count() > 0) {
                                                                             $output .= ' (';
                                                                             $ind = 0;
                                                                             foreach ($subItems as $key => $subItem) {
-                                                                                $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
+                                                                                $output .=
+                                                                                    $subItem->quantity .
+                                                                                    ' ' .
+                                                                                    ($subItem->product->short_name ??
+                                                                                        $subItem->product->name);
                                                                                 if ($ind !== $subItems->count() - 1) {
                                                                                     $output .= ', ';
                                                                                 }
@@ -81,6 +90,32 @@
                                                                     @endphp
                                                                     {{ $output }}
                                                                 </p>
+
+                                                                @if (isset($item->attributesValues) && $item->attributesValues->count() > 0)
+                                                                    @php
+                                                                        $attributes = [];
+                                                                        foreach ($item->attributesValues as $value) {
+                                                                            $name = $value->attribute->name;
+                                                                            if (!isset($attributes[$name])) {
+                                                                                $attributes[$name] = [];
+                                                                            }
+                                                                            $attributes[$name][] = $value->value;
+                                                                        }
+                                                                        $output = '';
+                                                                        foreach ($attributes as $name => $values) {
+                                                                            $output .= '<p style="margin: 0;">';
+                                                                            $output .=
+                                                                                $name .
+                                                                                ': ' .
+                                                                                implode(', ', $values) .
+                                                                                ' ';
+                                                                            $output .= '</p>';
+                                                                        }
+                                                                    @endphp
+                                                                    <div style="margin-left: 20px;">
+                                                                        {!! $output !!}
+                                                                    </div>
+                                                                @endif
                                                             </td>
                                                             <td style="text-align: right; width: 100px;">
                                                                 <p style="text-wrap: nowrap; margin: 0;">
