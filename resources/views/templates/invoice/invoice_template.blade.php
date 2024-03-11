@@ -145,7 +145,7 @@
     function calculateDiffDate($date, $diff)
     {
         $updatedDate = strtotime("$date $diff days");
-    
+
         if ($diff != 0) {
             while (date('w', $updatedDate) == 0) {
                 if ($diff > 0) {
@@ -155,7 +155,7 @@
                 }
             }
         }
-    
+
         return date('d F Y', $updatedDate);
     }
     ?>
@@ -186,6 +186,9 @@
         <table style="width: 100%">
             <tr>
                 <td style="width: 385px;">
+                    <p>
+                        {{ $order->billingCustomer->company }}
+                    </p>
                     <p>
                         {{ $order->billingCustomer->first_name }}
                         {{ $order->billingCustomer->last_name }}
@@ -292,13 +295,18 @@
                                         $output = '';
                                         $output .= $item->product->name;
 
-                                        $subItems = $order->items->where('product.parent_id', $item->product->id)->where('quantity', '>', 0);
+                                        $subItems = $order->items
+                                            ->where('product.parent_id', $item->product->id)
+                                            ->where('quantity', '>', 0);
 
                                         if ($subItems->count() > 0) {
                                             $output .= ' (';
                                             $ind = 0;
                                             foreach ($subItems as $key => $subItem) {
-                                                $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
+                                                $output .=
+                                                    $subItem->quantity .
+                                                    ' ' .
+                                                    ($subItem->product->short_name ?? $subItem->product->name);
                                                 if ($ind !== $subItems->count() - 1) {
                                                     $output .= ', ';
                                                 }
@@ -309,14 +317,28 @@
                                     @endphp
                                     {{ $output }}
                                 </p>
-                                {{-- @foreach ($order->items as $subItem)
-                                    @if ($item->id == $subItem->parent_id)
-                                        <p>
-                                            {{ $subItem->product->name }}:
-                                            {{ $subItem->quantity }}
-                                        </p>
-                                    @endif
-                                @endforeach --}}
+
+                                @if (isset($item->attributesValues) && $item->attributesValues->count() > 0)
+                                    @php
+                                        $attributes = [];
+                                        foreach ($item->attributesValues as $value) {
+                                            $name = $value->attribute->name;
+                                            if (!isset($attributes[$name])) {
+                                                $attributes[$name] = [];
+                                            }
+                                            $attributes[$name][] = $value->value;
+                                        }
+                                        $output = '';
+                                        foreach ($attributes as $name => $values) {
+                                            $output .= '<p style="margin: 0;">';
+                                            $output .= $name . ': ' . implode(', ', $values) . ' ';
+                                            $output .= '</p>';
+                                        }
+                                    @endphp
+                                    <div>
+                                        {!! $output !!}
+                                    </div>
+                                @endif
                             </td>
                             <td>
                                 <p>€ {{ number_format($item->total, 2, ',', '.') }}</p>
