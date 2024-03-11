@@ -164,7 +164,30 @@ function renderReserveItemList($reserveList, $productCount)
                     @foreach ($orderItem->product->packingItems as $packing_item)
                         @if ($packing_item->count > 0)
                             <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">
-                                {{ $packing_item->count }} {{ $packing_item->name }}
+                                {{ $packing_item->count }}
+                                @if ($packing_item->name === 'Leeftijdsbord')
+                                    @if (isset($orderItem->attributesValues) && $orderItem->attributesValues->count() > 0)
+                                        @php
+                                            $attributes = [];
+                                            foreach ($orderItem->attributesValues as $value) {
+                                                $name = $value->attribute->name;
+                                                if (!isset($attributes[$name])) {
+                                                    $attributes[$name] = [];
+                                                }
+                                                $attributes[$name][] = $value->value;
+                                            }
+                                            $output = '';
+                                            foreach ($attributes as $name => $values) {
+                                                $output .= '<span style="margin-right: 5px;">';
+                                                $output .= $name . ': ' . implode(', ', $values) . ' ';
+                                                $output .= '</span>';
+                                            }
+                                        @endphp
+                                        {!! $output !!}
+                                    @endif
+                                @else
+                                    {{ $packing_item->name }}
+                                @endif
                             </p>
                         @endif
                     @endforeach
