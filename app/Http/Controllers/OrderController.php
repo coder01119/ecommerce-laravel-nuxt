@@ -676,7 +676,6 @@ class OrderController extends Controller
                                 "total" => 0,
                                 "subtotal" => 0,
                                 "order_number" => $order["number"],
-                                "invoice_number" => $order['invoice_number'],
                                 "created_at" => $order['created_at'],
                                 "is_published" => 0,
                                 "order_note" => $order['order_note']
