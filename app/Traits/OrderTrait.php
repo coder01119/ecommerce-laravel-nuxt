@@ -31,7 +31,6 @@ trait OrderTrait
                             "date_end" => $data[24],
                             "status_id" => $data[30],
                             "created_at" => $data[31],
-                            "invoice_number" => $data[25],
                             "order_note" => json_decode($data[22]),
                             "billing_data" => array(
                                 'first_name' => $data[2],
@@ -58,13 +57,13 @@ trait OrderTrait
                                 'company' => $data[21]
                             ),
                             "payment" => array(
-                                "payment_method_id" => $data[26],
-                                "transaction_id" => $data[27],
-                                "paid" => $data[28]
+                                "payment_method_id" => $data[25],
+                                "transaction_id" => $data[26],
+                                "paid" => $data[27]
                             ),
                             "shipping" => array(
-                                "shipping_method_id" => $data[29],
-                                "data" => $data[30]
+                                "shipping_method_id" => $data[28],
+                                "data" => $data[29]
                             ),
                             "items" => collect(array(
                                 
@@ -72,21 +71,21 @@ trait OrderTrait
                         ));
                     }
 
-                    if(!empty($data[33]) && !$orders[$data[0]]["items"]->has($data[33])){
+                    if(!empty($data[32]) && !$orders[$data[0]]["items"]->has($data[32])){
                         $item_data = array(
-                            "product_id" => $data[35],
-                            "quantity" => $data[36],
+                            "product_id" => $data[34],
+                            "quantity" => $data[35],
                             "components" => collect(array())
                         );
 
-                        $orders[$data[0]]["items"]->put($data[33], $item_data);
-                    }else if(!empty($data[34]) && $orders[$data[0]]["items"]->has($data[34])){
+                        $orders[$data[0]]["items"]->put($data[32], $item_data);
+                    }else if(!empty($data[33]) && $orders[$data[0]]["items"]->has($data[33])){
                         $item_data = array(
-                            "product_id" => $data[35],
-                            "quantity" => $data[36],
+                            "product_id" => $data[34],
+                            "quantity" => $data[35],
                         );
 
-                        $orders[$data[0]]["items"][$data[34]]['components']->push($item_data);
+                        $orders[$data[0]]["items"][$data[33]]['components']->push($item_data);
                     }
                 }
                 
