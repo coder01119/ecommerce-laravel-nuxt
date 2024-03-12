@@ -658,15 +658,7 @@ class OrderController extends Controller
                                     "company" => $order['shipping_data']['company']
                                 ]);
                             }
-    
-                            if (Order::where("invoice_number", $order["invoice_number"])->exists()) {
-                                $invoice_duplicate = Order::where("invoice_number", $order["invoice_number"])->first();
-    
-                                $invoice_duplicate->invoice_number = Order::max("invoice_number") + 1;
-    
-                                $invoice_duplicate->saveQuietly();
-                            }
-    
+                            
                             $order_object = Order::create([
                                 "billing_customer_id" => $billing_customer->id,
                                 "shipping_customer_id" => $shipping_customer->id,
