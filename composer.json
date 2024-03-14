@@ -15,6 +15,7 @@
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.2",
         "milon/barcode": "^10.0",
+        "spatie/laravel-webhook-client": "^3.3",
         "teampickr/php-google-maps-distance-matrix": "^0.6.0"
     },
     "require-dev": {

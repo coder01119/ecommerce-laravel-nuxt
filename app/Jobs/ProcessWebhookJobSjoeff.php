@@ -1,22 +1,44 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Jobs;
 
-use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
-use Illuminate\Http\Request;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class WebhookController extends Controller
+use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
+use Spatie\WebhookClient\Models\WebhookCall;
+
+class ProcessWebhookJobSjoeff extends ProcessWebhookJob implements ShouldQueue
 {
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function handle_sjoeff_webhook(Request $request)
+    public WebhookCall $webhookCall;
+
+    /**
+     * Create a new job instance.
+     */
+    public function __construct(WebhookCall $webhookCall)
     {
-        $data = $request->all();
-        Log::info('** Webhook received' . json_encode($data));
+        $this->webhookCall = $webhookCall;
+    }
 
+    /**
+     * Execute the job.
+     */
+    public function handle(): void
+    {
+        //
+        Log::info('** Webhook received' . json_encode($this->webhookCall));
+
+        $data = $this->webhookCall->payload;
         // Retrieve the type from the received data
         $type = $data['type'];
 
@@ -56,10 +78,7 @@ class WebhookController extends Controller
             default:
                 break;
         }
-
-        return response()->json(['message' => 'Webshook received']);
     }
-
 
     private function mapSjoeffStatusIdToSelfId($statusId)
     {
