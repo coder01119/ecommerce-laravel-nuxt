@@ -22,7 +22,6 @@ use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
-use App\Http\Controllers\WebhookController;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,7 +44,7 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
-Route::post('webhook/sjoeff', [WebhookController::class, 'handle_sjoeff_webhook']);
+Route::webhooks('webhook/sjoeff', 'webhook/sjoeff');
 
 Route::middleware('auth:sanctum')->group(function () {
 
