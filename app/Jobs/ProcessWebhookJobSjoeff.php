@@ -48,32 +48,39 @@ class ProcessWebhookJobSjoeff extends ProcessWebhookJob implements ShouldQueue
             case 'label-created':
                 Log::info('**** Webhook type: ' . $type);
                 $value = $data['value'];
+
+                $orderNumber = $value['package']['order_number'];
+                $order = Order::where('order_number', $orderNumber)->first();
+
+                if (!$order) {
+                    Log::info('****** Order not found: ' . $orderNumber);
+                    return;
+                }
+                Log::info('****** Order found: ' . json_encode($order));
+
+                $waybill = $value['waybill'];
+                $order->waybill = $waybill;
+
                 $currentStatus = $value['package']['current_status'];
                 $statusId = $this->mapSjoeffStatusIdToSelfId($currentStatus);
                 Log::info('**** Status ID: ' . $statusId);
 
                 if ($statusId) {
-                    $orderNumber = $value['package']['order_number'];
-                    $order = Order::where('order_number', $orderNumber)->first();
-                    Log::info('****** Order found: ' . json_encode($order));
+                    Log::info('****** Order status from ' . $order->status_id . " to " . $statusId);
+                    if ($order->status_id != $statusId) {
+                        Log::info('******** Different Order Status from ' . $order->status_id . " to " . $statusId);
+                        $order->status_id = $statusId;
 
-                    if ($order) {
-                        Log::info('****** Order status from ' . $order->status_id . " to " . $statusId);
-                        if ($order->status_id != $statusId) {
-                            Log::info('******** Different Order Status from ' . $order->status_id . " to " . $statusId);
-                            $order->status_id = $statusId;
-                            $order->save();
-
-                            Log::info('******** Updated order status to ' . $statusId);
-                            OrderStatusHistory::create([
-                                "order_id" => $order->id,
-                                "status_id" => $statusId
-                            ]);
-                            Log::info('******** Created Order Status History ');
-                        }
+                        Log::info('******** Updated order status to ' . $statusId);
+                        OrderStatusHistory::create([
+                            "order_id" => $order->id,
+                            "status_id" => $statusId
+                        ]);
+                        Log::info('******** Created Order Status History ');
                     }
                 }
 
+                $order->save();
                 break;
             default:
                 break;

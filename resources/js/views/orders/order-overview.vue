@@ -344,9 +344,9 @@ export default {
             </b-col>
         </b-row>
 
-        <b-row>
+        <b-row class="">
             <b-col xxl="3" md="6">
-                <b-card no-body class="border-bottom border-2 border-secondary">
+                <b-card no-body class="">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
                             <b-card-title title-tag="h6" class="mb-3">
@@ -375,7 +375,7 @@ export default {
                 </b-card>
             </b-col>
             <b-col xxl="3" md="6">
-                <b-card no-body class="border-bottom border-2 border-secondary">
+                <b-card no-body class="">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
                             <b-card-title title-tag="h6" class="mb-3">
@@ -404,7 +404,7 @@ export default {
                 </b-card>
             </b-col>
             <b-col xxl="3" md="6">
-                <b-card no-body class="border-bottom border-2 border-info">
+                <b-card no-body class="">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
                             <b-card-title title-tag="h6" class="mb-3">
@@ -435,7 +435,7 @@ export default {
                                 </p>
                             </div>
                             <p
-                                class="text-muted mb-0"
+                                class="text-muted mb-1"
                                 v-if="
                                     order?.shipping_method?.data
                                         ?.sjoeff_pickup_point
@@ -458,13 +458,27 @@ export default {
                                         ?.sjoeff_pickup_point?.country
                                 }}
                             </p>
-                            <p class="text-muted mb-0" v-else><br /></p>
+                            <p class="text-muted mb-1">
+                                <a
+                                    :href="
+                                        'https://jouw.postnl.nl/track-and-trace/' +
+                                        order.waybill +
+                                        '-NL-' +
+                                        order?.billing_customer?.zipcode
+                                    "
+                                    target="_blank"
+                                    v-if="order?.waybill"
+                                    class="m-0 p-0"
+                                >
+                                    {{ order.waybill }}
+                                </a>
+                            </p>
                         </div>
                     </b-card-body>
                 </b-card>
             </b-col>
             <b-col xxl="3" md="6">
-                <b-card no-body class="border-bottom border-2">
+                <b-card no-body class="">
                     <b-card-body class="d-flex gap-3">
                         <div class="flex-grow-1">
                             <b-card-title title-tag="h6" class="mb-3">
