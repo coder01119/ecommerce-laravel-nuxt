@@ -170,9 +170,13 @@ export default {
                 ? "&start_date_offsets=" + this.$route.query.offsets
                 : "";
 
+            const status_not_in = this.$route.query.status_not_in
+                ? "&status_not_in=" + this.$route.query.status_not_in
+                : "";
+
             await api
                 .get(
-                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}`
+                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}`
                 )
                 .then(({ data }) => {
                     this.orders = data;

@@ -11,7 +11,7 @@ export default {
                 count56: 0,
                 count34: 0,
                 count12: 0,
-                countM3456: 0,
+                countM2: 0,
             },
         };
     },
@@ -225,9 +225,9 @@ export default {
         },
 
         async getOrderCounts() {
-            const getOrders = async (offsets) => {
+            const getOrders = async (offsets, status_not_in = "") => {
                 const res = await api.get(
-                    `/orders?limit=10&page=1&start_date_offsets=${offsets}`
+                    `/orders?limit=10&page=1&start_date_offsets=${offsets}&status_not_in=${status_not_in}`
                 );
                 return res.data.total;
             };
@@ -235,7 +235,7 @@ export default {
             this.orderCounts.count56 = await getOrders("5,6");
             this.orderCounts.count34 = await getOrders("3,4");
             this.orderCounts.count12 = await getOrders("1,2");
-            this.orderCounts.countM3456 = await getOrders("-3,-4,-5,-6");
+            this.orderCounts.countM2 = await getOrders("-2", "5");
         },
     },
 };
@@ -328,16 +328,16 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=-3,-4,-5,-6"
+                                to="/orders?offsets=-2&status_not_in=5"
                                 class="nav-link"
-                                data-key="t-d-3456"
+                                data-key="t-d-2"
                             >
-                                3, 4, 5 or 6 days after
+                                2 days after
                                 <span
                                     class="badge bg-danger"
-                                    v-if="orderCounts.countM3456 > 0"
+                                    v-if="orderCounts.countM2 > 0"
                                 >
-                                    {{ orderCounts.countM3456 }}
+                                    {{ orderCounts.countM2 }}
                                 </span>
                             </router-link>
                         </li>
