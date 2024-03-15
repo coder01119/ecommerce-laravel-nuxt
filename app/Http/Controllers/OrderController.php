@@ -37,7 +37,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets"]))
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in"]))
             ->orderBy('created_at', 'desc');
 
         if ($request->exists('payment_status')) {
@@ -49,6 +49,13 @@ class OrderController extends Controller
                 // If the payment status is 0, exclude any orders with a status of cancelled. 10
                 $orders = $orders->where('status_id', '!=', 10);
             }
+        }
+
+        // Filter by status not in
+        if ($request->exists('status_not_in')) {
+            $status_not_in = $request->input('status_not_in');
+            $status_not_in = array_map('intval', explode(',', $status_not_in));
+            $orders = $orders->whereNotIn('status_id', $status_not_in);
         }
 
         // For filtering start date with date offsets like 4,5
@@ -621,7 +628,7 @@ class OrderController extends Controller
             $woocommerce = resolve("woocommerce");
 
             foreach ($orders as $order_id => $order) {
-                if($order['items']->count() > 0){
+                if ($order['items']->count() > 0) {
                     if (!Order::where("order_number", $order["number"])->exists()) {
 
                         try {
@@ -638,7 +645,7 @@ class OrderController extends Controller
                                 "phone" => $order['billing_data']['phone'],
                                 "company" => $order['billing_data']['company']
                             ]);
-    
+
                             $shipping_customer = $billing_customer;
                             if (
                                 $order['billing_data']['email'] != $order['shipping_data']['email']
@@ -658,7 +665,15 @@ class OrderController extends Controller
                                     "company" => $order['shipping_data']['company']
                                 ]);
                             }
-                            
+
+                            if (Order::where("invoice_number", $order["invoice_number"])->exists()) {
+                                $invoice_duplicate = Order::where("invoice_number", $order["invoice_number"])->first();
+
+                                $invoice_duplicate->invoice_number = Order::max("invoice_number") + 1;
+
+                                $invoice_duplicate->saveQuietly();
+                            }
+
                             $order_object = Order::create([
                                 "billing_customer_id" => $billing_customer->id,
                                 "shipping_customer_id" => $shipping_customer->id,
@@ -673,33 +688,33 @@ class OrderController extends Controller
                                 "is_published" => 0,
                                 "order_note" => $order['order_note']
                             ]);
-    
+
                             if (!empty($order_object)) {
                                 OrderStatusHistory::create([
                                     "order_id" => $order_object->id,
                                     "status_id" => $order["status_id"]
                                 ]);
-    
+
                                 $order_object->woocommerceOrder()->save(new WoocommerceOrder([
                                     "woocommerce_order_id" => $order_id
                                 ]));
-    
+
                                 $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
                                 $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
-    
+
                                 foreach ($order['items'] as $item) {
                                     $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
-    
+
                                     if (count($item['components'])) {
                                         foreach ($item['components'] as $component_item) {
                                             $this->addItemToOrder($order_object, $component_item['product_id'], $component_item['quantity'], $order_item->id);
                                         }
                                     }
                                 }
-    
+
                                 $order_object->is_published = 1;
                                 $order_object->save();
-    
+
                                 $woocommerce->sendRequest("orders/" . $order_id, array(
                                     "meta_data" => array(
                                         array(
@@ -712,7 +727,7 @@ class OrderController extends Controller
                         } catch (Exception $e) {
                             continue;
                         }
-                    }else{
+                    } else {
                         $order_object = Order::where("order_number", $order["number"])->first();
 
                         $order_object->billingCustomer()->update([
@@ -747,7 +762,7 @@ class OrderController extends Controller
                                 "company" => $order['shipping_data']['company']
                             ]);
                         }
-                        
+
                         $order_object->fill([
                             "date_start" => $order['date_start'],
                             "date_end" => $order['date_end'],
