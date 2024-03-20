@@ -36,6 +36,7 @@ class OrderItemController extends Controller
             $order_item = $order->items()->where("product_id", $request["product_id"])->first();
 
             $validated["quantity"] = $order_item->quantity + $validated['quantity'];
+            $validated['parent_id'] = $order_item->parent_id;
         }
 
         $product = Product::find($request["product_id"]);
