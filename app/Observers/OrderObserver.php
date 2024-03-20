@@ -3,9 +3,11 @@
 namespace App\Observers;
 
 use App\Integrations\SjoeffIntegration;
+use App\Integrations\WeFactIntegration;
 use App\Mail\OrderCreated;
 use App\Mail\OrderCreatedAdmin;
 use App\Models\Order;
+use App\Traits\WeFactTrait;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Exception;
@@ -14,12 +16,14 @@ use Illuminate\Support\Facades\Mail;
 
 class OrderObserver
 {
+
+    use WeFactTrait;
     /**
      * Handle the Order "created" event.
      */
     public function created(Order $order): void
     {
-        //
+        $this->syncInvoice($order);
     }
 
     /**
@@ -27,32 +31,38 @@ class OrderObserver
      */
     public function updated(Order $order): void
     {
-        if ($order->isDirty('is_published')) {
-            Log::info("Order updated: " . $order->id . " - " . $order->is_published);
+        try {
+            if ($order->isDirty('is_published')) {
+                Log::info("Order updated: " . $order->id . " - " . $order->is_published);
 
-            $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+                $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
-            if (isset($order->shippingMethod->data)) {
-                $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+                if (isset($order->shippingMethod->data)) {
+                    $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+                }
+
+                $html = view('templates.invoice.invoice_template', compact('order'))->render();
+                $options = new Options();
+                $options->set('isRemoteEnabled', true);
+                $dompdf = new Dompdf($options);
+                $dompdf->setPaper('A4', 'portrait');
+                $dompdf->loadHtml($html);
+                $dompdf->render();
+                $pdf = $dompdf->output();
+
+                Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
+                Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order, $pdf));
+                Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
+                Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
+
+                $sjoeffIntegration = new SjoeffIntegration();
+                $sjoeffIntegration->sendPackage($order);
             }
-
-            $html = view('templates.invoice.invoice_template', compact('order'))->render();
-            $options = new Options();
-            $options->set('isRemoteEnabled', true);
-            $dompdf = new Dompdf($options);
-            $dompdf->setPaper('A4', 'portrait');
-            $dompdf->loadHtml($html);
-            $dompdf->render();
-            $pdf = $dompdf->output();
-
-            Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
-            Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order, $pdf));
-            Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
-            Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
-
-            $sjoeffIntegration = new SjoeffIntegration();
-            $sjoeffIntegration->sendPackage($order);
+        } catch (Exception $e) {
+            Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
         }
+
+        $this->syncInvoice($order);
 
         $woocommerce = resolve("woocommerce");
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
