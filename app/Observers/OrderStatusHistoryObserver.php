@@ -45,7 +45,7 @@ class OrderStatusHistoryObserver
                 $woocommerce_order = $order->woocommerceOrder()->first();
 
                 $woocommerce_data = array(
-                    "status" => $order->status()->first()->id,
+                    "status" => $order_history->status_id,
                 );
 
                 $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
