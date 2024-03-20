@@ -122,12 +122,12 @@ class OrderItemController extends Controller
             }
 
             $order->saveQuietly();
-        } else {
+        } else if(empty($order_item)){
             $validated['total'] = 0;
             $validated['subtotal'] = 0;
             $validated['tax_total'] = 0;
             $validated['price'] = 0;
-
+    
             $order_item = new OrderItem($validated);
             $order->items()->save($order_item);
         }
