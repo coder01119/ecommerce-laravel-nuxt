@@ -37,6 +37,14 @@ class OrderItemController extends Controller
 
             $validated["quantity"] = $order_item->quantity + $validated['quantity'];
             $validated['parent_id'] = $order_item->parent_id;
+
+            if(empty($validated['parent_id'])){
+                $order_item->fill($validated)->save();
+                
+                return response()->json($order->load("items"), 200, array(
+                    "Connection" => "close"
+                ));
+            }
         }
 
         $product = Product::find($request["product_id"]);
