@@ -24,9 +24,10 @@ class OrderObserver
      */
     public function updated(Order $order): void
     {
+        $this->syncInvoice($order);
+
         try {
             if ($order->isDirty('is_published')) {
-                $this->syncInvoice($order);
 
                 Log::info("Order updated: " . $order->id . " - " . $order->is_published);
 
@@ -58,17 +59,21 @@ class OrderObserver
         }
 
 
-        $woocommerce = resolve("woocommerce");
-        if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
-            $woocommerce_order = $order->woocommerceOrder()->first();
+        try {
+            $woocommerce = resolve("woocommerce");
+            if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
+                $woocommerce_order = $order->woocommerceOrder()->first();
 
-            $woocommerce_data = array(
-                "date_start" => $order->date_start,
-                "date_end" => $order->date_end,
-                "order_note" => $order->order_note
-            );
+                $woocommerce_data = array(
+                    "date_start" => $order->date_start,
+                    "date_end" => $order->date_end,
+                    "order_note" => $order->order_note
+                );
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            }
+        } catch (Exception $e) {
+            Log::error("OrderObsever- Error updating WooCommerce Order: " . $e->getMessage());
         }
     }
 

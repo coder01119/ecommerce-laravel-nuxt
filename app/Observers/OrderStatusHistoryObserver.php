@@ -38,16 +38,20 @@ class OrderStatusHistoryObserver
             Log::info($th->getMessage());
         }
 
-        $woocommerce = resolve("woocommerce");
-        if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
-            Log::info("OrderStatusHistoryObserver: Send order status to WooCommerce: " . json_encode($order->order_number) . " " . json_encode($order->status_id));
-            $woocommerce_order = $order->woocommerceOrder()->first();
+        try {
+            $woocommerce = resolve("woocommerce");
+            if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
+                Log::info("OrderStatusHistoryObserver: Send order status to WooCommerce: " . json_encode($order->order_number) . " " . json_encode($order->status_id));
+                $woocommerce_order = $order->woocommerceOrder()->first();
 
-            $woocommerce_data = array(
-                "status" => $order->status()->first()->id,
-            );
+                $woocommerce_data = array(
+                    "status" => $order->status()->first()->id,
+                );
 
-            $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
+            }
+        } catch (\Throwable $th) {
+            Log::error("OrderStatusHistoryObserver- Error updating WooCommerce Order: " . $th->getMessage());
         }
     }
 }
