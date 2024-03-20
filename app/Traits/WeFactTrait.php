@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Integrations\WeFactIntegration;
+use App\Models\Customer;
 use App\Models\Order;
 use Illuminate\Support\Facades\Log;
 
@@ -13,27 +14,67 @@ trait WeFactTrait
         try {
             $wefactIntegration = new WeFactIntegration();
 
-            // Get a debtor data
-            $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
-
+            $debtor = $this->syncDebtor($order->billingCustomer);
             if (!$debtor) {
-                Log::info("OrderObserver-Debtor Not Found");
-                $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
-                Log::info("OrderObserver-Debtor added: " . json_encode($debtor));
+                Log::info("WeFactTrait-Debtor Sync Failed");
+                return false;
             }
 
             $invoice = $wefactIntegration->showInvoice($order);
             if ($invoice) {
                 $invoice = $wefactIntegration->editInvoice($order);
-                Log::info("OrderObserver-Invoice edited: " . json_encode($invoice));
+                Log::info("WeFactTrait-Invoice edited: " . json_encode($invoice));
             } else {
                 $invoice = $wefactIntegration->addInvoice($order);
-                Log::info("OrderObserver-Invoice added: " . json_encode($invoice));
+                Log::info("WeFactTrait-Invoice added: " . json_encode($invoice));
             }
+
+            return $invoice;
         } catch (\Throwable $th) {
             //throw $th;
-            Log::error("OrderObserver-SyncInvoice Error: " . $th->getMessage());
+            Log::error("WeFactTrait-SyncInvoice Error: " . $th->getMessage());
+            return false;
         }
+    }
+
+    public function syncDebtor(Customer $customer)
+    {
+        try {
+            $wefactIntegration = new WeFactIntegration();
+            $debtor = $wefactIntegration->showDebtor($customer);
+
+            if ($debtor) {
+                $debtor = $wefactIntegration->editDebtor($customer);
+                Log::info("WeFactTrait-Debtor edited: " . json_encode($debtor));
+            } else {
+                $debtor = $wefactIntegration->addDebtor($customer);
+                Log::info("WeFactTrait-Debtor added: " . json_encode($debtor));
+            }
+
+            return $debtor;
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("WeFactTrait-SyncDebtor Error: " . $th->getMessage());
+            return false;
+        }
+    }
+
+    function getDebtorParameters(Customer $customer)
+    {
+        $parameters = [
+            "DebtorCode" => $customer->id,
+            "CompanyName" => $customer->company_name,
+            "Initials" => $customer->first_name,
+            "SurName" => $customer->last_name,
+            "Address" => $customer->address_1,
+            "ZipCode" => $customer->zipcode,
+            "City" => $customer->city,
+            "Country" => $customer->country,
+            "EmailAddress" => $customer->email,
+            "PhoneNumber" => $customer->phone,
+        ];
+
+        return $parameters;
     }
 
     function getInvoiceParameters(Order $order)

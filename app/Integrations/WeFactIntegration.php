@@ -86,20 +86,29 @@ class WeFactIntegration
 
     public function addDebtor(Customer $customer)
     {
-        $parameters = [
-            "DebtorCode" => $customer->id,
-            "CompanyName" => $customer->company_name,
-            "Initials" => $customer->first_name,
-            "SurName" => $customer->last_name,
-            "Address" => $customer->address_1,
-            "ZipCode" => $customer->zip_code,
-            "City" => $customer->city,
-            "Country" => $customer->country,
-            "EmailAddress" => $customer->email,
-            "PhoneNumber" => $customer->phone,
-        ];
+        $parameters = $this->getDebtorParameters($customer);
 
         $response = $this->sendRequest('debtor', 'add', $parameters);
+
+        return $response;
+    }
+
+    public function editDebtor(Customer $customer)
+    {
+        $parameters = $this->getDebtorParameters($customer);
+
+        $response = $this->sendRequest('debtor', 'edit', $parameters);
+
+        return $response;
+    }
+
+    public function deleteDebtor(Customer $customer)
+    {
+        $parameters = [
+            "DebtorCode" => $customer->id
+        ];
+
+        $response = $this->sendRequest('debtor', 'delete', $parameters);
 
         return $response;
     }
@@ -158,6 +167,22 @@ class WeFactIntegration
 
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
+        }
+
+        return false;
+    }
+
+    public function deleteInvoice(Order $order)
+    {
+        $parameters = [
+            "InvoiceCode" => $order->invoice_number
+        ];
+
+        $response = $this->sendRequest('invoice', 'delete', $parameters);
+        Log::info("WeFact delete invoice response: " . json_encode($response));
+
+        if ($response['status'] == 'success') {
+            return true;
         }
 
         return false;
