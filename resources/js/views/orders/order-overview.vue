@@ -165,6 +165,54 @@ export default {
                     this.isLoading = false;
                 });
         },
+        printWeFactInvoice() {
+            this.isLoading = true;
+            api.get(`/orders/${this.order?.id}/wefact_invoice`)
+                .then((response) => {
+                    console.log("wefact response", response);
+
+                    // Assuming response.data.Base64 is the base64 data you want to display
+                    const base64Data = response.data.Base64;
+
+                    // Check if the base64 data has a prefix such as data:application/pdf;base64,
+                    // and remove it if present
+                    const base64String = base64Data.startsWith(
+                        "data:application/pdf;base64,"
+                    )
+                        ? base64Data.replace("data:application/pdf;base64,", "")
+                        : base64Data;
+
+                    const byteCharacters = atob(base64String);
+                    const byteNumbers = new Array(byteCharacters.length);
+                    for (let i = 0; i < byteCharacters.length; i++) {
+                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                    }
+                    const byteArray = new Uint8Array(byteNumbers);
+
+                    const url = URL.createObjectURL(
+                        new Blob([byteArray], {
+                            type: "application/pdf",
+                        })
+                    );
+
+                    // Open PDF in a new tab
+                    const newTab = window.open();
+                    newTab.document.open();
+                    newTab.document.write(`
+                            <style>
+                                body {
+                                    margin: 0;
+                                }
+                            </style>
+                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
+                        `);
+                    newTab.document.close();
+                })
+                .catch((error) => {})
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
         printPackingSlip() {
             this.isLoading = true;
             api.get(`/orders/${this.order?.id}/packingslip`, {
@@ -298,6 +346,13 @@ export default {
                             >
                                 <i class="ph-envelope align-middle me-1"></i>
                                 Send Email
+                            </b-button>
+                            <b-button
+                                variant="primary"
+                                @click="printWeFactInvoice"
+                            >
+                                <i class="ph-file-pdf align-middle me-1"></i>
+                                WeFact Invoice
                             </b-button>
                             <b-button variant="primary" @click="printInvoice">
                                 <i class="ph-file-pdf align-middle me-1"></i>

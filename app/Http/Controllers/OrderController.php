@@ -30,6 +30,7 @@ use Exception;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use App\Integrations\WeFactIntegration;
 
 class OrderController extends Controller
 {
@@ -525,6 +526,36 @@ class OrderController extends Controller
 
         // Generate and return the PDF as a response
         return $dompdf->stream('invoice.pdf');
+    }
+
+    public function showWeFactInvoice(Order $order)
+    {
+        $wefactIntegration = new WeFactIntegration();
+        $invoice = $wefactIntegration->downloadInvoice($order);
+        if ($invoice) {
+            return response()->json($invoice, 201);
+        }
+
+        // Get a debtor data
+        $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
+        Log::info("Debtor: " . json_encode($debtor));
+
+        if (!$debtor) {
+            // Add a debtor
+            $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
+            Log::info("Debtor added: " . json_encode($debtor));
+        }
+
+        // Add a new invoice
+        $invoice = $wefactIntegration->addInvoice($order);
+        if ($invoice) {
+            $invoice = $wefactIntegration->downloadInvoice($order);
+            return response()->json($invoice, 201);
+        }
+
+        return response()->json([
+            "message" => "Invoice not found"
+        ], 404);
     }
 
     public function generatePackingSlipPDF(Order $order)

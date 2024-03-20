@@ -30,16 +30,12 @@ class SjoeffIntegration
 
         if ($response->successful()) {
             $this->accessToken = $response->json('access_token');
-            Log::info("Sjoeff access token: " . $this->accessToken);
-        } else {
-            // handle authentication error
         }
     }
 
     public function sendPackage(Order $order)
     {
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
-        Log::info("Sending package to Sjoeff" . json_encode($order));
 
         if (isset($order->shippingMethod->data)) {
             $order->shippingMethod->data = json_decode($order->shippingMethod->data);
@@ -98,7 +94,6 @@ class SjoeffIntegration
             'packing_method' => "none",
         ];
 
-        // 'service_code' => $order->shippingMethod->method->service_code ?? "",
         if ($order->shippingMethod->method->service_code) {
             $packageData['service_code'] = $order->shippingMethod->method->service_code;
         }
@@ -122,10 +117,6 @@ class SjoeffIntegration
             'packing_method' => "none"
         ];
 
-
-        Log::info("Package data: " . json_encode($packageData));
-        Log::info("Package R data: " . json_encode($packageRData));
-
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $this->accessToken,
         ])->post($this->url . "package", $packageData);
@@ -134,14 +125,9 @@ class SjoeffIntegration
             Log::info("Package submitted successfully");
             // handle successful package submission
         } else {
-            Log::info("Package submission failed");
             $statusCode = $response->status();
             $errorMessage = $response->json('message');
-            // handle package submission error
-
-            // You can log or do whatever you need with the error message and status code
-            Log::error("Package submission failed with status code: " . $statusCode);
-            Log::error("Error message: " . $errorMessage);
+            Log::error("Package Error message: " . $statusCode . " - " . $errorMessage);
         }
 
         $rResponse = Http::withHeaders([
@@ -149,17 +135,11 @@ class SjoeffIntegration
         ])->post($this->url . "package", $packageRData);
 
         if ($rResponse->successful()) {
-            Log::info("Package R submitted successfully");
-            // handle successful package submission
+            Log::info("PackageR submitted successfully");
         } else {
-            Log::info("Package submission failed");
             $statusCode = $rResponse->status();
             $errorMessage = $rResponse->json('message');
-            // handle package submission error
-
-            // You can log or do whatever you need with the error message and status code
-            Log::error("Package R submission failed with status code: " . $statusCode);
-            Log::error("Error R message: " . $errorMessage);
+            Log::error("PackageR Error message: " . $statusCode . " - " . $errorMessage);
         }
     }
 }
