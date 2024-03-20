@@ -18,13 +18,6 @@ class OrderObserver
 {
 
     use WeFactTrait;
-    /**
-     * Handle the Order "created" event.
-     */
-    public function created(Order $order): void
-    {
-        $this->syncInvoice($order);
-    }
 
     /**
      * Handle the Order "updated" event.
@@ -33,6 +26,8 @@ class OrderObserver
     {
         try {
             if ($order->isDirty('is_published')) {
+                $this->syncInvoice($order);
+
                 Log::info("Order updated: " . $order->id . " - " . $order->is_published);
 
                 $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
@@ -62,7 +57,6 @@ class OrderObserver
             Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
         }
 
-        $this->syncInvoice($order);
 
         $woocommerce = resolve("woocommerce");
         if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
