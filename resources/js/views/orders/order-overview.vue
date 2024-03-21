@@ -291,11 +291,27 @@ export default {
                     <b-card-body
                         class="d-flex align-items-center flex-wrap gap-3"
                     >
-                        <div class="flex-grow-1">
-                            <p class="text-muted mb-2">Order Number</p>
-                            <h6 class="fs-md mb-0">
-                                #{{ order?.order_number }}
-                            </h6>
+                        <div class="flex-grow-1 d-flex gap-3">
+                            <div>
+                                <p class="text-muted mb-2">Order Number</p>
+                                <h6 class="fs-md mb-0">
+                                    #{{ order?.order_number }}
+                                </h6>
+                            </div>
+                            <div v-if="order?.wefact_invoice_number">
+                                <p class="text-muted mb-2">
+                                    WeFact Invoice Number
+                                </p>
+                                <h6 class="fs-md mb-0">
+                                    {{ order?.wefact_invoice_number }}
+                                </h6>
+                            </div>
+                            <div v-if="order?.invoice_number">
+                                <p class="text-muted mb-2">Invoice Number</p>
+                                <h6 class="fs-md mb-0">
+                                    {{ order?.invoice_number }}
+                                </h6>
+                            </div>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <div

@@ -738,6 +738,8 @@ export default {
                                         </td>
                                         <td class="invoice_number">
                                             {{ data.invoice_number }}
+                                            <br />
+                                            {{ data.wefact_invoice_number }}
                                         </td>
                                         <td class="order_date">
                                             {{

@@ -3,11 +3,9 @@
 namespace App\Observers;
 
 use App\Integrations\SjoeffIntegration;
-use App\Integrations\WeFactIntegration;
 use App\Mail\OrderCreated;
 use App\Mail\OrderCreatedAdmin;
 use App\Models\Order;
-use App\Traits\WeFactTrait;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Exception;
@@ -17,19 +15,15 @@ use Illuminate\Support\Facades\Mail;
 class OrderObserver
 {
 
-    use WeFactTrait;
-
     /**
      * Handle the Order "updated" event.
      */
     public function updated(Order $order): void
     {
-        $this->syncInvoice($order);
-
+        Log::info("Order updated: " . $order->id . " - " . json_encode($order));
         try {
             if ($order->isDirty('is_published')) {
-
-                Log::info("Order updated: " . $order->id . " - " . $order->is_published);
+                Log::info("Order Pubblished");
 
                 $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
@@ -57,7 +51,6 @@ class OrderObserver
         } catch (Exception $e) {
             Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
         }
-
 
         try {
             $woocommerce = resolve("woocommerce");
