@@ -115,8 +115,12 @@ class WeFactIntegration
 
     public function showInvoice(Order $order)
     {
+        if (!$order->wefact_invoice_number) {
+            return false;
+        }
+
         $parameters = [
-            "InvoiceCode" => $order->invoice_number
+            "InvoiceCode" => $order->wefact_invoice_number
         ];
 
         $response = $this->sendRequest('invoice', 'show', $parameters);
@@ -131,7 +135,7 @@ class WeFactIntegration
     public function downloadInvoice(Order $order)
     {
         $parameters = [
-            "InvoiceCode" => $order->invoice_number
+            "InvoiceCode" => $order->wefact_invoice_number
         ];
 
         $response = $this->sendRequest('invoice', 'download', $parameters);
@@ -167,6 +171,50 @@ class WeFactIntegration
 
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
+        }
+
+        return false;
+    }
+
+    public function creditInvoice(Order $order)
+    {
+        $parameters = [
+            "InvoiceCode" => $order->wefact_invoice_number
+        ];
+
+        $response = $this->sendRequest('invoice', 'credit', $parameters);
+        Log::info("WeFact credit invoice response: " . json_encode($response));
+
+        if ($response['status'] == 'success') {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function deleteInvoiceLine(Order $order)
+    {
+        $invoice = $this->showInvoice($order);
+        if (!$invoice) {
+            return false;
+        }
+
+
+        $parameters = [
+            "InvoiceCode" => $order->wefact_invoice_number,
+        ];
+
+        foreach ($invoice['InvoiceLines'] as $key => $line) {
+            $parameters['InvoiceLines'][$key]['Identifier'] = $line['Identifier'];
+        }
+
+        $response = $this->sendRequest('invoiceline', 'delete', $parameters);
+
+        Log::info("WeFact delete invoice line response: " . json_encode($response));
+
+
+        if ($response['status'] == 'success') {
+            return true;
         }
 
         return false;

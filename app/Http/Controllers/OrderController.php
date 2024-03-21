@@ -19,6 +19,7 @@ use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Models\WoocommerceOrder;
 use App\Traits\OrderTrait;
+use App\Traits\WeFactTrait;
 use App\Traits\ShippingCalculationTrait;
 use Carbon\Carbon;
 use DateTime;
@@ -34,7 +35,7 @@ use App\Integrations\WeFactIntegration;
 
 class OrderController extends Controller
 {
-    use ShippingCalculationTrait, OrderTrait;
+    use ShippingCalculationTrait, OrderTrait, WeFactTrait;
 
     public function index(Request $request)
     {
@@ -532,30 +533,23 @@ class OrderController extends Controller
     {
         $wefactIntegration = new WeFactIntegration();
         $invoice = $wefactIntegration->downloadInvoice($order);
-        if ($invoice) {
-            return response()->json($invoice, 201);
+
+        if (!$invoice) {
+            $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
+
+            if (!$debtor) {
+                $debtor = $wefactIntegration->addDebtor($order->billingCustomerr);
+            }
+
+            $invoice = $wefactIntegration->addInvoice($order);
+
+            if ($invoice) {
+                $order->wefact_invoice_number = $invoice['InvoiceCode'];
+                $order->save();
+            }
         }
 
-        // Get a debtor data
-        $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
-        Log::info("Debtor: " . json_encode($debtor));
-
-        if (!$debtor) {
-            // Add a debtor
-            $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
-            Log::info("Debtor added: " . json_encode($debtor));
-        }
-
-        // Add a new invoice
-        $invoice = $wefactIntegration->addInvoice($order);
-        if ($invoice) {
-            $invoice = $wefactIntegration->downloadInvoice($order);
-            return response()->json($invoice, 201);
-        }
-
-        return response()->json([
-            "message" => "Invoice not found"
-        ], 404);
+        return response()->json($invoice, 201);
     }
 
     public function generatePackingSlipPDF(Order $order)
