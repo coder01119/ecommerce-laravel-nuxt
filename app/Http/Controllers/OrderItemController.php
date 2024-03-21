@@ -31,14 +31,6 @@ class OrderItemController extends Controller
     {
         $validated = $request->validated();
 
-        $order_item = null;
-        if ($order->items()->where("product_id", $request["product_id"])->exists()) {
-            $order_item = $order->items()->where("product_id", $request["product_id"])->first();
-
-            $validated["quantity"] = $order_item->quantity + $validated['quantity'];
-            $validated['parent_id'] = $order_item->parent_id;
-        }
-
         $product = Product::find($request["product_id"]);
 
         if (count($product->childrenProducts) == 0) {
@@ -85,36 +77,23 @@ class OrderItemController extends Controller
             if (!empty($validated['parent_id'])) {
                 $parent_order_item = OrderItem::find($validated['parent_id']);
 
-                if (!empty($order_item)) {
-                    $parent_order_item->subtotal += $order_item_subtotal - $order_item->subtotal;
-                    $parent_order_item->total += $order_item_total - $order_item->total;
-                    $parent_order_item->price += $validated["price"] - $order_item->price;
-                    $parent_order_item->tax_total += $validated['tax_total'] - $order_item->tax_total;
-                } else {
-                    $parent_order_item->subtotal += $validated['subtotal'];
-                    $parent_order_item->total += $validated['total'];
-                    $parent_order_item->price += $validated['price'];
-                    $parent_order_item->tax_total += $validated['tax_total'];
-                }
+
+                $parent_order_item->subtotal += $validated['subtotal'];
+                $parent_order_item->total += $validated['total'];
+                $parent_order_item->price += $validated['price'];
+                $parent_order_item->tax_total += $validated['tax_total'];
 
                 $parent_order_item->saveQuietly();
             }
 
-            if (!empty($order_item)) {
-                $order->subtotal += $order_item_subtotal - $order_item->subtotal;
-                $order->total += $order_item_total - $order_item->total;
+            $order_item = new OrderItem($validated);
+            $order->items()->save($order_item);
 
-                $order_item->fill($validated)->save();
-            } else {
-                $order_item = new OrderItem($validated);
-                $order->items()->save($order_item);
-
-                $order->subtotal += $order_item->subtotal;
-                $order->total += $order_item->total;
-            }
+            $order->subtotal += $order_item->subtotal;
+            $order->total += $order_item->total;
 
             $order->saveQuietly();
-        } else if(empty($order_item)){
+        } else {
             $validated['total'] = 0;
             $validated['subtotal'] = 0;
             $validated['tax_total'] = 0;
