@@ -14,19 +14,26 @@ trait WeFactTrait
         try {
             $wefactIntegration = new WeFactIntegration();
 
-            $debtor = $this->syncDebtor($order->billingCustomer);
+            $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
+
             if (!$debtor) {
-                Log::info("WeFactTrait-Debtor Sync Failed");
-                return false;
+                $debtor = $wefactIntegration->addDebtor($order->billingCustomerr);
+                Log::info("WeFactTrait-Debtor added: " . json_encode($debtor));
             }
 
             $invoice = $wefactIntegration->showInvoice($order);
+
             if ($invoice) {
-                $invoice = $wefactIntegration->editInvoice($order);
-                Log::info("WeFactTrait-Invoice edited: " . json_encode($invoice));
-            } else {
-                $invoice = $wefactIntegration->addInvoice($order);
-                Log::info("WeFactTrait-Invoice added: " . json_encode($invoice));
+                $invoice = $wefactIntegration->creditInvoice($order);
+                Log::info("WeFactTrait-Invoice credited: " . json_encode($invoice));
+            }
+
+            $invoice = $wefactIntegration->addInvoice($order);
+            Log::info("WeFactTrait-Invoice added: " . json_encode($invoice));
+
+            if ($invoice) {
+                $order->wefact_invoice_number = $invoice['InvoiceCode'];
+                $order->save();
             }
 
             return $invoice;
@@ -80,7 +87,7 @@ trait WeFactTrait
     function getInvoiceParameters(Order $order)
     {
         $parameters = [
-            "InvoiceCode" => $order->invoice_number,
+            "InvoiceCode" => $order->wefact_invoice_number ?? "",
             "DebtorCode" => $order->billingCustomer->id,
             "Date" => date('Y-m-d'),
             "AmountPaid" => 0,
