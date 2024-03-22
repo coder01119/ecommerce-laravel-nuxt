@@ -22,7 +22,7 @@ class OrderObserver
     {
         Log::info("Order updated: " . $order->id . " - " . json_encode($order));
         try {
-            if ($order->isDirty('is_published')) {
+            if ($order->isDirty('is_published')  && $order->is_published == 1) {
                 Log::info("Order Pubblished");
 
                 $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
