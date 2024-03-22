@@ -6,14 +6,11 @@ use App\Models\Order;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use GuzzleHttp\Client;
 
 use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
 use Spatie\WebhookClient\Models\WebhookCall;
@@ -40,20 +37,6 @@ class ProcessWebhookJobSjoeff extends ProcessWebhookJob implements ShouldQueue
         $data = $this->webhookCall->payload;
         Log::info('** Webhook received' . json_encode($data));
         $type = $data['type'];
-
-        try {
-            $client = new Client();
-
-            $response = $client->request('POST', 'https://discord.com/api/webhooks/1217864338187227147/7xvpdWt87jRkzpuhaeDFT5tcR5fbpQsmJMYCMwTLf_-nIZ27e_UrM3Vt5vAlyKaSJdhl', [
-                'json' => [
-                    'content' => ":fire: " . $data['value']['package']['order_number'] . " " . $type . ' ```' . json_encode($data) . '```'
-                ]
-            ]);
-
-            Log::info('** Response from Discord ' . $response->getBody());
-        } catch (\Throwable $th) {
-            Log::info('** Error in Send Ddata to Discord ' . json_encode($th));
-        }
 
         switch ($type) {
             case 'label-updated':
