@@ -4,7 +4,7 @@ import { toast } from "vue3-toastify";
 import api from "../../../../utils/api";
 
 export default {
-    props: ["switchTab", "order", "setOrder"],
+    props: ["switchTab", "order", "setOrder", "setLoading"],
     data() {
         return {
             event: {
@@ -55,6 +55,7 @@ export default {
         },
 
         handleSubmit() {
+            this.setLoading(true);
             if (this.dataEdit) {
                 this.submitted = true;
                 if (
@@ -81,7 +82,7 @@ export default {
                             console.log("Error", data);
                         })
                         .finally(() => {
-                            //
+                            this.setLoading(false);
                         });
                 }
             } else {
@@ -121,7 +122,7 @@ export default {
                             // }
                         })
                         .finally(() => {
-                            //
+                            this.setLoading(false);
                         });
                 }
             }

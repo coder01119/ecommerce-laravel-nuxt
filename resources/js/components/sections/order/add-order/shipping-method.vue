@@ -2,7 +2,7 @@
 import api from "../../../../utils/api";
 
 export default {
-    props: ["switchTab", "order", "setOrder"],
+    props: ["switchTab", "order", "setOrder", "setLoading"],
     data() {
         return {
             methods: [],
@@ -62,6 +62,7 @@ export default {
         async handleSubmit() {
             console.log("asdfasdf");
             if (this.selectedMethod) {
+                this.setLoading(true);
                 await api
                     .post(`/orders/${this.order?.id}/shipping`, {
                         shipping_method_id: this.selectedMethod.id,
@@ -73,7 +74,9 @@ export default {
                         this.setOrder(data);
                     })
                     .catch(({ response: { data } }) => {})
-                    .finally(() => {});
+                    .finally(() => {
+                        this.setLoading(false);
+                    });
             }
             this.switchTab("payment-method");
         },

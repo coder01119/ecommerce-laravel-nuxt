@@ -17,6 +17,7 @@ export default {
             order_id: null,
             order: null,
             loading: false,
+            isLoading: false,
 
             tabs: [
                 {
@@ -85,6 +86,9 @@ export default {
             this.order = data;
             console.log("data", data);
         },
+        setLoading(value) {
+            this.isLoading = value;
+        },
         async getOrder(order_id) {
             this.loading = true;
             await api
@@ -137,42 +141,46 @@ export default {
                 />
             </b-col>
             <b-col lg="10">
-                <div v-if="loading">
-                    <p class="text-center">Loading</p>
-                </div>
-                <div v-else>
+                <div v-if="!loading">
                     <Order
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
+                        :setLoading="setLoading"
                         v-if="currentTab == 'order'"
                     />
                     <Items
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
+                        :setLoading="setLoading"
                         v-if="currentTab == 'items'"
                     />
                     <ShippingMethod
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
+                        :setLoading="setLoading"
                         v-if="currentTab == 'shipping-method'"
                     />
                     <PaymentMethod
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
+                        :setLoading="setLoading"
                         v-if="currentTab == 'payment-method'"
                     />
                     <Coupons
                         :switchTab="switchTab"
                         :order="order"
                         :setOrder="setOrder"
+                        :setLoading="setLoading"
                         v-if="currentTab == 'coupons'"
                     />
                 </div>
             </b-col>
         </b-row>
     </Layout>
+
+    <LoadingIndicator :isLoading="isLoading" />
 </template>
