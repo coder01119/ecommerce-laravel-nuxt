@@ -3,7 +3,7 @@ import { toast } from "vue3-toastify";
 import api from "../../../../utils/api";
 
 export default {
-    props: ["switchTab", "order", "setOrder"],
+    props: ["switchTab", "order", "setOrder", "setLoading"],
     data() {
         return {
             methods: [],
@@ -52,6 +52,7 @@ export default {
                 this.event.payment_method_id &&
                 this.event.transaction_id
             ) {
+                this.setLoading(true);
                 await api
                     .post(`/orders/${this.order?.id}/payment`, {
                         payment_method_id: this.event.payment_method_id,
@@ -66,7 +67,9 @@ export default {
                         this.submitted = false;
                     })
                     .catch(({ response: { data } }) => {})
-                    .finally(() => {});
+                    .finally(() => {
+                        this.setLoading(false);
+                    });
             }
         },
     },

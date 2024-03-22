@@ -4,7 +4,7 @@ import Swal from "sweetalert2";
 import api from "../../../../utils/api";
 
 export default {
-    props: ["switchTab", "order", "setOrder"],
+    props: ["switchTab", "order", "setOrder", "setLoading"],
     data() {
         return {
             page: 1,
@@ -104,6 +104,7 @@ export default {
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
+                this.setLoading(true);
                 if (this.submitted && this.event.product_id) {
                     const item = {
                         quantity: this.event.quantity,
@@ -146,7 +147,7 @@ export default {
                             }
                         })
                         .finally(() => {
-                            //
+                            this.setLoading(false);
                         });
                 }
             } else {
@@ -180,7 +181,7 @@ export default {
                             }
                         })
                         .finally(() => {
-                            //
+                            this.setLoading(false);
                         });
                 }
             }
@@ -206,6 +207,7 @@ export default {
             this.event.id = data.id;
         },
         async addAttributeValue(attribute) {
+            this.setLoading(true);
             await api
                 .post(`/orders/items/${this.event.id}/attributes/attach`, {
                     attribute_value_id: this.event.attribute_value_id,
@@ -221,7 +223,9 @@ export default {
                 .catch(({ response: { data } }) => {
                     toast.error(data.message);
                 })
-                .finally(() => {});
+                .finally(() => {
+                    this.setLoading(false);
+                });
         },
         async detachAttributeValue(value) {
             console.log("value", value);
@@ -237,6 +241,7 @@ export default {
                 confirmButtonText: "Yes, detach it!",
             }).then((result) => {
                 if (result.value) {
+                    this.setLoading(true);
                     // Add customer data
                     api.post(
                         `/orders/items/${this.event.id}/attributes/${value.id}/detach`
@@ -261,13 +266,14 @@ export default {
                             }
                         })
                         .finally(() => {
-                            //
+                            this.setLoading(false);
                         });
                 }
             });
         },
         deleteData() {
             if (this.event.id) {
+                this.setLoading(true);
                 // Add customer data
                 api.delete(`/orders/${this.order.id}/items/${this.event.id}`)
                     .then(async ({ data }) => {
@@ -281,7 +287,7 @@ export default {
                         toast.error(data.message);
                     })
                     .finally(() => {
-                        //
+                        this.setLoading(false);
                     });
             }
         },

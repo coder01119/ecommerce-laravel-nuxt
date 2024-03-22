@@ -22,7 +22,7 @@ class OrderObserver
     {
         Log::info("Order updated: " . $order->id . " - " . json_encode($order));
         try {
-            if ($order->isDirty('is_published')  && $order->is_published == 1) {
+            if ($order->isDirty('is_published')  && $order->is_published) {
                 Log::info("Order Pubblished");
 
                 $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
@@ -50,6 +50,27 @@ class OrderObserver
             }
         } catch (Exception $e) {
             Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
+        }
+
+        try {
+            //code...
+            if (
+                $order->is_published == 1 &&
+                (
+                    $order->isDirty('shippingCustomer') ||
+                    $order->isDirty('billingCustomer') ||
+                    $order->isDirty('items') ||
+                    $order->isDirty('shippingMethod') ||
+                    $order->isDirty('paymentMethod') ||
+                    $order->isDirty('coupons')
+                )
+            ) {
+                //
+                Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+
         }
 
         try {

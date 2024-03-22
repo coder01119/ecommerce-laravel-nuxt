@@ -6,7 +6,7 @@ import DeleteModal from "./../../../delete_modal.vue";
 import api from "../../../../utils/api";
 
 export default {
-    props: ["switchTab", "order", "setOrder"],
+    props: ["switchTab", "order", "setOrder", "setLoading"],
     data() {
         return {
             page: 1,
@@ -100,6 +100,7 @@ export default {
                     ...this.event,
                 };
 
+                this.setLoading(true);
                 // Add customer data
                 api.post(`/orders/${this.order.id}/coupons/attach`, item)
                     .then(async ({ data }) => {
@@ -120,7 +121,7 @@ export default {
                         }
                     })
                     .finally(() => {
-                        //
+                        this.setLoading(false);
                     });
             }
         },
