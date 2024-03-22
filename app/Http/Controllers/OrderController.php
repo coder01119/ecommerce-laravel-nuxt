@@ -536,17 +536,16 @@ class OrderController extends Controller
 
         if (!$invoice) {
             $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
-
             if (!$debtor) {
                 $debtor = $wefactIntegration->addDebtor($order->billingCustomerr);
             }
 
             $invoice = $wefactIntegration->addInvoice($order);
-
             if ($invoice) {
                 $order->wefact_invoice_number = $invoice['InvoiceCode'];
                 $order->save();
             }
+            $invoice = $wefactIntegration->downloadInvoice($order);
         }
 
         return response()->json($invoice, 201);
