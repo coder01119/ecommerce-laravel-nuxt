@@ -59,6 +59,7 @@ class OrderObserver
             if (
                 $order->is_published &&
                 (
+                    $order->isDirty('is_published') ||
                     $order->isDirty('billing_customer_id')
                 )
             ) {
