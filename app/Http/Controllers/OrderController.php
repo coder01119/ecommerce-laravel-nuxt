@@ -741,7 +741,9 @@ class OrderController extends Controller
                                 ), 'PUT');
                             }
                         } catch (Exception $e) {
-                            continue;
+                            return response()->json([
+                                "message" => $e->getMessage(),
+                            ], 503);
                         }
                     } else {
                         $order_object = Order::where("order_number", $order["number"])->first();
