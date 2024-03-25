@@ -88,6 +88,7 @@ class WeFactIntegration
     {
         $parameters = $this->getDebtorParameters($customer);
 
+        Log::info("WeFact add debtor parameters: " . json_encode($parameters));
         $response = $this->sendRequest('debtor', 'add', $parameters);
 
         return $response;

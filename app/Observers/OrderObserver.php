@@ -6,6 +6,7 @@ use App\Integrations\SjoeffIntegration;
 use App\Mail\OrderCreated;
 use App\Mail\OrderCreatedAdmin;
 use App\Models\Order;
+use App\Traits\WeFactTrait;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Exception;
@@ -14,6 +15,8 @@ use Illuminate\Support\Facades\Mail;
 
 class OrderObserver
 {
+
+    use WeFactTrait;
 
     /**
      * Handle the Order "updated" event.
@@ -53,24 +56,18 @@ class OrderObserver
         }
 
         try {
-            //code...
             if (
-                $order->is_published == 1 &&
+                $order->is_published &&
                 (
-                    $order->isDirty('shippingCustomer') ||
-                    $order->isDirty('billingCustomer') ||
-                    $order->isDirty('items') ||
-                    $order->isDirty('shippingMethod') ||
-                    $order->isDirty('paymentMethod') ||
-                    $order->isDirty('coupons')
+                    $order->isDirty('billing_customer_id')
                 )
             ) {
-                //
                 Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
+                $this->syncInvoice($order);
             }
         } catch (\Throwable $th) {
             //throw $th;
-
+            Log::error("OrderObsever- Error updating WeFact: " . $th->getMessage());
         }
 
         try {

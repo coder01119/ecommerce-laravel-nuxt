@@ -17,7 +17,7 @@ trait WeFactTrait
             $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
 
             if (!$debtor) {
-                $debtor = $wefactIntegration->addDebtor($order->billingCustomerr);
+                $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
                 Log::info("WeFactTrait-Debtor added: " . json_encode($debtor));
             }
 
@@ -25,6 +25,8 @@ trait WeFactTrait
 
             if ($invoice) {
                 $invoice = $wefactIntegration->creditInvoice($order);
+                $order->wefact_invoice_number = null;
+                $order->saveQuietly();
                 Log::info("WeFactTrait-Invoice credited: " . json_encode($invoice));
             }
 
@@ -33,7 +35,7 @@ trait WeFactTrait
 
             if ($invoice) {
                 $order->wefact_invoice_number = $invoice['InvoiceCode'];
-                $order->save();
+                $order->saveQuietly();
             }
 
             return $invoice;
