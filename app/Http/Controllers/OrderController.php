@@ -690,14 +690,6 @@ class OrderController extends Controller
                                 ]);
                             }
 
-                            if (Order::where("invoice_number", $order["invoice_number"])->exists()) {
-                                $invoice_duplicate = Order::where("invoice_number", $order["invoice_number"])->first();
-
-                                $invoice_duplicate->invoice_number = Order::max("invoice_number") + 1;
-
-                                $invoice_duplicate->saveQuietly();
-                            }
-
                             $order_object = Order::create([
                                 "billing_customer_id" => $billing_customer->id,
                                 "shipping_customer_id" => $shipping_customer->id,
@@ -749,9 +741,7 @@ class OrderController extends Controller
                                 ), 'PUT');
                             }
                         } catch (Exception $e) {
-                            return response()->json([
-                                "message" => $e->getMessage()
-                            ], 503);
+                            continue;
                         }
                     } else {
                         $order_object = Order::where("order_number", $order["number"])->first();
