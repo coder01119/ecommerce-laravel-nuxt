@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use App\Integrations\WeFactIntegration;
+use App\Models\WefactInvoice;
 
 class OrderController extends Controller
 {
@@ -543,7 +544,12 @@ class OrderController extends Controller
             $invoice = $wefactIntegration->addInvoice($order);
             if ($invoice) {
                 $order->wefact_invoice_number = $invoice['InvoiceCode'];
-                $order->save();
+                $order->saveQuietly();
+
+                WefactInvoice::create([
+                    "order_id" => $order->id,
+                    "invoice_code" => $invoice['InvoiceCode']
+                ]);
             }
             $invoice = $wefactIntegration->downloadInvoice($order);
         }

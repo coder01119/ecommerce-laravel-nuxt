@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Integrations\WeFactIntegration;
 use App\Models\Customer;
 use App\Models\Order;
+use App\Models\WefactInvoice;
 use Illuminate\Support\Facades\Log;
 
 trait WeFactTrait
@@ -36,6 +37,11 @@ trait WeFactTrait
             if ($invoice) {
                 $order->wefact_invoice_number = $invoice['InvoiceCode'];
                 $order->saveQuietly();
+
+                WefactInvoice::create([
+                    "order_id" => $order->id,
+                    "invoice_code" => $invoice['InvoiceCode']
+                ]);
             }
 
             return $invoice;

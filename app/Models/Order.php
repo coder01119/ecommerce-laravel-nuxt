@@ -37,7 +37,8 @@ class Order extends Model
         'paymentMethod',
         'statusesHistory',
         "shippingMethod",
-        "coupons"
+        "coupons",
+        "wefactInvoices"
     ];
 
     public function status(): BelongsTo
@@ -58,6 +59,11 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class, "order_id");
+    }
+
+    public function wefactInvoices(): HasMany
+    {
+        return $this->hasMany(WefactInvoice::class, "order_id");
     }
 
     public function shippingMethod(): HasOne
