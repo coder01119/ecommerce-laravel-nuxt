@@ -538,7 +538,7 @@ class OrderController extends Controller
         if (!$invoice) {
             $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
             if (!$debtor) {
-                $debtor = $wefactIntegration->addDebtor($order->billingCustomerr);
+                $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
             }
 
             $invoice = $wefactIntegration->addInvoice($order);
@@ -548,7 +548,9 @@ class OrderController extends Controller
 
                 WefactInvoice::create([
                     "order_id" => $order->id,
-                    "invoice_code" => $invoice['InvoiceCode']
+                    "invoice_code" => $invoice['InvoiceCode'],
+                    "identifier" => $invoice['Identifier'],
+                    "status" => $invoice['Status'],
                 ]);
             }
             $invoice = $wefactIntegration->downloadInvoice($order);

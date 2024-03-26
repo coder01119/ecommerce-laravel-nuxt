@@ -28,6 +28,13 @@ trait WeFactTrait
                 $invoice = $wefactIntegration->creditInvoice($order);
                 $order->wefact_invoice_number = null;
                 $order->saveQuietly();
+
+                WefactInvoice::create([
+                    "order_id" => $order->id,
+                    "invoice_code" => $invoice['InvoiceCode'],
+                    "identifier" => $invoice['Identifier'],
+                    "status" => $invoice['Status'],
+                ]);
                 Log::info("WeFactTrait-Invoice credited: " . json_encode($invoice));
             }
 
@@ -40,7 +47,9 @@ trait WeFactTrait
 
                 WefactInvoice::create([
                     "order_id" => $order->id,
-                    "invoice_code" => $invoice['InvoiceCode']
+                    "invoice_code" => $invoice['InvoiceCode'],
+                    "identifier" => $invoice['Identifier'],
+                    "status" => $invoice['Status'],
                 ]);
             }
 
@@ -81,7 +90,7 @@ trait WeFactTrait
             "CompanyName" => $customer->company_name,
             "Initials" => $customer->first_name,
             "SurName" => $customer->last_name,
-            "Address" => $customer->address_1,
+            "Address" => $customer->address_1 . ' ' . $customer->address_2,
             "ZipCode" => $customer->zipcode,
             "City" => $customer->city,
             "Country" => $customer->country,

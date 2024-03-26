@@ -12,7 +12,9 @@ class WefactInvoice extends Model
 
     protected $fillable = [
         'order_id',
-        'invoice_code'
+        'invoice_code',
+        "identifier",
+        "status",
     ];
 
     public function order(): BelongsTo
