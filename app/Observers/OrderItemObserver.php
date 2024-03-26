@@ -72,7 +72,10 @@ class OrderItemObserver
     {
         Log::info("OrderItem deleted: " . $order_item->id . " - " . json_encode($order_item));
         try {
-            $this->syncInvoice($order_item->order()->first());
+            $order = $order_item->order()->first();
+            if ($order->is_published) {
+                $this->syncInvoice($order_item->order()->first());
+            }
         } catch (\Throwable $th) {
             //throw $th;
             Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
