@@ -969,8 +969,15 @@ export default {
                                     <div style="text-align: right">
                                         <p class="m-0 w-100">
                                             {{
+                                                formatDateYMD(
+                                                    invoice?.created_at
+                                                )
+                                            }}
+                                        </p>
+                                        <p class="m-0 w-100">
+                                            {{
                                                 formatDateHMS(
-                                                    invoice?.updated_at
+                                                    invoice?.created_at
                                                 )
                                             }}
                                         </p>
