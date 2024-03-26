@@ -117,6 +117,24 @@ export default {
                     });
             }
         },
+        getWefactStatusNameByID(code) {
+            switch (code) {
+                case 0:
+                    return "Concept factuur";
+                case 2:
+                    return "Verzonden";
+                case 3:
+                    return "Deels betaald";
+                case 4:
+                    return "Betaald";
+                case 8:
+                    return "Creditfactuur";
+                case 9:
+                    return "Vervallen";
+                default:
+                    return "Unknown";
+            }
+        },
         deleteData() {
             if (this.order_id) {
                 // Add customer data
@@ -959,29 +977,44 @@ export default {
                                 </b-card-title>
                             </b-card-header>
                             <b-card-body>
-                                <div
-                                    class="py-2 px-3 mb-1 border text-black bg-white d-flex justify-content-between align-items-center"
-                                    v-for="invoice of order?.wefact_invoices"
-                                >
-                                    <h5 class="text-black m-0">
-                                        {{ invoice?.invoice_code }}
-                                    </h5>
-                                    <div style="text-align: right">
-                                        <p class="m-0 w-100">
-                                            {{
-                                                formatDateYMD(
-                                                    invoice?.created_at
-                                                )
-                                            }}
-                                        </p>
-                                        <p class="m-0 w-100">
-                                            {{
-                                                formatDateHMS(
-                                                    invoice?.created_at
-                                                )
-                                            }}
-                                        </p>
-                                    </div>
+                                <div v-for="invoice of order?.wefact_invoices">
+                                    <a
+                                        :href="`https://www.mijnwefact.nl/facturen/bekijken/${invoice?.identifier}`"
+                                        target="_blank"
+                                    >
+                                        <div
+                                            class="py-2 px-3 mb-1 border text-black bg-white d-flex justify-content-between align-items-center"
+                                        >
+                                            <div>
+                                                <h5 class="text-black m-0">
+                                                    {{ invoice?.invoice_code }}
+                                                </h5>
+                                                <p class="text-black m-0">
+                                                    {{
+                                                        getWefactStatusNameByID(
+                                                            invoice?.status
+                                                        )
+                                                    }}
+                                                </p>
+                                            </div>
+                                            <div style="text-align: right">
+                                                <p class="m-0 w-100">
+                                                    {{
+                                                        formatDateYMD(
+                                                            invoice?.created_at
+                                                        )
+                                                    }}
+                                                </p>
+                                                <p class="m-0 w-100">
+                                                    {{
+                                                        formatDateHMS(
+                                                            invoice?.created_at
+                                                        )
+                                                    }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
                                 </div>
                             </b-card-body>
                         </b-card>

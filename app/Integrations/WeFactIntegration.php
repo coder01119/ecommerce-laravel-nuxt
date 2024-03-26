@@ -186,8 +186,8 @@ class WeFactIntegration
         $response = $this->sendRequest('invoice', 'credit', $parameters);
         Log::info("WeFact credit invoice response: " . json_encode($response));
 
-        if ($response['status'] == 'success') {
-            return true;
+        if ($response['status'] == 'success' && isset($response['invoice'])) {
+            return $response['invoice'];
         }
 
         return false;
