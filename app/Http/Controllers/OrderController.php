@@ -179,7 +179,7 @@ class OrderController extends Controller
         $validated['total'] = 0.0;
 
         if (!$request->exists("invoice_number") || empty($validated['invoice_number'])) {
-            $validated['invoice_number'] = Order::max("invoice_number") + 1;
+            $validated['invoice_number'] = Order::withTrashed()->max("invoice_number") + 1;
         }
 
         $order = Order::create($validated);
@@ -706,7 +706,7 @@ class OrderController extends Controller
                                 "status_id" => $order["status_id"],
                                 "total" => 0,
                                 "subtotal" => 0,
-                                "invoice_number" => Order::max("invoice_number") + 1,
+                                "invoice_number" => Order::withTrashed()->max("invoice_number") + 1,
                                 "order_number" => $order["number"],
                                 "created_at" => $order['created_at'],
                                 "is_published" => 0,
