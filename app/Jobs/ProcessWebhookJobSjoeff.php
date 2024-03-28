@@ -10,7 +10,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
 
 use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
 use Spatie\WebhookClient\Models\WebhookCall;
@@ -35,43 +34,34 @@ class ProcessWebhookJobSjoeff extends ProcessWebhookJob implements ShouldQueue
     public function handle(): void
     {
         $data = $this->webhookCall->payload;
-        Log::info('** Webhook received' . json_encode($data));
         $type = $data['type'];
 
         switch ($type) {
             case 'label-updated':
             case 'label-created':
-                Log::info('**** Webhook type: ' . $type);
                 $value = $data['value'];
 
                 $orderNumber = $value['package']['order_number'];
                 $order = Order::where('order_number', $orderNumber)->first();
 
                 if (!$order) {
-                    Log::info('****** Order not found: ' . $orderNumber);
                     return;
                 }
-                Log::info('****** Order found: ' . json_encode($order));
 
                 $waybill = $value['waybill'];
                 $order->waybill = $waybill;
 
                 $currentStatus = $value['package']['current_status'];
                 $statusId = $this->mapSjoeffStatusIdToSelfId($currentStatus);
-                Log::info('**** Status ID: ' . $statusId);
 
                 if ($statusId) {
-                    Log::info('****** Order status from ' . $order->status_id . " to " . $statusId);
                     if ($order->status_id != $statusId) {
-                        Log::info('******** Different Order Status from ' . $order->status_id . " to " . $statusId);
                         $order->status_id = $statusId;
 
-                        Log::info('******** Updated order status to ' . $statusId);
                         OrderStatusHistory::create([
                             "order_id" => $order->id,
                             "status_id" => $statusId
                         ]);
-                        Log::info('******** Created Order Status History ');
                     }
                 }
 
