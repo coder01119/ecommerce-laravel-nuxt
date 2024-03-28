@@ -73,6 +73,8 @@ trait WeFactTrait
             } else {
                 $debtor = $wefactIntegration->addDebtor($customer);
                 Log::info("WeFactTrait-Debtor added: " . json_encode($debtor));
+                $customer->wefact_debtor_code = $debtor['DebtorCode'];
+                $customer->saveQuietly();
             }
 
             return $debtor;
@@ -86,7 +88,7 @@ trait WeFactTrait
     function getDebtorParameters(Customer $customer)
     {
         $parameters = [
-            "DebtorCode" => $customer->id,
+            "DebtorCode" => $customer->wefact_debtor_code ?? "",
             "CompanyName" => $customer->company_name,
             "Initials" => $customer->first_name,
             "SurName" => $customer->last_name,
@@ -105,11 +107,11 @@ trait WeFactTrait
     {
         $parameters = [
             "InvoiceCode" => $order->wefact_invoice_number ?? "",
-            "DebtorCode" => $order->billingCustomer->id,
+            "DebtorCode" => $order->billingCustomer->wefact_debtor_code,
             "Date" => date('Y-m-d'),
             "AmountPaid" => 0,
             "Discount" => 0,
-            "Status" => 2,
+            "Status" => $order->paymentMethod->paid == 1 ? 4 : 2,
             "TransactionID" => $order->paymentMethod->transaction_id,
             "VatCalcMethod" => "excl",
         ];
@@ -148,6 +150,52 @@ trait WeFactTrait
                 "Amount" => 1
             ];
         }
+
+        if (isset($order->shippingMethod)) {
+            $parameters['InvoiceLines'][] = [
+                "Description" => $order->shippingMethod->method->name,
+                "PriceExcl" => $order->shippingMethod->total,
+                "Amount" => 1
+            ];
+        }
+
+        if (isset($order->coupons) && $order->coupons->count() > 0) {
+            $coupon_description = '';
+            foreach ($order->coupons as $coupon) {
+                $coupon_description .= $coupon->code;
+
+                if ($coupon !== $order->coupons->last()) {
+                    $coupon_description .= ', ';
+                }
+            }
+
+            $parameters['InvoiceLines'][] = [
+                "Description" => $coupon_description,
+                "PriceExcl" => - ($order->subtotal - $order->total),
+                "Amount" => 1
+            ];
+        }
+
+        // function calculateDiffDate($date, $diff)
+        // {
+        //     $updatedDate = strtotime("$date $diff days");
+
+        //     if ($diff != 0) {
+        //         while (date('w', $updatedDate) == 0) {
+        //             if ($diff > 0) {
+        //                 $updatedDate = strtotime('+1 day', $updatedDate);
+        //             } elseif ($diff < 0) {
+        //                 $updatedDate = strtotime('-1 day', $updatedDate);
+        //             }
+        //         }
+        //     }
+
+        //     return date('d F Y', $updatedDate);
+        // }
+
+        $parameters['InvoiceLines'][] = [
+            "Description" => "Reservation: " . date('d F Y', strtotime($order->date_start))
+        ];
 
         return $parameters;
     }

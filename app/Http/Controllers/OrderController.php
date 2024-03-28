@@ -40,7 +40,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in"]))
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte"]))
             ->orderBy('created_at', 'desc');
 
         if ($request->exists('payment_status')) {
@@ -80,6 +80,11 @@ class OrderController extends Controller
             $orders = $orders->where('status_id', '!=', 9);
         }
 
+        if ($request->exists('start_date_offsets_lte')) {
+            $startDate = Carbon::now()->addDays($request->input('start_date_offsets_lte'))->startOfDay();
+            $orders = $orders->where('date_start', '<=', $startDate);
+        }
+
         if ($request->exists("query_string")) {
             $query_string = $request->input("query_string");
             $orders = $orders->where(function ($q) use ($query_string) {
@@ -101,7 +106,6 @@ class OrderController extends Controller
             });
         }
 
-
         if ($request->exists('date_start') && $request->exists('date_end')) {
             $date_start = Carbon::createFromFormat('D M d Y H:i:s e+', $request->input('date_start'))->startOfDay();
             $date_end = Carbon::createFromFormat('D M d Y H:i:s e+', $request->input('date_end'))->endOfDay();
@@ -113,7 +117,6 @@ class OrderController extends Controller
                 });
             });
         }
-
 
         if ($request->exists("limit")) {
             $orders = $orders->paginate($request->get("limit"));
@@ -539,6 +542,11 @@ class OrderController extends Controller
             $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
             if (!$debtor) {
                 $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
+
+                if ($debtor) {
+                    $order->billingCustomer->wefact_debtor_code = $debtor['DebtorCode'];
+                    $order->billingCustomer->saveQuietly();
+                }
             }
 
             $invoice = $wefactIntegration->addInvoice($order);

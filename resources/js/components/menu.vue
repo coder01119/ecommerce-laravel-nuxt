@@ -328,11 +328,11 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=-2&status_not_in=5"
+                                to="/orders?offsets_lte=-2&status_not_in=5"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
-                                2 days after
+                                More than 2 days after
                                 <span
                                     class="badge bg-danger"
                                     v-if="orderCounts.countM2 > 0"
