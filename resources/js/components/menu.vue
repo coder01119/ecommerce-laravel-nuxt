@@ -225,17 +225,32 @@ export default {
         },
 
         async getOrderCounts() {
-            const getOrders = async (offsets, status_not_in = "") => {
+            const getOrders = async (
+                offsets = "",
+                offsets_lte = "",
+                status_not_in = ""
+            ) => {
+                const offsetsQuery = offsets
+                    ? "&start_date_offsets=" + offsets
+                    : "";
+
+                const offsets_lteQuery = offsets_lte
+                    ? "&start_date_offsets_lte=" + offsets_lte
+                    : "";
+
+                const status_not_inQuery = status_not_in
+                    ? "&status_not_in=" + status_not_in
+                    : "";
+
                 const res = await api.get(
-                    `/orders?limit=10&page=1&start_date_offsets=${offsets}&status_not_in=${status_not_in}`
+                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}`
                 );
                 return res.data.total;
             };
-
             this.orderCounts.count56 = await getOrders("5,6");
             this.orderCounts.count34 = await getOrders("3,4");
             this.orderCounts.count12 = await getOrders("1,2");
-            this.orderCounts.countM2 = await getOrders("-2", "5");
+            this.orderCounts.countM2 = await getOrders("", "-2", "5");
         },
     },
 };
