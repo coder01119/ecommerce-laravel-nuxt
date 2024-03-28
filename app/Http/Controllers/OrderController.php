@@ -539,6 +539,11 @@ class OrderController extends Controller
             $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
             if (!$debtor) {
                 $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
+
+                if ($debtor) {
+                    $order->billingCustomer->wefact_debtor_code = $debtor['DebtorCode'];
+                    $order->billingCustomer->saveQuietly();
+                }
             }
 
             $invoice = $wefactIntegration->addInvoice($order);

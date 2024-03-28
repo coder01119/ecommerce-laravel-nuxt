@@ -71,11 +71,10 @@ class WeFactIntegration
     public function showDebtor(Customer $customer)
     {
         $parameters = [
-            "DebtorCode" => $customer->id
+            "DebtorCode" => $customer->wefact_debtor_code
         ];
 
         $response = $this->sendRequest('debtor', 'show', $parameters);
-        Log::info("WeFact show debtor response: " . json_encode($response));
 
         if ($response['status'] == 'success' && isset($response['debtor'])) {
             return $response['debtor'];
@@ -88,10 +87,13 @@ class WeFactIntegration
     {
         $parameters = $this->getDebtorParameters($customer);
 
-        Log::info("WeFact add debtor parameters: " . json_encode($parameters));
         $response = $this->sendRequest('debtor', 'add', $parameters);
 
-        return $response;
+        if ($response['status'] == 'success' && isset($response['debtor'])) {
+            return $response['debtor'];
+        }
+
+        return false;
     }
 
     public function editDebtor(Customer $customer)
@@ -100,7 +102,11 @@ class WeFactIntegration
 
         $response = $this->sendRequest('debtor', 'edit', $parameters);
 
-        return $response;
+        if ($response['status'] == 'success' && isset($response['debtor'])) {
+            return $response['debtor'];
+        }
+
+        return false;
     }
 
     public function deleteDebtor(Customer $customer)
@@ -140,7 +146,6 @@ class WeFactIntegration
         ];
 
         $response = $this->sendRequest('invoice', 'download', $parameters);
-        Log::info("WeFact download invoice response: " . json_encode($response));
 
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
@@ -154,7 +159,6 @@ class WeFactIntegration
         $parameters = $this->getInvoiceParameters($order);
 
         $response = $this->sendRequest('invoice', 'add', $parameters);
-        Log::info("WeFact add invoice response: " . json_encode($response));
 
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
@@ -168,7 +172,6 @@ class WeFactIntegration
         $parameters = $this->getInvoiceParameters($order);
 
         $response = $this->sendRequest('invoice', 'edit', $parameters);
-        Log::info("WeFact edit invoice response: " . json_encode($response));
 
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
@@ -184,7 +187,6 @@ class WeFactIntegration
         ];
 
         $response = $this->sendRequest('invoice', 'credit', $parameters);
-        Log::info("WeFact credit invoice response: " . json_encode($response));
 
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
@@ -200,7 +202,6 @@ class WeFactIntegration
             return false;
         }
 
-
         $parameters = [
             "InvoiceCode" => $order->wefact_invoice_number,
         ];
@@ -210,9 +211,6 @@ class WeFactIntegration
         }
 
         $response = $this->sendRequest('invoiceline', 'delete', $parameters);
-
-        Log::info("WeFact delete invoice line response: " . json_encode($response));
-
 
         if ($response['status'] == 'success') {
             return true;
@@ -228,7 +226,6 @@ class WeFactIntegration
         ];
 
         $response = $this->sendRequest('invoice', 'delete', $parameters);
-        Log::info("WeFact delete invoice response: " . json_encode($response));
 
         if ($response['status'] == 'success') {
             return true;
