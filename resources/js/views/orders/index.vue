@@ -100,6 +100,10 @@ export default {
             this.selectedOrders = [];
             this.getOrders();
         },
+        "$route.query.offsets_lte"(newOffsets, oldOffsets) {
+            this.selectedOrders = [];
+            this.getOrders();
+        },
         "orders.current_page"(newValue, oldValue) {
             this.getOrders();
         },
@@ -170,13 +174,17 @@ export default {
                 ? "&start_date_offsets=" + this.$route.query.offsets
                 : "";
 
+            const offsets_lte = this.$route.query.offsets_lte
+                ? "&start_date_offsets_lte=" + this.$route.query.offsets_lte
+                : "";
+
             const status_not_in = this.$route.query.status_not_in
                 ? "&status_not_in=" + this.$route.query.status_not_in
                 : "";
 
             await api
                 .get(
-                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}`
+                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}${offsets_lte}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
@@ -436,7 +444,7 @@ export default {
         <PageHeader :title="title" :items="items" />
         <div
             class="d-flex gap-2 overflow-auto flex-wrap mb-2"
-            v-if="!this.$route.query.offsets"
+            v-if="!this.$route.query.offsets && !this.$route.query.offsets_lte"
         >
             <div>
                 <b-card
