@@ -176,25 +176,25 @@ trait WeFactTrait
             ];
         }
 
-        function calculateDiffDate($date, $diff)
-        {
-            $updatedDate = strtotime("$date $diff days");
+        // function calculateDiffDate($date, $diff)
+        // {
+        //     $updatedDate = strtotime("$date $diff days");
 
-            if ($diff != 0) {
-                while (date('w', $updatedDate) == 0) {
-                    if ($diff > 0) {
-                        $updatedDate = strtotime('+1 day', $updatedDate);
-                    } elseif ($diff < 0) {
-                        $updatedDate = strtotime('-1 day', $updatedDate);
-                    }
-                }
-            }
+        //     if ($diff != 0) {
+        //         while (date('w', $updatedDate) == 0) {
+        //             if ($diff > 0) {
+        //                 $updatedDate = strtotime('+1 day', $updatedDate);
+        //             } elseif ($diff < 0) {
+        //                 $updatedDate = strtotime('-1 day', $updatedDate);
+        //             }
+        //         }
+        //     }
 
-            return date('d F Y', $updatedDate);
-        }
+        //     return date('d F Y', $updatedDate);
+        // }
 
         $parameters['InvoiceLines'][] = [
-            "Description" => "Reservation: " . calculateDiffDate($order->date_start, -$order->shippingMethod->method->amount_days_before),
+            "Description" => "Reservation: " . date('d F Y', strtotime($order->date_start))
         ];
 
         return $parameters;
