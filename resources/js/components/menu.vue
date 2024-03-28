@@ -8,7 +8,7 @@ export default {
                 minScrollbarLength: 60,
             },
             orderCounts: {
-                count56: 0,
+                count5678: 0,
                 count34: 0,
                 count12: 0,
                 countM2: 0,
@@ -247,7 +247,7 @@ export default {
                 );
                 return res.data.total;
             };
-            this.orderCounts.count56 = await getOrders("5,6");
+            this.orderCounts.count5678 = await getOrders("5,6,7,8");
             this.orderCounts.count34 = await getOrders("3,4");
             this.orderCounts.count12 = await getOrders("1,2");
             this.orderCounts.countM2 = await getOrders("", "-2", "5");
@@ -298,16 +298,16 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=5,6"
+                                to="/orders?offsets=5,6,7,8"
                                 class="nav-link"
                                 data-key="t-d56"
                             >
-                                5 or 6 days before
+                                5, 6, 7 or 8 days before
                                 <span
                                     class="badge bg-danger"
-                                    v-if="orderCounts.count56 > 0"
+                                    v-if="orderCounts.count5678 > 0"
                                 >
-                                    {{ orderCounts.count56 }}
+                                    {{ orderCounts.count5678 }}
                                 </span>
                             </router-link>
                         </li>
