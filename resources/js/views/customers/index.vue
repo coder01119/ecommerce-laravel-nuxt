@@ -405,6 +405,7 @@ export default {
                             <table class="table align-middle table-nowrap">
                                 <thead class="list">
                                     <tr>
+                                        <th>ID</th>
                                         <th>Name</th>
                                         <th>Email</th>
                                         <th>Address</th>
@@ -428,6 +429,11 @@ export default {
                                                 class="fw-medium link-primary"
                                                 >0{{ data.id }}</b-link
                                             >
+                                        </td>
+                                        <td>
+                                            {{ data.id }}
+                                            <br />
+                                            {{ data.wefact_debtor_code }}
                                         </td>
                                         <td class="customer">
                                             <div
