@@ -194,7 +194,7 @@ trait WeFactTrait
         // }
 
         $parameters['InvoiceLines'][] = [
-            "Description" => "Reservation: " . date('d F Y', strtotime($order->date_start))
+            "Description" => "Reserveringdatum: " . date('d F Y', strtotime($order->date_start))
         ];
 
         return $parameters;
