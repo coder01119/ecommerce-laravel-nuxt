@@ -160,7 +160,7 @@ trait WeFactTrait
         }
 
         if (isset($order->coupons) && $order->coupons->count() > 0) {
-            $coupon_description = 'Kortingscode: ';
+            $coupon_description = "Kortingscode: '";
             foreach ($order->coupons as $coupon) {
                 $coupon_description .= $coupon->code;
 
@@ -168,6 +168,7 @@ trait WeFactTrait
                     $coupon_description .= ', ';
                 }
             }
+            $coupon_description .= "'";
 
             $parameters['InvoiceLines'][] = [
                 "Description" => $coupon_description,
@@ -176,25 +177,25 @@ trait WeFactTrait
             ];
         }
 
-        // function calculateDiffDate($date, $diff)
-        // {
-        //     $updatedDate = strtotime("$date $diff days");
+        function calculateDiffDate($date, $diff)
+        {
+            $updatedDate = strtotime("$date $diff days");
 
-        //     if ($diff != 0) {
-        //         while (date('w', $updatedDate) == 0) {
-        //             if ($diff > 0) {
-        //                 $updatedDate = strtotime('+1 day', $updatedDate);
-        //             } elseif ($diff < 0) {
-        //                 $updatedDate = strtotime('-1 day', $updatedDate);
-        //             }
-        //         }
-        //     }
+            if ($diff != 0) {
+                while (date('w', $updatedDate) == 0) {
+                    if ($diff > 0) {
+                        $updatedDate = strtotime('+1 day', $updatedDate);
+                    } elseif ($diff < 0) {
+                        $updatedDate = strtotime('-1 day', $updatedDate);
+                    }
+                }
+            }
 
-        //     return date('d F Y', $updatedDate);
-        // }
+            return date('d F Y', $updatedDate);
+        }
 
         $parameters['InvoiceLines'][] = [
-            "Description" => "Reserveringdatum: " . date('d F Y', strtotime($order->date_start))
+            "Description" => "Reserveringdatum: " . calculateDiffDate($order->date_start, -$order->shippingMethod->method->amount_days_before),
         ];
 
         return $parameters;
