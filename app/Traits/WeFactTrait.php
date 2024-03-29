@@ -160,7 +160,7 @@ trait WeFactTrait
         }
 
         if (isset($order->coupons) && $order->coupons->count() > 0) {
-            $coupon_description = '';
+            $coupon_description = 'Kortingscode: ';
             foreach ($order->coupons as $coupon) {
                 $coupon_description .= $coupon->code;
 
