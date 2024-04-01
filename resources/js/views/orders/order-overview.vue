@@ -900,7 +900,7 @@ export default {
                                                 <th class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            order?.subtotal
+                                                            order?.total
                                                         )
                                                     }}
                                                 </th>
