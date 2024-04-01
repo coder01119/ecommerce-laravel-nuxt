@@ -865,7 +865,8 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            order?.total / 1.21
+                                                            order?.subtotal /
+                                                                1.21
                                                         )
                                                     }}
                                                 </td>
@@ -875,7 +876,7 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            (order?.total *
+                                                            (order?.subtotal *
                                                                 0.21) /
                                                                 1.21
                                                         )
@@ -887,8 +888,8 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            order?.total -
-                                                                order?.subtotal
+                                                            order?.subtotal -
+                                                                order?.total
                                                         )
                                                     }}
                                                 </td>
@@ -900,7 +901,7 @@ export default {
                                                 <th class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            order?.subtotal
+                                                            order?.total
                                                         )
                                                     }}
                                                 </th>
