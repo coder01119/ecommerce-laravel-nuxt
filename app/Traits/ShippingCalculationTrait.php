@@ -32,8 +32,10 @@ trait ShippingCalculationTrait{
         $order_weight = 0;
 
         foreach ($order->items as $item) {
-            if(count($item->product()->childrenProducts) == 0){
-                $order_weight += $item->product()->weight;
+            $product = $item->product()->first();
+
+            if(count($product->childrenProducts) == 0){
+                $order_weight += $product->weight;
             }else{
                 foreach($item->product()->childrenProducts as $child_product){
                     $order_weight += $child_product->weight;
