@@ -27,8 +27,24 @@ trait ShippingCalculationTrait{
 
         return $element->distance() / 1000;
     }
+
+    public function order_weight_rounded(Order $order){
+        $order_weight = 0;
+
+        foreach ($order->items as $item) {
+            if(count($item->product()->childrenProducts) == 0){
+                $order_weight += $item->product()->weight;
+            }else{
+                foreach($item->product()->childrenProducts as $child_product){
+                    $order_weight += $child_product->weight;
+                }
+            }
+        }
+
+        return ceil($order_weight);
+    }
     
-    public function costCalculation(string $formula, string $address = ""){
+    public function costCalculation(string $formula, Order $order, string $address = ""){
         $stringCalc = new StringCalc();
 
         $current_formula = $formula;
@@ -37,6 +53,12 @@ trait ShippingCalculationTrait{
             $distance = $this->distance($address);
 
             $current_formula = str_replace('[distance]', $distance, $current_formula);
+        }
+
+        if(str_contains($formula, "[order_weight_rounded]")){
+            $order_weight = $this->order_weight_rounded($order);
+
+            $current_formula = str_replace('[order_weight_rounded]', $order_weight, $current_formula);
         }
 
         return $stringCalc->calculate($current_formula);

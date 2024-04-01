@@ -151,6 +151,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("/recalculate_subtotal", "recalculateSubtotalOrders");
 
             Route::post("{order}/publish", "publish");
+
+            Route::post("{order}/test", "test");
         });
 
         Route::controller(OrderItemController::class)->group(function () {

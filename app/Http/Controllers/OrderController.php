@@ -814,6 +814,13 @@ class OrderController extends Controller
         }
     }
 
+    public function test(Order $order)
+    {
+        $order_weight = $this->order_weight_rounded($order);
+
+        return $order_weight;
+    }
+
     public function syncInvoiceNumbers(Request $request)
     {
         if ($request->hasFile("orders")) {
