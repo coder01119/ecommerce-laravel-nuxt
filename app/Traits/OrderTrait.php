@@ -194,7 +194,7 @@ trait OrderTrait
         $shipping_method = ShippingMethod::find($shipping_method_id);
         $shipping_cost_str = $shipping_method->cost;
 
-        $total = $this->costCalculation($shipping_cost_str, $order->shippingCustomer->full_address);
+        $total = $this->costCalculation($shipping_cost_str, $order, $order->shippingCustomer->full_address);
         $tax_total = ($total / 1.21) * 0.21;
 
         $order->total += $total - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
