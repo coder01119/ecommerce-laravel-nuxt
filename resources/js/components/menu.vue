@@ -343,7 +343,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
