@@ -385,6 +385,7 @@ class OrderController extends Controller
         $validated['total'] = $this->costCalculation($shipping_cost_str, $order->shippingCustomer->full_address);
         $validated["tax_total"] = ($validated['total'] / 1.21) * 0.21;
 
+        $order->subtotal += $validated['total'] - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
         $order->total += $validated['total'] - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
 
         $order->shippingMethod()->updateOrCreate(
@@ -846,9 +847,9 @@ class OrderController extends Controller
         }
     }
 
-    public function fillSubtotalOrdersItems()
+    public function recalculateSubtotalOrders()
     {
-        $orders = Order::where("subtotal", 0)->get();
+        $orders = Order::all();
 
         foreach ($orders as $order) {
             $subtotal = 0;
