@@ -39,7 +39,7 @@ trait ShippingCalculationTrait{
             }
         }
 
-        return ceil($order_weight);
+        return ceil($order_weight) < 1 ? 1 : ceil($order_weight);
     }
     
     public function costCalculation(string $formula, Order $order, string $address = ""){
