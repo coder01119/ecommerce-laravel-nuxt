@@ -451,6 +451,12 @@ export default {
                                         order?.billing_customer?.last_name
                                     }}
                                 </router-link>
+                                <span
+                                    class="fw-normal"
+                                    v-if="order?.billing_customer?.company"
+                                >
+                                    ({{ order?.billing_customer?.company }})
+                                </span>
                             </p>
                             <p class="text-muted mb-1">
                                 {{ order?.billing_customer?.email }} |
@@ -480,6 +486,12 @@ export default {
                                         order?.shipping_customer?.last_name
                                     }}
                                 </router-link>
+                                <span
+                                    class="fw-normal"
+                                    v-if="order?.shipping_customer?.company"
+                                >
+                                    ({{ order?.shipping_customer?.company }})
+                                </span>
                             </p>
                             <p class="text-muted mb-1">
                                 {{ order?.shipping_customer?.email }} |
