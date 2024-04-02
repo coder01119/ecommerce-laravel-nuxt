@@ -36,7 +36,9 @@ class EmailController extends Controller
                 $templatePath = 'emails.order.order_created_admin';
 
                 if (View::exists($templatePath)) {
-                    $order = Order::find(8089);
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['processing', 'pending_payment', "on-hold"]);
+                    })->first();
 
                     $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
