@@ -89,7 +89,7 @@ trait WeFactTrait
     {
         $parameters = [
             "DebtorCode" => $customer->wefact_debtor_code ?? "",
-            "CompanyName" => $customer->company_name,
+            "CompanyName" => $customer->company,
             "Initials" => $customer->first_name,
             "SurName" => $customer->last_name,
             "Address" => $customer->address_1 . ' ' . $customer->address_2,
