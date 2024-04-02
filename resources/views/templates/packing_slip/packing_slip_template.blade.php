@@ -264,9 +264,9 @@ function renderReserveItemList($reserveList, $productCount)
                             rekening.
                         </p>
                     </td>
-                    <td>
-                        <img src="https://chart.googleapis.com/chart?cht=qr&chl=http%3A%2F%2Fsurl.li%2Ffhgkb&chs=180x180&choe=UTF-8&chld=L|2"
-                            width="110" height="110" />
+                    <td style="">
+                        <img src="https://admin.huurbijdaniek.nl/images/qrcode.png" alt="QR Code" height="110"
+                            width="110">
                     </td>
                 </tr>
             </table>
