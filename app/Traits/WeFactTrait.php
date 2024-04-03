@@ -154,7 +154,7 @@ trait WeFactTrait
         if (isset($order->shippingMethod)) {
             $parameters['InvoiceLines'][] = [
                 "Description" => $order->shippingMethod->method->name,
-                "PriceExcl" => $order->shippingMethod->total,
+                "PriceExcl" => $order->shippingMethod->total / 1.21,
                 "Amount" => 1
             ];
         }
@@ -180,6 +180,14 @@ trait WeFactTrait
         $parameters['InvoiceLines'][] = [
             "Description" => "Reserveringdatum: " . date('d-m-Y', strtotime($order->date_start)) . ($order->date_start !== $order->date_end ? ' ~ ' . date('d-m-Y', strtotime($order->date_end)) : ''),
         ];
+
+        if (isset($order->order_note) && $order->order_note != '') {
+            $parameters['InvoiceLines'][] = [
+                "Description" => "Opmerking: " . $order->order_note,
+            ];
+        }
+
+
 
         return $parameters;
     }
