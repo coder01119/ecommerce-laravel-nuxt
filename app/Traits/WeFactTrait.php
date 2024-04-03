@@ -113,7 +113,7 @@ trait WeFactTrait
             "Discount" => 0,
             "Status" => $order->paymentMethod->paid == 1 ? 4 : 2,
             "TransactionID" => $order->paymentMethod->transaction_id,
-            "VatCalcMethod" => "excl",
+            "VatCalcMethod" => "incl",
         ];
 
         foreach ($order->items as $item) {
@@ -146,7 +146,7 @@ trait WeFactTrait
 
             $parameters['InvoiceLines'][] = [
                 "Description" => $output,
-                "PriceExcl" => $item->total,
+                "PriceExcl" => $item->total / 1.21,
                 "Amount" => 1
             ];
         }
