@@ -10,7 +10,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-
+use Illuminate\Support\Facades\Log;
 use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
 use Spatie\WebhookClient\Models\WebhookCall;
 
@@ -39,6 +39,7 @@ class ProcessWebhookJobSjoeff extends ProcessWebhookJob implements ShouldQueue
         switch ($type) {
             case 'label-updated':
             case 'label-created':
+                Log::info("Webhook Received: " . $type . ' - ' . $data['value']['package']['order_number'] . ' - ' . json_encode($data));
                 $value = $data['value'];
 
                 $orderNumber = $value['package']['order_number'];
