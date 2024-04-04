@@ -350,7 +350,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5,10,11&sort_by=date_end&sort_by_value=desc"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11&sort_by=date_end&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
