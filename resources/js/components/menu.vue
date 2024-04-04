@@ -250,7 +250,7 @@ export default {
             this.orderCounts.count5678 = await getOrders("5,6,7,8");
             this.orderCounts.count34 = await getOrders("3,4");
             this.orderCounts.count12 = await getOrders("1,2");
-            this.orderCounts.countM2 = await getOrders("", "-2", "5");
+            this.orderCounts.countM2 = await getOrders("", "-2", "5,10,11");
         },
     },
 };
