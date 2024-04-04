@@ -40,8 +40,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte"]))
-            ->orderBy('created_at', 'desc');
+        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte", "sort_by", "sort_by_value"]));
 
         if ($request->exists('payment_status')) {
             $payment_status = $request->input('payment_status');
@@ -116,6 +115,20 @@ class OrderController extends Controller
                         ->where('date_end', '<=', $date_end);
                 });
             });
+        }
+
+        // Sort: $sort_by = 'created_at', $sort_by_value = 'desc' $sort_by_value is optional
+        if ($request->exists('sort_by')) {
+            Log::info("Sort by: " . $request->input('sort_by'));
+            Log::info("Sort by value: " . $request->input('sort_by_value'));
+            $sort_by = $request->input('sort_by');
+            $sort_by_value = $request->input('sort_by_value') ?? 'desc';
+            Log::info("Orders: " . json_encode($orders));
+            $orders = $orders->orderBy($sort_by, $sort_by_value);
+
+            Log::info("Orders: " . json_encode($orders));
+        } else {
+            $orders = $orders->orderBy('created_at', 'desc');
         }
 
         if ($request->exists("limit")) {

@@ -228,7 +228,9 @@ export default {
             const getOrders = async (
                 offsets = "",
                 offsets_lte = "",
-                status_not_in = ""
+                status_not_in = "",
+                sort_by = "",
+                sort_by_value = ""
             ) => {
                 const offsetsQuery = offsets
                     ? "&start_date_offsets=" + offsets
@@ -242,8 +244,13 @@ export default {
                     ? "&status_not_in=" + status_not_in
                     : "";
 
+                const sortByQuery = sort_by ? "&sort_by=" + sort_by : "";
+                const sortQueryValue = sort_by_value
+                    ? "&sort_by_value=" + sort_by_value
+                    : "";
+
                 const res = await api.get(
-                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}`
+                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}${sortByQuery}${sortQueryValue}`
                 );
                 return res.data.total;
             };
@@ -343,7 +350,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5,10,11"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11&sort_by=date_end&sort_by_value=desc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
