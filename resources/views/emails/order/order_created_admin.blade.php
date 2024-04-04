@@ -46,7 +46,8 @@
                                         </p>
                                         <p style="font-weight: bold; color: #0093DD">
                                             Huurdatum:
-                                            {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }}
+                                            {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }} tot
+                                            {{ Carbon\Carbon::parse($order->date_end)->format('d-m-Y') }}
                                         </p>
 
                                         <p style="margin: 0; padding: 0; font-weight: bold; font-size: 1.2rem">

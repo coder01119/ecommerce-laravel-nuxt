@@ -350,7 +350,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5,10,11&sort_by=date_end&sort_by_value=desc"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11&sort_by=date_end&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
@@ -1392,9 +1392,9 @@ export default {
 
                 <li class="menu-title">
                     <i class="ri-more-fill"></i>
-                    <span data-key="t-components">{{
-                        $t("t-components")
-                    }}</span>
+                    <span data-key="t-components">
+                        {{ $t("t-components") }}
+                    </span>
                 </li>
 
                 <li class="nav-item">
@@ -1407,9 +1407,9 @@ export default {
                         aria-controls="sidebarUI"
                     >
                         <i class="ph-bandaids"></i>
-                        <span data-key="t-bootstrap-ui">{{
-                            $t("t-bootstrap-ui")
-                        }}</span>
+                        <span data-key="t-bootstrap-ui">
+                            {{ $t("t-bootstrap-ui") }}
+                        </span>
                     </b-link>
                     <div
                         class="collapse menu-dropdown mega-dropdown-menu"
@@ -1455,26 +1455,27 @@ export default {
                                             to="/ui/cards"
                                             class="nav-link"
                                             data-key="t-cards"
-                                            >{{ $t("t-cards") }}</router-link
                                         >
+                                            {{ $t("t-cards") }}
+                                        </router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link
                                             to="/ui/carousel"
                                             class="nav-link"
                                             data-key="t-carousel"
-                                            >{{ $t("t-carousel") }}</router-link
                                         >
+                                            {{ $t("t-carousel") }}
+                                        </router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link
                                             to="/ui/dropdowns"
                                             class="nav-link"
                                             data-key="t-dropdowns"
-                                            >{{
-                                                $t("t-dropdowns")
-                                            }}</router-link
                                         >
+                                            {{ $t("t-dropdowns") }}
+                                        </router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link
@@ -1537,28 +1538,27 @@ export default {
                                             to="/ui/placeholders"
                                             class="nav-link"
                                             data-key="t-placeholders"
-                                            >{{
-                                                $t("t-placeholders")
-                                            }}</router-link
                                         >
+                                            {{ $t("t-placeholders") }}
+                                        </router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link
                                             to="/ui/progress"
                                             class="nav-link"
                                             data-key="t-progress"
-                                            >{{ $t("t-progress") }}</router-link
                                         >
+                                            {{ $t("t-progress") }}
+                                        </router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link
                                             to="/ui/notifications"
                                             class="nav-link"
                                             data-key="t-notifications"
-                                            >{{
-                                                $t("t-notifications")
-                                            }}</router-link
                                         >
+                                            {{ $t("t-notifications") }}
+                                        </router-link>
                                     </li>
                                 </ul>
                             </b-col>
