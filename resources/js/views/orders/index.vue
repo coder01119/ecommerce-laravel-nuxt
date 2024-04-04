@@ -182,9 +182,17 @@ export default {
                 ? "&status_not_in=" + this.$route.query.status_not_in
                 : "";
 
+            const sort_by = this.$route.query.sort_by
+                ? "&sort_by=" + this.$route.query.sort_by
+                : "";
+
+            const sort_by_value = this.$route.query.sort_by_value
+                ? "&sort_by_value=" + this.$route.query.sort_by_value
+                : "";
+
             await api
                 .get(
-                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}${offsets_lte}`
+                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}${offsets_lte}${sort_by}${sort_by_value}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
