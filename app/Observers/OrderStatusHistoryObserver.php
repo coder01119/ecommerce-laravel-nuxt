@@ -16,7 +16,11 @@ class OrderStatusHistoryObserver
     public function created(OrderStatusHistory $order_history): void
     {
         $order = $order_history->order()->first();
-        Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " . json_encode($order->status_id));
+        $order->status_id = $order_history->status_id;
+        $order->saveQuietly();
+        $order->load('status');
+
+        Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " . json_encode($order));
 
         // Send email to customer
         try {
