@@ -112,9 +112,14 @@ trait WeFactTrait
             "AmountPaid" => 0,
             "Discount" => 0,
             "Status" => $order->paymentMethod->paid == 1 ? 4 : 2,
-            "TransactionID" => $order->paymentMethod->transaction_id,
             "VatCalcMethod" => "incl",
+            "Sent" => 1,
         ];
+
+        if ($order->paymentMethod->paid == 1) {
+            $parameters['PaymentMethod'] = "other";
+            $parameters['TransactionID'] = $order->paymentMethod->transaction_id;
+        }
 
         foreach ($order->items as $item) {
             if ($item->parent_id) {
