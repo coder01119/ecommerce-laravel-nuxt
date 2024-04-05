@@ -1,5 +1,6 @@
 <script>
-import Multiselect from "@vueform/multiselect";
+import CustomerSelector from "../../../common/CustomerSelector.vue";
+
 import { toast } from "vue3-toastify";
 import api from "../../../../utils/api";
 
@@ -15,11 +16,16 @@ export default {
                 billing_customer_id: null,
                 status_id: null,
                 order_note: "",
+                shipping_customer: null,
+                billing_customer: null,
             },
             submitted: false,
             dataEdit: false,
             customers: [],
             statuses: [],
+
+            modalType: "billing",
+            modalShow: false,
         };
     },
     async mounted() {
@@ -127,9 +133,32 @@ export default {
                 }
             }
         },
+
+        openBillingCustomerModal() {
+            this.modalType = "billing";
+            this.modalShow = true;
+        },
+        openShippingCustomerModal() {
+            this.modalType = "shipping";
+            this.modalShow = true;
+        },
+
+        setModalShow(value) {
+            this.modalShow = value;
+        },
+
+        setSelectedCustomer(customer) {
+            if (this.modalType === "billing") {
+                this.event.billing_customer = customer;
+                this.event.billing_customer_id = customer.id;
+            } else {
+                this.event.shipping_customer = customer;
+                this.event.shipping_customer_id = customer.id;
+            }
+        },
     },
     components: {
-        Multiselect,
+        CustomerSelector,
     },
 };
 </script>
@@ -182,27 +211,24 @@ export default {
                                         >
                                             Billing Customer *
                                         </label>
-
-                                        <b-form-select
-                                            class="form-select"
-                                            aria-label=".form-select-sm example"
-                                            v-model="event.billing_customer_id"
-                                            :class="{
-                                                'is-invalid':
-                                                    submitted &&
-                                                    !event.billing_customer_id,
-                                            }"
-                                        >
-                                            <option></option>
-                                            <option
-                                                v-for="customer of customers"
-                                                :key="customer.id"
-                                                :value="customer.id"
+                                        <div>
+                                            <b-button
+                                                variant="outline-secondary"
+                                                class="w-100 select-dropdown"
+                                                @click="
+                                                    openBillingCustomerModal
+                                                "
                                             >
-                                                {{ customer.first_name }}
-                                                {{ customer.last_name }}
-                                            </option>
-                                        </b-form-select>
+                                                {{
+                                                    event.billing_customer
+                                                        ?.first_name
+                                                }}
+                                                {{
+                                                    event.billing_customer
+                                                        ?.last_name
+                                                }}
+                                            </b-button>
+                                        </div>
                                     </b-col>
                                     <b-col>
                                         <label
@@ -211,27 +237,24 @@ export default {
                                         >
                                             Shipping Customer *
                                         </label>
-
-                                        <b-form-select
-                                            class="form-select"
-                                            aria-label=".form-select-sm example"
-                                            v-model="event.shipping_customer_id"
-                                            :class="{
-                                                'is-invalid':
-                                                    submitted &&
-                                                    !event.shipping_customer_id,
-                                            }"
-                                        >
-                                            <option></option>
-                                            <option
-                                                v-for="customer of customers"
-                                                :key="customer.id"
-                                                :value="customer.id"
+                                        <div>
+                                            <b-button
+                                                variant="outline-secondary"
+                                                class="w-100 select-dropdown"
+                                                @click="
+                                                    openShippingCustomerModal
+                                                "
                                             >
-                                                {{ customer.first_name }}
-                                                {{ customer.last_name }}
-                                            </option>
-                                        </b-form-select>
+                                                {{
+                                                    event.shipping_customer
+                                                        ?.first_name
+                                                }}
+                                                {{
+                                                    event.shipping_customer
+                                                        ?.last_name
+                                                }}
+                                            </b-button>
+                                        </div>
                                     </b-col>
                                 </b-row>
                                 <b-row class="mb-3">
@@ -332,5 +355,22 @@ export default {
                 {{ this.dataEdit ? "Update" : "Submit" }}
             </b-button>
         </div>
+
+        <CustomerSelector
+            :modalShow="modalShow"
+            :setModalShow="setModalShow"
+            :customers="customers"
+            :setSelectedCustomer="setSelectedCustomer"
+        />
     </b-form>
 </template>
+
+<style scoped>
+.select-dropdown {
+    border: 1px solid #ced4da;
+}
+.select-dropdown:hover {
+    background-color: transparent;
+    color: black;
+}
+</style>
