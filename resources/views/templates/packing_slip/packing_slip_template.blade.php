@@ -115,6 +115,22 @@ function renderReserveItemList($reserveList, $productCount)
                 </td>
             </tr>
         </table>
+        {{-- If date_start and date_end is different day, show the days --}}
+        @if ($order->date_start && $order->date_end)
+            @php
+                $dateStart = \Carbon\Carbon::parse($order->date_start);
+                $dateEnd = \Carbon\Carbon::parse($order->date_end);
+                $diff = $dateStart->diffInDays($dateEnd);
+            @endphp
+            @if ($diff > 1)
+                <p class="s1"
+                    style="padding-top: 11pt; font-weight: bold; color: #0093DD; text-indent: 0pt; text-align: right">
+                    Huurdatum:
+                    {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }} tot
+                    {{ Carbon\Carbon::parse($order->date_end)->format('d-m-Y') }}
+                </p>
+            @endif
+        @endif
         </p>
         <p class="s3"
             style="
