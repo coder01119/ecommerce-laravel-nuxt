@@ -122,7 +122,7 @@ function renderReserveItemList($reserveList, $productCount)
                 $dateEnd = \Carbon\Carbon::parse($order->date_end);
                 $diff = $dateStart->diffInDays($dateEnd);
             @endphp
-            @if ($diff > 1)
+            @if ($diff > 0)
                 <p class="s1" style="padding-top: 11pt; font-weight: bold; text-indent: 0pt; text-align: right">
                     Huurdatum:
                     {{ Carbon\Carbon::parse($order->date_start)->format('d-m-Y') }} tot
