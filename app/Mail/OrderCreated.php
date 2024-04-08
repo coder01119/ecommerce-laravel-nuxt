@@ -58,7 +58,7 @@ class OrderCreated extends Mailable
     public function attachments(): array
     {
         return [
-            Attachment::fromData(fn () => $this->invoicePDF, 'Factuur-' . $this->order->invoice_number . '.pdf')
+            Attachment::fromData(fn () => $this->invoicePDF, 'Factuur-' . $this->order->wefact_invoice_number . '.pdf')
                 ->withMime('application/pdf'),
         ];
     }

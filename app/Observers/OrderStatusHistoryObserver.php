@@ -27,11 +27,11 @@ class OrderStatusHistoryObserver
             switch ($order->status->slug) {
                 case 'onderweg':
                     Log::info("Send OrderCompleted Mail to :" . $order->shippingCustomer->email . " : " . json_encode($order));
-                    Mail::to($order->shippingCustomer->email)->send(new OrderCompleted($order));
+                    // Mail::to($order->shippingCustomer->email)->send(new OrderCompleted($order));
                     break;
                 case 'pickup-ready':
                     Log::info("Send PickupReady Mail to :" . $order->shippingCustomer->email . " : " . json_encode($order));
-                    Mail::to($order->shippingCustomer->email)->send(new PickupReady($order));
+                    // Mail::to($order->shippingCustomer->email)->send(new PickupReady($order));
                     break;
                 default:
                     // default case

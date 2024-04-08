@@ -2,6 +2,9 @@
 import DeleteModal from "./../../components/delete_modal.vue";
 import RestoreModal from "./../../components/restore_modal.vue";
 
+import StatusHistory from "../../components/sections/order/order-overview/StatusHistory.vue";
+import WefactInvoiceHistory from "../../components/sections/order/order-overview/WefactInvoiceHistory.vue";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 import api from "../../utils/api";
@@ -115,24 +118,6 @@ export default {
                     .finally(() => {
                         //
                     });
-            }
-        },
-        getWefactStatusNameByID(code) {
-            switch (code) {
-                case 0:
-                    return "Concept factuur";
-                case 2:
-                    return "Verzonden";
-                case 3:
-                    return "Deels betaald";
-                case 4:
-                    return "Betaald";
-                case 8:
-                    return "Creditfactuur";
-                case 9:
-                    return "Vervallen";
-                default:
-                    return "Unknown";
             }
         },
         deleteData() {
@@ -296,6 +281,8 @@ export default {
         PageHeader,
         DeleteModal,
         RestoreModal,
+        StatusHistory,
+        WefactInvoiceHistory,
     },
 };
 </script>
@@ -307,65 +294,75 @@ export default {
             <b-col lg="12">
                 <b-card no-body>
                     <b-card-body
-                        class="d-flex align-items-center flex-wrap gap-3"
+                        class="d-flex justify-content-between align-items-center flex-wrap gap-3"
                     >
-                        <div class="flex-grow-1 d-flex gap-3">
-                            <div>
-                                <p class="text-muted mb-2">Order Number</p>
-                                <h6 class="fs-md mb-0">
-                                    #{{ order?.order_number }}
-                                </h6>
+                        <div
+                            class="d-flex justify-content-start align-items-start gap-4"
+                        >
+                            <div class="d-flex flex-column gap-1">
+                                <div
+                                    class="d-flex justify-content-between align-items-center gap-3"
+                                >
+                                    <p class="text-muted m-0">Order Number:</p>
+                                    <h6 class="fs-md m-0">
+                                        #{{ order?.order_number }}
+                                    </h6>
+                                </div>
+                                <div
+                                    class="d-flex justify-content-between align-items-center gap-3"
+                                    v-if="order?.wefact_invoice_number"
+                                >
+                                    <p class="text-muted m-0">
+                                        WeFact Invoice Number:
+                                    </p>
+                                    <h6 class="fs-md m-0">
+                                        {{ order?.wefact_invoice_number }}
+                                    </h6>
+                                </div>
+                                <div
+                                    class="d-flex justify-content-between align-items-center gap-3"
+                                    v-if="order?.invoice_number"
+                                >
+                                    <p class="text-muted m-0">
+                                        Invoice Number:
+                                    </p>
+                                    <h6 class="fs-md m-0">
+                                        {{ order?.invoice_number }}
+                                    </h6>
+                                </div>
                             </div>
-                            <div v-if="order?.wefact_invoice_number">
-                                <p class="text-muted mb-2">
-                                    WeFact Invoice Number
-                                </p>
-                                <h6 class="fs-md mb-0">
-                                    {{ order?.wefact_invoice_number }}
-                                </h6>
-                            </div>
-                            <div v-if="order?.invoice_number">
-                                <p class="text-muted mb-2">Invoice Number</p>
-                                <h6 class="fs-md mb-0">
-                                    {{ order?.invoice_number }}
-                                </h6>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-2">
-                            <div
-                                class="d-flex justify-content-center align-items-center gap-4 me-3"
-                            >
-                                <div class="text-end">
-                                    <p class="text-muted mb-2">Order datum</p>
-                                    <h6 class="fs-md mb-0">
+                            <div class="d-flex flex-column gap-1">
+                                <div
+                                    class="d-flex justify-content-between align-items-center gap-3"
+                                >
+                                    <p class="text-muted m-0">Order datum:</p>
+                                    <h6 class="fs-md m-0">
                                         {{ formatDateYMD(order?.created_at) }}
                                     </h6>
                                 </div>
 
-                                <div class="text-end">
-                                    <p class="text-muted mb-2">Begindatum</p>
-                                    <h6 class="fs-md mb-0">
+                                <div
+                                    class="d-flex justify-content-between align-items-center gap-3"
+                                >
+                                    <p class="text-muted m-0">Begindatum:</p>
+                                    <h6 class="fs-md m-0">
                                         {{ formatDateYMD(order?.date_start) }}
                                     </h6>
                                 </div>
 
-                                <div class="text-end">
-                                    <p class="text-muted mb-2">Einddatum</p>
-                                    <h6 class="fs-md mb-0">
+                                <div
+                                    class="d-flex justify-content-between align-items-center gap-3"
+                                >
+                                    <p class="text-muted m-0">Einddatum:</p>
+                                    <h6 class="fs-md m-0">
                                         {{ formatDateYMD(order?.date_end) }}
                                     </h6>
                                 </div>
                             </div>
-
-                            <!-- <router-link
-                                :to="`/order/${order.id}/invoice`"
-                                class="btn btn-primary"
-                            >
-                                <i class="ph-download-simple align-middle me-1">
-                                </i>
-                                Invoice
-                            </router-link> -->
-
+                        </div>
+                        <div
+                            class="d-flex justify-content-end align-items-center gap-2"
+                        >
                             <b-button
                                 variant="primary"
                                 @click="publishOrder"
@@ -934,103 +931,12 @@ export default {
 
                 <b-row>
                     <b-col lg="12">
-                        <b-card no-body>
-                            <b-card-header
-                                class="d-flex align-items-center gap-3"
-                            >
-                                <b-card-title
-                                    title-tag="h6"
-                                    class="mb-0 flex-grow-1"
-                                >
-                                    Order Status History
-                                </b-card-title>
-                            </b-card-header>
-                            <b-card-body>
-                                <div
-                                    class="py-2 px-3 mb-1 text-white d-flex justify-content-between align-items-center"
-                                    :style="{
-                                        background:
-                                            history?.order_status?.color,
-                                    }"
-                                    v-for="history of order?.statuses_history"
-                                >
-                                    <h5 class="text-white m-0">
-                                        {{ history?.order_status?.name }}
-                                    </h5>
-                                    <div style="text-align: right">
-                                        <p class="m-0">
-                                            {{
-                                                formatDateYMD(
-                                                    history?.updated_at
-                                                )
-                                            }}
-                                        </p>
-                                        <p class="m-0 w-100">
-                                            {{
-                                                formatDateHMS(
-                                                    history?.updated_at
-                                                )
-                                            }}
-                                        </p>
-                                    </div>
-                                </div>
-                            </b-card-body>
-                        </b-card>
+                        <StatusHistory :statuses="order.statuses_history" />
                     </b-col>
                     <b-col lg="12">
-                        <b-card no-body>
-                            <b-card-header
-                                class="d-flex align-items-center gap-3"
-                            >
-                                <b-card-title
-                                    title-tag="h6"
-                                    class="mb-0 flex-grow-1"
-                                >
-                                    Wefact Invoice History
-                                </b-card-title>
-                            </b-card-header>
-                            <b-card-body>
-                                <div v-for="invoice of order?.wefact_invoices">
-                                    <a
-                                        :href="`https://www.mijnwefact.nl/facturen/bekijken/${invoice?.identifier}`"
-                                        target="_blank"
-                                    >
-                                        <div
-                                            class="py-2 px-3 mb-1 border text-black bg-white d-flex justify-content-between align-items-center"
-                                        >
-                                            <div>
-                                                <h5 class="text-black m-0">
-                                                    {{ invoice?.invoice_code }}
-                                                </h5>
-                                                <p class="text-black m-0">
-                                                    {{
-                                                        getWefactStatusNameByID(
-                                                            invoice?.status
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                            <div style="text-align: right">
-                                                <p class="m-0 w-100">
-                                                    {{
-                                                        formatDateYMD(
-                                                            invoice?.created_at
-                                                        )
-                                                    }}
-                                                </p>
-                                                <p class="m-0 w-100">
-                                                    {{
-                                                        formatDateHMS(
-                                                            invoice?.created_at
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </b-card-body>
-                        </b-card>
+                        <WefactInvoiceHistory
+                            :histories="order.wefact_invoices"
+                        />
                     </b-col>
                 </b-row>
             </b-col>

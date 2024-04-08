@@ -154,6 +154,21 @@ class WeFactIntegration
         return null;
     }
 
+    public function sendByEmail(Order $order)
+    {
+        $parameters = [
+            "InvoiceCode" => $order->wefact_invoice_number,
+        ];
+        $response = $this->sendRequest('invoice', 'sendbyemail', $parameters);
+
+        Log::info("send by email" . json_encode($response));
+        if ($response['status'] == 'success') {
+            return true;
+        }
+
+        return false;
+    }
+
     public function addInvoice(Order $order)
     {
         $parameters = $this->getInvoiceParameters($order);

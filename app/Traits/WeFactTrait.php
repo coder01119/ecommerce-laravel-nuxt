@@ -10,6 +10,52 @@ use Illuminate\Support\Facades\Log;
 
 trait WeFactTrait
 {
+    public function downloadInvoice(Order $order)
+    {
+        try {
+            $wefactIntegration = new WeFactIntegration();
+            $invoice = $wefactIntegration->downloadInvoice($order);
+
+            if (!$invoice) {
+                $debtor = $wefactIntegration->showDebtor($order->billingCustomer);
+                if (!$debtor) {
+                    $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
+
+                    if ($debtor) {
+                        $order->billingCustomer->wefact_debtor_code = $debtor['DebtorCode'];
+                        $order->billingCustomer->saveQuietly();
+                    }
+                }
+
+                $invoice = $wefactIntegration->addInvoice($order);
+
+                if ($invoice) {
+                    $order->wefact_invoice_number = $invoice['InvoiceCode'];
+                    $order->saveQuietly();
+
+                    WefactInvoice::create([
+                        "order_id" => $order->id,
+                        "invoice_code" => $invoice['InvoiceCode'],
+                        "identifier" => $invoice['Identifier'],
+                        "status" => $invoice['Status'],
+                    ]);
+
+                    $invoice = $wefactIntegration->downloadInvoice($order);
+                } else {
+                    return null;
+                }
+            }
+
+            Log::info("WeFactTrait-Invoice downloaded: " . json_encode($invoice['Filename']));
+
+            return $invoice;
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("WeFactTrait-DownloadInvoice Error: " . $th->getMessage());
+            return false;
+        }
+    }
+
     public function syncInvoice(Order $order)
     {
         try {
