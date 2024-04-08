@@ -34,19 +34,16 @@ class OrderObserver
                     $order->shippingMethod->data = json_decode($order->shippingMethod->data);
                 }
 
-                $html = view('templates.invoice.invoice_template', compact('order'))->render();
-                $options = new Options();
-                $options->set('isRemoteEnabled', true);
-                $dompdf = new Dompdf($options);
-                $dompdf->setPaper('A4', 'portrait');
-                $dompdf->loadHtml($html);
-                $dompdf->render();
-                $pdf = $dompdf->output();
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
 
                 Log::info("Send OrderCreated Mail to " . $order->shippingCustomer->email . " : "   . json_encode($order));
                 Mail::to($order->shippingCustomer->email)->send(new OrderCreated($order, $pdf));
+                // Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
+
                 Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
                 Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
+                // Mail::to("be1512t6@gmail.com")->send(new OrderCreatedAdmin($order, $pdf));
 
                 $sjoeffIntegration = new SjoeffIntegration();
                 $sjoeffIntegration->sendPackage($order);
@@ -59,7 +56,6 @@ class OrderObserver
             if (
                 $order->is_published &&
                 (
-                    $order->isDirty('is_published') ||
                     $order->isDirty('billing_customer_id')
                 )
             ) {
