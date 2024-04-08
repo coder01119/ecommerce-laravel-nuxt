@@ -157,12 +157,12 @@ trait WeFactTrait
             "Date" => date('Y-m-d'),
             "AmountPaid" => 0,
             "Discount" => 0,
-            "Status" => $order->paymentMethod->paid == 1 ? 4 : 2,
+            "Status" => isset($order->paymentMethod->paid) && $order->paymentMethod->paid == 1 ? 4 : 2,
             "VatCalcMethod" => "incl",
             "Sent" => 1,
         ];
 
-        if ($order->paymentMethod->paid == 1) {
+        if (isset($order->paymentMethod->paid) && $order->paymentMethod->paid == 1) {
             $parameters['PaymentMethod'] = "other";
             $parameters['TransactionID'] = $order->paymentMethod->transaction_id;
         }
