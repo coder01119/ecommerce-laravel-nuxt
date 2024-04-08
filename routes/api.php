@@ -149,6 +149,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/coupons/detach/{coupon}", "detachCoupon");
 
             Route::post("/recalculate_subtotal", "recalculateSubtotalOrders");
+            Route::post("/recalculate_total", "recalculateTotalOrders");
 
             Route::post("{order}/publish", "publish");
         });

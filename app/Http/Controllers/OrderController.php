@@ -883,4 +883,32 @@ class OrderController extends Controller
             $order->saveQuietly();
         }
     }
+
+    public function recalculateTotalOrders()
+    {
+        $orders = Order::all();
+
+        foreach ($orders as $order) {
+            $total = 0;
+
+            foreach ($order->items as $item) {
+                if ($item->children()->count() == 0) {
+                    $total += $item->total;
+                }
+            }
+
+            if (!empty($order->shippingMethod)) {
+                $total += $order->shippingMethod->total;
+            }
+
+            foreach ($order->coupons as $coupon) {
+                if (!$coupon->is_percentage) {
+                    $total -= $coupon->amount;
+                }
+            }
+
+            $order->total = $total;
+            $order->saveQuietly();
+        }
+    }
 }
