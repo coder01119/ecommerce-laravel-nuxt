@@ -54,6 +54,10 @@ export default {
                     title: "Ready to Pick Up",
                     slug: "pickup-ready",
                 },
+                {
+                    title: "Return Items",
+                    slug: "return-items",
+                },
             ],
             selectedEmailTemplate: null,
             renderedTemplate: null,
