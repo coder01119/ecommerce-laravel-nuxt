@@ -317,12 +317,13 @@ export default {
                                         <td class="date">
                                             {{
                                                 formatShortDateYMD(
-                                                    new Date(data.expired_at)
+                                                    new Date(data.created_at)
                                                 )
                                             }}
                                         </td>
                                         <td class="date">
                                             {{
+                                                data.expired_at &&
                                                 formatShortDateYMD(
                                                     new Date(data.expired_at)
                                                 )
@@ -516,9 +517,6 @@ export default {
                     class="form-control"
                     placeholder="Enter usage limit"
                     v-model="event.usage_limit"
-                    :class="{
-                        'is-invalid': submitted && !event.usage_limit,
-                    }"
                 />
             </div>
             <div class="mb-3">
