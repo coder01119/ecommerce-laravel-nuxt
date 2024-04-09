@@ -43,7 +43,7 @@
                                     <td class="content">
                                         <h2>Je bestelling bij HuurbijDaniek.nl is ontvangen✅</h2>
 
-                                        <p>Hallo {{ $order->shippingCustomer->first_name }},</p>
+                                        <p>Hallo {{ $order->billingCustomer->first_name }},</p>
                                         <p>
                                             <span style="font-weight: bold">
                                                 Yes gelukt! Je reservering is geplaatst!
@@ -70,13 +70,22 @@
                                                                         $output = '';
                                                                         $output .= $item->product->name;
 
-                                                                        $subItems = $order->items->where('product.parent_id', $item->product->id)->where('quantity', '>', 0);
+                                                                        $subItems = $order->items
+                                                                            ->where(
+                                                                                'product.parent_id',
+                                                                                $item->product->id,
+                                                                            )
+                                                                            ->where('quantity', '>', 0);
 
                                                                         if ($subItems->count() > 0) {
                                                                             $output .= ' (';
                                                                             $ind = 0;
                                                                             foreach ($subItems as $key => $subItem) {
-                                                                                $output .= $subItem->quantity . ' ' . ($subItem->product->short_name ?? $subItem->product->name);
+                                                                                $output .=
+                                                                                    $subItem->quantity .
+                                                                                    ' ' .
+                                                                                    ($subItem->product->short_name ??
+                                                                                        $subItem->product->name);
                                                                                 if ($ind !== $subItems->count() - 1) {
                                                                                     $output .= ', ';
                                                                                 }
