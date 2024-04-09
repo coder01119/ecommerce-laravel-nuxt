@@ -8,6 +8,8 @@ import "flatpickr/dist/flatpickr.css";
 import { toast } from "vue3-toastify";
 import Swal from "sweetalert2";
 
+import buz_logo from "./../../../images/buz_logo.jpg";
+
 import DeleteModal from "./../../components/delete_modal.vue";
 import PaymentStatusSwitcherDropdown from "./../../components/sections/order/PaymentStatusSwitcherDropdown.vue";
 
@@ -30,7 +32,7 @@ export default {
                     active: true,
                 },
             ],
-
+            buz_logo,
             orders: {
                 current_page: 1,
                 last_page: 1,
@@ -751,6 +753,23 @@ export default {
                                         </td>
                                         <td class="order_id">
                                             {{ data.order_number }}
+                                            &nbsp;
+                                            <a
+                                                :href="
+                                                    'https://mijn.boekuwzending.com/zendingen/overzicht?search=' +
+                                                    data.order_number
+                                                "
+                                                target="_blank"
+                                            >
+                                                <img
+                                                    :src="buz_logo"
+                                                    alt="Boekuwzending"
+                                                    style="
+                                                        width: 20px;
+                                                        height: 20px;
+                                                    "
+                                                />
+                                            </a>
                                         </td>
                                         <td class="invoice_number">
                                             {{ data.invoice_number }}
