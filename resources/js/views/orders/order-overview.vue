@@ -786,7 +786,10 @@ export default {
                                         </td>
                                     </tr>
                                     <tr
-                                        v-if="order?.coupons"
+                                        v-if="
+                                            order?.coupons &&
+                                            order?.coupons.length > 0
+                                        "
                                         class="border-top border-bottom"
                                     >
                                         <td

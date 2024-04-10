@@ -30,7 +30,7 @@ class Kernel extends ConsoleKernel
                 // $order->billingCustomer->email
                 Mail::to("be1512t6@gmail.com")->send(new ReturnItems($order));
             }
-        })->dailyAt('08:10'); // dailyAt('05:00')
+        })->daily();
     }
 
     /**
