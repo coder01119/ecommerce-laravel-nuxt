@@ -815,12 +815,23 @@ export default {
                                         <td class="fw-medium text-end">
                                             {{
                                                 formatPriceToEUR(
-                                                    order?.subtotal -
+                                                    -(
+                                                        order?.subtotal -
                                                         order?.total
+                                                    )
                                                 )
                                             }}
                                         </td>
-                                        <td></td>
+                                        <td>
+                                            {{
+                                                formatPriceToEUR(
+                                                    -(
+                                                        order?.subtotal -
+                                                        order?.total
+                                                    ) * 0.21
+                                                )
+                                            }}
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
