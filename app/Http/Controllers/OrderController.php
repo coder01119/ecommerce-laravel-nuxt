@@ -326,12 +326,23 @@ class OrderController extends Controller
 
                 if ($coupon->is_percentage) {
                     foreach ($order->items as $item) {
-                        $item->total -= $item->subtotal * ($coupon->amount / 100);
-                        $item->tax_total = $item->total - ($item->total / 1.21);
+                        if(count($item->children) == 0){
+                            $item->total -= $item->subtotal * ($coupon->amount / 100);
+                            $item->tax_total = $item->total - ($item->total / 1.21);
+    
+                            $order->total -= $item->subtotal * ($coupon->amount / 100);
+    
+                            $item->saveQuietly();
 
-                        $order->total -= $item->subtotal * ($coupon->amount / 100);
-
-                        $item->saveQuietly();
+                            if (!empty($item->parent)) {
+                                $parent = $item->parent;
+                
+                                $parent->total -= $item->subtotal * ($coupon->amount / 100);
+                                $parent->tax_total -= $item->total - ($item->total / 1.21);
+                
+                                $parent->saveQuietly();
+                            }
+                        }
                     }
                 } else {
                     $order->total -= $coupon->amount;
