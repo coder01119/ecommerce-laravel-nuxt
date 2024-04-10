@@ -283,7 +283,7 @@ export default {
                                             for="productName"
                                             class="form-label"
                                         >
-                                            Start Date
+                                            End Date
                                             <span class="text-danger"> * </span>
                                         </label>
 
