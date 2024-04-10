@@ -719,7 +719,7 @@ export default {
                                         </td>
                                     </tr>
                                     <tr
-                                        class="align-items-start border"
+                                        class="align-items-start border-top"
                                         v-if="order?.shipping_method"
                                     >
                                         <td class="w-100">
@@ -784,6 +784,40 @@ export default {
                                                 )
                                             }}
                                         </td>
+                                    </tr>
+                                    <tr
+                                        v-if="order?.coupons"
+                                        class="border-top border-bottom"
+                                    >
+                                        <td
+                                            class="d-flex align-items-center gap-2"
+                                        >
+                                            <div
+                                                class="avatar-sm d-flex align-items-center justify-content-center text-center"
+                                            >
+                                                <i
+                                                    class="ph-percent"
+                                                    style="font-size: 30px"
+                                                ></i>
+                                            </div>
+                                            Kortingscode:
+                                            <span
+                                                v-for="coupon of order?.coupons"
+                                            >
+                                                '{{ coupon.code }}'
+                                            </span>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="fw-medium text-end">
+                                            {{
+                                                formatPriceToEUR(
+                                                    order?.subtotal -
+                                                        order?.total
+                                                )
+                                            }}
+                                        </td>
+                                        <td></td>
                                     </tr>
                                 </tbody>
                             </table>
