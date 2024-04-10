@@ -31,8 +31,6 @@ use Exception;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
-use App\Integrations\WeFactIntegration;
-use App\Models\WefactInvoice;
 
 class OrderController extends Controller
 {
@@ -117,16 +115,10 @@ class OrderController extends Controller
             });
         }
 
-        // Sort: $sort_by = 'created_at', $sort_by_value = 'desc' $sort_by_value is optional
         if ($request->exists('sort_by')) {
-            Log::info("Sort by: " . $request->input('sort_by'));
-            Log::info("Sort by value: " . $request->input('sort_by_value'));
             $sort_by = $request->input('sort_by');
             $sort_by_value = $request->input('sort_by_value') ?? 'desc';
-            Log::info("Orders: " . json_encode($orders));
             $orders = $orders->orderBy($sort_by, $sort_by_value);
-
-            Log::info("Orders: " . json_encode($orders));
         } else {
             $orders = $orders->orderBy('created_at', 'desc');
         }
