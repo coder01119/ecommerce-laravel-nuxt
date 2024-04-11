@@ -26,8 +26,6 @@ class OrderItem extends Model
     protected $with = [
         'product',
         'attributesValues',
-        'parent',
-        'children'
     ];
 
     public function order(): BelongsTo
