@@ -1,4 +1,5 @@
 <script>
+import { customers } from "../../common/data";
 import api from "../../utils/api";
 
 export default {
@@ -7,6 +8,8 @@ export default {
         return {
             isModalShow: false,
             search: "",
+            filteredCustomers: [],
+            isSearching: false,
         };
     },
     watch: {
@@ -16,10 +19,40 @@ export default {
         isModalShow() {
             this.setModalShow(this.isModalShow);
         },
+        customers() {
+            this.filteredCustomers = this.customers;
+        },
     },
     computed: {
-        filteredCustomers() {
-            return this.customers.filter((customer) => {
+        // filteredCustomers() {
+        //     return this.customers.filter((customer) => {
+        //         if (!this.search) {
+        //             return true;
+        //         }
+        //         return (
+        //             (customer.first_name + " " + customer.last_name)
+        //                 .toLowerCase()
+        //                 .includes(this.search.toLowerCase()) ||
+        //             customer.email
+        //                 .toLowerCase()
+        //                 .includes(this.search.toLowerCase()) ||
+        //             customer.wefact_debtor_code
+        //                 .toLowerCase()
+        //                 .includes(this.search.toLowerCase()) ||
+        //             customer.id.toString().includes(this.search)
+        //         );
+        //     });
+        // },
+    },
+    methods: {
+        select(customer) {
+            this.setSelectedCustomer(customer);
+            this.setModalShow(false);
+        },
+        filterCustomers() {
+            this.isSearching = true;
+
+            this.filteredCustomers = this.customers.filter((customer) => {
                 if (!this.search) {
                     return true;
                 }
@@ -30,22 +63,15 @@ export default {
                     customer.email
                         .toLowerCase()
                         .includes(this.search.toLowerCase()) ||
-                    customer.phone
-                        .toLowerCase()
-                        .includes(this.search.toLowerCase()) ||
+                    customer.phone.includes(this.search) ||
                     customer.wefact_debtor_code
                         .toLowerCase()
                         .includes(this.search.toLowerCase()) ||
                     customer.id.toString().includes(this.search)
                 );
             });
-        },
-    },
-    mounted() {},
-    methods: {
-        select(customer) {
-            this.setSelectedCustomer(customer);
-            this.setModalShow(false);
+
+            this.isSearching = false;
         },
     },
 };
@@ -53,11 +79,19 @@ export default {
 
 <template>
     <b-modal v-model="isModalShow" hide-footer title="Select a customer">
-        <b-form-input
-            v-model="search"
-            placeholder="Search customer"
-            class="mb-2"
-        />
+        <div class="d-flex gap-2">
+            <b-form-input
+                v-model="search"
+                placeholder="Search customer"
+                class="mb-2"
+                v-on:keyup.enter="filterCustomers"
+            />
+            <b-button variant="primary" class="mb-2" @click="filterCustomers">
+                <i v-if="isSearching" class="ph ph-spinner-gap"></i>
+                <i v-else class="ph ph-magnifying-glass"></i>
+            </b-button>
+        </div>
+
         <div class="customer-list">
             <div
                 v-for="customer of filteredCustomers"
