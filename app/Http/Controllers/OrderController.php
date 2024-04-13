@@ -326,20 +326,20 @@ class OrderController extends Controller
 
                 if ($coupon->is_percentage) {
                     foreach ($order->items as $item) {
-                        if(count($item->children()->get()) == 0){
+                        if (count($item->children()->get()) == 0) {
                             $item->total -= $item->subtotal * ($coupon->amount / 100);
                             $item->tax_total = $item->total - ($item->total / 1.21);
-    
+
                             $order->total -= $item->subtotal * ($coupon->amount / 100);
-    
+
                             $item->saveQuietly();
 
                             if (!empty($item->parent_id)) {
                                 $parent = $item->parent()->first();
-                
+
                                 $parent->total -= $item->subtotal * ($coupon->amount / 100);
                                 $parent->tax_total -= $item->total - ($item->total / 1.21);
-                
+
                                 $parent->saveQuietly();
                             }
                         }
@@ -414,6 +414,18 @@ class OrderController extends Controller
         $order->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
+    }
+
+
+    public function calculateShippingCost(Request $request, Order $order, ShippingMethod $shipping_method)
+    {
+        $shipping_cost_str = $shipping_method->cost;
+
+        $address = (!empty($request['address'])) ? $request['address'] : "";
+
+        $total = $this->costCalculation($shipping_cost_str, $order, $address);
+
+        return response()->json($total, 200);
     }
 
     public function destroyShippingMethod(Order $order)
