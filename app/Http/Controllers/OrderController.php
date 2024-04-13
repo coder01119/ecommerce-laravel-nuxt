@@ -79,7 +79,7 @@ class OrderController extends Controller
 
         if ($request->exists('start_date_offsets_lte')) {
             $startDate = Carbon::now()->addDays($request->input('start_date_offsets_lte'))->startOfDay();
-            $orders = $orders->where('date_start', '<=', $startDate);
+            $orders = $orders->where('date_end', '<=', $startDate);
         }
 
         if ($request->exists("query_string")) {
