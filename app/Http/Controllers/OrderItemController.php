@@ -57,7 +57,7 @@ class OrderItemController extends Controller
             $days_interval = $date_start->diff($date_end);
 
             if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
-                $order_item_subtotal += $days_interval->d * $product->extra_day_price;
+                $order_item_subtotal += $days_interval->d * $product->extra_day_price * $validated["quantity"];
             } else {
                 $order_item_subtotal += $days_interval->d * ($order_item_final_price / 2);
             }
@@ -123,7 +123,7 @@ class OrderItemController extends Controller
             $days_interval = $date_start->diff($date_end);
 
             if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
-                $new_subtotal += $days_interval->d * $product->extra_day_price;
+                $new_subtotal += $days_interval->d * $product->extra_day_price * $request->get("quantity");
             } else {
                 $new_subtotal += $days_interval->d * ($new_final_price / 2);
             }
