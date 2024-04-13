@@ -46,7 +46,7 @@ export default {
 
             await api
                 .post(
-                    `/shipping_methods/${this.selectedMethod?.id}/calculate`,
+                    `/orders/${this.order.id}/shipping/${this.selectedMethod?.id}/calculate`,
                     { address }
                 )
                 .then(({ data }) => {
@@ -60,7 +60,6 @@ export default {
             this.selectedMethod = data;
         },
         async handleSubmit() {
-            console.log("asdfasdf");
             if (this.selectedMethod) {
                 this.setLoading(true);
                 await api

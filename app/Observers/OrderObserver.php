@@ -57,6 +57,9 @@ class OrderObserver
                 $order->is_published &&
                 (
                     $order->isDirty('billing_customer_id')
+                    || $order->isDirty('date_end')
+                    || $order->isDirty('date_start')
+                    || $order->isDirty('order_note')
                 )
             ) {
                 Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));

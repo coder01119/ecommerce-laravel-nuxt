@@ -126,6 +126,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{order}/shipping", "indexShippingMethod")->withTrashed();
             Route::post("{order}/shipping", "setShippingMethod")->withTrashed();
             Route::delete("{order}/shipping", "destroyShippingMethod")->withTrashed();
+            Route::post("{order}/shipping/{shipping_method}/calculate", "calculateShippingCost")->withTrashed();
 
             Route::get("{order}/payment", "indexPaymentMethod")->withTrashed();
             Route::post("{order}/payment", "setPaymentMethod")->withTrashed();
@@ -174,9 +175,6 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::prefix("shipping_methods")->group(function () {
-        Route::controller(ShippingMethodController::class)->group(function () {
-            Route::post("{shipping_method}/calculate", "calculateCost");
-        });
 
         Route::controller(ShippingMethodPackingItemController::class)->group(function () {
             Route::get("{shipping_method}/packing_items", "index");
