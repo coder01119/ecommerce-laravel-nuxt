@@ -782,6 +782,8 @@ export default {
                                                     data.created_at
                                                 )
                                             }}
+                                            <br />
+                                            {{ formatDateHMS(data.created_at) }}
                                         </td>
                                         <td class="order_date">
                                             {{
@@ -860,6 +862,21 @@ export default {
                                                 {{
                                                     formatPriceToEUR(data.total)
                                                 }}
+                                                <br />
+                                                <small
+                                                    v-if="
+                                                        data.total !=
+                                                        data.subtotal
+                                                    "
+                                                    class="text-danger fw-normal"
+                                                >
+                                                    ({{
+                                                        formatPriceToEUR(
+                                                            data.total -
+                                                                data.subtotal
+                                                        )
+                                                    }})
+                                                </small>
                                             </span>
                                         </td>
                                         <td class="paid text-center">
