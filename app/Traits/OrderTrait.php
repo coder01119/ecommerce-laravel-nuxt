@@ -199,6 +199,7 @@ trait OrderTrait
         $total = $this->costCalculation($shipping_cost_str, $order, $order->shippingCustomer->full_address);
         $tax_total = ($total / 1.21) * 0.21;
 
+        $order->subtotal += $total - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
         $order->total += $total - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
 
         $order->shippingMethod()->updateOrCreate(
