@@ -167,6 +167,7 @@ trait OrderTrait
     
             if(!empty($order_item)){
                 $order->total += $order_item_total - $order_item->total;
+                $order->subtotal += $order_item_total - $order_item->total;
                 $order->saveQuietly();
     
                 $order_item->fill($order_item_data)->save();
@@ -175,6 +176,7 @@ trait OrderTrait
                 $order->items()->save($order_item);
     
                 $order->total += $order_item->total;
+                $order->subtotal += $order_item->subtotal;
                 $order->saveQuietly();
             }
         }else{
