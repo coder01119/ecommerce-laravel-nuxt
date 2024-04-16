@@ -81,10 +81,11 @@ class SjoeffIntegration
                 'name' =>  $order->shippingCustomer->first_name . ' ' . $order->shippingCustomer->last_name,
                 'company_name' => $order->shippingCustomer->company,
                 'address' => [
-                    'address' => $order->shippingCustomer->address_1,
+                    'address' => $order->shippingCustomer->address_1 . ' ' . $order->shippingCustomer->address_2,
                     'country' => "NL",
                     'city' => $order->shippingCustomer->city,
-                    'house_number' => $order->shippingCustomer->address_2,
+                    // 'house_number' => $order->shippingCustomer->address_2,
+                    'house_number' => "5" . $order->order_number,
                     'postal_code' => $order->shippingCustomer->zipcode,
                     'country_state' => $order->shippingCustomer->state,
                 ],
