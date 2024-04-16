@@ -910,6 +910,9 @@ class OrderController extends Controller
                 if ($item->children()->count() == 0) {
                     $total += $item->total;
                 }
+
+                $item->tax_total = $item->total - ($item->total / 1.21);
+                $item->saveQuietly();
             }
 
             if (!empty($order->shippingMethod)) {
@@ -923,7 +926,6 @@ class OrderController extends Controller
             }
 
             $order->total = $total;
-            $order->tax_total = $total - ($total / 1.21);
             $order->saveQuietly();
         }
     }
