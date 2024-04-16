@@ -117,6 +117,8 @@ class SjoeffIntegration
             'packing_method' => "none"
         ];
 
+        Log::info("Package data: " . json_encode($packageData));
+
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $this->accessToken,
         ])->post($this->url . "package", $packageData);
