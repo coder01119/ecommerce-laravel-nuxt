@@ -923,6 +923,7 @@ class OrderController extends Controller
             }
 
             $order->total = $total;
+            $order->tax_total = $total - ($total / 1.21);
             $order->saveQuietly();
         }
     }
