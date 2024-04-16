@@ -34,8 +34,18 @@ class OrderObserver
                     $order->shippingMethod->data = json_decode($order->shippingMethod->data);
                 }
 
-                $invoice = $this->downloadInvoice($order);
-                $pdf = base64_decode($invoice['Base64']);
+                $html = view('templates.invoice.invoice_template', compact('order'))->render();
+                $options = new Options();
+                $options->set('isRemoteEnabled', true);
+                $dompdf = new Dompdf($options);
+                $dompdf->setPaper('A4', 'portrait');
+                $dompdf->loadHtml($html);
+                $dompdf->render();
+                $pdf = $dompdf->output();
+
+                // Wefact Invoice System
+                // $invoice = $this->downloadInvoice($order);
+                // $pdf = base64_decode($invoice['Base64']);
 
                 Log::info("Send OrderCreated Mail to " . $order->billingCustomer->email . " : "   . json_encode($order));
                 Mail::to($order->billingCustomer->email)->send(new OrderCreated($order, $pdf));
