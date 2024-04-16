@@ -39,7 +39,7 @@ class ProcessWebhookJobSjoeff extends ProcessWebhookJob implements ShouldQueue
         switch ($type) {
             case 'label-updated':
             case 'label-created':
-                Log::info("Webhook Received: " . $type . ' - ' . $data['value']['package']['order_number'] . ' - ' . json_encode($data));
+                Log::info("Webhook Received: " . $type . ' - ' . $data['value']['package']['order_number']);
                 $value = $data['value'];
 
                 $orderNumber = $value['package']['order_number'];
