@@ -66,7 +66,7 @@ class SjoeffIntegration
                 'address' => [
                     'country' => "NL",
                     'city' => $order->shippingMethod->data->sjoeff_pickup_point->city,
-                    'house_number' => "5" . $order->order_number,
+                    'house_number' => $order->shippingMethod->data->sjoeff_pickup_point->house_number,
                     'postal_code' => $order->shippingMethod->data->sjoeff_pickup_point->postal_code,
                     'address' => $order->shippingMethod->data->sjoeff_pickup_point->address,
                 ],
