@@ -908,7 +908,7 @@ class OrderController extends Controller
                     $total += $item->total;
                 }
 
-                $item->tax_total = $item->total - ($item->total / 1.21);
+                $item->tax_total = $item->subtotal - ($item->subtotal / 1.21);
                 $item->saveQuietly();
             }
 
