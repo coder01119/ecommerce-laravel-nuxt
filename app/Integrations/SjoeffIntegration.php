@@ -110,7 +110,7 @@ class SjoeffIntegration
                     'address' => "A de Graaflaan",
                     'country' => "NL",
                     'city' => "Woubrugge",
-                    'house_number' => "5-7870",
+                    'house_number' => "5-" . $order->order_number,
                     'postal_code' => "2481KL",
                 ],
             ],
