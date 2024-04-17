@@ -85,7 +85,7 @@ class SjoeffIntegration
                     'country' => "NL",
                     'city' => $order->shippingCustomer->city,
                     // 'house_number' => $order->shippingCustomer->address_2,
-                    'house_number' => "5" . $order->order_number,
+                    'house_number' => "5-" . $order->order_number,
                     'postal_code' => $order->shippingCustomer->zipcode,
                     'country_state' => $order->shippingCustomer->state,
                 ],
