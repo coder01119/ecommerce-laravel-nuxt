@@ -6,6 +6,7 @@ import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
 
 import { toast } from "vue3-toastify";
+import Papa from "papaparse";
 
 import CKEditor from "@ckeditor/ckeditor5-vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
@@ -322,24 +323,21 @@ export default {
                     });
             }
         },
-        formatDate(date) {
-            const newDate = new Date(date);
-            // Formatting options
-            const options = {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-            };
-
-            const formattedDate = newDate.toLocaleDateString("en-US", options);
-            return formattedDate;
-            // Do something with the formatted date
-        },
         closeOverviewDetail() {
             this.viewDetails(null);
             this.customer_id = null;
         },
-        //
+        exportCustomersToCsv() {
+            const csv = Papa.unparse(this.customers);
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "customers.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        },
     },
     components: {
         Layout,
@@ -381,17 +379,27 @@ export default {
                             </b-col>
                         </b-row>
                     </b-col>
-                    <b-col lg="4" class="d-flex justify-content-end">
+                    <b-col lg="4" class="d-flex justify-content-end gap-3">
+                        <b-button
+                            type="button"
+                            variant="primary"
+                            class="add-btn"
+                            @click="exportCustomersToCsv"
+                        >
+                            <i class="bi bi-filetype-csv align-baseline me-1">
+                            </i>
+                            Export
+                        </b-button>
                         <b-button
                             type="button"
                             variant="primary"
                             class="add-btn"
                             @click="toggleModal"
-                            ><i
-                                class="bi bi-plus-circle align-baseline me-1"
-                            ></i>
-                            Add Customer</b-button
                         >
+                            <i class="bi bi-plus-circle align-baseline me-1">
+                            </i>
+                            Add Customer
+                        </b-button>
                     </b-col>
                 </b-row>
             </b-card-body>
@@ -475,7 +483,7 @@ export default {
                                         <td>{{ data.company }}</td>
                                         <td class="date">
                                             {{
-                                                formatDate(
+                                                formatDateYMD(
                                                     new Date(data.created_at)
                                                 )
                                             }}

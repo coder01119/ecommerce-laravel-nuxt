@@ -47,6 +47,7 @@
         "moment": "^2.29.4",
         "multiselect": "^0.9.12",
         "node-sass": "8.0.0",
+        "papaparse": "^5.4.1",
         "pdf-lib": "^1.17.1",
         "prismjs": "^1.29.0",
         "qrcode.vue": "^3.4.1",
