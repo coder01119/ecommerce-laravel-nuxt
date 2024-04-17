@@ -328,8 +328,7 @@ class OrderController extends Controller
                     foreach ($order->items as $item) {
                         if (count($item->children()->get()) == 0) {
                             $item->total -= $item->subtotal * ($coupon->amount / 100);
-                            $item->tax_total = $item->total - ($item->total / 1.21);
-
+                            
                             $order->total -= $item->subtotal * ($coupon->amount / 100);
 
                             $item->saveQuietly();
@@ -338,7 +337,6 @@ class OrderController extends Controller
                                 $parent = $item->parent()->first();
 
                                 $parent->total -= $item->subtotal * ($coupon->amount / 100);
-                                $parent->tax_total -= $item->total - ($item->total / 1.21);
 
                                 $parent->saveQuietly();
                             }
@@ -368,7 +366,6 @@ class OrderController extends Controller
                         continue;
 
                     $item->total += $item->subtotal * ($coupon->amount / 100);
-                    $item->tax_total = $item->total - ($item->total / 1.21);
 
                     $order->total += $item->subtotal * ($coupon->amount / 100);
 
