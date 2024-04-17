@@ -27,6 +27,11 @@ trait WeFactTrait
                     }
                 }
 
+                if (!$debtor) {
+                    Log::error("WeFactTrait-DownloadInvoice Error: Debtor not found");
+                    return null;
+                }
+
                 $invoice = $wefactIntegration->addInvoice($order);
 
                 if ($invoice) {
@@ -42,6 +47,7 @@ trait WeFactTrait
 
                     $invoice = $wefactIntegration->downloadInvoice($order);
                 } else {
+                    Log::error("WeFactTrait-DownloadInvoice Error: Invoice not found");
                     return null;
                 }
             }
