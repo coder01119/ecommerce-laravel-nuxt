@@ -237,7 +237,7 @@
                                                         <br />
                                                         {{ $order->shippingCustomer->phone }}
                                                         <br />
-                                                        <br />
+                                                        {{ $order->shippingCustomer->email }}
                                                     </p>
                                                 </td>
                                             </tr>

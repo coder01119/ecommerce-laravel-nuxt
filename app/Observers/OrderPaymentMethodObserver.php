@@ -3,14 +3,26 @@
 namespace App\Observers;
 
 use App\Models\OrderPaymentMethod;
+use App\Traits\WeFactTrait;
+use Illuminate\Support\Facades\Log;
 
 class OrderPaymentMethodObserver
 {
+    use WeFactTrait;
     /**
      * Handle the OrderPaymentMethod "created" event.
      */
     public function created(OrderPaymentMethod $orderPaymentMethod): void
     {
+        // try {
+        //     $order = $orderPaymentMethod->order()->first();
+        //     if ($order->is_published) {
+        //         Log::info("orderPaymentMethod created: " . $orderPaymentMethod->id . " - " . json_encode($orderPaymentMethod));
+        //         $this->syncInvoice($orderPaymentMethod->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     Log::error("OrderPaymentMethodObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
     }
 
     /**
@@ -18,8 +30,18 @@ class OrderPaymentMethodObserver
      */
     public function updated(OrderPaymentMethod $orderPaymentMethod): void
     {
+        // try {
+        //     $order = $orderPaymentMethod->order()->first();
+        //     if ($order->is_published) {
+        //         Log::info("orderPaymentMethod updated: " . $orderPaymentMethod->id . " - " . json_encode($orderPaymentMethod));
+        //         $this->syncInvoice($orderPaymentMethod->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     Log::error("OrderPaymentMethodObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
+
         $woocommerce = resolve("woocommerce");
-        if($woocommerce->getEnabled()){
+        if ($woocommerce->getEnabled()) {
             $order = $orderPaymentMethod->order()->first();
             if ($order->woocommerceOrder()->exists()) {
                 $woocommerce_order = $order->woocommerceOrder()->first();
