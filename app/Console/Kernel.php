@@ -17,7 +17,6 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
         $schedule->call(function () {
             $orders = Order::where('date_end', Carbon::yesterday())
                 ->whereNotIn('status_id', [5, 10, 11])
@@ -27,8 +26,7 @@ class Kernel extends ConsoleKernel
 
             foreach ($orders as $order) {
                 Log::info('+++++++++++ Order: ' . $order->id);
-                // $order->billingCustomer->email
-                Mail::to("be1512t6@gmail.com")->send(new ReturnItems($order));
+                Mail::to($order->billingCustomer->email)->send(new ReturnItems($order));
             }
         })->daily();
     }

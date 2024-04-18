@@ -94,7 +94,8 @@
 
                                         <p>Met vriendelijke groet,<br />Daniek de Groot</p>
 
-                                        <img src="/images/daniek-sign.jpg" alt="Daniek de Groot" height="170" />
+                                        <img src="https://admin.huurbijdaniek.nl/images/daniek-sign.jpg"
+                                            alt="Daniek de Groot" height="170" />
                                     </td>
                                 </tr>
                             </table>
