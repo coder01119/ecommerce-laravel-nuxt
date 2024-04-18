@@ -229,7 +229,7 @@ trait WeFactTrait
 
             $parameters['InvoiceLines'][] = [
                 "Description" => $coupon_description,
-                "PriceExcl" => - ($order->subtotal - $order->total),
+                "PriceExcl" => - (($order->subtotal - $order->total) / 1.21),
                 "Amount" => 1
             ];
         }
