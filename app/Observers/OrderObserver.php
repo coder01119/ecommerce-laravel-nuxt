@@ -67,23 +67,24 @@ class OrderObserver
             Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
         }
 
-        // try {
-        //     if (
-        //         $order->is_published &&
-        //         (
-        //             $order->isDirty('billing_customer_id')
-        //             || $order->isDirty('date_end')
-        //             || $order->isDirty('date_start')
-        //             || $order->isDirty('order_note')
-        //         )
-        //     ) {
-        //         Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
-        //         $this->syncInvoice($order);
-        //     }
-        // } catch (\Throwable $th) {
-        //     //throw $th;
-        //     Log::error("OrderObsever- Error updating WeFact: " . $th->getMessage());
-        // }
+        try {
+            if (
+                $order->is_published &&
+                (
+                    $order->isDirty('is_published')
+                    // $order->isDirty('billing_customer_id')
+                    // || $order->isDirty('date_end')
+                    // || $order->isDirty('date_start')
+                    // || $order->isDirty('order_note')
+                )
+            ) {
+                Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
+                $this->syncInvoice($order);
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("OrderObsever- Error updating WeFact: " . $th->getMessage());
+        }
 
         try {
             $woocommerce = resolve("woocommerce");
