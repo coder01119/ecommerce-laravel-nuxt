@@ -565,6 +565,12 @@ class OrderController extends Controller
         return response()->json($invoice, 201);
     }
 
+    public function updateWeFactInvoice(Order $order)
+    {
+        $invoice = $this->syncInvoice($order);
+        return response()->json($invoice, 201);
+    }
+
     public function generatePackingSlipPDF(Order $order)
     {
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);

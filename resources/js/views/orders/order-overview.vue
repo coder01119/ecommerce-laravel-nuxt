@@ -826,16 +826,7 @@ export default {
                                                 )
                                             }}
                                         </td>
-                                        <td>
-                                            {{
-                                                formatPriceToEUR(
-                                                    -(
-                                                        order?.subtotal -
-                                                        order?.total
-                                                    ) * 0.21
-                                                )
-                                            }}
-                                        </td>
+                                        <td></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -949,8 +940,8 @@ export default {
                                                 <td class="text-end">
                                                     {{
                                                         formatPriceToEUR(
-                                                            order?.subtotal -
-                                                                order?.total
+                                                            order?.total -
+                                                                order?.subtotal
                                                         )
                                                     }}
                                                 </td>
@@ -986,7 +977,10 @@ export default {
                         <StatusHistory :statuses="order.statuses_history" />
                     </b-col>
                     <b-col lg="12">
+                        <!-- Need to pass getOrder function into WefactInvoiceHistory-->
                         <WefactInvoiceHistory
+                            :getOrder="getOrder"
+                            :order_id="order.id"
                             :histories="order.wefact_invoices"
                         />
                     </b-col>

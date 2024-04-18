@@ -92,10 +92,8 @@
                                             Heb je nog vragen? Dan kan je ons altijd direct bereiken op 085-0600996.
                                         </p>
 
-                                        <p>Met vriendelijke groet,<br />Daniek de Groot</p>
+                                        <p>Met vriendelijke groet,<br />Team HuurbijDaniek.nl</p>
 
-                                        <img src="https://admin.huurbijdaniek.nl/images/daniek-sign.jpg"
-                                            alt="Daniek de Groot" height="170" />
                                     </td>
                                 </tr>
                             </table>

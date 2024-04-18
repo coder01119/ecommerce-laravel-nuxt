@@ -134,6 +134,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::get("{order}/invoice", "generateInvoicePDF")->withTrashed();
             Route::get("{order}/wefact_invoice", "showWeFactInvoice")->withTrashed();
+            Route::post("{order}/wefact_invoice", "updateWeFactInvoice")->withTrashed();
             Route::get("{order}/packingslip", "generatePackingSlipPDF")->withTrashed();
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();

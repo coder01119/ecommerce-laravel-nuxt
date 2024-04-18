@@ -1,6 +1,17 @@
 <script>
+import { toast } from "vue3-toastify";
+import api from "../../../../utils/api";
+
 export default {
     props: {
+        getOrder: {
+            type: Function,
+            required: true,
+        },
+        order_id: {
+            type: String,
+            required: true,
+        },
         histories: {
             type: Array,
             required: true,
@@ -9,7 +20,15 @@ export default {
     data() {
         return {
             showCount: 5,
+            isLoading: false,
         };
+    },
+    computed: {
+        sortedHistories() {
+            return this.histories?.sort(
+                (a, b) => new Date(b.created_at) - new Date(a.created_at)
+            );
+        },
     },
     methods: {
         getWefactStatusNameByID(code) {
@@ -30,6 +49,22 @@ export default {
                     return "Unknown";
             }
         },
+        updateWefactInvoice() {
+            this.isLoading = true;
+            api.post(`/orders/${this?.order_id}/wefact_invoice`)
+                .then(({ data }) => {
+                    console.log("Success", data);
+                    toast.success("WeFact invoice updated successfully.");
+                    this.getOrder(this?.order_id);
+                })
+                .catch(({ response: { data } }) => {
+                    console.log("Error", data);
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
     },
 };
 </script>
@@ -37,8 +72,22 @@ export default {
 <template>
     <b-card no-body>
         <b-card-header class="d-flex align-items-center gap-3">
-            <b-card-title title-tag="h6" class="mb-0 flex-grow-1">
+            <b-card-title
+                title-tag="h6"
+                class="mb-0 flex-grow-1 d-flex justify-content-between align-items-center"
+            >
                 Wefact Invoice History ({{ histories?.length }})
+
+                <b-button
+                    variant="outline-primary"
+                    title="Update WeFact Invoice"
+                    @click="updateWefactInvoice"
+                    :disabled="isLoading"
+                >
+                    <i class="ph-arrows-clockwise align-middle me-1"></i>
+                    <span v-if="isLoading"> Updating </span>
+                    <span v-else> Update </span>
+                </b-button>
             </b-card-title>
         </b-card-header>
         <b-card-body>
@@ -48,7 +97,10 @@ export default {
 
             <b-list-group flush>
                 <b-list-group-item
-                    v-for="(history, index) of histories?.slice(0, showCount)"
+                    v-for="(history, index) of sortedHistories?.slice(
+                        0,
+                        showCount
+                    )"
                     :key="index"
                     class="p-2"
                 >

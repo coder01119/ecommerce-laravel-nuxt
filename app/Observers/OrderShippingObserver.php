@@ -14,15 +14,15 @@ class OrderShippingObserver
      */
     public function created(OrderShipping $orderShipping): void
     {
-        try {
-            $order = $orderShipping->order()->first();
-            if ($order->is_published) {
-                Log::info("OrderShipping created: " . $orderShipping->id . " - " . json_encode($orderShipping));
-                $this->syncInvoice($orderShipping->order()->first());
-            }
-        } catch (\Throwable $th) {
-            Log::error("OrderShippingObserver- Error syncing Invoice: " . $th->getMessage());
-        }
+        // try {
+        //     $order = $orderShipping->order()->first();
+        //     if ($order->is_published) {
+        //         Log::info("OrderShipping created: " . $orderShipping->id . " - " . json_encode($orderShipping));
+        //         $this->syncInvoice($orderShipping->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     Log::error("OrderShippingObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
     }
 
     /**
@@ -30,15 +30,15 @@ class OrderShippingObserver
      */
     public function updated(OrderShipping $orderShipping): void
     {
-        try {
-            $order = $orderShipping->order()->first();
-            if ($order->is_published) {
-                Log::info("OrderShipping updated: " . $orderShipping->id . " - " . json_encode($orderShipping));
-                $this->syncInvoice($orderShipping->order()->first());
-            }
-        } catch (\Throwable $th) {
-            Log::error("OrderShippingObserver- Error syncing Invoice: " . $th->getMessage());
-        }
+        // try {
+        //     $order = $orderShipping->order()->first();
+        //     if ($order->is_published) {
+        //         Log::info("OrderShipping updated: " . $orderShipping->id . " - " . json_encode($orderShipping));
+        //         $this->syncInvoice($orderShipping->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     Log::error("OrderShippingObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
 
         try {
             $woocommerce = resolve("woocommerce");

@@ -14,16 +14,16 @@ class OrderItemObserver
      */
     public function created(OrderItem $order_item): void
     {
-        Log::info("OrderItem created: " . $order_item->id . " - " . json_encode($order_item));
-        try {
-            $order = $order_item->order()->first();
-            if ($order->is_published) {
-                $this->syncInvoice($order_item->order()->first());
-            }
-        } catch (\Throwable $th) {
-            //throw $th;
-            Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
-        }
+        // Log::info("OrderItem created: " . $order_item->id . " - " . json_encode($order_item));
+        // try {
+        //     $order = $order_item->order()->first();
+        //     if ($order->is_published) {
+        //         $this->syncInvoice($order_item->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     //throw $th;
+        //     Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
     }
 
     /**
@@ -31,16 +31,16 @@ class OrderItemObserver
      */
     public function updated(OrderItem $order_item): void
     {
-        Log::info("OrderItem updated: " . $order_item->id . " - " . json_encode($order_item));
-        try {
-            $order = $order_item->order()->first();
-            if ($order->is_published) {
-                $this->syncInvoice($order_item->order()->first());
-            }
-        } catch (\Throwable $th) {
-            //throw $th;
-            Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
-        }
+        // Log::info("OrderItem updated: " . $order_item->id . " - " . json_encode($order_item));
+        // try {
+        //     $order = $order_item->order()->first();
+        //     if ($order->is_published) {
+        //         $this->syncInvoice($order_item->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     //throw $th;
+        //     Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
 
         try {
             $woocommerce = resolve("woocommerce");
@@ -70,16 +70,16 @@ class OrderItemObserver
      */
     public function deleting(OrderItem $order_item): void
     {
-        Log::info("OrderItem deleted: " . $order_item->id . " - " . json_encode($order_item));
-        try {
-            $order = $order_item->order()->first();
-            if ($order->is_published) {
-                $this->syncInvoice($order_item->order()->first());
-            }
-        } catch (\Throwable $th) {
-            //throw $th;
-            Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
-        }
+        // Log::info("OrderItem deleted: " . $order_item->id . " - " . json_encode($order_item));
+        // try {
+        //     $order = $order_item->order()->first();
+        //     if ($order->is_published) {
+        //         $this->syncInvoice($order_item->order()->first());
+        //     }
+        // } catch (\Throwable $th) {
+        //     //throw $th;
+        //     Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
+        // }
 
         try {
             $woocommerce = resolve("woocommerce");
