@@ -25,7 +25,7 @@ class Kernel extends ConsoleKernel
             Log::info('+++++++ Job: Orders: ' . $orders->count());
 
             foreach ($orders as $order) {
-                Log::info('+++++++++++ Order: ' . $order->id);
+                Log::info('+++++++++++ Order: ' . $order->order_number);
                 Mail::to($order->billingCustomer->email)->send(new ReturnItems($order));
             }
         })->daily();
