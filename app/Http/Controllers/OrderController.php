@@ -8,6 +8,7 @@ use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use App\Integrations\SjoeffIntegration;
 use App\Mail\MissingPaymentInvoice;
 use App\Mail\OrderCreated;
 use App\Models\Coupon;
@@ -305,6 +306,16 @@ class OrderController extends Controller
 
         return response()->json([
             "message" => "Order is published"
+        ], 201);
+    }
+
+    public function publishToSjoeff(Order $order)
+    {
+        $sjoeffIntegration = new SjoeffIntegration();
+        $sjoeffIntegration->sendPackage($order);
+
+        return response()->json([
+            "message" => "Order is published to Sjoeff"
         ], 201);
     }
 

@@ -137,6 +137,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/wefact_invoice", "updateWeFactInvoice")->withTrashed();
             Route::get("{order}/packingslip", "generatePackingSlipPDF")->withTrashed();
 
+
+
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
             Route::get("count/filter", "indexOrderCount")->withTrashed();
@@ -154,6 +156,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("/recalculate_total", "recalculateTotalOrders");
 
             Route::post("{order}/publish", "publish");
+            Route::post("{order}/publish/sjoeff", "publishToSjoeff");
         });
 
         Route::controller(OrderItemController::class)->group(function () {
