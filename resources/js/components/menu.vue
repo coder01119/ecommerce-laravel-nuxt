@@ -225,13 +225,13 @@ export default {
         },
 
         async getOrderCounts() {
-            const getOrders = async (
-                offsets = "",
-                offsets_lte = "",
-                status_not_in = "",
-                sort_by = "",
-                sort_by_value = ""
-            ) => {
+            const getOrders = async ({
+                offsets,
+                offsets_lte,
+                status_not_in,
+                sort_by,
+                sort_by_value,
+            }) => {
                 const offsetsQuery = offsets
                     ? "&start_date_offsets=" + offsets
                     : "";
@@ -254,10 +254,24 @@ export default {
                 );
                 return res.data.total;
             };
-            this.orderCounts.count5678 = await getOrders("5,6,7,8");
-            this.orderCounts.count34 = await getOrders("3,4");
-            this.orderCounts.count12 = await getOrders("1,2");
-            this.orderCounts.countM2 = await getOrders("", "-2", "5,10,11");
+            this.orderCounts.count5678 = await getOrders({
+                offsets: "5,6,7,8",
+                status_not_in: "19",
+            });
+            this.orderCounts.count34 = await getOrders({
+                offsets: "3,4",
+                status_not_in: "19",
+            });
+            this.orderCounts.count12 = await getOrders({
+                offsets: "1,2",
+                status_not_in: "19",
+            });
+            this.orderCounts.countM2 = await getOrders({
+                offsets_lte: "-2",
+                status_not_in: "5,10,11,19",
+                sort_by: "date_end",
+                sort_by_value: "asc",
+            });
         },
     },
 };
@@ -305,7 +319,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=5,6,7,8"
+                                to="/orders?offsets=5,6,7,8&status_not_in=19"
                                 class="nav-link"
                                 data-key="t-d56"
                             >
@@ -320,7 +334,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=3,4"
+                                to="/orders?offsets=3,4&status_not_in=19"
                                 class="nav-link"
                                 data-key="t-d34"
                             >
@@ -335,7 +349,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=1,2"
+                                to="/orders?offsets=1,2&status_not_in=19"
                                 class="nav-link"
                                 data-key="t-d12"
                             >
@@ -350,7 +364,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5,10,11&sort_by=date_end&sort_by_value=asc"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11,19&sort_by=date_end&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
