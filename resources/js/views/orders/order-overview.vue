@@ -275,6 +275,20 @@ export default {
                     this.isLoading = false;
                 });
         },
+        sendOrderToSjoeff() {
+            this.isLoading = true;
+            api.post(`/orders/${this.order?.id}/publish/sjoeff`)
+                .then(({ data }) => {
+                    toast.success(data.message);
+                })
+                .catch(({ response: { data } }) => {
+                    console.log("Error", data);
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
     },
     components: {
         Layout,
@@ -363,6 +377,18 @@ export default {
                         <div
                             class="d-flex justify-content-end align-items-center gap-2"
                         >
+                            <b-button
+                                variant="primary"
+                                @click="sendOrderToSjoeff"
+                            >
+                                <img
+                                    src="https://sjoeff.nl/favicon.png"
+                                    alt=""
+                                    width="20"
+                                    style="margin-left: -5px"
+                                />
+                                Sjoeff
+                            </b-button>
                             <b-button
                                 variant="primary"
                                 @click="publishOrder"
@@ -977,7 +1003,6 @@ export default {
                         <StatusHistory :statuses="order.statuses_history" />
                     </b-col>
                     <b-col lg="12">
-                        <!-- Need to pass getOrder function into WefactInvoiceHistory-->
                         <WefactInvoiceHistory
                             :getOrder="getOrder"
                             :order_id="order.id"
