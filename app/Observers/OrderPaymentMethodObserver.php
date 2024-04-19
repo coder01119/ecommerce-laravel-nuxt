@@ -30,6 +30,25 @@ class OrderPaymentMethodObserver
      */
     public function updated(OrderPaymentMethod $orderPaymentMethod): void
     {
+        Log::info("orderPaymentMethod updated: " . $orderPaymentMethod->id . " - " . json_encode($orderPaymentMethod));
+
+        try {
+            if ($orderPaymentMethod->isDirty('paid')) {
+                $order = $orderPaymentMethod->order()->first();
+                if ($order->is_published) {
+                    if ($orderPaymentMethod->paid == 1) {
+                        Log::info("orderPaymentMethod updated: Paid ");
+                        $this->markInvoiceAsPaid($order);
+                    } else {
+                        Log::info("orderPaymentMethod updated: Not Paid ");
+                        $this->markInvoiceAsUnpaid($order);
+                    }
+                }
+            }
+        } catch (\Throwable $th) {
+            Log::error("OrderPaymentMethodObserver- Error syncing Invoice: " . $th->getMessage());
+        }
+
         // try {
         //     $order = $orderPaymentMethod->order()->first();
         //     if ($order->is_published) {
