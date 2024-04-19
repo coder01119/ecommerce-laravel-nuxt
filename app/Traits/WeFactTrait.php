@@ -113,6 +113,44 @@ trait WeFactTrait
         }
     }
 
+    public function markInvoiceAsUnpaid(Order $order)
+    {
+        try {
+            $wefactIntegration = new WeFactIntegration();
+            $invoice = $wefactIntegration->showInvoice($order);
+
+            if ($invoice) {
+                $invoice = $wefactIntegration->markInvoiceAsUnpaid($order);
+                Log::info("WeFactTrait-Invoice marked as unpaid: " . json_encode($invoice));
+            }
+
+            return $invoice;
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("WeFactTrait-MarkInvoiceAsUnpaid Error: " . $th->getMessage());
+            return false;
+        }
+    }
+
+    public function markInvoiceAsPaid(Order $order)
+    {
+        try {
+            $wefactIntegration = new WeFactIntegration();
+            $invoice = $wefactIntegration->showInvoice($order);
+
+            if ($invoice) {
+                $invoice = $wefactIntegration->markInvoiceAsPaid($order);
+                Log::info("WeFactTrait-Invoice marked as paid: " . json_encode($invoice));
+            }
+
+            return $invoice;
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("WeFactTrait-MarkInvoiceAsPaid Error: " . $th->getMessage());
+            return false;
+        }
+    }
+
     public function syncDebtor(Customer $customer)
     {
         try {

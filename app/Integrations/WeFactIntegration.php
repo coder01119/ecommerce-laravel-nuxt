@@ -210,6 +210,40 @@ class WeFactIntegration
         return false;
     }
 
+    public function markInvoiceAsUnpaid(Order $order)
+    {
+        $parameters = [
+            "InvoiceCode" => $order->wefact_invoice_number
+        ];
+
+        $response = $this->sendRequest('invoice', 'markasunpaid', $parameters);
+
+        Log::info("mark as unpaid" . json_encode($response));
+
+        if ($response['status'] == 'success') {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function markInvoiceAsPaid(Order $order)
+    {
+        $parameters = [
+            "InvoiceCode" => $order->wefact_invoice_number
+        ];
+
+        $response = $this->sendRequest('invoice', 'markaspaid', $parameters);
+
+        Log::info("mark as paid" . json_encode($response));
+
+        if ($response['status'] == 'success') {
+            return true;
+        }
+
+        return false;
+    }
+
     public function deleteInvoiceLine(Order $order)
     {
         $invoice = $this->showInvoice($order);
