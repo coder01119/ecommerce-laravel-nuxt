@@ -706,7 +706,7 @@ export default {
                                             Producten
                                         </th>
                                         <th scope="col" class="cursor-pointer">
-                                            Factuuradres
+                                            Verzendmethode
                                         </th>
                                         <th scope="col" class="cursor-pointer">
                                             Bezorgadres
@@ -820,23 +820,14 @@ export default {
                                             </div>
                                         </td>
                                         <td
-                                            class="customer"
                                             style="
                                                 max-width: 110px;
                                                 text-wrap: wrap;
                                             "
                                         >
-                                            <router-link
-                                                :to="`/customers/view/${data.billing_customer.id}`"
-                                            >
-                                                {{
-                                                    data.billing_customer
-                                                        .first_name +
-                                                    " " +
-                                                    data.billing_customer
-                                                        .last_name
-                                                }}
-                                            </router-link>
+                                            {{
+                                                data.shipping_method.method.name
+                                            }}
                                         </td>
                                         <td
                                             class="customer"
