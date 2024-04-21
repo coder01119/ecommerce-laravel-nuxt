@@ -1,0 +1,84 @@
+<script>
+import SendOrderToSjoeffButton from "./buttons/SendOrderToSjoeffButton.vue";
+
+export default {
+    props: {
+        order: {
+            type: Object,
+            required: true,
+        },
+    },
+    components: {
+        SendOrderToSjoeffButton,
+    },
+};
+</script>
+
+<template>
+    <b-card no-body class="">
+        <b-card-body class="d-flex gap-3">
+            <div class="flex-grow-1">
+                <b-card-title
+                    title-tag="h6"
+                    class="mb-3 d-flex justify-content-between align-items-center"
+                >
+                    Shipping Method
+                    <SendOrderToSjoeffButton :order="order" />
+                </b-card-title>
+                <p class="fw-medium fs-md mb-1">
+                    {{
+                        order?.shipping_method?.method?.name ||
+                        "Shpping method is not selected."
+                    }}
+                </p>
+                <div class="d-flex gap-3 mb-1">
+                    <p class="text-muted mb-0">
+                        Tax:
+                        {{
+                            formatPriceToEUR(order?.shipping_method?.tax_total)
+                        }}
+                    </p>
+                    <p class="text-muted mb-0">
+                        Total:
+                        {{ formatPriceToEUR(order?.shipping_method?.total) }}
+                    </p>
+                </div>
+                <p
+                    class="text-muted mb-1"
+                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                >
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point
+                            ?.house_number
+                    }},
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point?.city
+                    }},
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point
+                            ?.postal_code
+                    }},
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point
+                            ?.country
+                    }}
+                </p>
+                <p class="text-muted mb-1">
+                    <a
+                        :href="
+                            'https://jouw.postnl.nl/track-and-trace/' +
+                            order.waybill +
+                            '-NL-' +
+                            order?.billing_customer?.zipcode
+                        "
+                        target="_blank"
+                        v-if="order?.waybill"
+                        class="m-0 p-0"
+                    >
+                        {{ order.waybill }}
+                    </a>
+                </p>
+            </div>
+        </b-card-body>
+    </b-card>
+</template>
