@@ -826,7 +826,8 @@ export default {
                                             "
                                         >
                                             {{
-                                                data.shipping_method.method.name
+                                                data.shipping_method?.method
+                                                    ?.name
                                             }}
                                         </td>
                                         <td
