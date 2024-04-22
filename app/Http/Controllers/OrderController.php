@@ -88,7 +88,8 @@ class OrderController extends Controller
             $orders = $orders->where(function ($q) use ($query_string) {
                 $q->where(function ($q) use ($query_string) {
                     $q->where('order_number', 'like', "%$query_string%")
-                        ->orWhere('invoice_number', 'like', "%$query_string%");
+                        ->orWhere('invoice_number', 'like', "%$query_string%")
+                        ->orWhere('wefact_invoice_number', 'like', "%$query_string%");
                 })
                     ->orWhereHas('items.product', function ($q) use ($query_string) {
                         $q->where('name', 'like', "%$query_string%");
