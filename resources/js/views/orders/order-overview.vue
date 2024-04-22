@@ -28,8 +28,6 @@ import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 import api from "../../utils/api";
 
-import ShippingLogo from "../../../images/shipping-method.png";
-
 export default {
     data() {
         return {
@@ -47,7 +45,6 @@ export default {
             order_id: null,
             order: {},
             order_statuses: [],
-            ShippingLogo,
             isLoading: false,
         };
     },
@@ -63,19 +60,19 @@ export default {
         },
     },
     computed: {
-        parentItems() {
-            return this.order?.items?.filter((data) => {
-                return data.parent_id == null;
-            });
-        },
-        total() {
-            var sum = 0;
-            for (let i = 0; i < this.parentItems?.length; i++) {
-                const item = this.parentItems[i];
-                sum += item?.total;
-            }
-            return sum;
-        },
+        // parentItems() {
+        //     return this.order?.items?.filter((data) => {
+        //         return data.parent_id == null;
+        //     });
+        // },
+        // total() {
+        //     var sum = 0;
+        //     for (let i = 0; i < this.parentItems?.length; i++) {
+        //         const item = this.parentItems[i];
+        //         sum += item?.total;
+        //     }
+        //     return sum;
+        // },
     },
     methods: {
         async getOrder(order_id) {

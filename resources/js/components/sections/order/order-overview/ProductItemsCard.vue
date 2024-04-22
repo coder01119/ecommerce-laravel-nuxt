@@ -1,9 +1,23 @@
 <script>
+import ShippingLogo from "../../../../../images/shipping-method.png";
+
 export default {
     props: {
         order: {
             type: Object,
             required: true,
+        },
+    },
+    data() {
+        return {
+            ShippingLogo,
+        };
+    },
+    computed: {
+        parentItems() {
+            return this.order?.items?.filter((data) => {
+                return data.parent_id == null;
+            });
         },
     },
 };
