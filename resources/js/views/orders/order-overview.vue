@@ -59,21 +59,7 @@ export default {
             }
         },
     },
-    computed: {
-        // parentItems() {
-        //     return this.order?.items?.filter((data) => {
-        //         return data.parent_id == null;
-        //     });
-        // },
-        // total() {
-        //     var sum = 0;
-        //     for (let i = 0; i < this.parentItems?.length; i++) {
-        //         const item = this.parentItems[i];
-        //         sum += item?.total;
-        //     }
-        //     return sum;
-        // },
-    },
+    computed: {},
     methods: {
         async getOrder(order_id) {
             this.isLoading = true;

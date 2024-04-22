@@ -18,9 +18,25 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->call(function () {
-            $orders = Order::where('date_end', Carbon::yesterday())
-                ->whereNotIn('status_id', [5, 10, 11])
-                ->get();
+            $today = Carbon::today();
+            $yesterday = Carbon::yesterday();
+
+            if ($today->isSunday()) {
+                // If today is Sunday, don't send any emails
+                return;
+            }
+
+            // If today is Monday, get orders from both Sunday and Monday
+            if ($today->isMonday()) {
+                $orders = Order::whereBetween('date_end', [$yesterday->subDay(), $today])
+                    ->whereNotIn('status_id', [5, 10, 11])
+                    ->get();
+            } else {
+                // Otherwise, just get orders from yesterday
+                $orders = Order::where('date_end', $yesterday)
+                    ->whereNotIn('status_id', [5, 10, 11])
+                    ->get();
+            }
 
             Log::info('+++++++ Job: Orders: ' . $orders->count());
 
