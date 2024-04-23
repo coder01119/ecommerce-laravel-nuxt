@@ -13,6 +13,8 @@ import buz_logo from "./../../../images/buz_logo.jpg";
 import DeleteModal from "./../../components/delete_modal.vue";
 import PaymentStatusSwitcherDropdown from "./../../components/sections/order/PaymentStatusSwitcherDropdown.vue";
 
+import SortIcon from "./../../components/common/SortIcon.vue";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
@@ -63,6 +65,9 @@ export default {
 
             isSelectAll: false,
             selectedOrders: [],
+
+            sort_by: "",
+            sort_by_value: "asc",
         };
     },
     async created() {},
@@ -104,6 +109,14 @@ export default {
         },
         "$route.query.offsets_lte"(newOffsets, oldOffsets) {
             this.selectedOrders = [];
+            this.getOrders();
+        },
+        "$route.query.sort_by"(newSortBy, oldSortBy) {
+            this.sort_by = newSortBy;
+            this.getOrders();
+        },
+        "$route.query.sort_by_value"(newSortByValue, oldSortByValue) {
+            this.sort_by_value = newSortByValue;
             this.getOrders();
         },
         "orders.current_page"(newValue, oldValue) {
@@ -329,6 +342,25 @@ export default {
                 }
             });
         },
+        sortTable(field) {
+            let sort_by = "desc";
+            if (this.sort_by === field) {
+                sort_by = this.sort_by_value === "desc" ? "asc" : "desc";
+            }
+
+            this.sort_by = field;
+            this.sort_by_value = sort_by;
+
+            console.log(field, sort_by);
+            // Change the URL, if there is other query, keep it
+            this.$router.push({
+                query: {
+                    ...this.$route.query,
+                    sort_by: field,
+                    sort_by_value: sort_by,
+                },
+            });
+        },
         async printInvoice() {
             this.isLoading = true;
             const mergedPdf = await PDFDocument.create();
@@ -445,6 +477,7 @@ export default {
         flatPickr,
         DeleteModal,
         PaymentStatusSwitcherDropdown,
+        SortIcon,
     },
 };
 </script>
@@ -687,20 +720,65 @@ export default {
                                                 ></label>
                                             </div>
                                         </th>
-                                        <th scope="col" class="cursor-pointer">
+                                        <th
+                                            scope="col"
+                                            class="cursor-pointer"
+                                            @click="sortTable('order_number')"
+                                        >
                                             Ordernum
+                                            <SortIcon
+                                                :sort_by="sort_by"
+                                                :sort_by_value="sort_by_value"
+                                                field="order_number"
+                                            />
                                         </th>
-                                        <th scope="col" class="cursor-pointer">
+                                        <th
+                                            scope="col"
+                                            class="cursor-pointer"
+                                            @click="sortTable('invoice_number')"
+                                        >
                                             Factuurnum
+                                            <SortIcon
+                                                :sort_by="sort_by"
+                                                :sort_by_value="sort_by_value"
+                                                field="invoice_number"
+                                            />
                                         </th>
-                                        <th scope="col" class="cursor-pointer">
+                                        <th
+                                            scope="col"
+                                            class="cursor-pointer"
+                                            @click="sortTable('created_at')"
+                                        >
                                             Order datum
+                                            <SortIcon
+                                                :sort_by="sort_by"
+                                                :sort_by_value="sort_by_value"
+                                                field="created_at"
+                                            />
                                         </th>
-                                        <th scope="col" class="cursor-pointer">
+                                        <th
+                                            scope="col"
+                                            class="cursor-pointer"
+                                            @click="sortTable('date_start')"
+                                        >
                                             Begindatum
+                                            <SortIcon
+                                                :sort_by="sort_by"
+                                                :sort_by_value="sort_by_value"
+                                                field="date_start"
+                                            />
                                         </th>
-                                        <th scope="col" class="cursor-pointer">
+                                        <th
+                                            scope="col"
+                                            class="cursor-pointer"
+                                            @click="sortTable('date_end')"
+                                        >
                                             Einddatum
+                                            <SortIcon
+                                                :sort_by="sort_by"
+                                                :sort_by_value="sort_by_value"
+                                                field="date_end"
+                                            />
                                         </th>
                                         <th scope="col" class="cursor-pointer">
                                             Producten
@@ -711,8 +789,17 @@ export default {
                                         <th scope="col" class="cursor-pointer">
                                             Bezorgadres
                                         </th>
-                                        <th scope="col" class="cursor-pointer">
+                                        <th
+                                            scope="col"
+                                            class="cursor-pointer"
+                                            @click="sortTable('total')"
+                                        >
                                             Bedrag
+                                            <SortIcon
+                                                :sort_by="sort_by"
+                                                :sort_by_value="sort_by_value"
+                                                field="total"
+                                            />
                                         </th>
                                         <th scope="col" class="cursor-pointer">
                                             Betaling
