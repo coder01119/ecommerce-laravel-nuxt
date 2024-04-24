@@ -42,7 +42,7 @@ export default {
 
 <template>
     <b-button
-        variant="primary"
+        variant="outline-primary"
         title="Update WeFact Invoice"
         @click="updateWefactInvoice"
         :disabled="isLoading"

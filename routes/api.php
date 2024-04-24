@@ -145,7 +145,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("{order}/email/{template}/send", "sendOrderEmail")->withTrashed();
 
-            Route::post("{order}/email/missing_payment_invoice", "sendMissingPaymentInvoiceEmail")->withTrashed();
             Route::post("import", "importOrders");
 
             Route::post("invoice_numbers_sync", "syncInvoiceNumbers");
