@@ -62,7 +62,7 @@
                                                             <td>
                                                                 <p style="margin: 0;">
                                                                     @php
-                                                                        $output = '1x ';
+                                                                        $output = $item->quantity . 'x ';
                                                                         $output .= $item->product->name;
 
                                                                         $subItems = $order->items
