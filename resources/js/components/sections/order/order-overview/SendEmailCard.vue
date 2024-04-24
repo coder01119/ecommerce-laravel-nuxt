@@ -18,10 +18,6 @@ export default {
                     slug: "order-created",
                 },
                 {
-                    title: "Order Created(Admin)",
-                    slug: "order-created-admin",
-                },
-                {
                     title: "Order Completed",
                     slug: "order-completed-postnl",
                 },

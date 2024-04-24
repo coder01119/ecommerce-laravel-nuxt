@@ -50,7 +50,11 @@ export default {
 </script>
 
 <template>
-    <b-button variant="primary" @click="printInvoice" class="w-100 py-1">
+    <b-button
+        variant="outline-primary"
+        @click="printInvoice"
+        class="w-100 py-1"
+    >
         <div class="loader" v-if="isLoading">
             <span class="spinner-border text-light"></span>
         </div>

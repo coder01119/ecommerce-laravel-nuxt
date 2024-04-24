@@ -69,7 +69,7 @@ export default {
 
 <template>
     <b-button
-        variant="primary"
+        variant="outline-primary"
         @click="printWeFactInvoice"
         class="w-100 py-1"
         :disabled="isLoading"
