@@ -87,6 +87,20 @@ class EmailController extends Controller
                     return response()->json(['template' => $template]);
                 }
                 break;
+            case 'missing-payment':
+                $templatePath = 'emails.order.missing_payment_invoice';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['processing', 'pending_payment', "on-hold"]);
+                    })->first();
+
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
+                break;
             case 'quote-created':
                 $templatePath = 'emails.quote.quote_created';
 

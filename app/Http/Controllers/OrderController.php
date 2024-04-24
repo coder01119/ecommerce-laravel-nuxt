@@ -10,7 +10,6 @@ use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Integrations\SjoeffIntegration;
 use App\Mail\MissingPaymentInvoice;
-use App\Mail\OrderCreated;
 use App\Models\Coupon;
 use App\Models\Customer;
 use App\Models\Order;
@@ -19,6 +18,7 @@ use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
 use App\Models\WoocommerceOrder;
+use App\Services\EmailService;
 use App\Traits\OrderTrait;
 use App\Traits\WeFactTrait;
 use App\Traits\ShippingCalculationTrait;
@@ -31,7 +31,6 @@ use Dompdf\Options;
 use Exception;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
@@ -632,48 +631,10 @@ class OrderController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    public function sendEmail(Order $order)
+    public function sendOrderEmail(Order $order, $template)
     {
-        Log::info("Sending email to customer by sendEmail function: " . json_encode($order));
-
-        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
-
-        if (isset($order->shippingMethod->data)) {
-            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
-        }
-
-        switch ($order->status->slug) {
-            case "on-hold":
-            case "processing":
-            case "pending-payment":
-                $html = view('templates.invoice.invoice_template', compact('order'))->render();
-                $options = new Options();
-                $options->set('isRemoteEnabled', true);
-                $dompdf = new Dompdf($options);
-                $dompdf->setPaper('A4', 'portrait');
-                $dompdf->loadHtml($html);
-                $dompdf->render();
-                $pdf = $dompdf->output();
-
-                try {
-                    Mail::to("daniek@huurbijdaniek.nl")->send(new OrderCreated($order, $pdf));
-
-                    return response()->json([
-                        "message" => "Email sent"
-                    ], Response::HTTP_CREATED);
-                } catch (\Throwable $th) {
-                    Log::error($th);
-                    return response()->json([
-                        "message" => "Email failed"
-                    ], Response::HTTP_BAD_REQUEST);
-                }
-                break;
-            default:
-                return response()->json([
-                    "message" => "Order is not created one."
-                ], Response::HTTP_CREATED);
-                break;
-        }
+        $emailService = new EmailService();
+        $emailService->sendOrderEmail($order, $template);
     }
 
     public function importOrders(Request $request)
