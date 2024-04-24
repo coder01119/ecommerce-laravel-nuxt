@@ -13,6 +13,7 @@ import OrderNoteCard from "../../components/sections/order/order-overview/OrderN
 import ProductItemsCard from "../../components/sections/order/order-overview/ProductItemsCard.vue";
 import OrderSumaryCard from "../../components/sections/order/order-overview/OrderSummaryCard.vue";
 import CouponsCard from "../../components/sections/order/order-overview/CouponsCard.vue";
+import SendEmailCard from "../../components/sections/order/order-overview/SendEmailCard.vue";
 
 // Action Buttons
 import PublishOrderButton from "../../components/sections/order/order-overview/buttons/PublishOrderButton.vue";
@@ -99,6 +100,7 @@ export default {
         OrderSumaryCard,
         OrderNoteCard,
         ProductItemsCard,
+        SendEmailCard,
         CouponsCard,
         ShippingMethodCard,
         BillingCustomerCard,
@@ -159,6 +161,7 @@ export default {
             </b-col>
             <b-col lg="3">
                 <StatusHistory :statuses="order.statuses_history" />
+                <SendEmailCard :order="order" />
                 <OrderSumaryCard :order="order" />
                 <PaymentInformationCard :order="order" />
                 <div class="d-flex justify-content-between gap-1">

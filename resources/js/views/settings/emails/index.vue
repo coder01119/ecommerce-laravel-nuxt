@@ -39,6 +39,10 @@ export default {
                     slug: "order-completed-other",
                 },
                 {
+                    title: "Missing Payment",
+                    slug: "missing-payment",
+                },
+                {
                     title: "Quote Created",
                     slug: "quote-created",
                 },
