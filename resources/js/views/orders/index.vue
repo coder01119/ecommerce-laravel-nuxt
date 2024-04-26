@@ -172,7 +172,7 @@ export default {
             this.isLoading = true;
 
             const paymentStatusQuery =
-                this.filter.paid != null
+                this.filter.paid != null || this.$route.query.payment_status
                     ? "&payment_status=" + this.filter.paid
                     : "";
 
@@ -487,7 +487,11 @@ export default {
         <PageHeader :title="title" :items="items" />
         <div
             class="d-flex gap-2 overflow-auto flex-wrap mb-2"
-            v-if="!this.$route.query.offsets && !this.$route.query.offsets_lte"
+            v-if="
+                !this.$route.query.offsets &&
+                !this.$route.query.offsets_lte &&
+                !this.$route.query.payment_status
+            "
         >
             <div>
                 <b-card

@@ -12,6 +12,7 @@ export default {
                 count34: 0,
                 count012: 0,
                 countM2: 0,
+                countUnpaid: 0,
             },
         };
     },
@@ -231,6 +232,7 @@ export default {
                 status_not_in,
                 sort_by,
                 sort_by_value,
+                payment_status,
             }) => {
                 const offsetsQuery = offsets
                     ? "&start_date_offsets=" + offsets
@@ -249,8 +251,15 @@ export default {
                     ? "&sort_by_value=" + sort_by_value
                     : "";
 
+                const paymentStatusQuery =
+                    payment_status !== null
+                        ? "&payment_status=" + payment_status
+                        : "";
+
+                console.log("paymentStatusQuery", paymentStatusQuery);
+
                 const res = await api.get(
-                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}${sortByQuery}${sortQueryValue}`
+                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}${sortByQuery}${sortQueryValue}${paymentStatusQuery}`
                 );
                 return res.data.total;
             };
@@ -270,6 +279,11 @@ export default {
                 offsets_lte: "-2",
                 status_not_in: "5,10,11,19",
                 sort_by: "date_end",
+                sort_by_value: "asc",
+            });
+            this.orderCounts.countUnpaid = await getOrders({
+                payment_status: 0,
+                sort_by: "date_start",
                 sort_by_value: "asc",
             });
         },
@@ -374,6 +388,21 @@ export default {
                                     v-if="orderCounts.countM2 > 0"
                                 >
                                     {{ orderCounts.countM2 }}
+                                </span>
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders?payment_status=0&sort_by=date_start&sort_by_value=asc"
+                                class="nav-link"
+                                data-key="t-d-2"
+                            >
+                                Unpaid orders
+                                <span
+                                    class="badge bg-danger"
+                                    v-if="orderCounts.countUnpaid > 0"
+                                >
+                                    {{ orderCounts.countUnpaid }}
                                 </span>
                             </router-link>
                         </li>
