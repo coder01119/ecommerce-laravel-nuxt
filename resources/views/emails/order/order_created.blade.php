@@ -57,7 +57,7 @@
 
                                         <br />
 
-                                        <p style="margin: 0;"><b>Jouw reserverlng {{ $order->order_number }}</b></p>
+                                        <p style="margin: 0;"><b>Jouw reservering {{ $order->order_number }}</b></p>
 
                                         <table>
                                             <tbody>

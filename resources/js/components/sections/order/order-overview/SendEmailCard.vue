@@ -18,7 +18,7 @@ export default {
                     slug: "order-created",
                 },
                 {
-                    title: "Order Completed",
+                    title: "Order Onderweg",
                     slug: "order-completed-postnl",
                 },
                 {
