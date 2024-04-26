@@ -10,7 +10,7 @@ export default {
             orderCounts: {
                 count5678: 0,
                 count34: 0,
-                count12: 0,
+                count012: 0,
                 countM2: 0,
             },
         };
@@ -262,8 +262,8 @@ export default {
                 offsets: "3,4",
                 status_not_in: "19",
             });
-            this.orderCounts.count12 = await getOrders({
-                offsets: "1,2",
+            this.orderCounts.count012 = await getOrders({
+                offsets: "0,1,2",
                 status_not_in: "19",
             });
             this.orderCounts.countM2 = await getOrders({
@@ -349,16 +349,16 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=1,2&status_not_in=19"
+                                to="/orders?offsets=0,1,2&status_not_in=19"
                                 class="nav-link"
                                 data-key="t-d12"
                             >
-                                1 or 2 days before
+                                Today, 1 or 2 days before
                                 <span
                                     class="badge bg-danger"
-                                    v-if="orderCounts.count12 > 0"
+                                    v-if="orderCounts.count012 > 0"
                                 >
-                                    {{ orderCounts.count12 }}
+                                    {{ orderCounts.count012 }}
                                 </span>
                             </router-link>
                         </li>
