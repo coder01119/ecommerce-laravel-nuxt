@@ -38,11 +38,8 @@
                             border-radius: 10px;
                             padding: 2px;
                             display: flex;
+                            background-color: #d5d5d5;
                         "
-                        :class="{
-                            'green-circle': event.isPaid == 0,
-                            'red-circle': event.isPaid == 1,
-                        }"
                         v-on:click="event.isPaid = event.isPaid == 1 ? 0 : 1"
                         :style="{
                             justifyContent:

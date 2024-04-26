@@ -31,11 +31,11 @@ export default {
                     slug: "order-created-admin",
                 },
                 {
-                    title: "Order Completed(POST NL)",
+                    title: "Order Onderweg(POST NL)",
                     slug: "order-completed-postnl",
                 },
                 {
-                    title: "Order Completed(Other)",
+                    title: "Order Onderweg(Other)",
                     slug: "order-completed-other",
                 },
                 {
