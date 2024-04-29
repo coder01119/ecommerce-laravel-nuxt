@@ -171,8 +171,11 @@ export default {
         async getOrders() {
             this.isLoading = true;
 
+            if (this.$route.query.payment_status) {
+                this.filter.paid = this.$route.query.payment_status;
+            }
             const paymentStatusQuery =
-                this.filter.paid != null || this.$route.query.payment_status
+                this.filter.paid != null
                     ? "&payment_status=" + this.filter.paid
                     : "";
 
