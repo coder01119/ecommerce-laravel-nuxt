@@ -391,7 +391,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?payment_status=0&status_not_in=10&sort_by=date_start&sort_by_value=asc"
+                                to="/orders?payment_status=0&status_not_in=10,19&sort_by=date_start&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
