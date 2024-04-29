@@ -252,11 +252,9 @@ export default {
                     : "";
 
                 const paymentStatusQuery =
-                    payment_status !== null
+                    payment_status !== undefined
                         ? "&payment_status=" + payment_status
                         : "";
-
-                console.log("paymentStatusQuery", paymentStatusQuery);
 
                 const res = await api.get(
                     `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}${sortByQuery}${sortQueryValue}${paymentStatusQuery}`
@@ -393,7 +391,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?payment_status=0&sort_by=date_start&sort_by_value=asc"
+                                to="/orders?payment_status=0&status_not_in=10&sort_by=date_start&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
