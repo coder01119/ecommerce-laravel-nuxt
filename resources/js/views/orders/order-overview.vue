@@ -158,6 +158,7 @@ export default {
                 <CouponsCard :order="order" />
             </b-col>
             <b-col lg="3">
+                <PaymentInformationCard :order="order" />
                 <StatusHistory :statuses="order.statuses_history" />
                 <SendEmailCard :order="order" />
                 <OrderSumaryCard :order="order" />
