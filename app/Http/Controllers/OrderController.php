@@ -92,11 +92,13 @@ class OrderController extends Controller
                     })
                     ->orWhereHas('billingCustomer', function ($q) use ($query_string) {
                         $q->where('first_name', 'like', "%$query_string%")
-                            ->orWhere('last_name', 'like', "%$query_string%");
+                            ->orWhere('last_name', 'like', "%$query_string%")
+                            ->orWhere('company', 'like', "%$query_string%");
                     })
                     ->orWhereHas('shippingCustomer', function ($q) use ($query_string) {
                         $q->where('first_name', 'like', "%$query_string%")
-                            ->orWhere('last_name', 'like', "%$query_string%");
+                            ->orWhere('last_name', 'like', "%$query_string%")
+                            ->orWhere('company', 'like', "%$query_string%");
                     });
             });
         }
