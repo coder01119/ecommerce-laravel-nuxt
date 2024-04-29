@@ -252,7 +252,7 @@ export default {
                     : "";
 
                 const paymentStatusQuery =
-                    payment_status !== undefined
+                    payment_status !== undefined && payment_status !== null
                         ? "&payment_status=" + payment_status
                         : "";
 
