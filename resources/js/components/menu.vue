@@ -283,6 +283,7 @@ export default {
                 payment_status: 0,
                 sort_by: "date_start",
                 sort_by_value: "asc",
+                status_not_in: "10,19",
             });
         },
     },
