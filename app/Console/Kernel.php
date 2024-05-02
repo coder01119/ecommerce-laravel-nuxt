@@ -2,13 +2,12 @@
 
 namespace App\Console;
 
-use App\Mail\ReturnItems;
 use App\Models\Order;
+use App\Services\EmailService;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 class Kernel extends ConsoleKernel
 {
@@ -17,9 +16,12 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
+
         $schedule->call(function () {
             $today = Carbon::today();
             $yesterday = Carbon::yesterday();
+
+            $emailService = new EmailService();
 
             if ($today->isSunday()) {
                 // If today is Sunday, don't send any emails
@@ -41,8 +43,7 @@ class Kernel extends ConsoleKernel
             Log::info('+++++++ Job: Orders: ' . $orders->count());
 
             foreach ($orders as $order) {
-                Log::info('+++++++++++ Order: ' . $order->order_number);
-                Mail::to($order->billingCustomer->email)->send(new ReturnItems($order));
+                $emailService->sendOrderEmail($order, "return-items");
             }
         })->daily();
     }

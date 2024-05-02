@@ -10,12 +10,16 @@ use App\Mail\OrderCreatedAdmin;
 use App\Mail\PickupReady;
 use App\Mail\ReturnItems;
 use App\Models\Order;
-use Dompdf\Dompdf;
-use Dompdf\Options;
+use App\Traits\WeFactTrait;
+// use Dompdf\Dompdf;
+// use Dompdf\Options;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class EmailService
 {
+    use WeFactTrait;
+
     public function sendOrderEmail(Order $order, $slug)
     {
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
@@ -24,39 +28,47 @@ class EmailService
             $order->shippingMethod->data = json_decode($order->shippingMethod->data);
         }
 
-        $html = view('templates.invoice.invoice_template', compact('order'))->render();
-        $options = new Options();
-        $options->set('isRemoteEnabled', true);
-        $dompdf = new Dompdf($options);
-        $dompdf->setPaper('A4', 'portrait');
-        $dompdf->loadHtml($html);
-        $dompdf->render();
-        $pdf = $dompdf->output();
 
+        $invoice = $this->downloadInvoice($order);
+        $pdf = base64_decode($invoice['Base64']);
+
+        // $html = view('templates.invoice.invoice_template', compact('order'))->render();
+        // $options = new Options();
+        // $options->set('isRemoteEnabled', true);
+        // $dompdf = new Dompdf($options);
+        // $dompdf->setPaper('A4', 'portrait');
+        // $dompdf->loadHtml($html);
+        // $dompdf->render();
+        // $pdf = $dompdf->output();
 
         $receiver = $order->billingCustomer->email;
 
         switch ($slug) {
             case "order-created":
                 Mail::to($receiver)->send(new OrderCreated($order, $pdf));
+                Log::info("Send OrderCreated Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "order-created-admin":
                 Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
+                Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order->order_number));
                 break;
             case "order-completed-postnl":
-                Mail::to($receiver)->send(new OrderCompleted($order));
-                break;
             case "order-completed-other":
+            case "order-completed":
                 Mail::to($receiver)->send(new OrderCompleted($order));
+                Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "missing-payment":
                 Mail::to($receiver)->send(new MissingPaymentInvoice($order, $pdf));
+                Log::info("Send MissingPayment Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "pickup-ready":
                 Mail::to($receiver)->send(new PickupReady($order));
+                Log::info("Send PickupReady Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "return-items":
                 Mail::to($receiver)->send(new ReturnItems($order));
+                Log::info("Send ReturnItems Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             default:
                 break;

@@ -2,10 +2,7 @@
 
 namespace App\Observers;
 
-use App\Mail\QuoteCreated;
 use App\Models\Quote;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 class QuoteObserver
 {
@@ -14,8 +11,6 @@ class QuoteObserver
      */
     public function created(Quote $quote): void
     {
-        Log::info('Quote Created:' . json_encode($quote));
-        Mail::to("be1512t6@gmail.com")->send(new QuoteCreated($quote));
     }
 
     /**
