@@ -21,7 +21,7 @@ trait InventoryTrait{
             ]);
         })->get();
 
-        return $orders;
+        return $month_date->startOfMonth();
     }
 
 }
