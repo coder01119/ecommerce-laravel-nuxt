@@ -13,7 +13,7 @@ use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Traits\ImageTrait;
 use App\Traits\InventoryTrait;
-use Illuminate\Http\Client\Request;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
