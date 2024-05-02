@@ -12,10 +12,12 @@ use App\Models\Product;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Traits\ImageTrait;
+use App\Traits\InventoryTrait;
+use Illuminate\Http\Client\Request;
 
 class ProductController extends Controller
 {
-    use ImageTrait;
+    use ImageTrait, InventoryTrait;
 
     public function index()
     {
@@ -224,5 +226,11 @@ class ProductController extends Controller
         }
 
         return response()->json($product->load(["images"]), 201);
+    }
+
+    // Methods for Stock Managment
+    public function indexMonthStock(Request $request, Product $product){
+        $orders = $this->getMonthStock($product, $request->get("month"), $request->get("year"));
+        return response()->json($orders, 200);
     }
 }
