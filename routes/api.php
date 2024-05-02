@@ -78,6 +78,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{product}/images", "addImage");
             Route::delete("{product}/images/{product_image}", "removeImage");
             Route::put("{product}/images/{product_image}", "updateImage");
+
+            Route::post("{product}/month_stock", "indexMonthStock");
         });
 
         Route::controller(ProductPriceController::class)->group(function () {
