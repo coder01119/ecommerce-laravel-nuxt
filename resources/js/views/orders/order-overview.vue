@@ -129,7 +129,10 @@ export default {
                         <div
                             class="d-flex justify-content-end align-items-center gap-2"
                         >
-                            <PublishOrderButton :order="order" />
+                            <PublishOrderButton
+                                :order="order"
+                                :getOrder="getOrder"
+                            />
                             <PrintPackingSlipButton :order="order" />
                             <EditButton :order="order" />
                             <DeleteButton :order="order" :getOrder="getOrder" />

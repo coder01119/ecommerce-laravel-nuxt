@@ -2,11 +2,9 @@
 
 namespace App\Observers;
 
-use App\Mail\OrderCompleted;
-use App\Mail\PickupReady;
 use App\Models\OrderStatusHistory;
+use App\Services\EmailService;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 class OrderStatusHistoryObserver
 {
@@ -22,16 +20,15 @@ class OrderStatusHistoryObserver
 
         Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " . json_encode($order));
 
+        $emailService = new EmailService();
         // Send email to customer
         try {
             switch ($order->status->slug) {
                 case 'onderweg':
-                    Log::info("Send OrderCompleted Mail to :" . $order->shippingCustomer->email . " : " . json_encode($order));
-                    Mail::to($order->shippingCustomer->email)->send(new OrderCompleted($order));
+                    $emailService->sendOrderEmail($order, "order-completed");
                     break;
                 case 'pickup-ready':
-                    Log::info("Send PickupReady Mail to :" . $order->shippingCustomer->email . " : " . json_encode($order));
-                    Mail::to($order->shippingCustomer->email)->send(new PickupReady($order));
+                    $emailService->sendOrderEmail($order, "pickup-ready");
                     break;
                 default:
                     // default case

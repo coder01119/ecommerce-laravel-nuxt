@@ -3,15 +3,11 @@
 namespace App\Observers;
 
 use App\Integrations\SjoeffIntegration;
-use App\Mail\OrderCreated;
-use App\Mail\OrderCreatedAdmin;
 use App\Models\Order;
+use App\Services\EmailService;
 use App\Traits\WeFactTrait;
-use Dompdf\Dompdf;
-use Dompdf\Options;
 use Exception;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 class OrderObserver
 {
@@ -35,33 +31,15 @@ class OrderObserver
                 }
 
                 try {
-                    $html = view('templates.invoice.invoice_template', compact('order'))->render();
-                    $options = new Options();
-                    $options->set('isRemoteEnabled', true);
-                    $dompdf = new Dompdf($options);
-                    $dompdf->setPaper('A4', 'portrait');
-                    $dompdf->loadHtml($html);
-                    $dompdf->render();
-                    $pdf = $dompdf->output();
-
-                    // Wefact Invoice System
-                    // $invoice = $this->downloadInvoice($order);
-                    // $pdf = base64_decode($invoice['Base64']);
-
-                    Log::info("Send OrderCreated Mail to " . $order->billingCustomer->email . " : "   . json_encode($order));
-                    Mail::to($order->billingCustomer->email)->send(new OrderCreated($order, $pdf));
-                    // Mail::to("be1512t6@gmail.com")->send(new OrderCreated($order, $pdf));
-
-                    Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order));
-                    Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
-                    // Mail::to("be1512t6@gmail.com")->send(new OrderCreatedAdmin($order, $pdf));
-
+                    $emailService = new EmailService();
+                    $emailService->sendOrderEmail($order, "order-created");
+                    $emailService->sendOrderEmail($order, "order-created-admin");
                 } catch (\Throwable $th) {
                     Log::error("OrderObsever- Error sending OrderCreated Mail: " . $th->getMessage());
                 }
 
-                $sjoeffIntegration = new SjoeffIntegration();
-                $sjoeffIntegration->sendPackage($order);
+                // $sjoeffIntegration = new SjoeffIntegration();
+                // $sjoeffIntegration->sendPackage($order);
             }
         } catch (Exception $e) {
             Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
