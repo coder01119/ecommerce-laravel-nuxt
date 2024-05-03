@@ -27,9 +27,21 @@ trait InventoryTrait{
         
         foreach($orders as $order){
             $order_item = $order->items->where('product_id', $product->id)->first();
+            $shippingMethod = $order->shipping_method->method;
 
             $order_date_start = new Carbon($order->date_start);
+            $order_date_start->modify("-" . $shippingMethod->admin_amount_days_before . " day");
+
             $order_date_end = new Carbon($order->date_end);
+            $order_date_end->modify("+" . $shippingMethod->admin_amount_days_after . " day");
+
+            if($order_date_start->format("N") == 7){
+                $order_date_end->modify("-1 day");
+            }
+
+            if($order_date_end->format("N") == 7){
+                $order_date_end->modify("+1 day");
+            }
 
             for($date = clone $order_date_start; $date <= $order_date_end; $date->addDay()){
                 $stock_month[$date->day] -= $order_item->quantity;
