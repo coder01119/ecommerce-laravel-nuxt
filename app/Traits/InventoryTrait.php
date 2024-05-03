@@ -21,7 +21,7 @@ trait InventoryTrait{
             ]);
         })->get();
 
-        return $orders();
+        return $orders;
     }
 
 }
