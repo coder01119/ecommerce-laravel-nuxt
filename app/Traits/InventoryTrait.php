@@ -9,19 +9,34 @@ use Carbon\Carbon;
 trait InventoryTrait{
 
     public function getMonthStock(Product $product, int $month, int $year){
-        $month_date = new Carbon($year . "-" . $month . "-1");
+        $start_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->startOfMonth()->startOfDay();
+        $end_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->endOfMonth()->startOfDay();
 
-        $orders = Order::where(function($query) use ($month_date) {
-            $query->whereBetween("date_start", [
-                $month_date->startOfMonth(),
-                $month_date->endOfMonth()
-            ])->orWhereBetween("date_end", [
-                $month_date->startOfMonth(),
-                $month_date->endOfMonth()
-            ]);
-        })->get();
+        $stock_month = [];
+        for($date = clone $start_date; $date <= $end_date; $date->addDay()){
+            $stock_month[$date->day] = $product->stock;
+        }
 
-        return $orders;
+        $orders = Order::where(function($query) use ($start_date, $end_date){
+            $query->whereBetween("date_start", [$start_date, $end_date])->
+            orWhereBetween("date_end", [$start_date, $end_date]);
+        })->
+        whereRelation("items", "product_id", "=", $product->id)->
+        get();
+
+        
+        foreach($orders as $order){
+            $order_item = $order->items->where('product_id', $product->id)->first();
+
+            $order_date_start = new Carbon($order->date_start);
+            $order_date_end = new Carbon($order->date_end);
+
+            for($date = clone $order_date_start; $date <= $order_date_end; $date->addDay()){
+                $stock_month[$date->day] -= $order_item->quantity;
+            }
+        }
+
+        return $stock_month;
     }
 
 }
