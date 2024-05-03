@@ -27,7 +27,7 @@ trait InventoryTrait{
         
         foreach($orders as $order){
             $order_item = $order->items->where('product_id', $product->id)->first();
-            $shippingMethod = $order->shipping_method->method;
+            $shippingMethod = $order->shippingMethod->method;
 
             $order_date_start = new Carbon($order->date_start);
             $order_date_start->modify("-" . $shippingMethod->admin_amount_days_before . " day");
