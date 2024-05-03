@@ -231,6 +231,7 @@ class ProductController extends Controller
     // Methods for Stock Managment
     public function indexMonthStock(Request $request, Product $product){
         $orders = $this->getMonthStock($product, $request->get("month"), $request->get("year"));
+        
         return response()->json($orders, 200);
     }
 }
