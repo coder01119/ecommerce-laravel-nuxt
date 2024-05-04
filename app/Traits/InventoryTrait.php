@@ -11,7 +11,9 @@ trait InventoryTrait{
     public function getMonthStock(Product $product, int $month, int $year){
         $start_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->startOfMonth()->startOfDay();
         $end_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->endOfMonth()->startOfDay();
-        $previous_month_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->modify("-1 month")->startOfDay();
+
+        $previous_month_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->modify("-1 month");
+        $next_month_date = Carbon::createFromFormat('Y-m-d', $year . "-" . $month . "-01")->modify("+1 month");
 
         $current_month = $start_date->format("m");
 
@@ -20,9 +22,9 @@ trait InventoryTrait{
             $stock_month[$date->day] = $product->stock;
         }
 
-        $orders = Order::where(function($query) use ($previous_month_date, $start_date, $end_date){
-            $query->whereBetween("date_start", [$previous_month_date, $end_date])->
-            orWhereBetween("date_end", [$start_date, $end_date]);
+        $orders = Order::where(function($query) use ($previous_month_date, $next_month_date, $end_date){
+            $query->whereBetween("date_start", [$previous_month_date->startOfMonth(), $next_month_date->endOfMonth()])->
+            orWhereBetween("date_end", [$previous_month_date->startOfMonth(), $end_date]);
         })->
         whereRelation("items", "product_id", "=", $product->id)->
         get();
