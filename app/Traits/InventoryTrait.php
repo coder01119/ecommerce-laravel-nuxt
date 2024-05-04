@@ -16,12 +16,8 @@ trait InventoryTrait{
         $current_month = $start_date->format("m");
 
         $stock_month = [];
-        // for($date = clone $start_date; $date <= $end_date; $date->addDay()){
-        //     $stock_month[$date->day] = $product->stock;
-        // }
-
         for($date = clone $start_date; $date <= $end_date; $date->addDay()){
-            $stock_month[$date->day] = [];
+            $stock_month[$date->day] = $product->stock;
         }
 
         $orders = Order::where(function($query) use ($previous_month_date, $start_date, $end_date){
@@ -53,7 +49,7 @@ trait InventoryTrait{
             if($order_date_start->format("m") == $current_month || $order_date_end->format("m") == $current_month){
                 for($date = clone $order_date_start; $date <= $order_date_end; $date->addDay()){
                     if($date->format("m") == $current_month){
-                        $stock_month[$date->day][] = $order->order_number;
+                        $stock_month[$date->day] -= $order_item->quantity;
                     }
                 }
             }
