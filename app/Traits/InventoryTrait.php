@@ -39,7 +39,7 @@ trait InventoryTrait{
             $order_date_end->modify("+" . $shippingMethod->admin_amount_days_after . " day");
 
             if($order_date_start->format("N") == 7){
-                $order_date_end->modify("-1 day");
+                $order_date_start->modify("-1 day");
             }
 
             if($order_date_end->format("N") == 7){
