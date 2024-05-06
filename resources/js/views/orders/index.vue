@@ -372,9 +372,18 @@ export default {
                 let pdfBytes = null;
 
                 if (
-                    new Date(this.selectedOrders[i].created_at) >
-                    new Date("2024-04-30")
+                    new Date(this.selectedOrders[i].created_at) <
+                    new Date("2024-05-01")
                 ) {
+                    const response = await api.get(
+                        `/orders/${this.selectedOrders[i].id}/invoice`,
+                        {
+                            responseType: "arraybuffer",
+                        }
+                    );
+
+                    pdfBytes = response.data;
+                } else {
                     const response = await api.get(
                         `/orders/${this.selectedOrders[i].id}/wefact_invoice`
                     );
@@ -398,15 +407,6 @@ export default {
                     const byteArray = new Uint8Array(byteNumbers);
 
                     pdfBytes = byteArray;
-                } else {
-                    const response = await api.get(
-                        `/orders/${this.selectedOrders[i].id}/invoice`,
-                        {
-                            responseType: "arraybuffer",
-                        }
-                    );
-
-                    pdfBytes = response.data;
                 }
 
                 const pdf = await PDFDocument.load(pdfBytes);
@@ -900,8 +900,8 @@ export default {
                                         <td class="invoice_number">
                                             <template
                                                 v-if="
-                                                    new Date(data.created_at) >
-                                                    new Date('2024-04-30')
+                                                    new Date(data.created_at) <
+                                                    new Date('2024-05-01')
                                                 "
                                             >
                                                 {{ data.wefact_invoice_number }}
