@@ -254,6 +254,6 @@ class ProductController extends Controller
             }
         }
         
-        return response()->json($months, 200);
+        return response()->json($months[$date->format("m")][$date->format("j")], 200);
     }
 }
