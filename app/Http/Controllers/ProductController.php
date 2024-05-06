@@ -247,13 +247,13 @@ class ProductController extends Controller
         }
 
         $is_available = true;
-        for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->addDay()){
+        for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->modify("+1 day")){
             if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
                 $is_available = false;
                 break;
             }
         }
         
-        return response()->json($date->format("m") . " " . $date->format("j"), 200);
+        return response()->json($is_available, 200);
     }
 }
