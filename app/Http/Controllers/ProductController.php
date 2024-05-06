@@ -13,6 +13,7 @@ use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Traits\ImageTrait;
 use App\Traits\InventoryTrait;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -233,5 +234,26 @@ class ProductController extends Controller
         $orders = $this->getMonthStock($product, $request->get("month"), $request->get("year"));
         
         return response()->json($orders, 200);
+    }
+
+    public function checkProductAvailability(Request $request, Product $product){
+        $months = [];
+
+        $start_date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"));
+        $end_date = Carbon::createFromFormat('Y-m-d', $request->get("end_date"));
+
+        for($date = clone $start_date->startOfMonth(); $date <= $end_date->startOfMonth(); $date->addMonth()){
+            $months[$date->format("m")] = $this->getMonthStock($product, $date->format("m"), $date->format("Y"));
+        }
+
+        $is_available = true;
+        for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->addDay){
+            if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
+                $is_available = false;
+                break;
+            }
+        }
+        
+        return response()->json($is_available, 200);
     }
 }

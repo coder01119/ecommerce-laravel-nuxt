@@ -80,6 +80,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("{product}/images/{product_image}", "updateImage");
 
             Route::post("{product}/month_stock", "indexMonthStock");
+            Route::post("{product}/check_availability", "checkProductAvailability");
         });
 
         Route::controller(ProductPriceController::class)->group(function () {
