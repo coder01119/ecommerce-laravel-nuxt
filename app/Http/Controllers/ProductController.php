@@ -246,13 +246,15 @@ class ProductController extends Controller
         //     $months[$date->format("m")] = $this->getMonthStock($product, $date->format("m"), $date->format("Y"));
         // }
 
-        $is_available = true;
-        for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->modify("+1 day")){
-            if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
-                $is_available = false;
-                break;
-            }
-        }
+        // $is_available = true;
+        // for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->modify("+1 day")){
+        //     if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
+        //         $is_available = false;
+        //         break;
+        //     }
+        // }
+        
+        $date = clone $start_date->startOfDay();
         
         return response()->json([
             $date,
