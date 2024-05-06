@@ -254,6 +254,10 @@ class ProductController extends Controller
             }
         }
         
-        return response()->json($date, 200);
+        return response()->json([
+            $date,
+            $start_date,
+            $end_date
+        ], 200);
     }
 }
