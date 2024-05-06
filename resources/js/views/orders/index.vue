@@ -369,14 +369,46 @@ export default {
             const mergedPdf = await PDFDocument.create();
 
             for (let i = 0; i < this.selectedOrders.length; i++) {
-                const response = await api.get(
-                    `/orders/${this.selectedOrders[i].id}/invoice`,
-                    {
-                        responseType: "arraybuffer",
-                    }
-                );
+                let pdfBytes = null;
 
-                const pdfBytes = response.data;
+                if (
+                    new Date(this.selectedOrders[i].created_at) <
+                    new Date("2024-05-01")
+                ) {
+                    const response = await api.get(
+                        `/orders/${this.selectedOrders[i].id}/invoice`,
+                        {
+                            responseType: "arraybuffer",
+                        }
+                    );
+
+                    pdfBytes = response.data;
+                } else {
+                    const response = await api.get(
+                        `/orders/${this.selectedOrders[i].id}/wefact_invoice`
+                    );
+
+                    // Assuming response.data.Base64 is the base64 data you want to display
+                    const base64Data = response.data.Base64;
+
+                    // Check if the base64 data has a prefix such as data:application/pdf;base64,
+                    // and remove it if present
+                    const base64String = base64Data.startsWith(
+                        "data:application/pdf;base64,"
+                    )
+                        ? base64Data.replace("data:application/pdf;base64,", "")
+                        : base64Data;
+
+                    const byteCharacters = atob(base64String);
+                    const byteNumbers = new Array(byteCharacters.length);
+                    for (let i = 0; i < byteCharacters.length; i++) {
+                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                    }
+                    const byteArray = new Uint8Array(byteNumbers);
+
+                    pdfBytes = byteArray;
+                }
+
                 const pdf = await PDFDocument.load(pdfBytes);
                 const copiedPages = await mergedPdf.copyPages(
                     pdf,
@@ -868,14 +900,14 @@ export default {
                                         <td class="invoice_number">
                                             <template
                                                 v-if="
-                                                    new Date(data.created_at) >
-                                                    new Date('2024-04-30')
+                                                    new Date(data.created_at) <
+                                                    new Date('2024-05-01')
                                                 "
                                             >
-                                                {{ data.wefact_invoice_number }}
+                                                {{ data.invoice_number }}
                                             </template>
                                             <template v-else>
-                                                {{ data.invoice_number }}
+                                                {{ data.wefact_invoice_number }}
                                             </template>
                                         </td>
                                         <td class="order_date">
