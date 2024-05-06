@@ -904,10 +904,10 @@ export default {
                                                     new Date('2024-05-01')
                                                 "
                                             >
-                                                {{ data.wefact_invoice_number }}
+                                                {{ data.invoice_number }}
                                             </template>
                                             <template v-else>
-                                                {{ data.invoice_number }}
+                                                {{ data.wefact_invoice_number }}
                                             </template>
                                         </td>
                                         <td class="order_date">
