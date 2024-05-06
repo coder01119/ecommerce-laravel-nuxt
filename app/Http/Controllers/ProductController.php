@@ -254,6 +254,6 @@ class ProductController extends Controller
             }
         }
         
-        return response()->json($is_available, 200);
+        return response()->json($date, 200);
     }
 }
