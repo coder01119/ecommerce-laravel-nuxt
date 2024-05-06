@@ -866,9 +866,17 @@ export default {
                                             </a>
                                         </td>
                                         <td class="invoice_number">
-                                            {{ data.invoice_number }}
-                                            <br />
-                                            {{ data.wefact_invoice_number }}
+                                            <template
+                                                v-if="
+                                                    new Date(data.created_at) >
+                                                    new Date('2024-04-30')
+                                                "
+                                            >
+                                                {{ data.wefact_invoice_number }}
+                                            </template>
+                                            <template v-else>
+                                                {{ data.invoice_number }}
+                                            </template>
                                         </td>
                                         <td class="order_date">
                                             {{
