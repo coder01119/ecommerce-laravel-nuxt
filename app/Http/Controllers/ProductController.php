@@ -242,9 +242,9 @@ class ProductController extends Controller
         $start_date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"));
         $end_date = Carbon::createFromFormat('Y-m-d', $request->get("end_date"));
 
-        for($date = clone $start_date->startOfMonth(); $date <= $end_date->startOfMonth(); $date->addMonth()){
-            $months[$date->format("m")] = $this->getMonthStock($product, $date->format("m"), $date->format("Y"));
-        }
+        // for($date = clone $start_date->startOfMonth(); $date <= $end_date->startOfMonth(); $date->addMonth()){
+        //     $months[$date->format("m")] = $this->getMonthStock($product, $date->format("m"), $date->format("Y"));
+        // }
 
         $is_available = true;
         for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->modify("+1 day")){
