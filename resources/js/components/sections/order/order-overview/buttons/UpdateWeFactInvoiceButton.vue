@@ -46,14 +46,14 @@ export default {
         title="Update WeFact Invoice"
         @click="updateWefactInvoice"
         :disabled="isLoading"
-        class="w-100 py-1"
+        class="w-100 py-3"
         style="position: relative"
     >
         <div class="loader" v-if="isLoading">
             <span class="spinner-border text-light"></span>
         </div>
         <i class="ph-arrows-clockwise align-middle"></i>
-        <div style="line-height: 17px">Update <br />Invoice</div>
+        Update Invoice
     </b-button>
 </template>
 
