@@ -20,7 +20,6 @@ import PublishOrderButton from "../../components/sections/order/order-overview/b
 import DeleteButton from "../../components/sections/order/order-overview/buttons/DeleteButton.vue";
 import PrintPackingSlipButton from "../../components/sections/order/order-overview/buttons/PrintPackingSlipButton.vue";
 import PrintInvoiceButton from "../../components/sections/order/order-overview/buttons/PrintInvoiceButton.vue";
-import WeFactInvoiceButton from "../../components/sections/order/order-overview/buttons/WeFactInvoiceButton.vue";
 import UpdateWeFactInvoiceButton from "../../components/sections/order/order-overview/buttons/UpdateWeFactInvoiceButton.vue";
 import EditButton from "../../components/sections/order/order-overview/buttons/EditButton.vue";
 
@@ -108,7 +107,6 @@ export default {
         PrintPackingSlipButton,
         PrintInvoiceButton,
         PublishOrderButton,
-        WeFactInvoiceButton,
         UpdateWeFactInvoiceButton,
         EditButton,
     },
@@ -166,7 +164,6 @@ export default {
                 <SendEmailCard :order="order" />
                 <OrderSumaryCard :order="order" />
                 <div class="d-flex justify-content-between gap-1">
-                    <WeFactInvoiceButton :order="order" />
                     <UpdateWeFactInvoiceButton
                         :order="order"
                         :getOrder="getOrder"
