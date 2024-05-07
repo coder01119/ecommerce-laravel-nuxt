@@ -55,6 +55,10 @@ Afhalen bij Huurbijdaniek:
 Laten Bezorgen door Huurbijdaniek:
 1 Tyraps voldoende voor elke kist
 
+### Packing Slip
+
+If the reservation spans over different days between the start and end, or if the shipping method is "Afhalen in Woubrugge", a note will be displayed on the packing slip.
+
 ## 3. Installation
 
 1. Clone the repository: `git clone https://github.com/your-username/project-name.git`
