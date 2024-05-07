@@ -239,25 +239,21 @@ class ProductController extends Controller
     public function checkProductAvailability(Request $request, Product $product){
         $months = [];
 
-        $start_date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"));
-        $end_date = Carbon::createFromFormat('Y-m-d', $request->get("end_date"));
+        $start_date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"))->startOfDay();
+        $end_date = Carbon::createFromFormat('Y-m-d', $request->get("end_date"))->startOfDay();
 
-        for($date = clone $start_date->startOfMonth(); $date <= $end_date->startOfMonth(); $date->addMonth()){
+        for($date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"))->startOfMonth(); $date <= Carbon::createFromFormat('Y-m-d', $request->get("end_date"))->startOfMonth(); $date->addMonth()){
             $months[$date->format("m")] = $this->getMonthStock($product, $date->format("m"), $date->format("Y"));
         }
 
-        // $is_available = true;
-        // for($date = clone $start_date->startOfDay(); $date <= $end_date->startOfDay(); $date->modify("+1 day")){
-        //     if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
-        //         $is_available = false;
-        //         break;
-        //     }
-        // }
+        $is_available = true;
+        for($date = clone $start_date; $date <= $end_date; $date->addDay()){
+            if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
+                $is_available = false;
+                break;
+            }
+        }
         
-        return response()->json([
-            $date,
-            $start_date,
-            $end_date
-        ], 200);
+        return response()->json($is_available, 200);
     }
 }
