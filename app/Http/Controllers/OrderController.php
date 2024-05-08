@@ -83,10 +83,10 @@ class OrderController extends Controller
             $query_string = $request->input("query_string");
             $orders = $orders->where(function ($q) use ($query_string) {
                 $q->where(function ($q) use ($query_string) {
-                    $q->where('order_number', 'like', "%$query_string%")
-                        ->orWhere('invoice_number', 'like', "%$query_string%")
-                        ->orWhere('wefact_invoice_number', 'like', "%$query_string%");
+                    $q->where('order_number', 'like', "%$query_string%");
                 })
+                    ->orWhere('invoice_number', 'like', "%$query_string%")
+                    ->orWhere('wefact_invoice_number', 'like', "%$query_string%")
                     ->orWhereHas('items.product', function ($q) use ($query_string) {
                         $q->where('name', 'like', "%$query_string%");
                     })
@@ -338,7 +338,7 @@ class OrderController extends Controller
                     foreach ($order->items as $item) {
                         if (count($item->children()->get()) == 0) {
                             $item->total -= $item->subtotal * ($coupon->amount / 100);
-                            
+
                             $order->total -= $item->subtotal * ($coupon->amount / 100);
 
                             $item->saveQuietly();
