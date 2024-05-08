@@ -11,6 +11,7 @@ use App\Mail\PickupReady;
 use App\Mail\ReturnItems;
 use App\Models\Order;
 use App\Traits\WeFactTrait;
+use Carbon\Carbon;
 // use Dompdf\Dompdf;
 // use Dompdf\Options;
 use Illuminate\Support\Facades\Log;
@@ -25,8 +26,9 @@ class EmailService
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
         // If Order is created before May 1st, we don't send email
-        if ($order->created_at < "2021-05-01 00:00:00") {
-            Log::info("Order is created before May 1st, don't send email: " . json_encode($order->order_number));
+        $cutOffDate = Carbon::createFromDate(2024, 05, 01); // Adjust the year as necessary
+        if ($order->created_at->lt($cutOffDate)) {
+            Log::info("Order created before May 1st, not sending email for order number: " . $order->order_number);
             return;
         }
 
