@@ -24,6 +24,12 @@ class EmailService
     {
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
+        // If Order is created before May 1st, we don't send email
+        if ($order->created_at < "2021-05-01 00:00:00") {
+            Log::info("Order is created before May 1st, don't send email: " . json_encode($order->order_number));
+            return;
+        }
+
         if (isset($order->shippingMethod->data)) {
             $order->shippingMethod->data = json_decode($order->shippingMethod->data);
         }
