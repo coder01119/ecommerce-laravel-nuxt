@@ -88,7 +88,7 @@ export default {
                 </div>
                 <div>
                     <div>{{ product.name }}</div>
-                    <div>{{ product.price }}</div>
+                    <div>{{ formatPriceToEUR(product.price) }}</div>
                 </div>
             </div>
         </div>
