@@ -35,7 +35,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte", "sort_by", "sort_by_value"]));
+        $orders = Order::where($request->except(['limit', 'page', 'product', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte", "sort_by", "sort_by_value"]));
 
         if ($request->exists('payment_status')) {
             $payment_status = $request->input('payment_status');
@@ -46,6 +46,14 @@ class OrderController extends Controller
                 // If the payment status is 0, exclude any orders with a status of cancelled. 10
                 $orders = $orders->where('status_id', '!=', 10);
             }
+        }
+
+        // Filter by product id in order items
+        if ($request->exists('product')) {
+            $product = $request->input('product');
+            $orders = $orders->whereHas('items', function ($q) use ($product) {
+                $q->where('product_id', $product);
+            });
         }
 
         // Filter by status not in
