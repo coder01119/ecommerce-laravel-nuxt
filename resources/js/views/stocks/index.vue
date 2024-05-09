@@ -112,9 +112,9 @@ export default {
                         class="flex justify-content-start align-items-center gap-4"
                         v-if="selectedProduct"
                     >
-                        <div v-if="selectedProduct?.image">
+                        <div v-if="selectedProduct?.thumbnail">
                             <img
-                                :src="selectedProduct?.image"
+                                :src="selectedProduct?.thumbnail"
                                 alt=""
                                 class="img-fluid"
                             />

@@ -84,7 +84,7 @@ export default {
             >
                 {{ product?.id }}
                 <div style="width: 50px">
-                    <img :src="product.image" alt="" style="width: 50px" />
+                    <img :src="product.thumbnail" alt="" style="width: 50px" />
                 </div>
                 <div>
                     <div>{{ product.name }}</div>
