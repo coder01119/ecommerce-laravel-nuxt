@@ -112,7 +112,7 @@ export default {
                         class="flex justify-content-start align-items-center gap-4"
                         v-if="selectedProduct"
                     >
-                        <div v-if="selectedProduct?.thumbnail">
+                        <div v-if="selectedProduct?.thumbnail" class="py-3">
                             <img
                                 :src="selectedProduct?.thumbnail"
                                 alt=""

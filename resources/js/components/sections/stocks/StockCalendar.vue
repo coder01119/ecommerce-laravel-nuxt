@@ -191,6 +191,7 @@ export default {
 
             // Get Order Data
             this.getOrders();
+            this.getStocks();
         },
         async getOrders() {
             if (!this.product) {
