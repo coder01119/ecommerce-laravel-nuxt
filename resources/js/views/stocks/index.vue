@@ -120,7 +120,9 @@ export default {
                             />
                         </div>
                         <div>
-                            <h5 class="m-0">{{ selectedProduct?.name }}</h5>
+                            <h5 class="m-0 text-center">
+                                {{ selectedProduct?.name }}
+                            </h5>
                         </div>
                     </div>
                     <div v-else>Select Product</div>
