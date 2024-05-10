@@ -170,6 +170,16 @@ class OrderItemController extends Controller
 
     public function destroy(Order $order, OrderItem $order_item)
     {
+        if (!empty($order_item->parent)) {
+            $parent_order_item = $order_item->parent;
+
+            $parent_order_item->subtotal -= $order_item->subtotal;
+            $parent_order_item->total -= $order_item->total;
+            $parent_order_item->tax_total -= $order_item->tax_total;
+
+            $parent_order_item->saveQuietly();
+        }
+
         $order->subtotal -= $order_item->subtotal;
         $order->total -= $order_item->total;
 
