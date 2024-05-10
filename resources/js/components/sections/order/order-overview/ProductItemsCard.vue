@@ -91,7 +91,7 @@ export default {
                                 </div>
                             </td>
                             <td class="fw-medium text-end">
-                                {{ formatPriceToEUR(item.subtotal) }}
+                                {{ formatPriceToEUR(item.price) }}
                             </td>
                             <td class="fw-medium text-end">
                                 {{ item.quantity }}
