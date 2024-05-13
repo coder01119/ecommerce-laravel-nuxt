@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddProductAttributeRequest;
 use App\Http\Requests\AddProductImageRequest;
+use App\Http\Requests\SetUpsellProductRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductImageRequest;
 use App\Http\Requests\UpdateProductRequest;
@@ -255,5 +256,30 @@ class ProductController extends Controller
         }
         
         return response()->json($is_available, 200);
+    }
+
+    // Methods for Upsells 
+    public function getUpsellProducts(Product $product){
+        return response()->json($product->upsells()->get(), 200);
+    }
+
+    public function addUpsellProduct(SetUpsellProductRequest $request, Product $product){
+        $validated = $request->validated();
+
+        $product->upsells()->attach([
+            'upsell_id' => $validated['upsell_id']
+        ]);
+
+        return response()->json($product->upsells()->get(), 200);
+    }
+
+    public function destroyUpsellProduct(SetUpsellProductRequest $request, Product $product){
+        $validated = $request->validated();
+
+        $product->upsells()->detach([
+            'upsell_id' => $validated['upsell_id']
+        ]);
+
+        return response()->json($product->upsells()->get(), 200);
     }
 }
