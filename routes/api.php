@@ -81,6 +81,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("{product}/month_stock", "indexMonthStock");
             Route::post("{product}/check_availability", "checkProductAvailability");
+
+            Route::get("{product}/upsells", "getUpsellProducts");
+            Route::post("{product}/upsells", "addUpsellProduct");
+            Route::delete("{product}/upsells", "destroyUpsellProduct");
         });
 
         Route::controller(ProductPriceController::class)->group(function () {
@@ -105,6 +109,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("{product}/reserve_items/{reserve_item}", "update");
             Route::delete("{product}/reserve_items/{reserve_item}", "destroy");
         });
+
     });
 
     Route::prefix("attributes")->group(function () {

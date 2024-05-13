@@ -84,4 +84,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductReserveItem::class, "product_id");
     }
+
+    public function upsells(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, "upsells", "product_id", "upsell_id");
+    }
 }
