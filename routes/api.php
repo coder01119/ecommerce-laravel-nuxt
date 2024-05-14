@@ -112,6 +112,36 @@ Route::middleware('auth:sanctum')->group(function () {
 
     });
 
+    Route::prefix("coupons")->group(function () {
+        Route::controller(CouponController::class)->group(function () {
+            Route::get("{coupon:code}", "getCouponByName");
+        });
+
+        Route::controller(ProductPriceController::class)->group(function () {
+            Route::get("{product}/prices", "index");
+            Route::post("{product}/prices", "store");
+            Route::put("{product}/prices/{product_price}", "update");
+            Route::delete("{product}/prices/{product_price}", "destroy");
+        });
+
+        Route::controller(ProductPackingItemController::class)->group(function () {
+            Route::get("{product}/packing_items", "index");
+            Route::post('{product}/packing_items', "store");
+            Route::get("{product}/packing_items/{packing_item}", "show");
+            Route::put("{product}/packing_items/{packing_item}", "update");
+            Route::delete("{product}/packing_items/{packing_item}", "destroy");
+        });
+
+        Route::controller(ProductReserveItemController::class)->group(function () {
+            Route::get("{product}/reserve_items", "index");
+            Route::post('{product}/reserve_items', "store");
+            Route::get("{product}/reserve_items/{reserve_item}", "show");
+            Route::put("{product}/reserve_items/{reserve_item}", "update");
+            Route::delete("{product}/reserve_items/{reserve_item}", "destroy");
+        });
+
+    });
+
     Route::prefix("attributes")->group(function () {
         Route::controller(AttributeValueController::class)->group(function () {
             Route::get("{attribute}/values", "index");

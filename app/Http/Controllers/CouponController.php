@@ -23,6 +23,10 @@ class CouponController extends Controller
         return response()->json($coupon, 201);
     }
 
+    public function getCouponByName(Coupon $coupon){
+        return response()->json($coupon, 201);
+    }
+
     public function store(StoreCouponRequest $request){
         $validated = $request->validated();
 
