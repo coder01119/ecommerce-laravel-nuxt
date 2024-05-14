@@ -114,7 +114,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix("coupons")->group(function () {
         Route::controller(CouponController::class)->group(function () {
-            Route::get("{coupon:code}", "getCouponByName");
+            Route::get("{coupon:code}", "getCouponByCode");
         });
 
         Route::controller(ProductPriceController::class)->group(function () {

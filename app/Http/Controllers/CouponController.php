@@ -23,7 +23,7 @@ class CouponController extends Controller
         return response()->json($coupon, 201);
     }
 
-    public function getCouponByName(Coupon $coupon){
+    public function getCouponByCode(Coupon $coupon){
         return response()->json($coupon, 201);
     }
 
