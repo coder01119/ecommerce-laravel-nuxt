@@ -84,7 +84,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::get("{product}/upsells", "getUpsellProducts");
             Route::post("{product}/upsells", "addUpsellProduct");
-            Route::delete("{product}/upsells", "destroyUpsellProduct");
+            Route::delete("{product}/upsells/{upsell}", "destroyUpsellProduct");
         });
 
         Route::controller(ProductPriceController::class)->group(function () {
