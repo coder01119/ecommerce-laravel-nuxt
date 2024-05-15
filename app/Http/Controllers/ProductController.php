@@ -273,11 +273,9 @@ class ProductController extends Controller
         return response()->json($product->upsells()->get(), 200);
     }
 
-    public function destroyUpsellProduct(SetUpsellProductRequest $request, Product $product){
-        $validated = $request->validated();
-
+    public function destroyUpsellProduct(Product $product, Product $upsell){
         $product->upsells()->detach([
-            'upsell_id' => $validated['upsell_id']
+            'upsell_id' => $upsell->id
         ]);
 
         return response()->json($product->upsells()->get(), 200);
