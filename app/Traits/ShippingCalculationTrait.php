@@ -33,7 +33,7 @@ trait ShippingCalculationTrait
 
     public function order_weight_rounded($order_items)
     {
-        if(!empty($order_items) || count($order_items))
+        if(empty($order_items) || count($order_items))
             return 1;
 
         $order_weight = 0;
