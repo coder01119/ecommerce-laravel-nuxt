@@ -413,7 +413,7 @@ class OrderController extends Controller
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
         $shipping_cost_str = $shipping_method->cost;
 
-        $validated['total'] = $this->costCalculation($shipping_cost_str, $order, $order->shippingCustomer->full_address);
+        $validated['total'] = $this->costCalculation($shipping_cost_str, $order->items, $order->shippingCustomer->full_address);
         $validated["tax_total"] = ($validated['total'] / 1.21) * 0.21;
 
         $order->subtotal += $validated['total'] - ((!empty($order->shippingMethod)) ? $order->shippingMethod->total : 0);
@@ -429,18 +429,6 @@ class OrderController extends Controller
         $order->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
-    }
-
-
-    public function calculateShippingCost(Request $request, Order $order, ShippingMethod $shipping_method)
-    {
-        $shipping_cost_str = $shipping_method->cost;
-
-        $address = (!empty($request['address'])) ? $request['address'] : "";
-
-        $total = $this->costCalculation($shipping_cost_str, $order, $address);
-
-        return response()->json($total, 200);
     }
 
     public function destroyShippingMethod(Order $order)
