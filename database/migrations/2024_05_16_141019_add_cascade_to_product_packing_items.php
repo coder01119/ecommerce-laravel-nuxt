@@ -13,10 +13,8 @@ return new class extends Migration
     {
         Schema::table('product_packing_items', function (Blueprint $table) {
             $table->dropForeign("product_packing_items_product_id_foreign");
-            $table->dropForeign("product_packing_items_linked_product_id_foreign");
 
             $table->foreign("product_id")->references("id")->on("products")->onDelete("cascade")->onUpdate("cascade");
-            $table->foreign("linked_product_id")->references("id")->on("products")->onDelete("cascade")->onUpdate("cascade");
         });
     }
 
