@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Models\Order;
 use App\Models\Product;
 use ChrisKonnertz\StringCalc\StringCalc;
+use Illuminate\Support\Collection;
 use TeamPickr\DistanceMatrix\Frameworks\Laravel\DistanceMatrix;
 use TeamPickr\DistanceMatrix\Licenses\StandardLicense;
 
@@ -31,18 +32,18 @@ trait ShippingCalculationTrait
         return $element->distance() / 1000;
     }
 
-    public function order_weight_rounded($order_items)
+    public function order_weight_rounded(Collection $order_items)
     {
-        if(empty($order_items) || count($order_items))
+        if($order_items->isEmpty())
             return 1;
 
         $order_weight = 0;
 
         foreach ($order_items as $item) {
-            $product = Product::find($item->product_id);
+            $product = Product::find($item['product_id']);
 
             if (count($product->childrenProducts) == 0) {
-                $order_weight += $product->weight * $item->quantity;
+                $order_weight += $product->weight * $item['quantity'];
             }
         }
 
