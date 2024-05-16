@@ -35,7 +35,8 @@ class Product extends Model
     protected $with = [
         "packingItems",
         "reserveItems",
-        "attributeValues"
+        "attributeValues",
+        "upsells",
     ];
 
     protected function thumbnail(): Attribute

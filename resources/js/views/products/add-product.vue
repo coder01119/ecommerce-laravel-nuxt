@@ -9,6 +9,7 @@ import Attributes from "../../components/sections/product/add-product/attributes
 import Gallery from "../../components/sections/product/add-product/gallery.vue";
 import PackingItems from "../../components/sections/product/add-product/packing_items.vue";
 import ReserveItems from "../../components/sections/product/add-product/reserve_items.vue";
+import UpsellProducts from "../../components/sections/product/add-product/upsell_products.vue";
 
 import api from "../../utils/api";
 
@@ -45,6 +46,11 @@ export default {
                     name: "Reserve Items",
                     slug: "reserve_items",
                     icon: "ph-arrows-clockwise",
+                },
+                {
+                    name: "Upsell Products",
+                    slug: "upsell_products",
+                    icon: "ph-archive",
                 },
             ],
         };
@@ -105,6 +111,7 @@ export default {
         Gallery,
         PackingItems,
         ReserveItems,
+        UpsellProducts,
     },
 };
 </script>
@@ -168,6 +175,12 @@ export default {
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'reserve_items'"
+                    />
+                    <UpsellProducts
+                        :switchTab="switchTab"
+                        :product="product"
+                        :setProduct="setProduct"
+                        v-if="currentTab == 'upsell_products'"
                     />
                 </div>
             </b-col>

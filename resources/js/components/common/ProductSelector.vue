@@ -17,7 +17,6 @@ export default {
             this.setModalShow(this.isModalShow);
         },
         products() {
-            console.log("products", this.products);
             this.filteredProducts = this.products;
         },
     },
