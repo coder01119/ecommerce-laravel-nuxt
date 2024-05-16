@@ -341,6 +341,42 @@ export default {
                                 </router-link>
                             </div>
                         </div>
+                        <div class="mt-5" v-if="product?.upsells.length > 0">
+                            <h4 class="text-capitalize mb-3">upsells</h4>
+                            <div v-for="upsell of product?.upsells">
+                                <router-link
+                                    :to="`/product/${upsell?.id}/view`"
+                                    class="d-flex align-items-center justify-content-start cursor-pointer m-2 gap-3"
+                                >
+                                    <img
+                                        :src="upsell?.thumbnail"
+                                        alt=""
+                                        width="100"
+                                    />
+                                    <div>
+                                        <h5 class="fs-md">
+                                            {{ upsell?.name }}
+                                        </h5>
+                                        <p
+                                            class="gap-3 d-flex justify-content-start m-0"
+                                        >
+                                            <span>
+                                                Price:
+                                                {{
+                                                    formatPriceToEUR(
+                                                        upsell?.price
+                                                    )
+                                                }}
+                                            </span>
+                                            <span>
+                                                Stock:
+                                                {{ upsell?.stock }}
+                                            </span>
+                                        </p>
+                                    </div>
+                                </router-link>
+                            </div>
+                        </div>
                     </b-card-body>
                 </b-card>
             </b-col>
