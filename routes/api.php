@@ -218,6 +218,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix("shipping_methods")->group(function () {
 
+        Route::controller(ShippingMethodController::class)->group(function () {
+            Route::post('{shipping_method}/calculate', "calculateShippingCost");
+        });
+
         Route::controller(ShippingMethodPackingItemController::class)->group(function () {
             Route::get("{shipping_method}/packing_items", "index");
             Route::post('{shipping_method}/packing_items', "store");

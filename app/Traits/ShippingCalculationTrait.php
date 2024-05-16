@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\Order;
+use App\Models\Product;
 use ChrisKonnertz\StringCalc\StringCalc;
 use TeamPickr\DistanceMatrix\Frameworks\Laravel\DistanceMatrix;
 use TeamPickr\DistanceMatrix\Licenses\StandardLicense;
@@ -21,7 +22,7 @@ trait ShippingCalculationTrait
         $rows = $response->rows();
 
         if (empty($rows)) {
-            return 0;
+            return 1;
         }
 
         $elements = $rows[0]->elements();
@@ -30,12 +31,15 @@ trait ShippingCalculationTrait
         return $element->distance() / 1000;
     }
 
-    public function order_weight_rounded(Order $order)
+    public function order_weight_rounded($order_items)
     {
+        if(!empty($order_items) || count($order_items))
+            return 1;
+
         $order_weight = 0;
 
-        foreach ($order->items as $item) {
-            $product = $item->product()->first();
+        foreach ($order_items as $item) {
+            $product = Product::find($item->product_id);
 
             if (count($product->childrenProducts) == 0) {
                 $order_weight += $product->weight * $item->quantity;
@@ -45,7 +49,7 @@ trait ShippingCalculationTrait
         return ceil($order_weight) < 1 ? 1 : ceil($order_weight);
     }
 
-    public function costCalculation(string $formula, Order $order, string $address = "")
+    public function costCalculation(string $formula, $order_items = null, string $address = "")
     {
         $stringCalc = new StringCalc();
 
@@ -58,7 +62,7 @@ trait ShippingCalculationTrait
         }
 
         if (str_contains($formula, "[order_weight_rounded]")) {
-            $order_weight = $this->order_weight_rounded($order);
+            $order_weight = $this->order_weight_rounded($order_items);
 
             $current_formula = str_replace('[order_weight_rounded]', $order_weight, $current_formula);
         }

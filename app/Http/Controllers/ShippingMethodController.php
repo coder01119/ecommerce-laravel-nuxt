@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CalculateShippingCostRequest;
 use App\Http\Requests\StoreShippingMethodRequest;
 use App\Http\Requests\UpdateShippingMethodRequest;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
+use Illuminate\Http\Request;
 
 class ShippingMethodController extends Controller
 {
@@ -33,6 +35,17 @@ class ShippingMethodController extends Controller
         $shipping_method->fill($request->validated())->save();
 
         return response()->json($shipping_method, 201);
+    }
+
+    public function calculateShippingCost(CalculateShippingCostRequest $request, ShippingMethod $shipping_method)
+    {
+        $shipping_cost_str = $shipping_method->cost;
+
+        $address = (!empty($request['address'])) ? $request['address'] : "";
+
+        $total = $this->costCalculation($shipping_cost_str, collect($request['cart_items']), $address);
+
+        return response()->json($total, 200);
     }
 
     public function destroy(ShippingMethod $shipping_method)
