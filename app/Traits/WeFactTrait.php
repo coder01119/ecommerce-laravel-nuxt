@@ -244,8 +244,6 @@ trait WeFactTrait
                 "PriceExcl" => $item->subtotal / ($item->quantity * 1.21),
                 "Number" => $item->quantity
             ];
-
-            Log::info("WeFactTrait-Item: " . json_encode($parameters['InvoiceLines']));
         }
 
         if (isset($order->shippingMethod)) {

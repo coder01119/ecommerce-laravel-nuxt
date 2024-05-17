@@ -10,7 +10,7 @@ export default {
 </script>
 
 <template>
-    <b-card no-body>
+    <b-card no-body v-if="order?.coupons?.length > 0">
         <b-card-header class="d-flex align-items-center gap-3">
             <b-card-title title-tag="h6" class="mb-0 flex-grow-1">
                 Coupons
