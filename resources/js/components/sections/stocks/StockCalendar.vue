@@ -12,6 +12,7 @@ import listPlugin from "@fullcalendar/list";
 
 import { toast } from "vue3-toastify";
 import api from "../../../utils/api";
+import OrderDetailModal from "../../common/OrderDetailModal.vue";
 
 export default {
     props: ["product"],
@@ -311,7 +312,6 @@ export default {
         deleteEvent() {
             this.edit.remove();
             this.eventModal = false;
-            this.showModal = false;
         },
         /**
          * Modal open for add event
@@ -319,7 +319,6 @@ export default {
         dateClicked(info) {
             this.event = {};
             this.newEventData = info;
-            this.showModal = true;
             this.dataEdit = false;
         },
         /**
@@ -359,68 +358,14 @@ export default {
 
         //
         toggleModal() {
-            this.showModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
         },
 
         // cancel button
-        cancelbtn() {
-            this.showModal = false;
-            this.eventModal = true;
-        },
-        printInvoice() {
-            api.get(`/orders/${this.order?.id}/invoice`, {
-                responseType: "blob",
-            })
-                .then((response) => {
-                    const url = window.URL.createObjectURL(
-                        new Blob([response.data], { type: "application/pdf" })
-                    );
-
-                    // Open PDF in a new tab
-                    const newTab = window.open();
-                    newTab.document.open();
-                    newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
-                        `);
-                    newTab.document.close();
-                })
-                .catch((error) => {
-                    // Handle error
-                });
-        },
-        printPackingSlip() {
-            api.get(`/orders/${this.order?.id}/packingslip`, {
-                responseType: "blob",
-            })
-                .then((response) => {
-                    const url = window.URL.createObjectURL(
-                        new Blob([response.data], { type: "application/pdf" })
-                    );
-
-                    // Open PDF in a new tab
-                    const newTab = window.open();
-                    newTab.document.open();
-                    newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
-                        `);
-                    newTab.document.close();
-                })
-                .catch((error) => {
-                    // Handle error
-                });
+        closeModal() {
+            this.eventModal = false;
         },
 
         calculateDiffDate(date, diff) {
@@ -437,27 +382,11 @@ export default {
 
             return updatedDate;
         },
-        changeOrderStatus(order, status) {
-            if (order.status.slug !== status.slug) {
-                const data = {
-                    status_id: status.id,
-                };
-
-                api.put("/orders/" + order.id, data)
-                    .then(({ data }) => {
-                        toast.success(
-                            `Updated order from ${order.status.name} to ${status.name}.`
-                        );
-                        this.order = data;
-                    })
-                    .catch(({ response: { data } }) => {})
-                    .finally(() => {});
-            }
-        },
     },
     components: {
         FullCalendar,
         flatPickr,
+        OrderDetailModal,
     },
 };
 </script>
@@ -478,6 +407,11 @@ export default {
 
     <div style="clear: both"></div>
 
+    <OrderDetailModal
+        :eventModal="eventModal"
+        :closeModal="closeModal"
+        :order="order"
+    />
     <LoadingIndicator :isLoading="isLoading" />
 </template>
 

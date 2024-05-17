@@ -106,7 +106,7 @@ export default {
     <b-button
         variant="outline-primary"
         @click="printInvoice"
-        class="w-100 py-3"
+        class="w-100 py-3 text-nowrap"
     >
         <div class="loader" v-if="isLoading">
             <span class="spinner-border text-light"></span>

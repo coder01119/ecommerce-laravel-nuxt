@@ -553,8 +553,8 @@ export default {
                         id="edit-event-btn"
                         @click="cancelbtn"
                     >
-                        Cancel</b-link
-                    >
+                        Cancel
+                    </b-link>
                 </div>
                 <b-row>
                     <b-col cols="12">
@@ -687,8 +687,9 @@ export default {
                     class="btn btn-sm btn-subtle-primary"
                     id="edit-event-btn"
                     @click="editbtn"
-                    >Edit</b-link
                 >
+                    Edit
+                </b-link>
             </div>
             <div class="event-details">
                 <div class="d-flex mb-2">

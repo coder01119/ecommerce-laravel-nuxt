@@ -12,6 +12,14 @@ export default {
             type: Function,
             required: true,
         },
+        variant: {
+            type: String,
+            default: "primary",
+        },
+        class: {
+            type: String,
+            default: "",
+        },
     },
     data() {
         return {
@@ -54,7 +62,12 @@ export default {
 </script>
 
 <template>
-    <b-button variant="primary" @click="printPackingSlip">
+    <b-button
+        :class="class"
+        class="text-nowrap"
+        :variant="variant"
+        @click="printPackingSlip"
+    >
         <i class="ph-file-pdf align-middle me-1"></i>
         Packing Slip
     </b-button>

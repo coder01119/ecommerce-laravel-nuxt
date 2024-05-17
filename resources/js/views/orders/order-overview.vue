@@ -11,7 +11,7 @@ import StatusHistory from "../../components/sections/order/order-overview/Status
 import WefactInvoiceHistory from "../../components/sections/order/order-overview/WefactInvoiceHistory.vue";
 import OrderNoteCard from "../../components/sections/order/order-overview/OrderNoteCard.vue";
 import ProductItemsCard from "../../components/sections/order/order-overview/ProductItemsCard.vue";
-import OrderSumaryCard from "../../components/sections/order/order-overview/OrderSummaryCard.vue";
+import OrderSummaryCard from "../../components/sections/order/order-overview/OrderSummaryCard.vue";
 import CouponsCard from "../../components/sections/order/order-overview/CouponsCard.vue";
 import SendEmailCard from "../../components/sections/order/order-overview/SendEmailCard.vue";
 
@@ -95,7 +95,7 @@ export default {
         StatusHistory,
         WefactInvoiceHistory,
         PaymentInformationCard,
-        OrderSumaryCard,
+        OrderSummaryCard,
         OrderNoteCard,
         ProductItemsCard,
         SendEmailCard,
@@ -162,7 +162,7 @@ export default {
                 <PaymentInformationCard :order="order" />
                 <StatusHistory :statuses="order.statuses_history" />
                 <SendEmailCard :order="order" />
-                <OrderSumaryCard :order="order" />
+                <OrderSummaryCard :order="order" />
                 <div class="d-flex justify-content-between gap-1">
                     <UpdateWeFactInvoiceButton
                         :order="order"

@@ -10,10 +10,10 @@ import interactionPlugin from "@fullcalendar/interaction";
 import bootstrapPlugin from "@fullcalendar/bootstrap";
 import listPlugin from "@fullcalendar/list";
 
+import OrderDetailModal from "./../../../common/OrderDetailModal.vue";
+
 import calendar from "../../../../../images/calendar.png";
 import api from "../../../../utils/api";
-
-import ShippingLogo from "../../../../../images/shipping-method.png";
 import { toast } from "vue3-toastify";
 
 export default {
@@ -56,11 +56,9 @@ export default {
                 eventClick: this.editEventDetails,
                 contentHeight: "auto", // Set the contentHeight to auto to occupy full size
             },
-            ShippingLogo,
             submitted: false,
 
             dataEdit: false,
-            showModal: false,
             eventModal: false,
             newEventData: {},
             edit: {},
@@ -246,23 +244,6 @@ export default {
         },
 
         /**
-         * Delete event
-         */
-        deleteEvent() {
-            this.edit.remove();
-            this.eventModal = false;
-            this.showModal = false;
-        },
-        /**
-         * Modal open for add event
-         */
-        dateClicked(info) {
-            this.event = {};
-            this.newEventData = info;
-            this.showModal = true;
-            this.dataEdit = false;
-        },
-        /**
          * Modal open for edit event
          */
         async editEventDetails(info) {
@@ -299,68 +280,13 @@ export default {
 
         //
         toggleModal() {
-            this.showModal = true;
             this.dataEdit = false;
             this.event = {};
             this.submitted = false;
         },
 
-        // cancel button
-        cancelbtn() {
-            this.showModal = false;
-            this.eventModal = true;
-        },
-        printInvoice() {
-            api.get(`/orders/${this.order?.id}/invoice`, {
-                responseType: "blob",
-            })
-                .then((response) => {
-                    const url = window.URL.createObjectURL(
-                        new Blob([response.data], { type: "application/pdf" })
-                    );
-
-                    // Open PDF in a new tab
-                    const newTab = window.open();
-                    newTab.document.open();
-                    newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
-                        `);
-                    newTab.document.close();
-                })
-                .catch((error) => {
-                    // Handle error
-                });
-        },
-        printPackingSlip() {
-            api.get(`/orders/${this.order?.id}/packingslip`, {
-                responseType: "blob",
-            })
-                .then((response) => {
-                    const url = window.URL.createObjectURL(
-                        new Blob([response.data], { type: "application/pdf" })
-                    );
-
-                    // Open PDF in a new tab
-                    const newTab = window.open();
-                    newTab.document.open();
-                    newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
-                        `);
-                    newTab.document.close();
-                })
-                .catch((error) => {
-                    // Handle error
-                });
+        closeModal() {
+            this.eventModal = false;
         },
 
         calculateDiffDate(date, diff) {
@@ -377,27 +303,11 @@ export default {
 
             return updatedDate;
         },
-        changeOrderStatus(order, status) {
-            if (order.status.slug !== status.slug) {
-                const data = {
-                    status_id: status.id,
-                };
-
-                api.put("/orders/" + order.id, data)
-                    .then(({ data }) => {
-                        toast.success(
-                            `Updated order from ${order.status.name} to ${status.name}.`
-                        );
-                        this.order = data;
-                    })
-                    .catch(({ response: { data } }) => {})
-                    .finally(() => {});
-            }
-        },
     },
     components: {
         FullCalendar,
         flatPickr,
+        OrderDetailModal,
     },
 };
 </script>
@@ -418,466 +328,11 @@ export default {
 
     <div style="clear: both"></div>
 
-    <b-modal
-        v-model="eventModal"
-        :title="`Order Detail`"
-        title-class="text-black font-18"
-        hide-footer
-        body-class="p-4"
-        header-class="p-3 bg-info-subtle"
-        class="v-modal-custom"
-        size="xl"
-        centered
-    >
-        <div class="event-details">
-            <div
-                class="d-flex justify-content-between align-items-center border-bottom pb-3"
-            >
-                <h3 class="m-0 p-0">#{{ order?.order_number }}</h3>
-                <div
-                    class="d-flex jusitfy-content-end align-items-center gap-3"
-                >
-                    <div
-                        class="d-flex justify-content-center align-items-center gap-4"
-                    >
-                        <div class="text-end">
-                            <p class="text-muted mb-2">Begindatum</p>
-                            <h6 class="fs-md mb-0">
-                                {{ formatDateYMD(order?.date_start) }}
-                            </h6>
-                        </div>
-
-                        <div class="text-end">
-                            <p class="text-muted mb-2">Einddatum</p>
-                            <h6 class="fs-md mb-0">
-                                {{ formatDateYMD(order?.date_end) }}
-                            </h6>
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-end gap-2">
-                        <b-button variant="primary" @click="printInvoice">
-                            <i class="ph-file-pdf align-middle me-1"></i>
-                            Invoice
-                        </b-button>
-                        <b-button variant="primary" @click="printPackingSlip">
-                            <i class="ph-file-pdf align-middle me-1"></i>
-                            Packing Slip
-                        </b-button>
-
-                        <router-link :to="`/order/${order?.id}/view`">
-                            <b-button variant="secondary">
-                                <i class="ph-eye align-middle"></i>
-                                View
-                            </b-button>
-                        </router-link>
-                    </div>
-                </div>
-            </div>
-            <b-row class="mt-3 border-bottom pb-3">
-                <b-col md="3">
-                    <div class="flex-grow-1">
-                        <b-card-title title-tag="h6" class="mb-3">
-                            Billing Customer
-                        </b-card-title>
-                        <p class="fw-medium fs-md mb-1">
-                            <router-link
-                                :to="`/customers/view/${order?.billing_customer?.id}`"
-                            >
-                                {{
-                                    order?.billing_customer?.first_name +
-                                    " " +
-                                    order?.billing_customer?.last_name
-                                }}
-                            </router-link>
-                        </p>
-                        <p class="text-muted mb-1">
-                            {{ order?.billing_customer?.email }} |
-                            {{ order?.billing_customer?.phone }}
-                        </p>
-                        <p class="text-muted mb-0">
-                            {{ order?.billing_customer?.full_address }}
-                        </p>
-                    </div>
-                </b-col>
-                <b-col md="3">
-                    <div class="flex-grow-1">
-                        <b-card-title title-tag="h6" class="mb-3">
-                            Shipping Customer
-                        </b-card-title>
-                        <p class="fw-medium fs-md mb-1">
-                            <router-link
-                                :to="`/customers/view/${order?.shipping_customer?.id}`"
-                            >
-                                {{
-                                    order?.shipping_customer?.first_name +
-                                    " " +
-                                    order?.shipping_customer?.last_name
-                                }}
-                            </router-link>
-                        </p>
-                        <p class="text-muted mb-1">
-                            {{ order?.shipping_customer?.email }} |
-                            {{ order?.shipping_customer?.phone }}
-                        </p>
-                        <p class="text-muted mb-0">
-                            {{ order?.shipping_customer?.full_address }}
-                        </p>
-                    </div>
-                </b-col>
-                <b-col md="3">
-                    <div class="flex-grow-1">
-                        <b-card-title title-tag="h6" class="mb-3">
-                            Shipping Method
-                        </b-card-title>
-                        <p class="fw-medium fs-md mb-1">
-                            {{
-                                order?.shipping_method?.method?.name ||
-                                "Shpping method is not selected."
-                            }}
-                        </p>
-                        <div class="d-flex gap-3 mb-1">
-                            <p class="text-muted mb-0">
-                                Tax:
-                                {{
-                                    formatPriceToEUR(
-                                        order?.shipping_method?.tax_total
-                                    )
-                                }}
-                            </p>
-                            <p class="text-muted mb-0">
-                                Total:
-                                {{
-                                    formatPriceToEUR(
-                                        order?.shipping_method?.total
-                                    )
-                                }}
-                            </p>
-                        </div>
-
-                        <p
-                            class="text-muted mb-1"
-                            v-if="
-                                order?.shipping_method?.data
-                                    ?.sjoeff_pickup_point
-                            "
-                        >
-                            {{
-                                order?.shipping_method?.data
-                                    ?.sjoeff_pickup_point?.address
-                            }},
-                            {{
-                                order?.shipping_method?.data
-                                    ?.sjoeff_pickup_point?.house_number
-                            }},
-                            {{
-                                order?.shipping_method?.data
-                                    ?.sjoeff_pickup_point?.city
-                            }},
-                            {{
-                                order?.shipping_method?.data
-                                    ?.sjoeff_pickup_point?.postal_code
-                            }},
-                            {{
-                                order?.shipping_method?.data
-                                    ?.sjoeff_pickup_point?.country
-                            }}
-                        </p>
-                        <p class="text-muted mb-0">
-                            Order datum:
-                            {{ formatDateYMD(order?.created_at) }}
-                        </p>
-                    </div>
-                </b-col>
-                <b-col md="3">
-                    <div class="flex-grow-1">
-                        <b-card-title title-tag="h6" class="mb-3">
-                            Payment Info
-                        </b-card-title>
-                        <p class="fw-medium fs-md mb-1">
-                            ID:
-                            {{
-                                order?.payment_method?.transaction_id || "None"
-                            }}
-                        </p>
-                        <p class="text-muted mb-1">
-                            Payment Method:
-                            <b>
-                                {{
-                                    order?.payment_method?.payment_method
-                                        ?.name || "Not selected"
-                                }}
-                            </b>
-                        </p>
-                        <p class="text-muted mb-0">
-                            Payment Status:
-
-                            <span
-                                v-if="order && order?.payment_method?.paid == 0"
-                                class="text-danger"
-                            >
-                                Unpaid
-                            </span>
-                            <span v-else class="text-success">Paid</span>
-                        </p>
-                    </div>
-                </b-col>
-            </b-row>
-
-            <b-row class="p-2 mt-2">
-                <b-card-header class="d-flex align-items-center">
-                    <b-card-title title-tag="h6" class="mb-2 flex-grow-1">
-                        Product Items
-                    </b-card-title>
-                </b-card-header>
-                <b-card-body>
-                    <div class="table-responsive">
-                        <table
-                            class="table align-middle table-nowrap table-borderless"
-                        >
-                            <thead class="table-active">
-                                <tr>
-                                    <th>Items</th>
-                                    <th class="text-end">Cost</th>
-                                    <th class="text-end">Quantity</th>
-                                    <th class="text-end">Total</th>
-                                    <th class="text-end">BTW</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr
-                                    v-for="item of parentItems"
-                                    class="align-items-start"
-                                >
-                                    <td class="w-100">
-                                        <div
-                                            class="product-item d-flex align-items-center gap-2"
-                                        >
-                                            <div
-                                                class="avatar-sm flex-shrink-0 rounded"
-                                            >
-                                                <img
-                                                    :src="
-                                                        item.product.thumbnail
-                                                    "
-                                                    alt=""
-                                                    class="avatar-sm"
-                                                />
-                                            </div>
-                                            <div class="flex-grow-1">
-                                                <h6 class="fs-md">
-                                                    <router-link
-                                                        :to="`/product/${item.product.id}/view`"
-                                                        class="text-reset"
-                                                    >
-                                                        {{ item.product.name }}
-                                                    </router-link>
-                                                </h6>
-                                                <div
-                                                    v-for="subItem of order?.items"
-                                                >
-                                                    <div
-                                                        class="text-muted d-flex gap-2"
-                                                        v-if="
-                                                            subItem.parent_id ==
-                                                            item.id
-                                                        "
-                                                    >
-                                                        <p class="m-0">
-                                                            {{
-                                                                subItem.product
-                                                                    .name
-                                                            }}
-                                                        </p>
-                                                        x
-                                                        <p class="m-0">
-                                                            {{
-                                                                subItem.quantity
-                                                            }}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="fw-medium text-end">
-                                        {{ formatPriceToEUR(item.total) }}
-                                    </td>
-                                    <td class="fw-medium text-end">
-                                        {{ item.quantity }}
-                                    </td>
-                                    <td class="fw-medium text-end">
-                                        {{ formatPriceToEUR(item.total) }}
-                                    </td>
-                                    <td
-                                        class="fw-medium text-end"
-                                        style="color: rgb(180, 180, 180)"
-                                    >
-                                        {{ formatPriceToEUR(item.tax_total) }}
-                                    </td>
-                                </tr>
-                                <tr class="align-items-start border">
-                                    <td class="w-100">
-                                        <div
-                                            class="product-item d-flex align-items-center gap-2"
-                                        >
-                                            <div
-                                                class="avatar-sm flex-shrink-0 rounded"
-                                            >
-                                                <img
-                                                    :src="ShippingLogo"
-                                                    alt=""
-                                                    class="avatar-sm"
-                                                />
-                                            </div>
-                                            <div class="">
-                                                <h6 class="fs-md m-0">
-                                                    {{
-                                                        order?.shipping_method
-                                                            ?.method?.name
-                                                    }}
-                                                </h6>
-                                                <!-- <div class="d-flex gap-1">
-                                                    <p class="m-0">
-                                                        Artikelen:
-                                                    </p>
-                                                    <div>
-                                                        <p
-                                                            v-for="item of parentItems"
-                                                            class="m-0"
-                                                        >
-                                                            {{
-                                                                item.product
-                                                                    .name
-                                                            }}
-                                                            x
-                                                            {{ item.quantity }}
-                                                        </p>
-                                                    </div>
-                                                </div> -->
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="fw-medium text-end"></td>
-                                    <td class="fw-medium text-end"></td>
-                                    <td class="fw-medium text-end">
-                                        {{
-                                            formatPriceToEUR(
-                                                order?.shipping_method?.total
-                                            )
-                                        }}
-                                    </td>
-                                    <td
-                                        class="fw-medium text-end"
-                                        style="color: rgb(180, 180, 180)"
-                                    >
-                                        {{
-                                            formatPriceToEUR(
-                                                order?.shipping_method
-                                                    ?.tax_total
-                                            )
-                                        }}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </b-card-body>
-            </b-row>
-
-            <b-row>
-                <b-col xxl="9" lg="9">
-                    <b-row
-                        class="gy-1 justify-content-start"
-                        v-if="order?.note"
-                    >
-                        <b-col sm="4">
-                            <div class="text-lef">
-                                <p class="text-muted mb-2">Order Note</p>
-                                <h6 class="fs-md mb-0">
-                                    {{ order?.note }}
-                                </h6>
-                            </div>
-                        </b-col>
-                    </b-row>
-                </b-col>
-                <b-col xxl="3" lg="3">
-                    <b-card no-body class="m-0">
-                        <b-card-body class="p-0">
-                            <div class="table-responsive table-card">
-                                <table class="table table-borderless mb-0">
-                                    <tbody>
-                                        <tr>
-                                            <td>Subtotaal:</td>
-                                            <td class="text-end">
-                                                {{ formatPriceToEUR(total) }}
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>BTW:</td>
-                                            <td class="text-end">
-                                                {{
-                                                    formatPriceToEUR(
-                                                        order?.shipping_method
-                                                            ?.total
-                                                    )
-                                                }}
-                                            </td>
-                                        </tr>
-                                        <tr
-                                            class="border-top border-top-dashed"
-                                        >
-                                            <th scope="row">Totaal:</th>
-                                            <th class="text-end">
-                                                {{
-                                                    formatPriceToEUR(
-                                                        order?.total
-                                                    )
-                                                }}
-                                            </th>
-                                        </tr>
-                                        <tr>
-                                            <td>Borg:</td>
-                                            <td class="text-end">
-                                                {{ formatPriceToEUR(0) }}
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </b-card-body>
-                    </b-card>
-                </b-col>
-            </b-row>
-
-            <b-row>
-                <b-card-header class="d-flex align-items-center">
-                    <b-card-title title-tag="h6" class="mb-2 flex-grow-1">
-                        Order Status
-                    </b-card-title>
-                </b-card-header>
-                <b-card-body class="d-flex gap-2 flex-wrap">
-                    <div
-                        v-for="status in order_statuses"
-                        class="py-1 px-2 cursor-pointer"
-                        :style="{
-                            border: `1px solid ${status.color}A0`,
-                            background:
-                                status.slug == order?.status?.slug
-                                    ? status.color
-                                    : 'transparent',
-                            color:
-                                status.slug == order?.status?.slug
-                                    ? 'white'
-                                    : 'black',
-                        }"
-                        v-on:click="changeOrderStatus(order, status)"
-                    >
-                        {{ status.name }}
-                    </div>
-                </b-card-body>
-            </b-row>
-        </div>
-    </b-modal>
+    <OrderDetailModal
+        :eventModal="eventModal"
+        :closeModal="closeModal"
+        :order="order"
+    />
 
     <LoadingIndicator :isLoading="isLoading" />
 </template>
