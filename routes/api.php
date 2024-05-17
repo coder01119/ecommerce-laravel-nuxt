@@ -14,6 +14,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\PickupPointController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPackingItemController;
 use App\Http\Controllers\ProductPriceController;
@@ -109,7 +110,6 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("{product}/reserve_items/{reserve_item}", "update");
             Route::delete("{product}/reserve_items/{reserve_item}", "destroy");
         });
-
     });
 
     Route::prefix("coupons")->group(function () {
@@ -139,7 +139,6 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("{product}/reserve_items/{reserve_item}", "update");
             Route::delete("{product}/reserve_items/{reserve_item}", "destroy");
         });
-
     });
 
     Route::prefix("attributes")->group(function () {
@@ -213,6 +212,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::controller(StatisticsController::class)->group(function () {
             Route::get("orders", "orders");
             Route::get("products/popular", "indexPopularProducts");
+        });
+    });
+
+    Route::prefix("pickup_points")->group(function () {
+        Route::controller(PickupPointController::class)->group(function () {
+            Route::get("/", "index");
         });
     });
 
