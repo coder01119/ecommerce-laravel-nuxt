@@ -242,15 +242,17 @@ trait WeFactTrait
             $parameters['InvoiceLines'][] = [
                 "Description" => $output,
                 "PriceExcl" => $item->subtotal / 1.21,
-                "Amount" => $item->quantity
+                "Number" => $item->quantity
             ];
+
+            Log::info("WeFactTrait-Item: " . json_encode($parameters['InvoiceLines']));
         }
 
         if (isset($order->shippingMethod)) {
             $parameters['InvoiceLines'][] = [
                 "Description" => $order->shippingMethod->method->name,
                 "PriceExcl" => $order->shippingMethod->total / 1.21,
-                "Amount" => 1
+                "Number" => 1
             ];
         }
 
@@ -268,7 +270,7 @@ trait WeFactTrait
             $parameters['InvoiceLines'][] = [
                 "Description" => $coupon_description,
                 "PriceExcl" => - (($order->subtotal - $order->total) / 1.21),
-                "Amount" => 1
+                "Number" => 1
             ];
         }
 
