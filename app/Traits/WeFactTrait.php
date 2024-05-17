@@ -241,7 +241,7 @@ trait WeFactTrait
 
             $parameters['InvoiceLines'][] = [
                 "Description" => $output,
-                "PriceExcl" => $item->subtotal / 1.21,
+                "PriceExcl" => $item->subtotal / ($item->quantity * 1.21),
                 "Number" => $item->quantity
             ];
 
