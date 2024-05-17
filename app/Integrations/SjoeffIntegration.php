@@ -12,6 +12,7 @@ class SjoeffIntegration
     private $clientSecret;
     private $accessToken;
     private $url = 'https://www.sjoeff.nl/api/';
+    private $client;
 
     public function __construct()
     {
@@ -27,6 +28,8 @@ class SjoeffIntegration
             'client_secret' => $this->clientSecret,
             'grant_type' => 'client_credentials',
         ]);
+
+        Log::info("Auth response: " . json_encode($response->json()));
 
         if ($response->successful()) {
             $this->accessToken = $response->json('access_token');
@@ -143,5 +146,22 @@ class SjoeffIntegration
             $errorMessage = $rResponse->json('message');
             Log::error("PackageR Error message: " . $statusCode . " - " . $errorMessage);
         }
+    }
+
+    public function getPickupPoints($distributor = '', $country = '', $postalCode = '')
+    {
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $this->accessToken,
+        ])->get($this->url . "pickup-points-list", [
+            'distributor' => $distributor,
+            'country' => $country,
+            'postalcode' => $postalCode,
+        ]);
+
+        if ($response->successful()) {
+            return $response->json();
+        }
+
+        return [];
     }
 }
