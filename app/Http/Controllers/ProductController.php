@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddProductAttributeRequest;
 use App\Http\Requests\AddProductImageRequest;
+use App\Http\Requests\SetChildrenProductRequest;
 use App\Http\Requests\SetUpsellProductRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductImageRequest;
@@ -279,5 +280,28 @@ class ProductController extends Controller
         ]);
 
         return response()->json($product->upsells()->get(), 200);
+    }
+
+    // Methods for Children  
+    public function getChildrenProducts(Product $product){
+        return response()->json($product->childrenProducts()->get(), 200);
+    }
+
+    public function addChildrenProduct(SetChildrenProductRequest $request, Product $product){
+        $validated = $request->validated();
+
+        $product->childrenProducts()->attach([
+            'children_id' => $validated['children_id']
+        ]);
+
+        return response()->json($product->childrenProducts()->get(), 200);
+    }
+
+    public function destroyChildrenProduct(Product $product, Product $children){
+        $product->childrenProducts()->detach([
+            'children_id' => $children->id
+        ]);
+
+        return response()->json($product->childrenProducts()->get(), 200);
     }
 }

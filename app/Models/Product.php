@@ -18,7 +18,6 @@ class Product extends Model
         'name',
         'stock',
         'price',
-        'parent_id',
         'thumbnail',
         'description',
         "extra_day_price",
@@ -51,14 +50,14 @@ class Product extends Model
         return $this->belongsTo(Category::class, "category_id");
     }
 
-    public function parentProduct(): BelongsTo
+    public function parentProducts(): BelongsToMany
     {
-        return $this->belongsTo(Product::class, "parent_id");
+        return $this->belongsToMany(Product::class, "children_products", "children_id", "parent_id");
     }
 
-    public function childrenProducts(): HasMany
+    public function childrenProducts(): BelongsToMany
     {
-        return $this->hasMany(Product::class, "parent_id");
+        return $this->belongsToMany(Product::class, "children_products", "parent_id", "children_id");
     }
 
     public function attributeValues(): BelongsToMany
