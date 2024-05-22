@@ -41,7 +41,7 @@ class ProductController extends Controller
 
         return response()->json($product->load([
             "category",
-            "parentProduct",
+            "parentProducts",
             "childrenProducts",
             "images",
             "attributeValues",
@@ -65,7 +65,7 @@ class ProductController extends Controller
 
         return response()->json($product->load([
             "category",
-            "parentProduct",
+            "parentProducts",
             "childrenProducts",
             "images",
             "attributeValues",
@@ -95,7 +95,7 @@ class ProductController extends Controller
 
         return response()->json($product->load([
             "category",
-            "parentProduct",
+            "parentProducts",
             "childrenProducts",
             "images",
             "attributeValues",
@@ -154,7 +154,7 @@ class ProductController extends Controller
 
         return response()->json($product->load([
             "category",
-            "parentProduct",
+            "parentProducts",
             "childrenProducts",
             "images",
             "attributeValues",
@@ -185,7 +185,7 @@ class ProductController extends Controller
 
         return response()->json($product->load([
             "category",
-            "parentProduct",
+            "parentProducts",
             "childrenProducts",
             "images",
             "attributeValues",
