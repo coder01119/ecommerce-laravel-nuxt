@@ -83,9 +83,15 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{product}/month_stock", "indexMonthStock");
             Route::post("{product}/check_availability", "checkProductAvailability");
 
+            // Upsells
             Route::get("{product}/upsells", "getUpsellProducts");
             Route::post("{product}/upsells", "addUpsellProduct");
             Route::delete("{product}/upsells/{upsell}", "destroyUpsellProduct");
+
+            // Children
+            Route::get("{product}/children", "getChildrenProducts");
+            Route::post("{product}/children", "addChildrenProduct");
+            Route::delete("{product}/children/{children}", "destroyChildrenProduct");
         });
 
         Route::controller(ProductPriceController::class)->group(function () {
