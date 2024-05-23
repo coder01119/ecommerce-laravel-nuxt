@@ -679,9 +679,6 @@ class OrderController extends Controller
                                     "woocommerce_order_id" => $order_id
                                 ]));
 
-                                $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
-                                $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
-
                                 foreach ($order['items'] as $item) {
                                     $order_item = $this->addItemToOrder($order_object, $item['product_id'], $item['quantity']);
 
@@ -691,6 +688,9 @@ class OrderController extends Controller
                                         }
                                     }
                                 }
+
+                                $this->addShippingToOrder($order_object, $order['shipping']['shipping_method_id'], $order['shipping']['data']);
+                                $this->addPaymentToOrder($order_object, $order['payment']['payment_method_id'], $order['payment']['transaction_id'], $order['payment']['paid']);
 
                                 $order_object->is_published = 1;
                                 $order_object->save();
