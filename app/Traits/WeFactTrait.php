@@ -72,6 +72,11 @@ trait WeFactTrait
             if (!$debtor) {
                 $debtor = $wefactIntegration->addDebtor($order->billingCustomer);
                 Log::info("WeFactTrait-Debtor added: " . json_encode($debtor));
+
+                if ($debtor) {
+                    $order->billingCustomer->wefact_debtor_code = $debtor['DebtorCode'];
+                    $order->billingCustomer->saveQuietly();
+                }
             }
 
             $invoice = $wefactIntegration->showInvoice($order);
