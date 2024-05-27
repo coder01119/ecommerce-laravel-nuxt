@@ -5,7 +5,6 @@ namespace App\Integrations;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Traits\WeFactTrait;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class WeFactIntegration
@@ -181,6 +180,9 @@ class WeFactIntegration
         if ($response['status'] == 'success' && isset($response['invoice'])) {
             return $response['invoice'];
         }
+
+        Log::info("parameters" . json_encode($parameters));
+        Log::info("add invoice" . json_encode($response));
 
         return false;
     }
