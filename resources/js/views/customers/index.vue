@@ -45,6 +45,7 @@ export default {
                 create_date: "",
                 status: "",
                 company: "",
+                wefact_debtor_code: "",
             },
             isLoading: false,
             // Editors
@@ -71,7 +72,10 @@ export default {
                         data?.city?.toLowerCase().includes(search) ||
                         data?.email?.toLowerCase().includes(search) ||
                         data?.company?.toLowerCase().includes(search) ||
-                        data?.phone?.toString().includes(search)
+                        data?.phone?.toString().includes(search) ||
+                        data?.zipcode?.toString().includes(search) ||
+                        data?.id.toString().includes(search) ||
+                        data?.wefact_debtor_code?.toLowerCase().includes(search)
                     );
                 });
             } else if (this.customer_id) {
@@ -766,6 +770,19 @@ export default {
                 </div>
             </div>
             <div class="mb-3">
+                <label for="wefact-debtor-code" class="form-label">
+                    Wefact Debtor Code
+                </label>
+                <input
+                    type="text"
+                    id="wefact-debtor-code"
+                    class="form-control"
+                    placeholder="Enter wefact debtor code"
+                    v-model="event.wefact_debtor_code"
+                />
+            </div>
+
+            <div class="mb-3">
                 <label for="email-field" class="form-label">Email</label>
                 <input
                     type="email"
@@ -776,60 +793,7 @@ export default {
                     :class="{ 'is-invalid': submitted && !event.email }"
                 />
             </div>
-            <div class="mb-3">
-                <label for="address1-field" class="form-label">Address 1</label>
-                <input
-                    type="text"
-                    id="address1-field"
-                    class="form-control"
-                    placeholder="Enter address"
-                    v-model="event.address_1"
-                    :class="{ 'is-invalid': submitted && !event.address_1 }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="address2-field" class="form-label">Address 2</label>
-                <input
-                    type="text"
-                    id="address2-field"
-                    class="form-control"
-                    placeholder="Enter address"
-                    v-model="event.address_2"
-                    :required="false"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="city-field" class="form-label">City</label>
-                <input
-                    type="text"
-                    id="city-field"
-                    class="form-control"
-                    placeholder="Enter city"
-                    v-model="event.city"
-                    :class="{ 'is-invalid': submitted && !event.city }"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="state-field" class="form-label">State</label>
-                <input
-                    type="text"
-                    id="state-field"
-                    class="form-control"
-                    placeholder="Enter state"
-                    v-model="event.state"
-                />
-            </div>
-            <div class="mb-3">
-                <label for="zipcode-field" class="form-label">Zip Code</label>
-                <input
-                    type="text"
-                    id="zipcode-field"
-                    class="form-control"
-                    placeholder="Enter zip code"
-                    v-model="event.zipcode"
-                    :class="{ 'is-invalid': submitted && !event.zipcode }"
-                />
-            </div>
+
             <div class="mb-3">
                 <label for="company-field" class="form-label">Company</label>
                 <input
@@ -840,18 +804,86 @@ export default {
                     v-model="event.company"
                 />
             </div>
-            <div class="mb-3">
-                <label for="phone-field" class="form-label">Phone Number</label>
-                <b-form-input
-                    type="text"
-                    v-maska
-                    data-maska="['+31## ### ####', '+31 ### ### ###']"
-                    id="cleave-phone"
-                    class="form-control"
-                    placeholder="Enter phone number"
-                    v-model="event.phone"
-                    :class="{ 'is-invalid': submitted && !event.phone }"
-                ></b-form-input>
+            <div class="d-flex justify-content-between mb-3 gap-3">
+                <div class="w-100">
+                    <label for="address1-field" class="form-label"
+                        >Address 1</label
+                    >
+                    <input
+                        type="text"
+                        id="address1-field"
+                        class="form-control"
+                        placeholder="Enter address"
+                        v-model="event.address_1"
+                        :class="{ 'is-invalid': submitted && !event.address_1 }"
+                    />
+                </div>
+                <div class="w-100">
+                    <label for="address2-field" class="form-label"
+                        >Address 2</label
+                    >
+                    <input
+                        type="text"
+                        id="address2-field"
+                        class="form-control"
+                        placeholder="Enter address"
+                        v-model="event.address_2"
+                        :required="false"
+                    />
+                </div>
+            </div>
+            <div class="d-flex justify-content-between mb-3 gap-3">
+                <div class="w-100">
+                    <label for="city-field" class="form-label">City</label>
+                    <input
+                        type="text"
+                        id="city-field"
+                        class="form-control"
+                        placeholder="Enter city"
+                        v-model="event.city"
+                        :class="{ 'is-invalid': submitted && !event.city }"
+                    />
+                </div>
+                <div class="w-100">
+                    <label for="state-field" class="form-label">State</label>
+                    <input
+                        type="text"
+                        id="state-field"
+                        class="form-control"
+                        placeholder="Enter state"
+                        v-model="event.state"
+                    />
+                </div>
+            </div>
+            <div class="d-flex justify-content-between mb-3 gap-3">
+                <div class="w-100">
+                    <label for="zipcode-field" class="form-label"
+                        >Zip Code</label
+                    >
+                    <input
+                        type="text"
+                        id="zipcode-field"
+                        class="form-control"
+                        placeholder="Enter zip code"
+                        v-model="event.zipcode"
+                        :class="{ 'is-invalid': submitted && !event.zipcode }"
+                    />
+                </div>
+                <div class="w-100">
+                    <label for="phone-field" class="form-label"
+                        >Phone Number</label
+                    >
+                    <b-form-input
+                        type="text"
+                        v-maska
+                        data-maska="['+31## ### ####', '+31 ### ### ###']"
+                        id="cleave-phone"
+                        class="form-control"
+                        placeholder="Enter phone number"
+                        v-model="event.phone"
+                        :class="{ 'is-invalid': submitted && !event.phone }"
+                    ></b-form-input>
+                </div>
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">

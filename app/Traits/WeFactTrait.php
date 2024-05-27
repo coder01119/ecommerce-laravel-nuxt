@@ -177,10 +177,16 @@ trait WeFactTrait
 
     function getDebtorParameters(Customer $customer)
     {
+
+        $first_name = $customer->first_name;
+        if (strlen($first_name) > 25) {
+            $first_name = substr($first_name, 0, 25);
+        }
+
         $parameters = [
             "DebtorCode" => $customer->wefact_debtor_code ?? "",
             "CompanyName" => $customer->company,
-            "Initials" => $customer->first_name,
+            "Initials" => $first_name,
             "SurName" => $customer->last_name,
             "Address" => $customer->address_1 . ' ' . $customer->address_2,
             "ZipCode" => $customer->zipcode,
