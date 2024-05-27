@@ -93,6 +93,9 @@ class WeFactIntegration
             return $response['debtor'];
         }
 
+        Log::info("parameters" . json_encode($parameters));
+        Log::info("add debtor" . json_encode($response));
+
         return false;
     }
 

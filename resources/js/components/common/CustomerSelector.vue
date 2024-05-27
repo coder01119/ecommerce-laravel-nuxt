@@ -23,27 +23,6 @@ export default {
             this.filteredCustomers = this.customers;
         },
     },
-    computed: {
-        // filteredCustomers() {
-        //     return this.customers.filter((customer) => {
-        //         if (!this.search) {
-        //             return true;
-        //         }
-        //         return (
-        //             (customer.first_name + " " + customer.last_name)
-        //                 .toLowerCase()
-        //                 .includes(this.search.toLowerCase()) ||
-        //             customer.email
-        //                 .toLowerCase()
-        //                 .includes(this.search.toLowerCase()) ||
-        //             customer.wefact_debtor_code
-        //                 .toLowerCase()
-        //                 .includes(this.search.toLowerCase()) ||
-        //             customer.id.toString().includes(this.search)
-        //         );
-        //     });
-        // },
-    },
     methods: {
         select(customer) {
             this.setSelectedCustomer(customer);
@@ -64,9 +43,10 @@ export default {
                         .toLowerCase()
                         .includes(this.search.toLowerCase()) ||
                     customer.phone.includes(this.search) ||
-                    customer.wefact_debtor_code
-                        .toLowerCase()
-                        .includes(this.search.toLowerCase()) ||
+                    (customer?.wefact_debtor_code &&
+                        customer?.wefact_debtor_code
+                            .toLowerCase()
+                            .includes(this.search.toLowerCase())) ||
                     customer.id.toString().includes(this.search)
                 );
             });
