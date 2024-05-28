@@ -37,6 +37,7 @@ export default {
                 weight: 0,
                 youtube_url: "",
                 short_name: "",
+                min_order_count: 0,
             },
             submitted: false,
             dataEdit: false,
@@ -201,6 +202,10 @@ export default {
 
                     formData.append("youtube_url", this.event.youtube_url);
                     formData.append("short_name", this.event.short_name);
+                    formData.append(
+                        "min_order_count",
+                        this.event.min_order_count
+                    );
 
                     // Add customer data
                     api.post("/products/" + this.event.id, formData)
@@ -277,6 +282,10 @@ export default {
 
                     formData.append("youtube_url", this.event.youtube_url);
                     formData.append("short_name", this.event.short_name);
+                    formData.append(
+                        "min_order_count",
+                        this.event.min_order_count
+                    );
 
                     // Add customer data
                     api.post("/products", formData)
@@ -648,6 +657,23 @@ export default {
                                                 id="productStock"
                                                 placeholder="Enter youtube url"
                                                 v-model="event.youtube_url"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="12">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Min count for order
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter youtube url"
+                                                v-model="event.min_order_count"
                                             />
                                         </div>
                                     </b-col>
