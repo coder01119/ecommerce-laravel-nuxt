@@ -28,7 +28,8 @@ class StoreProductRequest extends BaseRequest
             "youtube_url" => "nullable",
             "packing_name" => "",
             "short_name" => "nullable",
-            "min_order_count" => "integer"
+            "min_order_count" => "integer",
+            "max_order_count" => "integer"
         ];
     }
 
