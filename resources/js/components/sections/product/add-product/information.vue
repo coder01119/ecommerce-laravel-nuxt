@@ -38,6 +38,7 @@ export default {
                 youtube_url: "",
                 short_name: "",
                 min_order_count: 0,
+                max_order_count: 0,
             },
             submitted: false,
             dataEdit: false,
@@ -206,6 +207,10 @@ export default {
                         "min_order_count",
                         this.event.min_order_count
                     );
+                    formData.append(
+                        "max_order_count",
+                        this.event.max_order_count
+                    );
 
                     // Add customer data
                     api.post("/products/" + this.event.id, formData)
@@ -285,6 +290,10 @@ export default {
                     formData.append(
                         "min_order_count",
                         this.event.min_order_count
+                    );
+                    formData.append(
+                        "max_order_count",
+                        this.event.max_order_count
                     );
 
                     // Add customer data
@@ -660,7 +669,7 @@ export default {
                                             />
                                         </div>
                                     </b-col>
-                                    <b-col lg="12">
+                                    <b-col lg="6">
                                         <div class="mb-3">
                                             <label
                                                 for="productStock"
@@ -672,8 +681,25 @@ export default {
                                                 type="text"
                                                 class="form-control"
                                                 id="productStock"
-                                                placeholder="Enter youtube url"
+                                                placeholder="Enter min count for order"
                                                 v-model="event.min_order_count"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div class="mb-3">
+                                            <label
+                                                for="productStock"
+                                                class="form-label"
+                                            >
+                                                Max count for order
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="productStock"
+                                                placeholder="Enter max count for order"
+                                                v-model="event.max_order_count"
                                             />
                                         </div>
                                     </b-col>

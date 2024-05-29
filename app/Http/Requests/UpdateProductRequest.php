@@ -30,7 +30,8 @@ class UpdateProductRequest extends BaseRequest
             "weight" => "nullable|numeric",
             "youtube_url" => "nullable",
             "short_name" => "nullable",
-            "min_order_count" => "integer"
+            "min_order_count" => "integer",
+            "max_order_count" => "integer"
         ];
     }
 

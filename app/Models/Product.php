@@ -29,7 +29,8 @@ class Product extends Model
         "weight",
         "youtube_url",
         "short_name",
-        "min_order_count"
+        "min_order_count",
+        "max_order_count"
     ];
 
     protected $with = [
