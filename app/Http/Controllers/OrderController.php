@@ -210,7 +210,7 @@ class OrderController extends Controller
                     return 0;
                 }
                 return ($a_order_number < $b_order_number) ? -1 : 1;
-            })->first()->order_number;
+            })->last()->order_number;
 
             preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
             $max_order_number = intval($max_order_number[0]);
