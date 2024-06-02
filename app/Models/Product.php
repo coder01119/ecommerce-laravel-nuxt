@@ -38,7 +38,8 @@ class Product extends Model
         "reserveItems",
         "attributeValues",
         "upsells",
-        "parentProducts"
+        "parentProducts",
+        "prices"
     ];
 
     protected function thumbnail(): Attribute
