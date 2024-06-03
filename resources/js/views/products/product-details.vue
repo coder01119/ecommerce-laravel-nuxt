@@ -261,45 +261,51 @@ export default {
                     no-body
                     class="p-3"
                     v-if="
-                        product?.parent_product ||
-                        product?.children_products.length > 0
+                        product?.parent_products ||
+                        product?.children_products.length > 0 ||
+                        product?.upsells.length > 0
                     "
                 >
                     <b-card-body class="p-4">
-                        <div v-if="product?.parent_product">
-                            <h4 class="text-capitalize mb-3">Parent Product</h4>
-                            <router-link
-                                :to="`/product/${product?.parent_product?.id}/view`"
-                                class="d-flex align-items-center justify-content-start cursor-pointer gap-3 mb-0"
+                        <div v-if="product?.parent_products.length > 0">
+                            <h4 class="text-capitalize mb-3">
+                                Parent Products
+                            </h4>
+                            <div
+                                v-for="parentProduct of product?.parent_products"
                             >
-                                <img
-                                    :src="product?.parent_product?.thumbnail"
-                                    alt=""
-                                    width="100"
-                                />
-                                <div>
-                                    <h5 class="fs-md">
-                                        {{ product?.parent_product?.name }}
-                                    </h5>
-                                    <p
-                                        class="gap-3 d-flex justify-content-start m-0"
-                                    >
-                                        <span>
-                                            Price:
-                                            {{
-                                                formatPriceToEUR(
-                                                    product?.parent_product
-                                                        ?.price
-                                                )
-                                            }}
-                                        </span>
-                                        <span>
-                                            Stock:
-                                            {{ product?.parent_product?.stock }}
-                                        </span>
-                                    </p>
-                                </div>
-                            </router-link>
+                                <router-link
+                                    :to="`/product/${parentProduct?.id}/view`"
+                                    class="d-flex align-items-center justify-content-start cursor-pointer m-2 gap-3"
+                                >
+                                    <img
+                                        :src="parentProduct?.thumbnail"
+                                        alt=""
+                                        width="100"
+                                    />
+                                    <div>
+                                        <h5 class="fs-md">
+                                            {{ parentProduct?.name }}
+                                        </h5>
+                                        <p
+                                            class="gap-3 d-flex justify-content-start m-0"
+                                        >
+                                            <span>
+                                                Price:
+                                                {{
+                                                    formatPriceToEUR(
+                                                        parentProduct?.price
+                                                    )
+                                                }}
+                                            </span>
+                                            <span>
+                                                Stock:
+                                                {{ parentProduct?.stock }}
+                                            </span>
+                                        </p>
+                                    </div>
+                                </router-link>
+                            </div>
                         </div>
                         <div v-if="product?.children_products.length > 0">
                             <h4 class="text-capitalize mb-3">
