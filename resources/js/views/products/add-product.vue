@@ -12,6 +12,7 @@ import ReserveItems from "../../components/sections/product/add-product/reserve_
 import UpsellProducts from "../../components/sections/product/add-product/upsell_products.vue";
 
 import api from "../../utils/api";
+import Prices from "../../components/sections/product/add-product/prices.vue";
 
 export default {
     data() {
@@ -36,6 +37,11 @@ export default {
                     name: "Images",
                     slug: "images",
                     icon: "ph-image",
+                },
+                {
+                    name: "Prices",
+                    slug: "prices",
+                    icon: "ph-currency-circle-dollar",
                 },
                 {
                     name: "Packing Items",
@@ -112,6 +118,7 @@ export default {
         PackingItems,
         ReserveItems,
         UpsellProducts,
+        Prices,
     },
 };
 </script>
@@ -163,6 +170,12 @@ export default {
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'images'"
+                    />
+                    <Prices
+                        :switchTab="switchTab"
+                        :product="product"
+                        :setProduct="setProduct"
+                        v-if="currentTab == 'prices'"
                     />
                     <PackingItems
                         :switchTab="switchTab"
