@@ -23,7 +23,7 @@ export default {
             this.isLoading = true;
             api.post(`/orders/${this.order?.id}/publish`)
                 .then(({ data }) => {
-                    toast.success(data.message);
+                    toast.success("Order published successfully.");
                     this.getOrder(this.order?.id);
                 })
                 .catch(({ response: { data } }) => {
