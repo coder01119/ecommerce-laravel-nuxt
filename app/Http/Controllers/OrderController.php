@@ -331,9 +331,7 @@ class OrderController extends Controller
         $order->is_published = true;
         $order->save();
 
-        return response()->json([
-            "message" => "Order is published"
-        ], 201);
+        return response()->json($order, 201);
     }
 
     public function publishToSjoeff(Order $order)
