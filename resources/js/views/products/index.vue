@@ -524,7 +524,7 @@ export default {
                                     style="width: -webkit-fill-available"
                                 />
                             </b-card-body>
-                            <div class="pt-0">
+                            <div class="p-3">
                                 <div
                                     class="d-flex justify-content-between align-items-center"
                                 >
