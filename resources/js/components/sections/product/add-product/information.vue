@@ -26,7 +26,6 @@ export default {
                 price: 0,
                 description: "",
                 thumbnail: null,
-                parent_id: null,
                 attributes_values: [],
                 extra_day_price: 0,
                 qr_code_url: null,
@@ -110,13 +109,6 @@ export default {
             });
             return sorted;
         },
-        parentProducts() {
-            const topProducts = this.products.filter((product) => {
-                return product.parent_id == null;
-            });
-
-            return topProducts;
-        },
     },
     watch: {},
     methods: {
@@ -180,10 +172,6 @@ export default {
                     );
                     formData.append("packing_name", this.event.packing_name);
                     formData.append("_method", "PUT");
-
-                    if (this.event.parent_id) {
-                        formData.append("parent_id", this.event.parent_id);
-                    }
 
                     if (this.dropzoneFile) {
                         formData.append("thumbnail", this.dropzoneFile);
@@ -267,11 +255,6 @@ export default {
                         "extra_day_price",
                         this.event.extra_day_price
                     );
-
-                    if (this.event.parent_id) {
-                        formData.append("parent_id", this.event.parent_id);
-                    }
-
                     if (this.event.height) {
                         formData.append("height", this.event.height);
                     }
@@ -363,29 +346,6 @@ export default {
                                 </p>
                             </b-col>
                             <b-col xxl="8">
-                                <div class="mb-3">
-                                    <label
-                                        for="productCategories"
-                                        class="form-label"
-                                    >
-                                        Parent Product
-                                    </label>
-
-                                    <b-form-select
-                                        class="form-select"
-                                        aria-label=".form-select-sm example"
-                                        v-model="event.parent_id"
-                                    >
-                                        <option></option>
-                                        <option
-                                            v-for="product of parentProducts"
-                                            :key="product.id"
-                                            :value="product.id"
-                                        >
-                                            {{ product.name }}
-                                        </option>
-                                    </b-form-select>
-                                </div>
                                 <b-row class="mb-3">
                                     <b-col lg="6">
                                         <div>
