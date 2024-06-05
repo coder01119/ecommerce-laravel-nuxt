@@ -239,6 +239,9 @@ class ProductController extends Controller
     }
 
     public function checkProductAvailability(Request $request, Product $product){
+        if($product->stock == -1)
+            return response()->json(true, 200);
+
         $months = [];
 
         $start_date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"))->startOfDay();
