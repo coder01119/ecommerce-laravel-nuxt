@@ -524,7 +524,7 @@ export default {
                                     style="width: -webkit-fill-available"
                                 />
                             </b-card-body>
-                            <b-card-body class="pt-0">
+                            <div class="pt-0">
                                 <div
                                     class="d-flex justify-content-between align-items-center"
                                 >
@@ -562,7 +562,7 @@ export default {
                                         Overview
                                     </router-link>
                                 </div>
-                            </b-card-body>
+                            </div>
                         </b-card>
                     </b-col>
                 </b-row>
