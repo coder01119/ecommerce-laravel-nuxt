@@ -497,7 +497,7 @@ export default {
                     >
                         <b-card
                             no-body
-                            class="ribbon-box ribbon-fill h-100"
+                            class="ribbon-box ribbon-fill h-100 d-flex justify-content-between flex-column"
                             :style="{
                                 borderColor: data?.parent_id
                                     ? '#ff000040'
@@ -507,6 +507,7 @@ export default {
                         >
                             <b-card-body
                                 class="d-flex justify-content-center align-items-center"
+                                style="height: inherit"
                             >
                                 <b-button
                                     type="button"
