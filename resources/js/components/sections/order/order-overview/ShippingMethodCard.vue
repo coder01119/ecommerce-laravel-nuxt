@@ -49,6 +49,10 @@ export default {
                 >
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
+                            ?.address
+                    }},
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.house_number
                     }},
                     {{
