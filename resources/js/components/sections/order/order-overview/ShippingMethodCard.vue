@@ -1,12 +1,19 @@
 <script>
 import SendOrderToSjoeffButton from "./buttons/SendOrderToSjoeffButton.vue";
 
+import buz_logo from "./../../../../../images/buz_logo.jpg";
+
 export default {
     props: {
         order: {
             type: Object,
             required: true,
         },
+    },
+    data() {
+        return {
+            buz_logo,
+        };
     },
     components: {
         SendOrderToSjoeffButton,
@@ -67,7 +74,9 @@ export default {
                             ?.country
                     }}
                 </p>
-                <p class="text-muted mb-1">
+                <p
+                    class="text-muted mb-1 d-flex justify-content-between align-items-center"
+                >
                     <a
                         :href="
                             'https://jouw.postnl.nl/track-and-trace/' +
@@ -80,6 +89,20 @@ export default {
                         class="m-0 p-0"
                     >
                         {{ order.waybill }}
+                    </a>
+
+                    <a
+                        :href="
+                            'https://mijn.boekuwzending.com/zendingen/overzicht?search=' +
+                            order.order_number
+                        "
+                        target="_blank"
+                    >
+                        <img
+                            :src="buz_logo"
+                            alt="Boekuwzending"
+                            style="width: 20px; height: 20px"
+                        />
                     </a>
                 </p>
             </div>
