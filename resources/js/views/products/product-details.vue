@@ -437,7 +437,11 @@ export default {
                                                 Available Stocks
                                             </p>
                                             <h6 class="fs-lg">
-                                                {{ product?.stock }}
+                                                {{
+                                                    product?.stock == -1
+                                                        ? "Unlimited"
+                                                        : product?.stock
+                                                }}
                                             </h6>
                                         </div>
                                     </b-card-body>
