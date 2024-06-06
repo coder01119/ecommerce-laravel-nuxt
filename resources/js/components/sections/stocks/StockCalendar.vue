@@ -70,13 +70,15 @@ export default {
                     };
                 },
                 dayCellDidMount: (e) => {
-                    console.log("dayCellDidMount", e);
+                    // console.log("dayCellDidMount", e);
                     // change the width to 100% of .fc-daygrid-day-number element of el
-                    e.el.querySelector(".fc-daygrid-day-number").style.width =
-                        "100%";
-                    e.el.querySelector(
+                    const dayNumberElement = e.el.querySelector(
                         ".fc-daygrid-day-number"
-                    ).style.borderRadius = "0";
+                    );
+                    if (dayNumberElement) {
+                        dayNumberElement.style.width = "100%";
+                        dayNumberElement.style.borderRadius = "0";
+                    }
                 },
             },
             submitted: false,
