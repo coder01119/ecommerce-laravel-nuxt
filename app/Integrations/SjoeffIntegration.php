@@ -12,7 +12,6 @@ class SjoeffIntegration
     private $clientSecret;
     private $accessToken;
     private $url = 'https://www.sjoeff.nl/api/';
-    private $client;
 
     public function __construct()
     {
@@ -28,8 +27,6 @@ class SjoeffIntegration
             'client_secret' => $this->clientSecret,
             'grant_type' => 'client_credentials',
         ]);
-
-        Log::info("Auth response: " . json_encode($response->json()));
 
         if ($response->successful()) {
             $this->accessToken = $response->json('access_token');
