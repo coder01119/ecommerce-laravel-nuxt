@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\APIController;
 use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeValueController;
+use App\Http\Controllers\BundleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomerController;
@@ -58,7 +59,8 @@ Route::middleware('auth:sanctum')->group(function () {
         "orders" => OrderController::class,
         "shipping_methods" => ShippingMethodController::class,
         "payment_methods" => PaymentMethodController::class,
-        "coupons" => CouponController::class
+        "coupons" => CouponController::class,
+        "bundles" => BundleController::class
     ]);
 
     Route::prefix("categories")->group(function () {
@@ -115,6 +117,15 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{product}/reserve_items/{reserve_item}", "show");
             Route::put("{product}/reserve_items/{reserve_item}", "update");
             Route::delete("{product}/reserve_items/{reserve_item}", "destroy");
+        });
+    });
+
+    Route::prefix("bundles")->group(function () {
+        Route::controller(BundleController::class)->group(function () {
+            // Bundles
+            Route::get("{bundle}/products", "getBundleProducts");
+            Route::post("{bundle}/products", "addBundleProduct");
+            Route::delete("{bundle}/products/{product}", "destroyBundleProduct");
         });
     });
 
