@@ -93,4 +93,9 @@ class Product extends Model
     {
         return $this->belongsToMany(Product::class, "upsells", "product_id", "upsell_id");
     }
+
+    public function bundles(): BelongsToMany
+    {
+        return $this->belongsToMany(Bundle::class, "bundle_product", "product_id", "bundle_id");
+    }
 }
