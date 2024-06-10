@@ -55,21 +55,13 @@ class BundleController extends Controller
         ]), 201);
     }
 
-    public function destroy(Bundle $product)
+    public function destroy(Bundle $bundle)
     {
-        $current_thumbnail = $product->getAttributes()["thumbnail"];
+        $current_thumbnail = $bundle->getAttributes()["thumbnail"];
 
         $this->deleteFile($current_thumbnail);
 
-        foreach ($product->images as $product_image) {
-            $image_path = $product_image->getAttributes()["path"];
-
-            $this->deleteFile($image_path);
-
-            $product_image->delete();
-        }
-
-        $product->delete();
+        $bundle->delete();
 
         return response()->json([
             "message" => "Product is deleted"
