@@ -424,6 +424,13 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/bundles" class="nav-link menu-link">
+                    <i class="ph-package"></i>
+                    <span data-key="t-bundles">{{ $t("t-bundles") }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <router-link to="/stocks" class="nav-link menu-link">
                     <i class="ph-stack"></i>
                     <span data-key="t-stocks">{{ $t("t-stocks") }}</span>
@@ -625,9 +632,9 @@ export default {
                         aria-controls="sidebarEcommerce"
                     >
                         <i class="ph-storefront"></i>
-                        <span data-key="t-ecommerce">{{
-                            $t("t-ecommerce")
-                        }}</span>
+                        <span data-key="t-ecommerce">
+                            {{ $t("t-ecommerce") }}
+                        </span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarEcommerce">
                         <ul class="nav nav-sm flex-column">
@@ -636,32 +643,36 @@ export default {
                                     to="/ecommerce/products"
                                     class="nav-link"
                                     data-key="t-products"
-                                    >{{ $t("t-products") }}</router-link
                                 >
+                                    {{ $t("t-products") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/products-grid"
                                     class="nav-link"
                                     data-key="t-products-grid"
-                                    >{{ $t("t-products-grid") }}</router-link
                                 >
+                                    {{ $t("t-products-grid") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/product-details"
                                     class="nav-link"
                                     data-key="t-products-Details"
-                                    >{{ $t("t-products-Details") }}</router-link
                                 >
+                                    {{ $t("t-products-Details") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/add-product"
                                     class="nav-link"
                                     data-key="t-create-product"
-                                    >{{ $t("t-create-product") }}</router-link
                                 >
+                                    {{ $t("t-create-product") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
@@ -684,40 +695,45 @@ export default {
                                     to="/ecommerce/customers"
                                     class="nav-link"
                                     data-key="t-customers"
-                                    >{{ $t("t-customers") }}</router-link
                                 >
+                                    {{ $t("t-customers") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/cart"
                                     class="nav-link"
                                     data-key="t-shopping-cart"
-                                    >{{ $t("t-shopping-cart") }}</router-link
                                 >
+                                    {{ $t("t-shopping-cart") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/checkout"
                                     class="nav-link"
                                     data-key="t-checkout"
-                                    >{{ $t("t-checkout") }}</router-link
                                 >
+                                    {{ $t("t-checkout") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/sellers"
                                     class="nav-link"
                                     data-key="t-sellers"
-                                    >{{ $t("t-sellers") }}</router-link
                                 >
+                                    {{ $t("t-sellers") }}
+                                </router-link>
                             </li>
                             <li class="nav-item">
                                 <router-link
                                     to="/ecommerce/seller-overview"
                                     class="nav-link"
                                     data-key="t-sellers-overview"
-                                    >{{ $t("t-sellers-overview") }}</router-link
                                 >
+                                    {{ $t("t-sellers-overview") }}
+                                </router-link>
                             </li>
                         </ul>
                     </div>
@@ -726,9 +742,9 @@ export default {
                 <li class="nav-item">
                     <router-link to="/file-manager" class="nav-link menu-link">
                         <i class="ph-folder-open"></i>
-                        <span data-key="t-file-manager">{{
-                            $t("t-file-manager")
-                        }}</span>
+                        <span data-key="t-file-manager">
+                            {{ $t("t-file-manager") }}
+                        </span>
                     </router-link>
                 </li>
 
@@ -742,9 +758,9 @@ export default {
                         aria-controls="sidebarLearning"
                     >
                         <i class="ph-graduation-cap"></i>
-                        <span data-key="t-learning">{{
-                            $t("t-learning")
-                        }}</span>
+                        <span data-key="t-learning">
+                            {{ $t("t-learning") }}
+                        </span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarLearning">
                         <ul class="nav nav-sm flex-column">
@@ -770,50 +786,45 @@ export default {
                                                 to="/learning/list"
                                                 class="nav-link"
                                                 data-key="t-list-view"
-                                                >{{
-                                                    $t("t-list-view")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-list-view") }}
+                                            </router-link>
                                         </li>
                                         <li class="nav-item">
                                             <router-link
                                                 to="/learning/grid"
                                                 class="nav-link"
                                                 data-key="t-grid-view"
-                                                >{{
-                                                    $t("t-grid-view")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-grid-view") }}
+                                            </router-link>
                                         </li>
                                         <li class="nav-item">
                                             <router-link
                                                 to="/learning/category"
                                                 class="nav-link"
                                                 data-key="t-category"
-                                                >{{
-                                                    $t("t-category")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-category") }}
+                                            </router-link>
                                         </li>
                                         <li class="nav-item">
                                             <router-link
                                                 to="/learning/overview"
                                                 class="nav-link"
                                                 data-key="t-overview"
-                                                >{{
-                                                    $t("t-overview")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-overview") }}
+                                            </router-link>
                                         </li>
                                         <li class="nav-item">
                                             <router-link
                                                 to="/learning/create"
                                                 class="nav-link"
                                                 data-key="t-create-course"
-                                                >{{
-                                                    $t("t-create-course")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-create-course") }}
+                                            </router-link>
                                         </li>
                                     </ul>
                                 </div>
@@ -840,20 +851,18 @@ export default {
                                                 to="/student/subscriptions"
                                                 class="nav-link"
                                                 data-key="t-my-subscriptions"
-                                                >{{
-                                                    $t("t-my-subscriptions")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-my-subscriptions") }}
+                                            </router-link>
                                         </li>
                                         <li class="nav-item">
                                             <router-link
                                                 to="/student/courses"
                                                 class="nav-link"
                                                 data-key="t-my-courses"
-                                                >{{
-                                                    $t("t-my-courses")
-                                                }}</router-link
                                             >
+                                                {{ $t("t-my-courses") }}
+                                            </router-link>
                                         </li>
                                     </ul>
                                 </div>

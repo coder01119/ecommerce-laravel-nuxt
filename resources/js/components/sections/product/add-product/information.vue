@@ -729,12 +729,10 @@ export default {
                             </b-col>
                             <b-col xxl="8">
                                 <div class="mb-4">
-                                    <label class="form-label"
-                                        >Product Thumbnail
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
+                                    <label class="form-label">
+                                        Product Thumbnail
+                                        <span class="text-danger">*</span>
+                                    </label>
                                     <b-row
                                         class="d-flex justify-content-between align-items-center"
                                     >
@@ -840,8 +838,9 @@ export default {
                                                             @click="
                                                                 deleteRecord
                                                             "
-                                                            >Delete</b-button
                                                         >
+                                                            Delete
+                                                        </b-button>
                                                     </div>
                                                 </div>
                                             </div>
