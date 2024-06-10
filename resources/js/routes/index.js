@@ -134,6 +134,30 @@ const routes = [
         component: () => import("../views/customers/index.vue"),
     },
     {
+        path: "/bundles",
+        name: "Bundles",
+        meta: { title: "Bundles", authRequired: true },
+        component: () => import("../views/bundles/index.vue"),
+    },
+    {
+        path: "/bundle/add",
+        name: "",
+        meta: { title: "Add Bundle", authRequired: true },
+        component: () => import("../views/bundles/add-bundle.vue"),
+    },
+    {
+        path: "/bundle/:bundle_id/edit",
+        name: "Edit Bundle",
+        meta: { title: "Edit Bundle", authRequired: true },
+        component: () => import("../views/bundles/add-bundle.vue"),
+    },
+    {
+        path: "/bundle/:bundle_id/edit/:step",
+        name: "Edit Bundle By Step",
+        meta: { title: "Edit Bundle By Step", authRequired: true },
+        component: () => import("../views/bundles/add-bundle.vue"),
+    },
+    {
         path: "/customers/view/:customer_id",
         name: "Customer Detail",
         meta: { title: "Customer Detail", authRequired: true },

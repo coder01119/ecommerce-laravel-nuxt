@@ -1,0 +1,415 @@
+<script>
+import { ref, watch } from "vue";
+import useVuelidate from "@vuelidate/core";
+import { toast } from "vue3-toastify";
+
+// Editors
+import { reactive } from "vue";
+
+import DropZone from "@/common/dropZone.vue";
+import docImg from "../../../../../images/new-document.png";
+import api from "../../../../utils/api";
+
+export default {
+    props: ["switchTab", "bundle", "setBundle"],
+    data() {
+        return {
+            docImg,
+            event: {
+                name: null,
+                price: 0,
+                thumbnail: null,
+            },
+            submitted: false,
+            dataEdit: false,
+            bundles: [],
+        };
+    },
+    async mounted() {
+        if (this.bundle) {
+            this.dataEdit = true;
+            this.event = this.bundle;
+        }
+    },
+    setup() {
+        const imageSrc = ref("");
+        // product dropzone
+        let dropzoneFile = ref("");
+        const drop = (e) => {
+            dropzoneFile.value = e.dataTransfer.files[0];
+        };
+        const selectedFile = () => {
+            const file = document.querySelector(".dropzoneFile").files[0];
+            dropzoneFile.value = file;
+
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                imageSrc.value = reader.result;
+            };
+            if (file) {
+                reader.readAsDataURL(file);
+            }
+        };
+
+        watch((currentValue) => {
+            return currentValue;
+        });
+
+        return {
+            dropzoneFile,
+            drop,
+            selectedFile,
+            v$: useVuelidate(),
+            imageSrc,
+        };
+    },
+    computed: {},
+    watch: {},
+    methods: {
+        deleteRecord(ele) {
+            this.dropzoneFile = "";
+            this.imageSrc = "";
+        },
+        async getBundle(bundle_id) {
+            await api
+                .get("/bundles/" + bundle_id)
+                .then(({ data }) => {
+                    this.event = data;
+                    this.setBundle(data);
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        async getBundles() {
+            await api
+                .get("/bundles")
+                .then(({ data }) => {
+                    this.bundles = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
+        handleSubmit() {
+            if (this.dataEdit) {
+                this.submitted = true;
+                if (this.submitted && this.event.name && this.event.price) {
+                    const formData = new FormData();
+
+                    formData.append("name", this.event.name);
+                    formData.append("price", this.event.price);
+
+                    if (this.dropzoneFile) {
+                        formData.append("thumbnail", this.dropzoneFile);
+                    }
+
+                    // Add customer data
+                    api.put("/bundles/" + this.event.id, formData)
+                        .then(async ({ data }) => {
+                            toast.success("Updated bundle successfully.");
+                            this.setBundle(data);
+                        })
+                        .catch(({ response: { data, status } }) => {
+                            console.log("Error", data);
+                            if (status == 500) {
+                                for (let key in data) {
+                                    let values = data[key];
+
+                                    if (values.length > 0) {
+                                        values.forEach((value) =>
+                                            toast.error(value)
+                                        );
+                                    }
+                                }
+                            } else {
+                                toast.error("Server Error");
+                            }
+                        })
+                        .finally(() => {
+                            //
+                        });
+                }
+            } else {
+                this.submitted = true;
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.price &&
+                    this.dropzoneFile
+                ) {
+                    const formData = new FormData();
+
+                    formData.append("name", this.event.name);
+                    formData.append("price", this.event.price);
+                    formData.append("thumbnail", this.dropzoneFile);
+
+                    // Add customer data
+                    api.post("/bundles", formData)
+                        .then(async ({ data }) => {
+                            toast.success("Added bundle successfully.");
+                            this.setBundle(data);
+                            setTimeout(() => {
+                                this.switchTab("products");
+                            }, 500);
+                        })
+                        .catch(({ response: { data, status } }) => {
+                            if (status == 500) {
+                                for (let key in data) {
+                                    let values = data[key];
+
+                                    if (values.length > 0) {
+                                        values.forEach((value) =>
+                                            toast.error(value)
+                                        );
+                                    }
+                                }
+                            } else {
+                                toast.error("Server Error");
+                            }
+                        })
+                        .finally(() => {
+                            //
+                        });
+                }
+            }
+        },
+    },
+    components: {
+        DropZone,
+    },
+};
+</script>
+
+<template>
+    <b-form
+        class="tablelist-form"
+        autocomplete="off"
+        novalidate
+        @submit.prevent="handleSubmit"
+    >
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-body>
+                        <b-row>
+                            <b-col xxl="4">
+                                <b-card-title
+                                    title-tag
+                                    class="b-card-title mb-3"
+                                >
+                                    Bundle Information
+                                </b-card-title>
+                            </b-col>
+                            <b-col xxl="8">
+                                <b-row class="mb-3">
+                                    <b-col lg="6">
+                                        <div>
+                                            <label
+                                                for="bundleName"
+                                                class="form-label"
+                                            >
+                                                Bundle Name
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="bundleName"
+                                                placeholder="Enter bundle name"
+                                                v-model="event.name"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.name,
+                                                }"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div class="mb-3">
+                                            <label
+                                                for="bundlePrice"
+                                                class="form-label"
+                                            >
+                                                Price
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
+                                            <div
+                                                class="input-group"
+                                                :class="{
+                                                    'is-invalid form-control p-0':
+                                                        submitted &&
+                                                        !event.price,
+                                                }"
+                                            >
+                                                <b-form-input
+                                                    type="text"
+                                                    id="bundlePrice"
+                                                    placeholder="Enter price"
+                                                    v-model="event.price"
+                                                ></b-form-input>
+                                                <span
+                                                    class="input-group-text"
+                                                    id="basic-addon2"
+                                                >
+                                                    €
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </b-col>
+                                </b-row>
+                            </b-col>
+                        </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
+
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-body>
+                        <b-row>
+                            <b-col xxl="4">
+                                <b-card-title
+                                    title-tag
+                                    class="b-card-title mb-3"
+                                >
+                                    Thumbnail
+                                </b-card-title>
+                            </b-col>
+                            <b-col xxl="8">
+                                <div class="mb-4">
+                                    <label class="form-label">
+                                        Bundle Thumbnail
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <b-row
+                                        class="d-flex justify-content-between align-items-center"
+                                    >
+                                        <b-col
+                                            :sm="4"
+                                            v-if="imageSrc || event.thumbnail"
+                                        >
+                                            <img
+                                                :src="
+                                                    imageSrc || event.thumbnail
+                                                "
+                                                alt=""
+                                                class="w-100"
+                                            />
+                                        </b-col>
+                                        <b-col
+                                            :sm="
+                                                imageSrc || this.event.thumbnail
+                                                    ? 8
+                                                    : 12
+                                            "
+                                        >
+                                            <div
+                                                class=""
+                                                :class="{
+                                                    'is-invalid form-control p-0':
+                                                        submitted &&
+                                                        !(
+                                                            imageSrc ||
+                                                            this.event.thumbnail
+                                                        ),
+                                                }"
+                                            >
+                                                <DropZone
+                                                    @drop.prevent="drop"
+                                                    @change="selectedFile"
+                                                    files="product image"
+                                                    cloudIcon="remix"
+                                                />
+                                            </div>
+                                        </b-col>
+                                    </b-row>
+
+                                    <ul
+                                        class="list-unstyled mb-0"
+                                        id="dropzone-preview"
+                                    >
+                                        <li
+                                            class="mt-2"
+                                            id="dropzone-preview-list"
+                                        >
+                                            <div
+                                                class="border rounded"
+                                                v-if="dropzoneFile"
+                                            >
+                                                <div class="d-flex p-2">
+                                                    <div
+                                                        class="flex-shrink-0 me-3"
+                                                    >
+                                                        <div
+                                                            class="avatar-sm bg-light rounded"
+                                                        >
+                                                            <img
+                                                                class="img-fluid rounded d-block"
+                                                                :src="docImg"
+                                                                alt="Dropzone-Image"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <div class="pt-1">
+                                                            <h5
+                                                                class="fs-md mb-1"
+                                                            >
+                                                                &nbsp;
+                                                                {{
+                                                                    dropzoneFile.name
+                                                                }}
+                                                            </h5>
+                                                            <p
+                                                                class="fs-sm text-muted mb-0"
+                                                            >
+                                                                <strong>{{
+                                                                    dropzoneFile.size /
+                                                                    1024
+                                                                }}</strong>
+                                                                KB
+                                                            </p>
+                                                            <strong
+                                                                class="error text-danger"
+                                                            ></strong>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="flex-shrink-0 ms-3"
+                                                    >
+                                                        <b-button
+                                                            variant="danger"
+                                                            class="sm"
+                                                            @click="
+                                                                deleteRecord
+                                                            "
+                                                        >
+                                                            Delete
+                                                        </b-button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </b-col>
+                        </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
+
+        <div class="hstack gap-2 justify-content-end mb-3">
+            <b-button type="submit" variant="primary">
+                {{ this.dataEdit ? "Update" : "Submit" }}
+            </b-button>
+        </div>
+    </b-form>
+</template>

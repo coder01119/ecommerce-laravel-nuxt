@@ -94,7 +94,7 @@ export default {
                     <a
                         :href="
                             'https://mijn.boekuwzending.com/zendingen/overzicht?search=' +
-                            order.order_number
+                            order?.order_number
                         "
                         target="_blank"
                     >
