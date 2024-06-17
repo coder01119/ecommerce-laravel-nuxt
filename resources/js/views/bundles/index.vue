@@ -241,6 +241,7 @@ export default {
                                     sm="3"
                                     v-for="(product, index) in data.products"
                                     :key="index"
+                                    class="d-flex justify-content-center align-items-center gap-2"
                                 >
                                     <div>
                                         <img
@@ -249,11 +250,15 @@ export default {
                                             style="width: 50px"
                                         />
                                     </div>
-                                    <span
-                                        class="text-muted text-center fw-semibold"
-                                    >
-                                        {{ product.name }}
-                                    </span>
+                                    <div>
+                                        <p
+                                            class="text-muted text-nowrap text-center fw-semibold"
+                                        >
+                                            {{ product.name }}
+                                            x
+                                            {{ product?.pivot?.quantity }}
+                                        </p>
+                                    </div>
                                 </b-col>
                             </b-row>
 

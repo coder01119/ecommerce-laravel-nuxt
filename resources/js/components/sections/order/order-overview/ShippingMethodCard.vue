@@ -23,7 +23,7 @@ export default {
 
 <template>
     <b-card no-body class="">
-        <b-card-body class="d-flex gap-3">
+        <b-card-body class="d-flex gap-3 position-relative">
             <div class="flex-grow-1">
                 <b-card-title
                     title-tag="h6"
@@ -90,21 +90,21 @@ export default {
                     >
                         {{ order.waybill }}
                     </a>
-
-                    <a
-                        :href="
-                            'https://mijn.boekuwzending.com/zendingen/overzicht?search=' +
-                            order?.order_number
-                        "
-                        target="_blank"
-                    >
-                        <img
-                            :src="buz_logo"
-                            alt="Boekuwzending"
-                            style="width: 20px; height: 20px"
-                        />
-                    </a>
                 </p>
+                <a
+                    :href="
+                        'https://mijn.boekuwzending.com/zendingen/overzicht?search=' +
+                        order?.order_number
+                    "
+                    target="_blank"
+                    class="position-absolute bottom-0 end-0 m-4 p-0"
+                >
+                    <img
+                        :src="buz_logo"
+                        alt="Boekuwzending"
+                        style="width: 20px; height: 20px"
+                    />
+                </a>
             </div>
         </b-card-body>
     </b-card>
