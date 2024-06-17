@@ -234,14 +234,12 @@ export default {
                                 </h5>
                             </div>
 
-                            <b-row
-                                class="d-flex justify-content-between align-items-center"
-                            >
-                                <b-col
+                            <div>
+                                <div
                                     sm="3"
                                     v-for="(product, index) in data.products"
                                     :key="index"
-                                    class=""
+                                    class="d-flex justify-content-start align-items-center gap-2"
                                 >
                                     <div
                                         class="d-flex justify-content-center align-items-center"
@@ -252,17 +250,15 @@ export default {
                                             style="width: 50px"
                                         />
                                     </div>
-                                    <div>
-                                        <p
-                                            class="text-muted text-nowrap text-center fw-semibold"
-                                        >
-                                            {{ product?.pivot?.quantity }}
-                                            x
-                                            {{ product.name }}
-                                        </p>
-                                    </div>
-                                </b-col>
-                            </b-row>
+                                    <p
+                                        class="text-muted text-nowrap text-center fw-semibold"
+                                    >
+                                        {{ product?.pivot?.quantity }}
+                                        x
+                                        {{ product.name }}
+                                    </p>
+                                </div>
+                            </div>
 
                             <div class="mt-3 hstack gap-2">
                                 <router-link
