@@ -221,8 +221,6 @@ export default {
                                 :alt="data.name"
                                 style="width: -webkit-fill-available"
                             />
-                        </b-card-body>
-                        <div class="p-3">
                             <div
                                 class="d-flex justify-content-between align-items-center"
                             >
@@ -239,7 +237,7 @@ export default {
                                     sm="3"
                                     v-for="(product, index) in data.products"
                                     :key="index"
-                                    class="d-flex justify-content-start align-items-center gap-2"
+                                    class="d-flex justify-content-start align-items-center gap-3"
                                 >
                                     <div
                                         class="d-flex justify-content-center align-items-center"
@@ -259,7 +257,8 @@ export default {
                                     </p>
                                 </div>
                             </div>
-
+                        </b-card-body>
+                        <div class="p-3">
                             <div class="mt-3 hstack gap-2">
                                 <router-link
                                     :to="`/bundle/${data.id}/edit`"
