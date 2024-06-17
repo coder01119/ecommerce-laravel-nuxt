@@ -215,6 +215,7 @@ export default {
                             </b-button>
                             <div
                                 class="d-flex justify-content-center align-items-center"
+                                style="height: 200px"
                             >
                                 <img
                                     :src="data.thumbnail"
@@ -233,7 +234,9 @@ export default {
                                 </h5>
                             </div>
                         </b-card-body>
-                        <div>
+                        <div
+                            class="px-3 d-flex flex-column gap-2 align-items-start h-100"
+                        >
                             <div
                                 sm="3"
                                 v-for="(product, index) in data.products"
