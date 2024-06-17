@@ -253,7 +253,7 @@ export default {
                                     />
                                 </div>
                                 <p
-                                    class="text-muted text-nowrap text-center fw-semibold"
+                                    class="text-muted text-nowrap text-center fw-semibold m-0 p-0"
                                 >
                                     {{ product?.pivot?.quantity }}
                                     x
