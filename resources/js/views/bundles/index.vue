@@ -220,7 +220,7 @@ export default {
                                 <img
                                     :src="data.thumbnail"
                                     :alt="data.name"
-                                    style="width: -webkit-fill-available"
+                                    style="height: 100%"
                                 />
                             </div>
                             <div
