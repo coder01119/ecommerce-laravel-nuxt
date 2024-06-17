@@ -241,7 +241,7 @@ export default {
                                     sm="3"
                                     v-for="(product, index) in data.products"
                                     :key="index"
-                                    class="d-flex justify-content-center align-items-center gap-2"
+                                    class=""
                                 >
                                     <div
                                         class="d-flex justify-content-center align-items-center"
