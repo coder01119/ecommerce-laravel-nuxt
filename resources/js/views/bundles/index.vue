@@ -223,7 +223,7 @@ export default {
                                 />
                             </div>
                             <div
-                                class="d-flex justify-content-between align-items-center"
+                                class="d-flex justify-content-between align-items-center pt-3"
                             >
                                 <h5 class="fs-lg mb-3">
                                     {{ data.name }}
