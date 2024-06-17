@@ -232,43 +232,40 @@ export default {
                                     {{ formatPriceToEUR(data.price) }}
                                 </h5>
                             </div>
-
-                            <div>
-                                <div
-                                    sm="3"
-                                    v-for="(product, index) in data.products"
-                                    :key="index"
-                                    class="d-flex justify-content-start align-items-center gap-3"
-                                >
-                                    <div
-                                        class="d-flex justify-content-center align-items-center"
-                                    >
-                                        <img
-                                            :src="product.thumbnail"
-                                            alt=""
-                                            style="width: 50px"
-                                        />
-                                    </div>
-                                    <p
-                                        class="text-muted text-nowrap text-center fw-semibold"
-                                    >
-                                        {{ product?.pivot?.quantity }}
-                                        x
-                                        {{ product.name }}
-                                    </p>
-                                </div>
-                            </div>
                         </b-card-body>
-                        <div class="p-3">
-                            <div class="mt-3 hstack gap-2">
-                                <router-link
-                                    :to="`/bundle/${data.id}/edit`"
-                                    class="btn btn-primary w-100"
+                        <div>
+                            <div
+                                sm="3"
+                                v-for="(product, index) in data.products"
+                                :key="index"
+                                class="d-flex justify-content-start align-items-center gap-3"
+                            >
+                                <div
+                                    class="d-flex justify-content-center align-items-center"
                                 >
-                                    <i class="ph-pencil me-1 align-middle"></i>
-                                    Edit
-                                </router-link>
+                                    <img
+                                        :src="product.thumbnail"
+                                        alt=""
+                                        style="width: 50px"
+                                    />
+                                </div>
+                                <p
+                                    class="text-muted text-nowrap text-center fw-semibold"
+                                >
+                                    {{ product?.pivot?.quantity }}
+                                    x
+                                    {{ product.name }}
+                                </p>
                             </div>
+                        </div>
+                        <div class="hstack gap-2 p-3">
+                            <router-link
+                                :to="`/bundle/${data.id}/edit`"
+                                class="btn btn-primary w-100"
+                            >
+                                <i class="ph-pencil me-1 align-middle"></i>
+                                Edit
+                            </router-link>
                         </div>
                     </b-card>
                 </b-col>
