@@ -203,10 +203,7 @@ export default {
                             borderWidth: '1px',
                         }"
                     >
-                        <b-card-body
-                            class="d-flex justify-content-center align-items-center"
-                            style="height: inherit"
-                        >
+                        <b-card-body style="height: inherit">
                             <b-button
                                 type="button"
                                 size="sm"
@@ -216,11 +213,15 @@ export default {
                             >
                                 <i class="ph-trash"></i>
                             </b-button>
-                            <img
-                                :src="data.thumbnail"
-                                :alt="data.name"
-                                style="width: -webkit-fill-available"
-                            />
+                            <div
+                                class="d-flex justify-content-center align-items-center"
+                            >
+                                <img
+                                    :src="data.thumbnail"
+                                    :alt="data.name"
+                                    style="width: -webkit-fill-available"
+                                />
+                            </div>
                             <div
                                 class="d-flex justify-content-between align-items-center"
                             >
