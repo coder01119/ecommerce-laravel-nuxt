@@ -243,7 +243,9 @@ export default {
                                     :key="index"
                                     class="d-flex justify-content-center align-items-center gap-2"
                                 >
-                                    <div>
+                                    <div
+                                        class="d-flex justify-content-center align-items-center"
+                                    >
                                         <img
                                             :src="product.thumbnail"
                                             alt=""
@@ -254,9 +256,9 @@ export default {
                                         <p
                                             class="text-muted text-nowrap text-center fw-semibold"
                                         >
-                                            {{ product.name }}
-                                            x
                                             {{ product?.pivot?.quantity }}
+                                            x
+                                            {{ product.name }}
                                         </p>
                                     </div>
                                 </b-col>
