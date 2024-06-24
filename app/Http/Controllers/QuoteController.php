@@ -21,7 +21,8 @@ class QuoteController extends Controller
             'last_name' => $validated['last_name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],
-            'zipcode' => $validated['zipcode']
+            'zipcode' => $validated['zipcode'],
+            'house_number' => $validated['house_number']
         ]);
 
         // Create quote product items
