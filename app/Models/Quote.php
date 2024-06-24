@@ -19,7 +19,8 @@ class Quote extends Model
         "last_name",
         "email",
         "phone",
-        "zipcode"
+        "zipcode",
+        "house_number"
     ];
 
     protected $with = [
