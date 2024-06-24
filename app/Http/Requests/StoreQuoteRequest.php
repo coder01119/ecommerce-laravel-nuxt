@@ -20,7 +20,9 @@ class StoreQuoteRequest extends BaseRequest
             "products" => "required|array",
             "products.*.product_id" => "required|integer",
             "products.*.quantity" => "required|integer",
-            "products.*.price" => "required|numeric",
+            "products.*.children" => "array",
+            "products.*.children.product_id" => "required|integer",
+            "products.*.children.quantity" => "required|integer",
         ];
     }
 
@@ -36,7 +38,8 @@ class StoreQuoteRequest extends BaseRequest
             "products.required" => "You forgot to add products",
             "products.*.product_id.required" => "Product ID is required for all products",
             "products.*.quantity.required" => "Quantity is required for all products",
-            "products.*.price.required" => "Price is required for all products",
+            "products.*.children.product_id.required" => "Product ID is required for all products",
+            "products.*.children.quantity.required" => "Quantity is required for all products",
         ];
     }
 }
