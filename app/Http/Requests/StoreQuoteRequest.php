@@ -21,8 +21,8 @@ class StoreQuoteRequest extends BaseRequest
             "products.*.product_id" => "required|integer",
             "products.*.quantity" => "required|integer",
             "products.*.children" => "array",
-            "products.*.children.product_id" => "required|integer",
-            "products.*.children.quantity" => "required|integer",
+            "products.*.children.*.product_id" => "required|integer",
+            "products.*.children.*.quantity" => "required|integer",
         ];
     }
 
