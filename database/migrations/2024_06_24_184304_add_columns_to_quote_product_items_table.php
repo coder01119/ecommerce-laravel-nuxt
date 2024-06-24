@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('quote_product_items', function (Blueprint $table) {
-            $table->unsignedBigInteger("parent_id");
+            $table->unsignedBigInteger("parent_id")->nullable();
             $table->foreign("parent_id")->references('id')->on("quote_product_items")->onUpdate("cascade")->onDelete("cascade");
         });
     }
@@ -22,7 +22,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('quotes', function (Blueprint $table) {
+        Schema::table('quote_product_items', function (Blueprint $table) {
             //
         });
     }
