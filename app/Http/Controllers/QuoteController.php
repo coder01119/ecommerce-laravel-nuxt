@@ -26,12 +26,19 @@ class QuoteController extends Controller
 
         // Create quote product items
         foreach ($validated['products'] as $product) {
-            QuoteProductItem::create([
-                'quote_id' => $quote->id,
+            $quote_item = $quote->products()->attach([
                 'product_id' => $product['product_id'],
                 'quantity' => $product['quantity'],
-                'price' => $product['price']
             ]);
+
+            if(!empty($product['children']) && is_array($product['children'])){
+                foreach ($product['children'] as $child) {
+                    $quote_item->children()->attach([
+                        'product_id' => $child['product_id'],
+                        'quantity' => $child['quantity'],
+                    ]);
+                }
+            }
         }
 
         $quote->load(["products"]);
