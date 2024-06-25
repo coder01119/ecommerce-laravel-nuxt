@@ -28,6 +28,7 @@ class QuoteController extends Controller
         // Create quote product items
         foreach ($validated['products'] as $product) {
             $quote_item = $quote->products()->create([
+                'quote_id' => $quote->id,
                 'product_id' => $product['product_id'],
                 'quantity' => $product['quantity'],
             ]);
@@ -35,6 +36,8 @@ class QuoteController extends Controller
             if(!empty($product['children']) && is_array($product['children'])){
                 foreach ($product['children'] as $child) {
                     $quote_item->children()->create([
+                        'quote_id' => $quote->id,
+                        'parent_id' => $quote_item->id,
                         'product_id' => $child['product_id'],
                         'quantity' => $child['quantity'],
                     ]);
