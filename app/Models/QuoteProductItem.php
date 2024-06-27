@@ -22,12 +22,7 @@ class QuoteProductItem extends Model
         "quantity",
         "price"
     ];
-
-    protected $with = [
-        'children',
-        'parent'
-    ];
-
+    
     public function parent(): BelongsTo
     {
         return $this->belongsTo(QuoteProductItem::class, "parent_id");
