@@ -18,7 +18,7 @@ class StoreQuoteRequest extends BaseRequest
             "zipcode" => "required|string",
             "house_number" => "required|string",
             "phone" => "required",
-            "products" => "required|array",
+            "products" => "array",
             "products.*.product_id" => "required|integer",
             "products.*.quantity" => "required|integer",
             "products.*.children" => "array",

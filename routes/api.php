@@ -21,6 +21,7 @@ use App\Http\Controllers\ProductPackingItemController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ProductReserveItemController;
 use App\Http\Controllers\QuoteController;
+use App\Http\Controllers\QuoteProductController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
@@ -269,8 +270,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix("quotes")->group(function () {
         Route::controller(QuoteController::class)->group(function () {
-            Route::get("{quote}", "show");
+            Route::get("/", "index");
             Route::post("/", "store");
+            Route::get("/{quote}", "show");
+            Route::put("/{quote}", "update");
+            Route::delete("/{quote}", "destroy");
+        });
+
+        Route::controller(QuoteProductController::class)->group(function () {
+            Route::post("/{quote}/items/{quote_product_item}", "store");
+            Route::put("/{quote}/items/{quote_product_item}", "update");
+            Route::delete("/{quote}/items/{quote_product_item}", "destroy");
         });
     });
 });

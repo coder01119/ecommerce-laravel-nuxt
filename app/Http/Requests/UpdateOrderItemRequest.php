@@ -21,7 +21,7 @@ class UpdateOrderItemRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            'total.decimal' => "The total has to be in decimal",
+            'quantity.integer' => "The quantity has to be in integer",
             'product_id.exists' => "This product id is not exists",
             'parent_id.exists' => "This order item id is not exists",
         ];
