@@ -4,12 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreQuoteRequest;
+use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
 use App\Models\QuoteProductItem;
 use Illuminate\Support\Facades\Log;
 
 class QuoteController extends Controller
 {
+    public function index()
+    {
+        $orders = Quote::all();
+
+        return response()->json($orders, 201);
+    }
+
+    public function show(Quote $quote)
+    {
+        $quote->load(["products"]);
+        return response()->json($quote, 201);
+    }
 
     public function store(StoreQuoteRequest $request)
     {
@@ -25,35 +38,46 @@ class QuoteController extends Controller
             'house_number' => $validated['house_number']
         ]);
 
-        // Create quote product items
-        foreach ($validated['products'] as $product) {
-            $quote_item = $quote->products()->create([
-                'quote_id' => $quote->id,
-                'parent_id' => null,
-                'product_id' => $product['product_id'],
-                'quantity' => $product['quantity'],
-            ]);
+        if(!empty($validated['products']) && is_array($validated['products'])){
+            // Create quote product items
+            foreach ($validated['products'] as $product) {
+                $quote_item = $quote->products()->create([
+                    'quote_id' => $quote->id,
+                    'parent_id' => null,
+                    'product_id' => $product['product_id'],
+                    'quantity' => $product['quantity'],
+                ]);
 
-            if(!empty($product['children']) && is_array($product['children'])){
-                foreach ($product['children'] as $child) {
-                    $quote_item->children()->create([
-                        'quote_id' => $quote->id,
-                        'parent_id' => $quote_item->id,
-                        'product_id' => $child['product_id'],
-                        'quantity' => $child['quantity'],
-                    ]);
+                if(!empty($product['children']) && is_array($product['children'])){
+                    foreach ($product['children'] as $child) {
+                        $quote_item->children()->create([
+                            'quote_id' => $quote->id,
+                            'parent_id' => $quote_item->id,
+                            'product_id' => $child['product_id'],
+                            'quantity' => $child['quantity'],
+                        ]);
+                    }
                 }
             }
         }
 
-        $quote->load(["products"]);
-
-        return response()->json($quote, 201);
+        return response()->json($quote->load(["products"]), 201);
     }
 
-    public function show(Quote $quote)
+    public function update(Quote $quote, UpdateQuoteRequest $request)
     {
-        $quote->load(["products"]);
-        return response()->json($quote, 201);
+        $validated = $request->validated();
+
+        // Create the quote
+        $quote->fill($validated)->save();
+
+        return response()->json($quote->load(["products"]), 201);
+    }
+
+    public function destroy(Quote $quote)
+    {
+        $quote->delete();
+
+        return response()->json("Quote is deleted", 201);
     }
 }
