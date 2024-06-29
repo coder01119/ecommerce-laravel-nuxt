@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
-use App\Models\QuoteProductItem;
-use Illuminate\Support\Facades\Log;
 
 class QuoteController extends Controller
 {
