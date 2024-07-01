@@ -22,6 +22,10 @@ class QuoteProductItem extends Model
         "quantity",
         "price"
     ];
+
+    protected $with = [
+        "children"
+    ];
     
     public function parent(): BelongsTo
     {
