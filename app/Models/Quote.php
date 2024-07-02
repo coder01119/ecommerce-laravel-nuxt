@@ -29,6 +29,6 @@ class Quote extends Model
 
     public function products(): HasMany
     {
-        return $this->hasMany(QuoteProductItem::class, "quote_id")->where("parent_id", "null");
+        return $this->hasMany(QuoteProductItem::class, "quote_id")->whereNull('parent_id');
     }
 }
