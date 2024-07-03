@@ -14,26 +14,12 @@ class QuoteProductController extends Controller
     {
         $validated = $request->validated();
 
-        // Create quote product items
-        foreach ($validated['products'] as $product) {
-            $quote_item = $quote->products()->create([
-                'quote_id' => $quote->id,
-                'parent_id' => null,
-                'product_id' => $product['product_id'],
-                'quantity' => $product['quantity'],
-            ]);
-
-            if(!empty($product['children']) && is_array($product['children'])){
-                foreach ($product['children'] as $child) {
-                    $quote_item->children()->create([
-                        'quote_id' => $quote->id,
-                        'parent_id' => $quote_item->id,
-                        'product_id' => $child['product_id'],
-                        'quantity' => $child['quantity'],
-                    ]);
-                }
-            }
-        }
+        $quote->products()->create([
+            'quote_id' => $quote->id,
+            'parent_id' => !empty($validated['parent_id']) ? $validated['parent_id'] : null,
+            'product_id' => $validated['product_id'],
+            'quantity' => $validated['quantity'],
+        ]);
 
         return response()->json($quote->load(["products"]), 201);
     }

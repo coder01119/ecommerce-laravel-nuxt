@@ -14,23 +14,20 @@ class StoreQuoteProductRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "products" => "required|array",
-            "products.*.product_id" => "required|integer",
-            "products.*.quantity" => "required|integer",
-            "products.*.children" => "array",
-            "products.*.children.*.product_id" => "required|integer",
-            "products.*.children.*.quantity" => "required|integer",
+            "product_id" => "required|exists:products,id",
+            "quantity" => "required|integer",
+            "parent_id" => "exists:quote_product_items,id|nullable",
         ];
     }
 
     public function messages(): array
     {
         return [
-            "products.required" => "You forgot to add products",
-            "products.*.product_id.required" => "Product ID is required for all products",
-            "products.*.quantity.required" => "Quantity is required for all products",
-            "products.*.children.product_id.required" => "Product ID is required for all products",
-            "products.*.children.quantity.required" => "Quantity is required for all products",
+            "product_id.required" => "Product ID is required for all products",
+            "product_id.exists" => "This product is not exists",
+            "quantity.required" => "Quantity is required for all products",
+            "quantity.integer" => "Quantity have to be integer",
+            "parent_id.exists" => "This quote item is not exists",
         ];
     }
 }
