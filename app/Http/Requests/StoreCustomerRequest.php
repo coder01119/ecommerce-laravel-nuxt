@@ -18,7 +18,7 @@ class StoreCustomerRequest extends BaseRequest
             'address_1' => "required|string",
             'address_2' => "",
             'city' => "required|string",
-            'zipcode' => "required|regex:/^[0-9]{4} ?[A-Z]{2}$/i",
+            'zipcode' => "required|regex:/^[0-9]{4} ?[A-Za-z]{2}$/i",
             'state' => "string|nullable",
             'company' => "string|nullable",
             'phone' => 'required',
