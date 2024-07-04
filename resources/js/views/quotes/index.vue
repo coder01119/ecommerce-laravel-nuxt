@@ -1,17 +1,6 @@
 <script>
-import { CountTo } from "vue3-count-to";
-import { PDFDocument, StandardFonts } from "pdf-lib";
-
-import flatPickr from "vue-flatpickr-component";
-import "flatpickr/dist/flatpickr.css";
-
 import { toast } from "vue3-toastify";
 import Swal from "sweetalert2";
-
-import buz_logo from "./../../../images/buz_logo.jpg";
-
-import DeleteModal from "./../../components/delete_modal.vue";
-import SortIcon from "./../../components/common/SortIcon.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
@@ -28,7 +17,6 @@ export default {
                     active: true,
                 },
             ],
-            buz_logo,
             quotes: {
                 current_page: 1,
                 last_page: 1,
@@ -134,14 +122,14 @@ export default {
                 return item;
             });
         },
+        filterQuery() {
+            this.quotes.current_page = 1;
+            this.getQuotes();
+        },
     },
     components: {
         Layout,
         PageHeader,
-        CountTo,
-        flatPickr,
-        DeleteModal,
-        SortIcon,
     },
 };
 </script>
@@ -303,13 +291,6 @@ export default {
                                             >
                                                 <li>
                                                     <router-link
-                                                        :to="`/quote/${data.id}/view`"
-                                                        class="btn btn-subtle-primary btn-icon btn-sm"
-                                                        ><i class="ph-eye"></i>
-                                                    </router-link>
-                                                </li>
-                                                <li>
-                                                    <router-link
                                                         :to="`/quote/${data.id}/edit`"
                                                         class="btn btn-subtle-primary btn-icon btn-sm"
                                                     >
@@ -431,12 +412,6 @@ export default {
                 </b-card>
             </b-col>
         </b-row>
-
-        <DeleteModal
-            :delete-data="deleteData"
-            :delete-modal="deleteModal"
-            :set-delete-modal="setDeleteModal"
-        />
     </Layout>
 
     <LoadingIndicator :isLoading="isLoading" />

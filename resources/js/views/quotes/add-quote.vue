@@ -113,7 +113,6 @@ export default {
                     :tabs="tabs"
                     :currentTab="currentTab"
                     :switchTab="switchTab"
-                    :overviewLink="'/quote/' + quote_id + '/view'"
                 />
             </b-col>
             <b-col lg="10">

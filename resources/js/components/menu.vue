@@ -411,7 +411,7 @@ export default {
 
             <li class="nav-item">
                 <router-link to="/quotes" class="nav-link menu-link">
-                    <i class="ph-package"></i>
+                    <i class="ph ph-article"></i>
                     <span data-key="t-quotes">{{ $t("t-quotes") }}</span>
                 </router-link>
             </li>
