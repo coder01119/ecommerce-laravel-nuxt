@@ -128,6 +128,37 @@ const routes = [
         component: () => import("../views/orders/order-overview.vue"),
     },
     {
+        path: "/quotes",
+        name: "Quotes",
+        meta: { title: "Quotes", authRequired: true },
+        component: () => import("../views/quotes/index.vue"),
+    },
+    {
+        path: "/quote/new",
+        name: "New Quote",
+        meta: { title: "Mew Quote", authRequired: true },
+        component: () => import("../views/quotes/add-quote.vue"),
+    },
+    {
+        path: "/quote/:quote_id/edit/:step",
+        name: "Edit Quote By Step",
+        meta: { title: "Edit Quote By Step", authRequired: true },
+        component: () => import("../views/quotes/add-quote.vue"),
+    },
+    {
+        path: "/quote/:quote_id/view",
+        name: "Quote Overview",
+        meta: { title: "Quote Overview", authRequired: true },
+        component: () => import("../views/quotes/add-quote.vue"),
+    },
+    {
+        path: "/quote/:quote_id/edit",
+        name: "Edit Quote",
+        meta: { title: "Edit Quote", authRequired: true },
+        component: () => import("../views/quotes/add-quote.vue"),
+    },
+
+    {
         path: "/customers",
         name: "Customers",
         meta: { title: "Customers", authRequired: true },

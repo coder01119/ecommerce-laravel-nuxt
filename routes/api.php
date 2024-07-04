@@ -226,6 +226,22 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 
+    Route::prefix("quotes")->group(function () {
+        Route::controller(QuoteController::class)->group(function () {
+            Route::get("/", "index");
+            Route::post("/", "store");
+            Route::get("/{quote}", "show");
+            Route::put("/{quote}", "update");
+            Route::delete("/{quote}", "destroy");
+        });
+
+        Route::controller(QuoteProductController::class)->group(function () {
+            Route::post("/{quote}/items/", "store");
+            Route::put("/{quote}/items/{quote_product_item}", "update");
+            Route::delete("/{quote}/items/{quote_product_item}", "destroy");
+        });
+    });
+
     Route::prefix("statistics")->group(function () {
         Route::controller(StatisticsController::class)->group(function () {
             Route::get("orders", "orders");
@@ -265,22 +281,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("emails")->group(function () {
         Route::controller(EmailController::class)->group(function () {
             Route::get("{email_slug}/template", "getTemplate");
-        });
-    });
-
-    Route::prefix("quotes")->group(function () {
-        Route::controller(QuoteController::class)->group(function () {
-            Route::get("/", "index");
-            Route::post("/", "store");
-            Route::get("/{quote}", "show");
-            Route::put("/{quote}", "update");
-            Route::delete("/{quote}", "destroy");
-        });
-
-        Route::controller(QuoteProductController::class)->group(function () {
-            Route::post("/{quote}/items/", "store");
-            Route::put("/{quote}/items/{quote_product_item}", "update");
-            Route::delete("/{quote}/items/{quote_product_item}", "destroy");
         });
     });
 });

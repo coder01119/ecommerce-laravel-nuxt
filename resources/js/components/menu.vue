@@ -410,6 +410,13 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/quotes" class="nav-link menu-link">
+                    <i class="ph-package"></i>
+                    <span data-key="t-quotes">{{ $t("t-quotes") }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <router-link to="/customers" class="nav-link menu-link">
                     <i class="ph-users-three"></i>
                     <span data-key="t-customers">{{ $t("t-customers") }}</span>
