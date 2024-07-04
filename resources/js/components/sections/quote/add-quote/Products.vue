@@ -93,6 +93,8 @@ export default {
                             toast.success("Success.");
                             console.log("data", data);
                             this.setQuote(data);
+                            this.selectedProduct = null;
+
                             this.itemModal = false;
                             // this.switchTab(3)
                         })
@@ -142,6 +144,7 @@ export default {
                                 "The item has been created successfully."
                             );
                             this.setQuote(data);
+                            this.selectedProduct = null;
                             this.itemModal = false;
                         })
                         .catch(({ response: { data } }) => {
@@ -214,6 +217,9 @@ export default {
         },
 
         openCustomerSelectModal() {
+            if (this.dataEdit) {
+                return;
+            }
             this.isShowProductSelectModal = true;
         },
         setSelectedProduct(product) {

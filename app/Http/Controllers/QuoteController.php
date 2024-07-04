@@ -14,6 +14,22 @@ class QuoteController extends Controller
     {
         $quotes = Quote::where($request->except(['limit', 'page', "query_string",]));
 
+
+        if ($request->exists("query_string")) {
+            $query_string = $request->input("query_string");
+            $quotes = $quotes->where(function ($query) use ($query_string) {
+                $query->where('first_name', 'like', '%' . $query_string . '%')
+                    ->orWhere('last_name', 'like', '%' . $query_string . '%')
+                    ->orWhere('email', 'like', '%' . $query_string . '%')
+                    ->orWhere('phone', 'like', '%' . $query_string . '%')
+                    ->orWhere('zipcode', 'like', '%' . $query_string . '%')
+                    ->orWhere('house_number', 'like', '%' . $query_string . '%')
+                    ->orWhereHas('products.product', function ($q) use ($query_string) {
+                        $q->where('name', 'like', "%$query_string%");
+                    });
+            });
+        }
+
         if ($request->exists("limit")) {
             $quotes = $quotes->paginate($request->get("limit"));
         } else {
