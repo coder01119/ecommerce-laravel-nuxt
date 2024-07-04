@@ -6,14 +6,21 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
+use Illuminate\Http\Request;
 
 class QuoteController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $orders = Quote::all();
+        $quotes = Quote::where($request->except(['limit', 'page', "query_string",]));
 
-        return response()->json($orders, 201);
+        if ($request->exists("limit")) {
+            $quotes = $quotes->paginate($request->get("limit"));
+        } else {
+            $quotes = $quotes->get();
+        }
+
+        return response()->json($quotes, 201);
     }
 
     public function show(Quote $quote)
@@ -36,7 +43,7 @@ class QuoteController extends Controller
             'house_number' => $validated['house_number']
         ]);
 
-        if(!empty($validated['products']) && is_array($validated['products'])){
+        if (!empty($validated['products']) && is_array($validated['products'])) {
             // Create quote product items
             foreach ($validated['products'] as $product) {
                 $quote_item = $quote->products()->create([
@@ -46,7 +53,7 @@ class QuoteController extends Controller
                     'quantity' => $product['quantity'],
                 ]);
 
-                if(!empty($product['children']) && is_array($product['children'])){
+                if (!empty($product['children']) && is_array($product['children'])) {
                     foreach ($product['children'] as $child) {
                         $quote_item->children()->create([
                             'quote_id' => $quote->id,
