@@ -30,7 +30,8 @@ class Product extends Model
         "youtube_url",
         "short_name",
         "min_order_count",
-        "max_order_count"
+        "max_order_count",
+        "sort",
     ];
 
     protected $with = [

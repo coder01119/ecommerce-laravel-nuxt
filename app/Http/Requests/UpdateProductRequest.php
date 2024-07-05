@@ -31,7 +31,8 @@ class UpdateProductRequest extends BaseRequest
             "youtube_url" => "nullable",
             "short_name" => "nullable",
             "min_order_count" => "integer",
-            "max_order_count" => "integer"
+            "max_order_count" => "integer",
+            "sort" => "integer",
         ];
     }
 
@@ -45,6 +46,7 @@ class UpdateProductRequest extends BaseRequest
             "thumbnail.image" => "Thumbnail has to be a image",
             "extra_day_price.decimal" => "The extra day price has to be in decimal with 2 digits after the decimal point",
             "qr_code_url.url" => "QR code should be url",
+            "sort.integer" => "The sort has to be integer",
         ];
     }
 }
