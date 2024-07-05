@@ -38,6 +38,7 @@ export default {
                 short_name: "",
                 min_order_count: 0,
                 max_order_count: 0,
+                sort: 0,
             },
             submitted: false,
             dataEdit: false,
@@ -172,6 +173,7 @@ export default {
                     );
                     formData.append("packing_name", this.event.packing_name);
                     formData.append("_method", "PUT");
+                    formData.append("sort", this.event.sort);
 
                     if (this.dropzoneFile) {
                         formData.append("thumbnail", this.dropzoneFile);
@@ -278,6 +280,7 @@ export default {
                         "max_order_count",
                         this.event.max_order_count
                     );
+                    formData.append("sort", this.event.sort);
 
                     // Add customer data
                     api.post("/products", formData)
@@ -336,8 +339,9 @@ export default {
                                 <b-card-title
                                     title-tag
                                     class="b-card-title mb-3"
-                                    >Product Information</b-card-title
                                 >
+                                    Product Information
+                                </b-card-title>
                                 <p class="text-muted">
                                     Product Information refers to any
                                     information held by an organisation about
@@ -626,6 +630,23 @@ export default {
                                                 id="productStock"
                                                 placeholder="Enter youtube url"
                                                 v-model="event.youtube_url"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="12">
+                                        <div class="mb-3">
+                                            <label
+                                                for="sort"
+                                                class="form-label"
+                                            >
+                                                Sort
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="sort"
+                                                placeholder="Enter sort"
+                                                v-model="event.sort"
                                             />
                                         </div>
                                     </b-col>

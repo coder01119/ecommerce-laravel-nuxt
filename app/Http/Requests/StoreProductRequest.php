@@ -29,7 +29,7 @@ class StoreProductRequest extends BaseRequest
             "packing_name" => "",
             "short_name" => "nullable",
             "min_order_count" => "integer",
-            "max_order_count" => "integer"
+            "max_order_count" => "integer",
         ];
     }
 
