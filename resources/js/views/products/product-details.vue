@@ -506,6 +506,22 @@ export default {
                                     </b-card-body>
                                 </b-card>
                             </b-col>
+                            <b-col md="4">
+                                <b-card no-body class="border shadow-none mb-0">
+                                    <b-card-body class="p-2">
+                                        <div class="text-center">
+                                            <p
+                                                class="text-muted text-truncate mb-2"
+                                            >
+                                                Sort
+                                            </p>
+                                            <h6 class="fs-lg">
+                                                {{ product?.sort || 0 }}
+                                            </h6>
+                                        </div>
+                                    </b-card-body>
+                                </b-card>
+                            </b-col>
                         </b-row>
 
                         <div
