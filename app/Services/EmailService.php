@@ -3,6 +3,7 @@
 
 namespace App\Services;
 
+use App\Mail\ContactUs;
 use App\Mail\MissingPaymentInvoice;
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
@@ -81,5 +82,12 @@ class EmailService
             default:
                 break;
         }
+    }
+
+    // Send Email To Admin that is from Contact US
+    public function sendContactUsEmail($data)
+    {
+        Mail::to("reserveringen@huurbijdaniek.nl")->send(new ContactUs($data));
+        Log::info("Send ContactUs Mail to reserveringen@huurbijdaniek.nl : "   . json_encode($data));
     }
 }
