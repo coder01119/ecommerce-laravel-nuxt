@@ -7,6 +7,7 @@ use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeValueController;
 use App\Http\Controllers\BundleController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmailController;
@@ -223,6 +224,12 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("items/{order_item}/attributes/attach", "attachAttributeValue");
             Route::post("items/{order_item}/attributes/{attribute_value}/detach", "detachAttributeValue");
+        });
+    });
+
+    Route::prefix("contacts")->group(function () {
+        Route::controller(ContactController::class)->group(function () {
+            Route::post("/", "store");
         });
     });
 
