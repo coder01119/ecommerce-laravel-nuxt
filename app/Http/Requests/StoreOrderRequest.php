@@ -29,8 +29,8 @@ class StoreOrderRequest extends BaseRequest
         return [
             "billing_customer_id.required" => "You forgot to add id of billing customer",
             "shippig_customer_id.required" => "You forgot to add id of shipping customer",
-            "date_start.required" => "You forgot to add id of billing customer",
-            "date_end.required" => "You forgot to add id of shipping customer",
+            "date_start.required" => "You forgot to add start of reservation",
+            "date_end.required" => "You forgot to add end of reservation",
             "status_id.required" => "You forgot to add id of status",
             "billing_customer_id.exists" => "This id is not exists",
             "shippig_customer_id.exists" => "This id is not exists",
