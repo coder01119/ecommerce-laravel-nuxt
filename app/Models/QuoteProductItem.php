@@ -20,7 +20,6 @@ class QuoteProductItem extends Model
         'parent_id',
         'product_id',
         "quantity",
-        "price"
     ];
 
     protected $with = [
