@@ -17,6 +17,8 @@ class UpdateQuoteRequest extends BaseRequest
             'email' => "email",
             "zipcode" => "string",
             "house_number" => "string",
+            "date_start" => "date",
+            "date_end" => "date",
             "phone" => "",
         ];
     }
@@ -25,6 +27,8 @@ class UpdateQuoteRequest extends BaseRequest
     {
         return [
             'email.email' => "Customer`s email have a wrong format",
+            "date_start.date" => "It has to be date",
+            "date_end.date" => "It has to be date",
         ];
     }
 }
