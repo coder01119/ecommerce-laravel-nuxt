@@ -3,14 +3,14 @@ import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
 import Tabs from "../../components/sections/quote/add-quote/tabs.vue";
-import Customer from "../../components/sections/quote/add-quote/Customer.vue";
+import Information from "../../components/sections/quote/add-quote/Information.vue";
 import Products from "../../components/sections/quote/add-quote/Products.vue";
 import api from "../../utils/api";
 
 export default {
     data() {
         return {
-            currentTab: "customer",
+            currentTab: "information",
             quote_id: null,
             quote: null,
             loading: false,
@@ -18,11 +18,11 @@ export default {
 
             tabs: [
                 {
-                    name: "Customer",
-                    slug: "customer",
+                    name: "Information",
+                    slug: "information",
                     icon: "ph-house",
                     dataRequire: true,
-                    component: Customer,
+                    component: Information,
                 },
                 {
                     name: "Products",
@@ -85,7 +85,7 @@ export default {
         Layout,
         PageHeader,
         Products,
-        Customer,
+        Information,
         Tabs,
     },
 };
@@ -117,12 +117,12 @@ export default {
             </b-col>
             <b-col lg="10">
                 <div v-if="!loading">
-                    <Customer
+                    <Information
                         :switchTab="switchTab"
                         :quote="quote"
                         :setQuote="setQuote"
                         :setLoading="setLoading"
-                        v-if="currentTab == 'customer'"
+                        v-if="currentTab == 'information'"
                     />
                     <Products
                         :switchTab="switchTab"
