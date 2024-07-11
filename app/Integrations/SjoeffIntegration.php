@@ -118,6 +118,7 @@ class SjoeffIntegration
         ];
 
         Log::info("Package data: " . json_encode($packageData));
+        Log::info("PackageR data: " . json_encode($packageRData));
 
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $this->accessToken,
