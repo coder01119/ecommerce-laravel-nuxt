@@ -81,7 +81,7 @@ class SjoeffIntegration
                 'name' =>  $order->shippingCustomer->first_name . ' ' . $order->shippingCustomer->last_name,
                 'company_name' => $order->shippingCustomer->company,
                 'address' => [
-                    'address' => $order->shippingCustomer->address_1 . ' ' . $order->shippingCustomer->address_2,
+                    'address' => $order->shippingCustomer->address_1,
                     'country' => "NL",
                     'city' => $order->shippingCustomer->city,
                     'house_number' => $order->shippingCustomer->address_2,
@@ -118,6 +118,7 @@ class SjoeffIntegration
         ];
 
         Log::info("Package data: " . json_encode($packageData));
+        Log::info("PackageR data: " . json_encode($packageRData));
 
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $this->accessToken,
