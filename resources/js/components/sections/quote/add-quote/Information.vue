@@ -13,6 +13,8 @@ export default {
                 phone: "",
                 house_number: "",
                 zipcode: "",
+                date_start: new Date().toISOString().substr(0, 10),
+                date_end: new Date().toISOString().substr(0, 10),
             },
             submitted: false,
             dataEdit: false,
@@ -38,6 +40,8 @@ export default {
                     this.event.email &&
                     this.event.phone &&
                     this.event.house_number &&
+                    this.event.date_start &&
+                    this.event.date_end &&
                     this.event.zipcode
                 ) {
                     const quote = {
@@ -74,6 +78,8 @@ export default {
                     this.event.email &&
                     this.event.phone &&
                     this.event.house_number &&
+                    this.event.date_start &&
+                    this.event.date_end &&
                     this.event.zipcode
                 ) {
                     const quote = {
@@ -116,6 +122,74 @@ export default {
         novalidate
         @submit.prevent="handleSubmit"
     >
+        <b-row>
+            <b-col lg="12">
+                <b-card no-body>
+                    <b-card-body>
+                        <b-row>
+                            <b-col xxl="4">
+                                <b-card-title
+                                    title-tag
+                                    class="b-card-title mb-3"
+                                >
+                                    Information
+                                </b-card-title>
+                                <p class="text-muted">Quote Information</p>
+                            </b-col>
+                            <b-col xxl="8">
+                                <b-row class="mb-3">
+                                    <b-col md="6" class="mb-3">
+                                        <label
+                                            for="date_start"
+                                            class="form-label"
+                                        >
+                                            Date Start
+                                        </label>
+                                        <div>
+                                            <b-form-input
+                                                v-model="event.date_start"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.date_start,
+                                                }"
+                                                id="date_start"
+                                                name="date_start"
+                                                type="date"
+                                                placeholder="Date Start"
+                                            ></b-form-input>
+                                        </div>
+                                    </b-col>
+                                    <b-col md="6" class="mb-3">
+                                        <label
+                                            for="date_end"
+                                            class="form-label"
+                                        >
+                                            Date End
+                                        </label>
+                                        <div>
+                                            <b-form-input
+                                                v-model="event.date_end"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.date_end,
+                                                }"
+                                                id="date_end"
+                                                name="date_end"
+                                                type="date"
+                                                placeholder="Date End"
+                                            ></b-form-input>
+                                        </div>
+                                    </b-col>
+                                </b-row>
+                            </b-col>
+                        </b-row>
+                    </b-card-body>
+                </b-card>
+            </b-col>
+        </b-row>
+
         <b-row>
             <b-col lg="12">
                 <b-card no-body>

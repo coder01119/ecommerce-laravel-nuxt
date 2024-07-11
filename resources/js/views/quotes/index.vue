@@ -194,30 +194,16 @@ export default {
                             >
                                 <thead class="text-muted table-light">
                                     <tr>
-                                        <th scope="col" class="cursor-pointer">
-                                            ID
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            Created Date
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            Name
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            Email
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            House Number
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            Zip Code
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            phone
-                                        </th>
-                                        <th scope="col" class="cursor-pointer">
-                                            Products
-                                        </th>
+                                        <th>ID</th>
+                                        <th>Created Date</th>
+                                        <th>Date Start</th>
+                                        <th>Date End</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>House Number</th>
+                                        <th>Zip Code</th>
+                                        <th>phone</th>
+                                        <th>Products</th>
                                         <th scope="col">Actie</th>
                                     </tr>
                                 </thead>
@@ -237,6 +223,20 @@ export default {
                                             }}
                                             <br />
                                             {{ formatDateHMS(data.created_at) }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                formatShortDateYMD(
+                                                    data.date_start
+                                                )
+                                            }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                formatShortDateYMD(
+                                                    data.date_end
+                                                )
+                                            }}
                                         </td>
                                         <td
                                             class="customer"
