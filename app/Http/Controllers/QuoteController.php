@@ -56,7 +56,9 @@ class QuoteController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'],
             'zipcode' => $validated['zipcode'],
-            'house_number' => $validated['house_number']
+            'house_number' => $validated['house_number'],
+            'date_start' => $validated['date_start'],
+            'date_end' => $validated['date_end'],
         ]);
 
         if (!empty($validated['products']) && is_array($validated['products'])) {
