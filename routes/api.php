@@ -235,7 +235,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix("quotes")->group(function () {
         Route::controller(QuoteController::class)->group(function () {
-            Route::get("/", "index");
+            Route::get("/", "index")->middleware(['quote-token-verify']);
             Route::post("/", "store");
             Route::get("/{quote}", "show");
             Route::put("/{quote}", "update");

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Quote extends Model
 {
@@ -28,6 +29,26 @@ class Quote extends Model
     protected $with = [
         "products",
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($quote) {
+            $quote->generateToken();
+        });
+
+        static::updating(function ($quote) {
+            if(is_null($quote->token)){
+                $quote->generateToken();
+            }
+        });
+    }
+
+    public function generateToken()
+    {
+        $this->token = Str::random(60);
+    }
 
     public function products(): HasMany
     {
