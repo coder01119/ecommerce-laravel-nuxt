@@ -16,7 +16,7 @@ class VerifyQuoteToken
      */
     public function handle(Request $request, Closure $next): Response
     {
-        return response()->json(request()->headers->get('referer'), 401);
+        return response()->json($request->host(), 401);
 
         if($request->getHost() == env("SANCTUM_STATEFUL_DOMAINS"))
         {
