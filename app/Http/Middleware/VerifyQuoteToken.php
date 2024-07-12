@@ -16,13 +16,6 @@ class VerifyQuoteToken
      */
     public function handle(Request $request, Closure $next): Response
     {
-        return response()->json($request->host(), 401);
-
-        if($request->getHost() == env("SANCTUM_STATEFUL_DOMAINS"))
-        {
-            return $next($request);
-        }
-
         $token = $request->query('token');
 
         if (!$token || !Quote::where('token', $token)->exists()) {
