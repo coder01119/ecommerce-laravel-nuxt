@@ -16,6 +16,8 @@ class VerifyQuoteToken
      */
     public function handle(Request $request, Closure $next): Response
     {
+        return response()->json($request->getHost(), 401);
+
         if($request->getHost() == env("SANCTUM_STATEFUL_DOMAINS"))
         {
             return $next($request);
