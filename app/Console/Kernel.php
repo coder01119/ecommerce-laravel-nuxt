@@ -30,7 +30,7 @@ class Kernel extends ConsoleKernel
 
             // If today is Monday, get orders from both Sunday and Monday
             if ($today->isMonday()) {
-                $orders = Order::whereBetween('date_end', [$yesterday->subDay(), $today])
+                $orders = Order::whereBetween('date_end', [$yesterday->subDay(), $yesterday])
                     ->whereNotIn('status_id', [5, 10, 11])
                     ->get();
             } else {
