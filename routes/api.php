@@ -48,6 +48,8 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
+Route::post('/create-quote', [QuoteController::class, 'createQuote']);
+
 Route::webhooks('webhook/sjoeff', 'webhook/sjoeff');
 
 Route::middleware('auth:sanctum')->group(function () {

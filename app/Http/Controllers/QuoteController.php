@@ -103,4 +103,46 @@ class QuoteController extends Controller
 
         return response()->json("Quote is deleted", 201);
     }
+
+    public function createQuote(StoreQuoteRequest $request)
+    {
+        $validated = $request->validated();
+
+        // Create the quote
+        $quote = Quote::create([
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'zipcode' => $validated['zipcode'],
+            'house_number' => $validated['house_number'],
+            'date_start' => $validated['date_start'],
+            'date_end' => $validated['date_end'],
+        ]);
+
+        if (!empty($validated['products']) && is_array($validated['products'])) {
+            // Create quote product items
+            foreach ($validated['products'] as $product) {
+                $quote_item = $quote->products()->create([
+                    'quote_id' => $quote->id,
+                    'parent_id' => null,
+                    'product_id' => $product['product_id'],
+                    'quantity' => $product['quantity'],
+                ]);
+
+                if (!empty($product['children']) && is_array($product['children'])) {
+                    foreach ($product['children'] as $child) {
+                        $quote_item->children()->create([
+                            'quote_id' => $quote->id,
+                            'parent_id' => $quote_item->id,
+                            'product_id' => $child['product_id'],
+                            'quantity' => $child['quantity'],
+                        ]);
+                    }
+                }
+            }
+        }
+
+        return response()->json($quote->load(["products"]), 201);
+    }
 }
