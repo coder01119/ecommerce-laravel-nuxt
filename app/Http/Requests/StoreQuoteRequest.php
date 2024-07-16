@@ -4,6 +4,11 @@ namespace App\Http\Requests;
 
 class StoreQuoteRequest extends BaseRequest
 {
+    public function authorize(): bool
+    {
+        return true;
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
