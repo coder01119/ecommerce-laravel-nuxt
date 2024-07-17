@@ -105,9 +105,11 @@ class EmailController extends Controller
                 $templatePath = 'emails.quote.quote_created';
 
                 if (View::exists($templatePath)) {
-                    $quote = Quote::find(1);
+                    $quote = Quote::find(16);
+
                     $quote->load(["products"]);
 
+                    Log::info('$quote' . json_encode($quote));
                     $template = View::make($templatePath, ['quote' => $quote])->render();
                     return response()->json(['template' => $template]);
                 }
