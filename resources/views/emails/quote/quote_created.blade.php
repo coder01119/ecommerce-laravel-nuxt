@@ -43,7 +43,7 @@
                                     <td class="content">
                                         <h2>Jouw persoonlijke offerte ✅</h2>
 
-                                        <p>Hallo {{ $quote->first_name }},</p>
+                                        <p>Beste {{ $quote->first_name }},</p>
                                         <p>
                                             Bedankt voor je offerte aanvraag voor
                                             {{ \Carbon\Carbon::now()->format('d-m-Y') }}
@@ -72,6 +72,53 @@
                                             </span>
                                         </p>
 
+                                        <p>Je hebt een offerte aangevraagd voor: </p>
+
+                                        <table>
+                                            <tbody>
+                                                @foreach ($quote->products as $item)
+                                                    @if (!$item->product->parent_id)
+                                                        <tr>
+                                                            <td>
+                                                                <p style="margin: 0 0 5px 0;">
+                                                                    @php
+                                                                        $output = $item->quantity . 'x ';
+                                                                        $output .= $item->product->name;
+
+                                                                        $subItems = $quote->products
+                                                                            ->where(
+                                                                                'product.parent_id',
+                                                                                $item->product->id,
+                                                                            )
+                                                                            ->where('quantity', '>', 0);
+
+                                                                        if ($subItems->count() > 0) {
+                                                                            $output .= ' (';
+                                                                            $ind = 0;
+                                                                            foreach ($subItems as $key => $subItem) {
+                                                                                $output .=
+                                                                                    $subItem->quantity .
+                                                                                    ' ' .
+                                                                                    ($subItem->product->short_name ??
+                                                                                        $subItem->product->name);
+                                                                                if ($ind !== $subItems->count() - 1) {
+                                                                                    $output .= ', ';
+                                                                                }
+                                                                                $ind++;
+                                                                            }
+                                                                            $output .= ')';
+                                                                        }
+                                                                    @endphp
+                                                                    {{ $output }}
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+
+                                        <br />
 
                                         <p>Als je nog vragen hebt over onze producten of diensten, kan je altijd contact
                                             opnemen via 085-0600996.</p>
