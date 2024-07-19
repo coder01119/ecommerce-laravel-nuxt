@@ -15,7 +15,8 @@ class StoreCategoryRequest extends BaseRequest
             "parent_id" => "",
             "slug" => "required|string|unique:categories,slug",
             "name" => "required|string",
-            "thumbnail" => "file|image"
+            "thumbnail" => "file|image",
+            "order_website_url" => 'url:http,https|nullable'
         ];
     }
 
@@ -27,6 +28,7 @@ class StoreCategoryRequest extends BaseRequest
             "name.required" => "You forgot to write category`s name",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
+            "order_website_url.url" => "The order url have to be valid url",
         ];
     }
 }

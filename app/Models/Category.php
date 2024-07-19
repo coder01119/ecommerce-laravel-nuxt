@@ -17,7 +17,8 @@ class Category extends Model
         'parent_id',
         'slug',
         'name',
-        'thumbnail'
+        'thumbnail',
+        'order_website_url'
     ];
 
     protected function thumbnail(): Attribute

@@ -26,7 +26,8 @@ class UpdateCategoryRequest extends BaseRequest
                 Rule::unique("categories", "slug")->ignore($category_id)
             ],
             "name" => "string",
-            "thumbnail" => "file|image"
+            "thumbnail" => "file|image",
+            "order_website_url" => 'url:http,https|nullable'
         ];
     }
 
@@ -36,6 +37,7 @@ class UpdateCategoryRequest extends BaseRequest
             'slug.unique' => "This slug is already used",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
+            "order_website_url.url" => "The order url have to be valid url",
         ];
     }
 }
