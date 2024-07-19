@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
@@ -23,11 +24,13 @@ class Quote extends Model
         "zipcode",
         "house_number",
         "date_start",
-        "date_end"
+        "date_end",
+        'category_id'
     ];
 
     protected $with = [
         "products",
+        'category'
     ];
 
     protected static function boot()
@@ -53,5 +56,10 @@ class Quote extends Model
     public function products(): HasMany
     {
         return $this->hasMany(QuoteProductItem::class, "quote_id");
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, "category_id");
     }
 }

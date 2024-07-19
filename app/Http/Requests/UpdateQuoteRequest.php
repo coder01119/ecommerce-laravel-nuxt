@@ -12,6 +12,7 @@ class UpdateQuoteRequest extends BaseRequest
     public function rules(): array
     {
         return [
+            "category_id" => "exists:categories,id|nullable",
             "first_name" => "string",
             "last_name" => "string",
             'email' => "email",
@@ -26,6 +27,7 @@ class UpdateQuoteRequest extends BaseRequest
     public function messages(): array
     {
         return [
+            "category_id.exists" => "The category id is not exists",
             'email.email' => "Customer`s email have a wrong format",
             "date_start.date" => "It has to be date",
             "date_end.date" => "It has to be date",
