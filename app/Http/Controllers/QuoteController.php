@@ -49,6 +49,8 @@ class QuoteController extends Controller
     {
         $validated = $request->validated();
 
+        $validated['quote_number'] = "OFF" . str_pad((Quote::max("id") + 1), 4, '0', STR_PAD_LEFT);
+
         // Create the quote
         $quote = Quote::create([
             'category_id' => $validated['category_id'],
@@ -92,6 +94,10 @@ class QuoteController extends Controller
     {
         $validated = $request->validated();
 
+        if(empty($quote->quote_number)){
+            $validated['quote_number'] = "OFF" . str_pad((Quote::max("id") + 1), 4, '0', STR_PAD_LEFT);
+        }
+
         // Create the quote
         $quote->fill($validated)->save();
 
@@ -108,6 +114,8 @@ class QuoteController extends Controller
     public function createQuote(StoreQuoteRequest $request)
     {
         $validated = $request->validated();
+
+        $validated['quote_number'] = "OFF" . str_pad((Quote::max("id") + 1), 4, '0', STR_PAD_LEFT);
 
         // Create the quote
         $quote = Quote::create([

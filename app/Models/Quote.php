@@ -25,7 +25,8 @@ class Quote extends Model
         "house_number",
         "date_start",
         "date_end",
-        'category_id'
+        'category_id',
+        'quote_number'
     ];
 
     protected $with = [
