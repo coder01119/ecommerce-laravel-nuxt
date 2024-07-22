@@ -7,6 +7,7 @@ use App\Http\Requests\StoreQuoteRequest;
 use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class QuoteController extends Controller
 {
@@ -90,11 +91,21 @@ class QuoteController extends Controller
         return response()->json($quote->load(["products"]), 201);
     }
 
+    public function publish(Quote $quote)
+    {
+        Log::info("Quote is published" . json_encode($quote));
+        $quote->is_published = true;
+        $quote->save();
+
+
+        return response()->json($quote, 201);
+    }
+
     public function update(Quote $quote, UpdateQuoteRequest $request)
     {
         $validated = $request->validated();
 
-        if(empty($quote->quote_number)){
+        if (empty($quote->quote_number)) {
             $validated['quote_number'] = "OFF" . str_pad((Quote::max("id") + 1), 4, '0', STR_PAD_LEFT);
         }
 

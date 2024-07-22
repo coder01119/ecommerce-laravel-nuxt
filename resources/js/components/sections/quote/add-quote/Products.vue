@@ -73,8 +73,23 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
-
-        //
+        publishQuote() {
+            this.setLoading(true);
+            api.post(`/quotes/${this.quote.id}/publish`)
+                .then(({ data }) => {
+                    toast.success("Quote published successfully!");
+                    this.setQuote({
+                        ...this.quote,
+                        is_published: 1,
+                    });
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.setLoading(false);
+                });
+        },
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
@@ -332,6 +347,27 @@ export default {
                 </b-card-body>
             </b-card>
         </b-col>
+
+        <div class="d-flex justify-content-end gap-2 w-100">
+            <b-button
+                type="button"
+                variant="success"
+                class="add-btn ms-auto"
+                @click="publishQuote"
+                v-if="quote.is_published == 0"
+            >
+                Publish
+            </b-button>
+            <router-link :to="`/quotes`">
+                <b-button
+                    type="button"
+                    variant="primary"
+                    class="add-btn ms-auto"
+                >
+                    Go to Quotes
+                </b-button>
+            </router-link>
+        </div>
     </b-row>
 
     <!-- modal Show -->

@@ -12,6 +12,7 @@ export default {
         return {
             currentTab: "information",
             quote_id: null,
+            token: null,
             quote: null,
             loading: false,
             isLoading: false,
@@ -38,13 +39,16 @@ export default {
         if (this.$route.params?.step) {
             this.currentTab = this.$route.params.step;
         }
+
+        // Get token from query string
+        this.token = this.$route.query.token;
     },
     setup() {},
     computed: {},
     watch: {
         quote_id() {
-            if (this.quote_id) {
-                this.getQuote(this.quote_id);
+            if (this.quote_id && this.token) {
+                this.getQuote(this.quote_id, this.token);
             }
         },
 
@@ -57,9 +61,9 @@ export default {
             this.currentTab = tabName;
         },
         switchTab(tabName) {
-            if (tabName == "quote" || this.quote?.id) {
-                this.$router.push(`/quote/${this.quote.id}/edit/${tabName}`);
-            }
+            // if (tabName == "quote" || this.quote?.id) {
+            //     this.$router.push(`/quote/${this.quote.id}/edit/${tabName}`);
+            // }
         },
         setQuote(data) {
             this.quote = data;
@@ -68,10 +72,10 @@ export default {
         setLoading(value) {
             this.isLoading = value;
         },
-        async getQuote(quote_id) {
+        async getQuote(quote_id, token) {
             this.loading = true;
             await api
-                .get(`/quotes/${quote_id}`)
+                .get(`/quotes/${quote_id}?token=${token}`)
                 .then(({ data }) => {
                     this.setQuote(data);
                 })

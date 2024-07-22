@@ -37,6 +37,7 @@ export default {
                 slug: "",
                 parent_id: null,
                 thunbnail: "",
+                order_website_url: "",
             },
             selectedImage: null,
         };
@@ -97,6 +98,12 @@ export default {
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
                     }
+                    if (this.event.order_website_url) {
+                        formData.append(
+                            "order_website_url",
+                            this.event.order_website_url
+                        );
+                    }
 
                     api.post(`/categories/${this.event.id}`, formData)
                         .then(({ data }) => {
@@ -142,6 +149,12 @@ export default {
                     formData.append("slug", this.event.slug);
                     if (this.event.parent_id) {
                         formData.append("parent_id", this.event.parent_id);
+                    }
+                    if (this.event.order_website_url) {
+                        formData.append(
+                            "order_website_url",
+                            this.event.order_website_url
+                        );
                     }
 
                     api.post(`/categories`, formData)
@@ -295,6 +308,14 @@ export default {
                                             <h5 class="fs-sm m-0 mt-1 p-0">
                                                 {{ category.slug }}
                                             </h5>
+                                            <p
+                                                v-if="
+                                                    category.order_website_url
+                                                "
+                                                class="fs-sm m-0 mt-1 p-0"
+                                            >
+                                                {{ category.order_website_url }}
+                                            </p>
                                         </div>
                                     </div>
                                     <div class="d-flex">
@@ -452,7 +473,7 @@ export default {
                 />
             </div>
             <div class="mb-3">
-                <label for="slug-field" class="form-label">Slug</label>
+                <label for="slug-field" class="form-label">Slug *</label>
                 <input
                     type="text"
                     id="slug-field"
@@ -465,7 +486,7 @@ export default {
                 />
             </div>
             <div class="mb-3">
-                <label for="slug-field" class="form-label">Name</label>
+                <label for="slug-field" class="form-label">Name *</label>
                 <input
                     type="text"
                     id="name-field"
@@ -478,9 +499,21 @@ export default {
                 />
             </div>
             <div class="mb-3">
-                <label for="parent-id-field" class="form-label"
-                    >Parent Category</label
-                >
+                <label for="order-website-url-field" class="form-label">
+                    Order Website URL
+                </label>
+                <input
+                    type="text"
+                    id="order-website-url-field"
+                    class="form-control"
+                    placeholder="Enter order website url"
+                    v-model="event.order_website_url"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="parent-id-field" class="form-label">
+                    Parent Category
+                </label>
 
                 <b-form-select
                     class="form-select"
