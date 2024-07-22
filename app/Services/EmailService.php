@@ -9,6 +9,7 @@ use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
 use App\Mail\OrderCreatedAdmin;
 use App\Mail\PickupReady;
+use App\Mail\QuoteCreated;
 use App\Mail\ReturnItems;
 use App\Models\Order;
 use App\Traits\WeFactTrait;
@@ -89,5 +90,20 @@ class EmailService
     {
         Mail::to("reserveringen@huurbijdaniek.nl")->send(new ContactUs($data));
         Log::info("Send ContactUs Mail to reserveringen@huurbijdaniek.nl : "   . json_encode($data));
+    }
+
+    public function sendQuoteEmail($quote, $slug)
+    {
+        // $receiver = $quote->email;
+        $receiver = "be1512t6@gmail.com";
+
+        switch ($slug) {
+            case "quote-created":
+                Mail::to($receiver)->send(new QuoteCreated($quote));
+                Log::info("Send QuoteCreated Mail to " . $receiver . " : "   . json_encode($quote->id));
+                break;
+            default:
+                break;
+        }
     }
 }

@@ -7,6 +7,8 @@ export default {
     data() {
         return {
             event: {
+                category_id: "",
+                quote_number: "",
                 first_name: "",
                 last_name: "",
                 email: "",
@@ -18,23 +20,38 @@ export default {
             },
             submitted: false,
             dataEdit: false,
+            categories: [],
         };
     },
     async mounted() {
         if (this.quote) {
             this.dataEdit = true;
             this.event = this.quote;
+            this.event.date_start = this.event.date_start.substr(0, 10);
+            this.event.date_end = this.event.date_end.substr(0, 10);
         }
+        this.getCategories();
     },
     computed: {},
     watch: {},
     methods: {
+        async getCategories() {
+            api.get(`/categories`)
+                .then(({ data }) => {
+                    this.categories = data;
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
+        },
         handleSubmit() {
-            this.setLoading(true);
             if (this.dataEdit) {
                 this.submitted = true;
                 if (
                     this.submitted &&
+                    this.event.id &&
+                    this.event.quote_number &&
+                    this.event.category_id &&
                     this.event.first_name &&
                     this.event.last_name &&
                     this.event.email &&
@@ -47,6 +64,7 @@ export default {
                     const quote = {
                         ...this.event,
                     };
+                    this.setLoading(true);
 
                     api.put("/quotes/" + this.event.id, quote)
                         .then(async ({ data }) => {
@@ -73,6 +91,8 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
+                    this.event.quote_number &&
+                    this.event.category_id &&
                     this.event.first_name &&
                     this.event.last_name &&
                     this.event.email &&
@@ -85,6 +105,8 @@ export default {
                     const quote = {
                         ...this.event,
                     };
+
+                    this.setLoading(true);
 
                     api.post("/quotes", quote)
                         .then(async ({ data }) => {
@@ -140,10 +162,72 @@ export default {
                                 <b-row class="mb-3">
                                     <b-col md="6" class="mb-3">
                                         <label
+                                            for="quote_number"
+                                            class="form-label"
+                                        >
+                                            Quote Number *
+                                        </label>
+                                        <div>
+                                            <b-form-input
+                                                v-model="event.quote_number"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.quote_number,
+                                                }"
+                                                id="quote_number"
+                                                name="quote_number"
+                                                type="text"
+                                                placeholder="Quote Number"
+                                            ></b-form-input>
+                                        </div>
+                                    </b-col>
+                                    <b-col md="6" class="mb-3">
+                                        <label
+                                            for="category_id"
+                                            class="form-label"
+                                        >
+                                            Category *
+                                        </label>
+                                        <div>
+                                            <b-form-select
+                                                v-model="event.category_id"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.category_id,
+                                                }"
+                                                id="category_id"
+                                                name="category_id"
+                                                placeholder="Select Category"
+                                            >
+                                                <template #first>
+                                                    <b-form-select-option
+                                                        :value="null"
+                                                        disabled
+                                                    >
+                                                        Please select one
+                                                    </b-form-select-option>
+                                                </template>
+
+                                                <b-form-select-option
+                                                    v-for="category in categories"
+                                                    :key="category.id"
+                                                    :value="category.id"
+                                                >
+                                                    {{ category.name }}
+                                                </b-form-select-option>
+                                            </b-form-select>
+                                        </div>
+                                    </b-col>
+                                </b-row>
+                                <b-row class="mb-3">
+                                    <b-col md="6" class="mb-3">
+                                        <label
                                             for="date_start"
                                             class="form-label"
                                         >
-                                            Date Start
+                                            Date Start *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -165,7 +249,7 @@ export default {
                                             for="date_end"
                                             class="form-label"
                                         >
-                                            Date End
+                                            Date End *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -211,7 +295,7 @@ export default {
                                             for="first_name"
                                             class="form-label"
                                         >
-                                            First Name
+                                            First Name *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -233,7 +317,7 @@ export default {
                                             for="last_name"
                                             class="form-label"
                                         >
-                                            Last Name
+                                            Last Name *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -253,7 +337,7 @@ export default {
 
                                     <b-col md="6" class="mb-3">
                                         <label for="email" class="form-label">
-                                            Email
+                                            Email *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -272,7 +356,7 @@ export default {
                                     </b-col>
                                     <b-col md="6" class="mb-3">
                                         <label for="phone" class="form-label">
-                                            Phone
+                                            Phone *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -295,7 +379,7 @@ export default {
                                             for="house_number"
                                             class="form-label"
                                         >
-                                            House Number
+                                            House Number *
                                         </label>
                                         <div>
                                             <b-form-input
@@ -314,7 +398,7 @@ export default {
                                     </b-col>
                                     <b-col md="6" class="mb-3">
                                         <label for="zipcode" class="form-label">
-                                            Zipcode
+                                            Zipcode *
                                         </label>
                                         <div>
                                             <b-form-input

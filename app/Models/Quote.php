@@ -26,7 +26,8 @@ class Quote extends Model
         "date_start",
         "date_end",
         'category_id',
-        'quote_number'
+        'quote_number',
+        'is_published',
     ];
 
     protected $with = [
@@ -43,7 +44,7 @@ class Quote extends Model
         });
 
         static::updating(function ($quote) {
-            if(is_null($quote->token)){
+            if (is_null($quote->token)) {
                 $quote->generateToken();
             }
         });

@@ -242,6 +242,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("/{quote}", "show")->middleware(['quote-token-verify']);
             Route::put("/{quote}", "update");
             Route::delete("/{quote}", "destroy");
+            Route::post("{quote}/publish", "publish");
         });
 
         Route::controller(QuoteProductController::class)->group(function () {

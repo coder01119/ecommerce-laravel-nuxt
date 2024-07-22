@@ -3,6 +3,8 @@
 namespace App\Observers;
 
 use App\Models\Quote;
+use App\Services\EmailService;
+use Illuminate\Support\Facades\Log;
 
 class QuoteObserver
 {
@@ -18,7 +20,14 @@ class QuoteObserver
      */
     public function updated(Quote $quote): void
     {
-        //
+        if ($quote && $quote->is_published) {
+            try {
+                $emailService = new EmailService();
+                $emailService->sendQuoteEmail($quote, "quote-created");
+            } catch (\Throwable $th) {
+                Log::error('Error in sending quote email: ' .  $th->getMessage());
+            }
+        }
     }
 
     /**

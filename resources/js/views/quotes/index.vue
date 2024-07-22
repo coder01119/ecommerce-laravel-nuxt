@@ -122,6 +122,20 @@ export default {
                 return item;
             });
         },
+        publishQuote(quote) {
+            this.isLoading = true;
+            api.post(`/quotes/${quote.id}/publish`)
+                .then(({ data }) => {
+                    toast.success("Quote published successfully!");
+                    this.getQuotes();
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
         filterQuery() {
             this.quotes.current_page = 1;
             this.getQuotes();
@@ -195,6 +209,7 @@ export default {
                                 <thead class="text-muted table-light">
                                     <tr>
                                         <th>ID</th>
+                                        <th>Category</th>
                                         <th>Created Date</th>
                                         <th>Date Start</th>
                                         <th>Date End</th>
@@ -214,6 +229,13 @@ export default {
                                     >
                                         <td class="quote_id">
                                             {{ data.id }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                data.category
+                                                    ? data.category.name
+                                                    : ""
+                                            }}
                                         </td>
                                         <td class="quote_date">
                                             {{
@@ -291,7 +313,7 @@ export default {
                                             >
                                                 <li>
                                                     <router-link
-                                                        :to="`/quote/${data.id}/edit`"
+                                                        :to="`/quote/${data.id}/edit?token=${data.token}`"
                                                         class="btn btn-subtle-primary btn-icon btn-sm"
                                                     >
                                                         <i
@@ -309,6 +331,26 @@ export default {
                                                         "
                                                     >
                                                         <i class="ph-trash"></i>
+                                                    </b-link>
+                                                </li>
+
+                                                <!-- If quote is not published, publish buttion  -->
+                                                <li
+                                                    v-if="
+                                                        data.is_published != 1
+                                                    "
+                                                >
+                                                    <b-link
+                                                        href="javascript: void(0);"
+                                                        class="btn btn-subtle-success btn-icon btn-sm"
+                                                        @click="
+                                                            publishQuote(data)
+                                                        "
+                                                        title="Publish"
+                                                    >
+                                                        <i
+                                                            class="ri-checkbox-circle-fill"
+                                                        ></i>
                                                     </b-link>
                                                 </li>
                                             </ul>

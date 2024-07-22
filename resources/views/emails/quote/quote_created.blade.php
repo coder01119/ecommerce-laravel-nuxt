@@ -53,7 +53,8 @@
 
                                         <p>
                                             Je kan de offerte accepteren via de ze link:
-                                            <a href="#" target="_blank">
+                                            <a href="{{ $quote->category->order_website_url . '?quote_id=' . $quote->id . '&quote_token=' . $quote->token }}"
+                                                target="_blank">
                                                 Accepteer de offerte
                                             </a>
                                         </p>
