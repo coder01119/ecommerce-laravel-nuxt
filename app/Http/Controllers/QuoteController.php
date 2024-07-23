@@ -54,6 +54,7 @@ class QuoteController extends Controller
 
         // Create the quote
         $quote = Quote::create([
+            'quote_number' => $validated['quote_number'],
             'category_id' => $validated['category_id'],
             'first_name' => $validated['first_name'],
             'last_name' => $validated['last_name'],
@@ -128,6 +129,7 @@ class QuoteController extends Controller
 
         // Create the quote
         $quote = Quote::create([
+            'quote_number' => $validated['quote_number'],
             'category_id' => $validated['category_id'],
             'first_name' => $validated['first_name'],
             'last_name' => $validated['last_name'],
