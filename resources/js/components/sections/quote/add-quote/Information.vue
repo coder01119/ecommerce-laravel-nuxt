@@ -91,7 +91,6 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.quote_number &&
                     this.event.category_id &&
                     this.event.first_name &&
                     this.event.last_name &&
@@ -160,7 +159,7 @@ export default {
                             </b-col>
                             <b-col xxl="8">
                                 <b-row class="mb-3">
-                                    <b-col md="6" class="mb-3">
+                                    <b-col md="6" class="mb-3" v-if="dataEdit">
                                         <label
                                             for="quote_number"
                                             class="form-label"
