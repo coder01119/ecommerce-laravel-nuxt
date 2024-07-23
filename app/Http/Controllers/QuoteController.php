@@ -93,10 +93,8 @@ class QuoteController extends Controller
 
     public function publish(Quote $quote)
     {
-        Log::info("Quote is published" . json_encode($quote));
         $quote->is_published = true;
         $quote->save();
-
 
         return response()->json($quote, 201);
     }

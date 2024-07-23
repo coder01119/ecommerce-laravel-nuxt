@@ -94,8 +94,7 @@ class EmailService
 
     public function sendQuoteEmail($quote, $slug)
     {
-        // $receiver = $quote->email;
-        $receiver = "be1512t6@gmail.com";
+        $receiver = $quote->email;
 
         switch ($slug) {
             case "quote-created":

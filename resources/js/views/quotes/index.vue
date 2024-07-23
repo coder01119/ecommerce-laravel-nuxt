@@ -209,6 +209,7 @@ export default {
                                 <thead class="text-muted table-light">
                                     <tr>
                                         <th>ID</th>
+                                        <th>Quote Number</th>
                                         <th>Category</th>
                                         <th>Created Date</th>
                                         <th>Date Start</th>
@@ -229,6 +230,9 @@ export default {
                                     >
                                         <td class="quote_id">
                                             {{ data.id }}
+                                        </td>
+                                        <td>
+                                            {{ data.quote_number }}
                                         </td>
                                         <td>
                                             {{

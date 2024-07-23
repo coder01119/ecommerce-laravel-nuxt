@@ -61,7 +61,8 @@
 
                                         <p>
                                             Wil je deze toch nog iets aanpassen?
-                                            <a href="#" target="_blank">
+                                            <a href="{{ 'https://huurnu.nl/quote/adjust?quote_id=' . $quote->id . '&quote_token=' . $quote->token }}"
+                                                target="_blank">
                                                 Offerte zelf aanpassen
                                             </a>
                                         </p>
