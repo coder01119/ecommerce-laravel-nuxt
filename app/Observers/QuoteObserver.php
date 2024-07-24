@@ -20,7 +20,10 @@ class QuoteObserver
      */
     public function updated(Quote $quote): void
     {
-        if ($quote && $quote->is_published) {
+        if (
+            $quote && $quote->is_published &&
+            $quote->isDirty('is_published')
+        ) {
             try {
                 $emailService = new EmailService();
                 $emailService->sendQuoteEmail($quote, "quote-created");
