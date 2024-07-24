@@ -65,8 +65,10 @@
                                                 Heb je de box bij ons op locatie opgehaald?
                                             </span>
                                             <br />
-                                            → Graag een halfuur voordat je op onze locatie komt om in te leveren, even
-                                            bellen naar 085-0600996, zodat wij kunnen zorgen dat er iemand aanwezig is.
+                                            → Graag voordat je komt een terugbreng afspraak plannen in onze agenda, dit
+                                            kan via onderstaande link:
+                                            <a href="https://koalendar.com/e/afhalen-bij-huurbijdanieknl"
+                                                target="_blank">https://koalendar.com/e/afhalen-bij-huurbijdanieknl</a>
                                         </p>
 
                                         <p>
