@@ -231,7 +231,7 @@ trait WeFactTrait
             $output .= $item->product->name;
 
             $subItems = $order->items
-                ->where('product.parent_id', $item->product->id)
+                ->where('parent_id', $item->id)
                 ->where('quantity', '>', 0);
 
             if ($subItems->count() > 0) {
