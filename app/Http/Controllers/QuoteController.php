@@ -164,6 +164,8 @@ class QuoteController extends Controller
             }
         }
 
+        $this->publish($quote);
+
         return response()->json($quote->load(["products"]), 201);
     }
 }
