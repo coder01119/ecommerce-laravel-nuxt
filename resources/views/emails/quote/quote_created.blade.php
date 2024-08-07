@@ -79,7 +79,7 @@
                                         <table>
                                             <tbody>
                                                 @foreach ($quote->products as $item)
-                                                    @if (!$item->product->parent_id)
+                                                    @if (!$item->product->parent_id && $item->quantity > 0)
                                                         <tr>
                                                             <td>
                                                                 <p style="margin: 0 0 5px 0;">
@@ -127,7 +127,7 @@
 
                                         <p>
                                             Met vriendelijke groet,<br />
-                                            Team HuurbijDaniek.nl
+                                            Team HuurNu.nl
                                         </p>
 
                                     </td>

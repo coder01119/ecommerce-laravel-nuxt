@@ -61,9 +61,11 @@ export default {
             this.currentTab = tabName;
         },
         switchTab(tabName) {
-            // if (tabName == "quote" || this.quote?.id) {
-            //     this.$router.push(`/quote/${this.quote.id}/edit/${tabName}`);
-            // }
+            if (tabName == "quote" || this.quote?.id) {
+                this.$router.push(
+                    `/quote/${this.quote.id}/edit/${tabName}?token=${this.token}`
+                );
+            }
         },
         setQuote(data) {
             this.quote = data;
