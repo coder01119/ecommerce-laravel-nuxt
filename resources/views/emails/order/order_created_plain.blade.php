@@ -21,4 +21,4 @@ Jouw reserverlng {{ $order->order_number }}
 De factuur kan je vinden in de bijlage van deze mail.
 Als er nog vragen zijn kan je ons altijd bereiken op 085-0600996.
 Met vriendelijke groet,
-Team HuurbijDaniek
+Team Huurnu.nl
