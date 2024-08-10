@@ -150,7 +150,7 @@ class APIController extends Controller
     public function create_token(Request $request){
         if(Auth::attempt(['email' => $request->email, 'password' => $request->password])){
             $user = Auth::user();
-            $success['token'] = $user->createToken("Huurbijdaniek")->plainTextToken;
+            $success['token'] = $user->createToken("Huurnu.nl")->plainTextToken;
             $success['name'] = $user->name;
             $success['message'] = 'User login successful';
 

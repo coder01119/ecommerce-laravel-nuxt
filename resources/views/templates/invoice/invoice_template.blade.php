@@ -168,7 +168,7 @@
                         width="362" height="95" />
                 </td>
                 <td>
-                    <p class="s1">Huurbijdaniek.nl</p>
+                    <p class="s1">Huurnu.nl.nl</p>
                     <p>A de Graaflaan 5</p>
                     <p>2481KL Woubrugge</p>
                     <p>Telefoonnummer: 085-0600 996</p>

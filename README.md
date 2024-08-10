@@ -49,10 +49,10 @@ Pick point POST NL:
 1 Verzendlabel(s)
 1 Tyraps voldoende voor elke kist
 
-Afhalen bij Huurbijdaniek:
+Afhalen bij Huurnu.nl:
 1 Tyraps voldoende voor elke kist
 
-Laten Bezorgen door Huurbijdaniek:
+Laten Bezorgen door Huurnu.nl:
 1 Tyraps voldoende voor elke kist
 
 ### Packing Slip

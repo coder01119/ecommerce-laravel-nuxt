@@ -104,7 +104,7 @@ class SjoeffIntegration
                 'phone_number' => "085-0600996",
                 'email' => "pakketten@huurbijdaniek.nl",
                 'name' =>  "Daniek de Groot",
-                'company_name' => 'Huurbijdaniek.nl',
+                'company_name' => 'Huurnu.nl.nl',
                 'address' => [
                     'address' => "A de Graaflaan",
                     'country' => "NL",
