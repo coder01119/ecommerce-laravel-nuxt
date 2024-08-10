@@ -54,7 +54,7 @@ export default {
 &lt;!DOCTYPE html&gt;
 &lt;html&gt;
     &lt;head&gt;
-        &lt;title&gt;HuurbijDaniek - Responsive Admin Dashboard Template&lt;/title&gt;
+        &lt;title&gt;Huurnu.nl - Responsive Admin Dashboard Template&lt;/title&gt;
     &lt;/head&gt;
     &lt;body&gt;
         &lt;div&gt;

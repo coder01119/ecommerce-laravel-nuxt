@@ -140,7 +140,7 @@
                                         <p>De factuur kan je vinden in de bijlage van deze mail.</p>
                                         <p>Als er nog vragen zijn kan je ons altijd bereiken op 085-0600996.</p>
                                         <p>Met vriendelijke groet,</p>
-                                        <p>Team HuurbijDaniek</p>
+                                        <p>Team Huurnu.nl</p>
 
                                     </td>
                                 </tr>

@@ -69,7 +69,7 @@ export default {
                                                         Welcome to
                                                         <span
                                                             class="text-primary ms-1"
-                                                            >HuurbijDaniek</span
+                                                            >Huurnu.nl</span
                                                         >
                                                     </div>
                                                 </div>

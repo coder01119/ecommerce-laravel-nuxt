@@ -104,7 +104,7 @@ Array
     [recipient] = Array
         (
             [email] = pakketten@huurbijdaniek.nl
-            [company_name] = Huurbijdaniek.nl
+            [company_name] = Huurnu.nl.nl
             [name] = Daniek de Groot
             [phone_number] = 085-0600996
             [address] = Array
