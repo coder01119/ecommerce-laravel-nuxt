@@ -94,7 +94,7 @@
                                             </p>
                                             <p>
                                                 Met vriendelijke groet,<br />
-                                                Team HuurbijDaniek.nl
+                                                Team Huurnu.nl
                                             </p>
                                         </td>
                                     </tr>
@@ -171,7 +171,7 @@
                                             </p>
                                             <p>
                                                 Met vriendelijke groet,<br />
-                                                Team HuurbijDaniek.nl
+                                                Team Huurnu.nl
                                             </p>
                                         </td>
                                     </tr>

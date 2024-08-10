@@ -24,4 +24,4 @@ verzendlabel heen en breng het pakket terug naar een PostNL-punt naar keuze.
 Wij wensen je alvast een geslaagde activiteit toe!
 
 Met vriendelijke groet,
-Team HuurbijDaniek.nl
+Team Huurnu.nl

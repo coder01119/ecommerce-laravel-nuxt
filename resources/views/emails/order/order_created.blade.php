@@ -41,7 +41,7 @@
                             <table>
                                 <tr>
                                     <td class="content">
-                                        <h2>Je bestelling bij HuurbijDaniek.nl is ontvangen✅</h2>
+                                        <h2>Je bestelling bij Huurnu.nl is ontvangen✅</h2>
 
                                         <p>Hallo {{ $order->billingCustomer->first_name }},</p>
                                         <p>

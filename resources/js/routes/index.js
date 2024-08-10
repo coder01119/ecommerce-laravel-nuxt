@@ -1122,7 +1122,7 @@ const router = createRouter({
 router.beforeEach(async (routeTo, routeFrom, next) => {
     // set title name
     if (routeTo.meta.title != undefined) {
-        document.title = routeTo.meta.title + " | HuurbijDaniek.nl Admin";
+        document.title = routeTo.meta.title + " | Huurnu.nl Admin";
     }
 
     const authRequired = routeTo.matched.some(

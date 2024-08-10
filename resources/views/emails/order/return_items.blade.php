@@ -94,7 +94,7 @@
                                             Heb je nog vragen? Dan kan je ons altijd direct bereiken op 085-0600996.
                                         </p>
 
-                                        <p>Met vriendelijke groet,<br />Team HuurbijDaniek.nl</p>
+                                        <p>Met vriendelijke groet,<br />Team Huurnu.nl</p>
 
                                     </td>
                                 </tr>

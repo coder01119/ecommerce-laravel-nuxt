@@ -9,4 +9,4 @@ Please note: We are closed on Saturdays and Sundays.
 We wish you a successful event!
 
 Best regards,
-Team HuurbijDaniek.nl
+Team Huurnu.nl
