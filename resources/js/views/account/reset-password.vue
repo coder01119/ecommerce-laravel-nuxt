@@ -195,7 +195,7 @@ export default {
                                                         Welcome to
                                                         <span
                                                             class="text-primary ms-1"
-                                                            >HuurbijDaniek.nl</span
+                                                            >Huurnu.nl</span
                                                         >
                                                     </div>
                                                 </div>
@@ -286,9 +286,7 @@ export default {
                                                 class="text-white opacity-75 mb-0 mt-3"
                                             >
                                                 &copy;
-                                                {{
-                                                    new Date().getFullYear()
-                                                }}
+                                                {{ new Date().getFullYear() }}
                                                 Steex. Crafted with
                                                 <i
                                                     class="mdi mdi-heart text-danger"

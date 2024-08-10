@@ -56,7 +56,7 @@
 
                                         <p>Let op: Wij zijn zaterdag en zondag gesloten.</p>
                                         <p>Wij wensen je alvast een geslaagde activiteit toe! </p>
-                                        <p>Met vriendelijke groet,<br />Team HuurbijDaniek.nl</p>
+                                        <p>Met vriendelijke groet,<br />Team Huurnu.nl</p>
                                     </td>
                                 </tr>
                             </table>

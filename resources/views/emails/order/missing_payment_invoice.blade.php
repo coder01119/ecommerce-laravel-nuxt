@@ -53,7 +53,7 @@
                                         <p>Met vriendelijke groet,</p>
                                         <p>
                                             Daniek de Groot<br />
-                                            Team HuurbijDaniek.nl
+                                            Team Huurnu.nl
                                         </p>
                                     </td>
                                 </tr>

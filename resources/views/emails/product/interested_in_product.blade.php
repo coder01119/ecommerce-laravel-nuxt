@@ -61,7 +61,7 @@
                                         <br />
                                         <p>
                                             Met vriendelijke groet,<br />
-                                            Eigenaar HuurbijDaniek.nl<br />
+                                            Eigenaar Huurnu.nl<br />
                                             Daniek de Groot
                                         </p>
 

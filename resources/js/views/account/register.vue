@@ -194,7 +194,7 @@ export default {
                                                         Welcome to
                                                         <span
                                                             class="text-primary ms-1"
-                                                            >HuurbijDaniek.nl
+                                                            >Huurnu.nl
                                                             Admin</span
                                                         >
                                                     </div>
@@ -287,11 +287,11 @@ export default {
                                             >
                                                 &copy;
                                                 {{ new Date().getFullYear() }}
-                                                HuurbijDaniek.nl. Crafted with
+                                                Huurnu.nl. Crafted with
                                                 <i
                                                     class="mdi mdi-heart text-danger"
                                                 ></i>
-                                                by HuurbijDaniek.nl
+                                                by Huurnu.nl
                                             </p>
                                         </div>
                                     </b-card-body>
@@ -308,8 +308,8 @@ export default {
                                                 Create your free account
                                             </h5>
                                             <p class="text-muted">
-                                                Get your free HuurbijDaniek.nl
-                                                account now
+                                                Get your free Huurnu.nl account
+                                                now
                                             </p>
                                         </div>
                                         <div class="p-2 mt-3">
