@@ -25,7 +25,6 @@ class UpdateOrderRequest extends BaseRequest
             "date_start" => "date",
             "date_end" => "date",
             "status_id" => "exists:orders_statuses,id",
-            "order_number" => "",
             "invoice_number" => [
                 "nullable",
                 Rule::unique("orders", "invoice_number")->ignore($order_id),
