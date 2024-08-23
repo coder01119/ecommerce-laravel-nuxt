@@ -26,6 +26,7 @@ class StoreQuoteRequest extends BaseRequest
             "phone" => "required",
             "date_start" => "required|date",
             "date_end" => "required|date",
+            "recaptcha_key" => "required|string",
             "products" => "array",
             "products.*.product_id" => "required|integer",
             "products.*.quantity" => "required|integer",
