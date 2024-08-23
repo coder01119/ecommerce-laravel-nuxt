@@ -125,6 +125,14 @@ class QuoteController extends Controller
     {
         $validated = $request->validated();
 
+        $recaptcha = new \ReCaptcha\ReCaptcha("6LeOeiIqAAAAAJU8wUO7btG3JWZxQGa-DBMC8hZT");
+        $recaptcha_resp = $recaptcha->verify($validated['recaptcha_key'], $_SERVER['REMOTE_ADDR']);
+
+        if(!$recaptcha_resp->isSuccess())
+            return response()->json(array(
+                "error" => "Recaptcha is not authorized"
+            ), 401);
+
         $validated['quote_number'] = "OFF" . str_pad((Quote::max("id") + 1), 4, '0', STR_PAD_LEFT);
 
         // Create the quote
