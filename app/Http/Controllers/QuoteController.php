@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use PDO;
 
 class QuoteController extends Controller
 {
@@ -159,14 +160,30 @@ class QuoteController extends Controller
                     'quantity' => $product['quantity'],
                 ]);
 
+                if(isset($validated['attributes']) && !empty($validated['attributes'])){
+                    foreach($validated['attributes'] as $attr){
+                        $quote_item->attributesValues()->create([
+                            'attribute_value_id' => $attr['attribute_value_id'],
+                        ]);
+                    }
+                }
+
                 if (!empty($product['children']) && is_array($product['children'])) {
                     foreach ($product['children'] as $child) {
-                        $quote_item->children()->create([
+                        $child_quote_item = $quote_item->children()->create([
                             'quote_id' => $quote->id,
                             'parent_id' => $quote_item->id,
                             'product_id' => $child['product_id'],
                             'quantity' => $child['quantity'],
                         ]);
+
+                        if(isset($child['attributes']) && !empty($child['attributes'])){
+                            foreach($child['attributes'] as $attr){
+                                $child_quote_item->attributesValues()->create([
+                                    'attribute_value_id' => $attr['attribute_value_id'],
+                                ]);
+                            }
+                        }        
                     }
                 }
             }

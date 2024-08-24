@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class QuoteProductItem extends Model
@@ -45,5 +46,10 @@ class QuoteProductItem extends Model
     public function quote(): BelongsTo
     {
         return $this->belongsTo(Product::class, "quote_id");
+    }
+
+    public function attributesValues(): BelongsToMany
+    {
+        return $this->belongsToMany(AttributeValue::class, "quote_item_attribute_value", "quote_item_id")->withTimestamps();
     }
 }
