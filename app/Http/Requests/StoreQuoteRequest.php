@@ -30,9 +30,13 @@ class StoreQuoteRequest extends BaseRequest
             "products" => "array",
             "products.*.product_id" => "required|integer",
             "products.*.quantity" => "required|integer",
+            "products.*.attributes" => "array",
+            "products.*.attributes.*.attribute_value_id" => "required|integer|exists:id,attributes_values",
             "products.*.children" => "array",
             "products.*.children.*.product_id" => "required|integer",
             "products.*.children.*.quantity" => "required|integer",
+            "products.*.children.*.attributes" => "array",
+            "products.*.children.*.attributes.*.attribute_value_id" => "required|integer|exists:id,attributes_values",
         ];
     }
 
