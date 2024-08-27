@@ -682,7 +682,8 @@ class OrderController extends Controller
                                 "order_number" => $order["number"],
                                 "created_at" => $order['created_at'],
                                 "is_published" => 0,
-                                "order_note" => $order['order_note']
+                                "order_note" => $order['order_note'],
+                                "order_note" => $order['ip_address']
                             ]);
 
                             if (!empty($order_object)) {
