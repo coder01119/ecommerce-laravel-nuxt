@@ -16,6 +16,7 @@ class StoreOrderRequest extends BaseRequest
             "shipping_customer_id" => "required|exists:customers,id",
             "date_start" => "required|date",
             "date_end" => "required|date",
+            "order_number" => "nullable",
             "status_id" => "required|exists:orders_statuses,id",
             "invoice_number" => "unique:orders,invoice_number|nullable",
             "order_note" => "",

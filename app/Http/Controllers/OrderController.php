@@ -198,18 +198,20 @@ class OrderController extends Controller
             $validated['invoice_number'] = Order::withTrashed()->max("invoice_number") + 1;
         }
 
-        $max_order_number = Order::withTrashed()->get()->sort(function ($a, $b) {
-            preg_match("/([0-9]+)/", $a->order_number, $a_order_number);
-            preg_match("/([0-9]+)/", $b->order_number, $b_order_number);
+        if (!$request->exists("order_number") || empty($validated['order_number'])) {
+            $max_order_number = Order::withTrashed()->get()->sort(function ($a, $b) {
+                preg_match("/([0-9]+)/", $a->order_number, $a_order_number);
+                preg_match("/([0-9]+)/", $b->order_number, $b_order_number);
 
-            $a_order_number = intval($a_order_number[0]);
-            $b_order_number = intval($b_order_number[0]);
+                $a_order_number = intval($a_order_number[0]);
+                $b_order_number = intval($b_order_number[0]);
 
-            if ($a_order_number == $b_order_number) {
-                return 0;
-            }
-            return ($a_order_number < $b_order_number) ? -1 : 1;
-        })->last()->order_number;
+                if ($a_order_number == $b_order_number) {
+                    return 0;
+                }
+                return ($a_order_number < $b_order_number) ? -1 : 1;
+            })->last()->order_number;
+        }
 
         preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
         $max_order_number = intval($max_order_number[0]);
