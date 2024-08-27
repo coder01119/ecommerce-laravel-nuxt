@@ -19,7 +19,8 @@ class StoreOrderRequest extends BaseRequest
             "status_id" => "required|exists:orders_statuses,id",
             "invoice_number" => "unique:orders,invoice_number|nullable",
             "order_note" => "",
-            "coupon_id" => "exists:coupons,id|nullable"
+            "coupon_id" => "exists:coupons,id|nullable",
+            "ip_address" => "ip"
         ];
     }
 

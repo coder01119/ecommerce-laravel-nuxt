@@ -426,7 +426,6 @@ export default {
                                         <th>Zipcode</th>
                                         <th>Phone Number</th>
                                         <th>Company</th>
-                                        <th>IP Address</th>
                                         <th>Joined At</th>
                                         <th>Action</th>
                                     </tr>
