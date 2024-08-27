@@ -211,12 +211,12 @@ class OrderController extends Controller
                 }
                 return ($a_order_number < $b_order_number) ? -1 : 1;
             })->last()->order_number;
+
+            preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
+            $max_order_number = intval($max_order_number[0]);
+
+            $validated['order_number'] = "H" . ($max_order_number + 1);
         }
-
-        preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
-        $max_order_number = intval($max_order_number[0]);
-
-        $validated['order_number'] = "H" . ($max_order_number + 1);
 
         $order = Order::create($validated);
 
