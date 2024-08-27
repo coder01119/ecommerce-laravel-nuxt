@@ -23,8 +23,6 @@ class CustomerController extends Controller
     {
         $validated = $request->validated();
 
-        $validated['ip_address'] = $request->ip();
-
         $customer = Customer::firstOrCreate($validated);
         return response()->json($customer, 201);
     }

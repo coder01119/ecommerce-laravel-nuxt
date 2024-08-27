@@ -22,6 +22,7 @@ class StoreCustomerRequest extends BaseRequest
             'state' => "string|nullable",
             'company' => "string|nullable",
             'phone' => 'required',
+            'ip_address' => 'string|ip'
         ];
     }
 
