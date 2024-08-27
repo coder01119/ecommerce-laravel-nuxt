@@ -24,6 +24,7 @@ class UpdateOrderRequest extends BaseRequest
             "shipping_customer_id" => "exists:customers,id",
             "date_start" => "date",
             "date_end" => "date",
+            "order_number" => "",
             "status_id" => "exists:orders_statuses,id",
             "invoice_number" => [
                 "nullable",
