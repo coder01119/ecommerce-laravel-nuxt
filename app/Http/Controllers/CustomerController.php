@@ -22,6 +22,9 @@ class CustomerController extends Controller
     public function store(StoreCustomerRequest $request)
     {
         $validated = $request->validated();
+
+        $validated['ip_address'] = $request->ip();
+
         $customer = Customer::firstOrCreate($validated);
         return response()->json($customer, 201);
     }
