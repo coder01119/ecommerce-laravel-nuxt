@@ -23,8 +23,7 @@ class Customer extends Model
         'zipcode',
         'note',
         'company',
-        'wefact_debtor_code',
-        'ip_address'
+        'wefact_debtor_code'
     ];
 
     protected $appends = [
