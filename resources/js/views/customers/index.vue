@@ -426,6 +426,7 @@ export default {
                                         <th>Zipcode</th>
                                         <th>Phone Number</th>
                                         <th>Company</th>
+                                        <th>IP Address</th>
                                         <th>Joined At</th>
                                         <th>Action</th>
                                     </tr>
@@ -485,6 +486,7 @@ export default {
                                             {{ data.phone }}
                                         </td>
                                         <td>{{ data.company }}</td>
+                                        <td>{{ data.ip_address }}</td>
                                         <td class="date">
                                             {{
                                                 formatDateYMD(
