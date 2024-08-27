@@ -26,7 +26,8 @@ class Order extends Model
         "order_number",
         "invoice_number",
         "order_note",
-        "created_at"
+        "created_at",
+        "ip_address"
     ];
 
     protected $with = [
