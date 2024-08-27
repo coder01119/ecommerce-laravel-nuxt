@@ -31,6 +31,7 @@ trait OrderTrait
                             "date_end" => $data[24],
                             "status_id" => $data[30],
                             "created_at" => $data[31],
+                            "ip_address" => $data[36],
                             "order_note" => json_decode($data[22]),
                             "billing_data" => array(
                                 'first_name' => $data[2],
