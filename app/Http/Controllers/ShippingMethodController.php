@@ -43,7 +43,7 @@ class ShippingMethodController extends Controller
 
         $address = (!empty($request['address'])) ? $request['address'] : "";
 
-        $total = $this->costCalculation($shipping_cost_str, collect($request['cart_items']), $address);
+        $total = $this->costCalculation($shipping_cost_str, collect($request['cart_items']), $address, $request['cart_total']);
 
         return response()->json($total, 200);
     }
