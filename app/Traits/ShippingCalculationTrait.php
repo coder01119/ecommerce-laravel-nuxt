@@ -32,7 +32,7 @@ trait ShippingCalculationTrait
         return $element->distance() / 1000;
     }
 
-    public function order_weight_rounded(Collection $order_items)
+    public function orderWeightRounded(Collection $order_items)
     {
         if($order_items->isEmpty())
             return 1;
@@ -50,7 +50,7 @@ trait ShippingCalculationTrait
         return ceil($order_weight) < 1 ? 1 : ceil($order_weight);
     }
 
-    public function costCalculation(string $formula, $order_items = null, string $address = "")
+    public function costCalculation(string $formula, $order_items = null, string $address = "", float $order_total = 0.0)
     {
         $stringCalc = new StringCalc();
 
@@ -63,9 +63,15 @@ trait ShippingCalculationTrait
         }
 
         if (str_contains($formula, "[order_weight_rounded]")) {
-            $order_weight = $this->order_weight_rounded($order_items);
+            $order_weight = $this->orderWeightRounded($order_items);
 
             $current_formula = str_replace('[order_weight_rounded]', $order_weight, $current_formula);
+        }
+
+        if (str_contains($formula, "[order_total_rounded]")) {
+            $order_total = ceil($order_total / 100) * 100;
+
+            $current_formula = str_replace('[order_total_rounded]', $order_total, $current_formula);
         }
 
         return $stringCalc->calculate($current_formula);

@@ -15,6 +15,7 @@ class CalculateShippingCostRequest extends BaseRequest
     {
         return [
             "address" => "string",
+            "cart_total" => "numeric",
             "cart_items" => "array",
             "cart_items.*.product_id" => "exists:products,id",
             "cart_items.*.quantity" => "integer"
@@ -25,6 +26,7 @@ class CalculateShippingCostRequest extends BaseRequest
     {
         return [
             "cart_items.array" => "The cart_items have to be array",
+            "cart_total.numeric" => "The cart total have to be numeric",
             "cart_items.*.product_id.exists" => "Some product id is not exists",
             "cart_items.*.quantity.integer" => "Some quantity is not integer",
         ];

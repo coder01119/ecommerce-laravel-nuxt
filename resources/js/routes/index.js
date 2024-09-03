@@ -225,6 +225,12 @@ const routes = [
         component: () => import("../views/products/product-details.vue"),
     },
     {
+        path: "/handle-order",
+        name: "Handle Order",
+        meta: { title: "Handle Order", authRequired: true },
+        component: () => import("../views/pages/handle-order.vue"),
+    },
+    {
         path: "/product/add",
         name: "",
         meta: { title: "Add Product", authRequired: true },

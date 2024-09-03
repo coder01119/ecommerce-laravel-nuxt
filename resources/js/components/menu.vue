@@ -410,6 +410,15 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/handle-order" class="nav-link menu-link">
+                    <i class="ph ph-hand"></i>
+                    <span data-key="t-handle-order">{{
+                        $t("t-handle-order")
+                    }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <router-link to="/quotes" class="nav-link menu-link">
                     <i class="ph ph-article"></i>
                     <span data-key="t-quotes">{{ $t("t-quotes") }}</span>
