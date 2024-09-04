@@ -841,6 +841,9 @@ export default {
                                             />
                                         </th>
                                         <th scope="col" class="cursor-pointer">
+                                            Origin
+                                        </th>
+                                        <th scope="col" class="cursor-pointer">
                                             Betaling
                                         </th>
                                         <th scope="col" class="cursor-pointer">
@@ -1004,6 +1007,9 @@ export default {
                                                     }})
                                                 </small>
                                             </span>
+                                        </td>
+                                        <td class="origin">
+                                            {{ data.origin }}
                                         </td>
                                         <td class="paid text-center">
                                             <PaymentStatusSwitcherDropdown
