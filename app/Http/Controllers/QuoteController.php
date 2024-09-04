@@ -139,6 +139,7 @@ class QuoteController extends Controller
             ), 401);
 
         $validated['quote_number'] = "OFF" . str_pad((Quote::max("id") + 1), 4, '0', STR_PAD_LEFT);
+        $validated['origin'] = $request->header("Referer");
 
         // Create the quote
         $quote = Quote::create([
