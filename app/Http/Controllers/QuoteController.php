@@ -32,6 +32,9 @@ class QuoteController extends Controller
             });
         }
 
+
+        $quotes = $quotes->orderBy('created_at', 'desc');
+
         if ($request->exists("limit")) {
             $quotes = $quotes->paginate($request->get("limit"));
         } else {
@@ -129,7 +132,7 @@ class QuoteController extends Controller
         $recaptcha = new \ReCaptcha\ReCaptcha("6LeOeiIqAAAAAJU8wUO7btG3JWZxQGa-DBMC8hZT");
         $recaptcha_resp = $recaptcha->verify($validated['recaptcha_key'], $_SERVER['REMOTE_ADDR']);
 
-        if(!$recaptcha_resp->isSuccess())
+        if (!$recaptcha_resp->isSuccess())
             return response()->json(array(
                 "error" => "Recaptcha is not authorized"
             ), 401);
@@ -160,8 +163,8 @@ class QuoteController extends Controller
                     'quantity' => $product['quantity'],
                 ]);
 
-                if(isset($validated['attributes']) && !empty($validated['attributes'])){
-                    foreach($validated['attributes'] as $attr){
+                if (isset($validated['attributes']) && !empty($validated['attributes'])) {
+                    foreach ($validated['attributes'] as $attr) {
                         $quote_item->attributesValues()->create([
                             'attribute_value_id' => $attr['attribute_value_id'],
                         ]);
@@ -177,13 +180,13 @@ class QuoteController extends Controller
                             'quantity' => $child['quantity'],
                         ]);
 
-                        if(isset($child['attributes']) && !empty($child['attributes'])){
-                            foreach($child['attributes'] as $attr){
+                        if (isset($child['attributes']) && !empty($child['attributes'])) {
+                            foreach ($child['attributes'] as $attr) {
                                 $child_quote_item->attributesValues()->create([
                                     'attribute_value_id' => $attr['attribute_value_id'],
                                 ]);
                             }
-                        }        
+                        }
                     }
                 }
             }
