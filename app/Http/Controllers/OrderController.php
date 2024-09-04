@@ -215,6 +215,7 @@ class OrderController extends Controller
         $max_order_number = intval($max_order_number[0]);
 
         $validated['order_number'] = "H" . ($max_order_number + 1);
+        $validated['origin'] = $request->httpHost();
 
         $order = Order::create($validated);
 
