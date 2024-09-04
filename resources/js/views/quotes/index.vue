@@ -220,6 +220,7 @@ export default {
                                         <th>Zip Code</th>
                                         <th>phone</th>
                                         <th>Products</th>
+                                        <th>Origin</th>
                                         <th scope="col">Actie</th>
                                     </tr>
                                 </thead>
@@ -310,6 +311,9 @@ export default {
                                                     </small>
                                                 </p>
                                             </div>
+                                        </td>
+                                        <td>
+                                            {{ data.origin }}
                                         </td>
                                         <td>
                                             <ul

@@ -28,6 +28,7 @@ class Quote extends Model
         'category_id',
         'quote_number',
         'is_published',
+        'origin'
     ];
 
     protected $with = [

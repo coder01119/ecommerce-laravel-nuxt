@@ -96,7 +96,7 @@ export default {
             <b-col lg="7">
                 <b-row class="mb-4">
                     <b-col sm="12">
-                        <h4>Eneter order number</h4>
+                        <h4>Enter order number</h4>
                         <b-form autocomplete="off" novalidate>
                             <div class="position-relative" ref="searchOrder">
                                 <b-form-input
