@@ -215,7 +215,10 @@ class OrderController extends Controller
         $max_order_number = intval($max_order_number[0]);
 
         $validated['order_number'] = "H" . ($max_order_number + 1);
-        $validated['origin'] = $_SERVER['REMOTE_HOST'] ?? gethostbyaddr($_SERVER["REMOTE_ADDR"]);
+
+        if (!$request->exists("origin") || empty($validated['origin'])) {
+            $validated['origin'] = $_SERVER['REMOTE_HOST'] ?? gethostbyaddr($_SERVER["REMOTE_ADDR"]);
+        }
 
         $order = Order::create($validated);
 
