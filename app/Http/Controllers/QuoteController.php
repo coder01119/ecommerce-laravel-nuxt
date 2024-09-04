@@ -69,6 +69,7 @@ class QuoteController extends Controller
             'house_number' => $validated['house_number'],
             'date_start' => $validated['date_start'],
             'date_end' => $validated['date_end'],
+            'origin' => $validated['origin'],
         ]);
 
         if (!empty($validated['products']) && is_array($validated['products'])) {
@@ -153,6 +154,7 @@ class QuoteController extends Controller
             'house_number' => $validated['house_number'],
             'date_start' => $validated['date_start'],
             'date_end' => $validated['date_end'],
+            'origin' => $validated['origin'],
         ]);
 
         if (!empty($validated['products']) && is_array($validated['products'])) {
