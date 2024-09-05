@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CreateQuoteRequest;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
@@ -127,7 +128,7 @@ class QuoteController extends Controller
         return response()->json("Quote is deleted", 201);
     }
 
-    public function createQuote(StoreQuoteRequest $request)
+    public function createQuote(CreateQuoteRequest $request)
     {
         $validated = $request->validated();
 
