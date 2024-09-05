@@ -8,6 +8,7 @@ use App\Mail\MissingPaymentInvoice;
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
 use App\Mail\OrderCreatedAdmin;
+use App\Mail\OrderGecontroleerd;
 use App\Mail\PickupReady;
 use App\Mail\QuoteCreated;
 use App\Mail\ReturnItems;
@@ -67,6 +68,10 @@ class EmailService
             case "order-completed":
                 Mail::to($receiver)->send(new OrderCompleted($order));
                 Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
+                break;
+            case "order-gecontroleerd":
+                Mail::to($receiver)->send(new OrderGecontroleerd($order));
+                Log::info("Send OrderGecontroleerd Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "missing-payment":
                 Mail::to($receiver)->send(new MissingPaymentInvoice($order, $pdf));
