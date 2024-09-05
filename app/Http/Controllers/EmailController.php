@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class EmailController extends Controller
 {
-    public function index()
-    {
-    }
+    public function index() {}
 
     public function getTemplate($email_slug)
     {
@@ -79,6 +77,20 @@ class EmailController extends Controller
                         $query->whereDoesntHave('method', function ($query) {
                             $query->where('id', 3);
                         });
+                    })->first();
+
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
+                break;
+            case 'order-gecontroleerd':
+                $templatePath = 'emails.order.order_gecontroleerd';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['gecontroleerd']);
                     })->first();
 
                     $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);

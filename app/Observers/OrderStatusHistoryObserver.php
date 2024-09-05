@@ -30,6 +30,9 @@ class OrderStatusHistoryObserver
                 case 'pickup-ready':
                     $emailService->sendOrderEmail($order, "pickup-ready");
                     break;
+                case 'gecontroleerd':
+                    $emailService->sendOrderEmail($order, "order-gecontroleerd");
+                    break;
                 default:
                     // default case
                     break;
