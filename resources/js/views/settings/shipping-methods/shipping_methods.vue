@@ -30,6 +30,7 @@ export default {
                 admin_amount_days_after: 1,
                 watermark: "",
                 service_code: "",
+                sort: 0,
             },
         };
     },
@@ -38,7 +39,7 @@ export default {
     },
     computed: {
         displayedPosts() {
-            return this.paginate(this.methods);
+            return this.paginate(this.methods.sort((a, b) => b.sort - a.sort));
         },
         resultQuery() {
             if (this.searchQuery) {
@@ -612,6 +613,16 @@ export default {
                     class="form-control"
                     placeholder="Enter watermark"
                     v-model="event.watermark"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="sort-field" class="form-label">Sort</label>
+                <input
+                    type="number"
+                    id="sort-field"
+                    class="form-control"
+                    placeholder="Enter sort"
+                    v-model="event.sort"
                 />
             </div>
             <div>

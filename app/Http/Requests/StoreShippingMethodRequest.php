@@ -20,6 +20,7 @@ class StoreShippingMethodRequest extends BaseRequest
             "admin_amount_days_after" => "integer",
             "watermark" => "string|nullable",
             "service_code" => "string|nullable",
+            "sort|nullable" => "integer",
         ];
     }
 
@@ -34,6 +35,7 @@ class StoreShippingMethodRequest extends BaseRequest
             'admin_amount_days_after.integer' => "The amount of days after(Admin) has to be integer",
             'watermark.string' => "The watermark has to be a string",
             'service_code.string' => "The service code has to be a string",
+            'sort.integer' => "The sort has to be integer",
         ];
     }
 }
