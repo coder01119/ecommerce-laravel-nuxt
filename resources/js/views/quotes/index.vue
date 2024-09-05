@@ -210,14 +210,14 @@ export default {
                                     <tr>
                                         <th>ID</th>
                                         <th>Quote Number</th>
-                                        <th>Category</th>
+                                        <!-- <th>Category</th> -->
                                         <th>Created Date</th>
                                         <th>Date Start</th>
                                         <th>Date End</th>
                                         <th>Name</th>
                                         <th>Email</th>
-                                        <th>House Number</th>
-                                        <th>Zip Code</th>
+                                        <!-- <th>House Number</th>
+                                        <th>Zip Code</th> -->
                                         <th>phone</th>
                                         <th>Products</th>
                                         <th>Origin</th>
@@ -235,13 +235,13 @@ export default {
                                         <td>
                                             {{ data.quote_number }}
                                         </td>
-                                        <td>
+                                        <!-- <td>
                                             {{
                                                 data.category
                                                     ? data.category.name
                                                     : ""
                                             }}
-                                        </td>
+                                        </td> -->
                                         <td class="quote_date">
                                             {{
                                                 formatShortDateYMD(
@@ -281,12 +281,12 @@ export default {
                                         <td>
                                             {{ data.email }}
                                         </td>
-                                        <td>
+                                        <!-- <td>
                                             {{ data.house_number }}
                                         </td>
                                         <td>
                                             {{ data.zipcode }}
-                                        </td>
+                                        </td> -->
                                         <td>
                                             {{ data.phone }}
                                         </td>
