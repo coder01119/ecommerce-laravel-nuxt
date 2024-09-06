@@ -1027,6 +1027,10 @@ export default {
                                                     background:
                                                         data.status.color,
                                                 }"
+                                                style="
+                                                    max-width: 80px;
+                                                    text-wrap: wrap;
+                                                "
                                             >
                                                 {{ data.status.name }}
                                             </span>
