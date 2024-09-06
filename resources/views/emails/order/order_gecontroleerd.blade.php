@@ -56,9 +56,9 @@
                                             hoe jij het hebt ervaren.</p>
 
                                         <p>Je kan een review achterlaten via deze link:<br />
-                                            <a href="https://www.huren.nl/m8425/huurnu-nl" target="_blank"
-                                                rel="noopener noreferrer">
-                                                https://www.huren.nl/m8425/huurnu-nl
+                                            <a href="https://www.huren.nl/m8425/huurnu-nl#write-review-form-container-anchor"
+                                                target="_blank" rel="noopener noreferrer">
+                                                https://www.huren.nl/m8425/huurnu-nl#write-review-form-container-anchor
                                             </a>
                                         </p>
 
