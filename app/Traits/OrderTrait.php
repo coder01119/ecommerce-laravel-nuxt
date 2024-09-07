@@ -2,12 +2,15 @@
 
 namespace App\Traits;
 
+use App\Models\Coupon;
 use App\Models\Order;
+use App\Models\OrderCoupon;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\ShippingMethod;
 use DateTime;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 trait OrderTrait
 {
@@ -231,6 +234,46 @@ trait OrderTrait
         );
     }
 
+    public function attachCouponToOrder(Order $order, $coupon_id){
+        $coupon = Coupon::find($coupon_id);
+
+        $today = Carbon::today();
+        $coupon_expired_at = Carbon::parse($coupon->expired_at);
+
+        if (
+            !OrderCoupon::where('order_id', $order->id)->where('coupon_id', $coupon_id)->exists()
+            && (empty($coupon->expired_at) || $coupon_expired_at->gte($today))
+        ) {
+            if (empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()) {
+                $order->coupons()->attach($coupon);
+
+                if ($coupon->is_percentage) {
+                    foreach ($order->items as $item) {
+                        if (count($item->children()->get()) == 0) {
+                            $item->total -= $item->subtotal * ($coupon->amount / 100);
+
+                            $order->total -= $item->subtotal * ($coupon->amount / 100);
+
+                            $item->saveQuietly();
+
+                            if (!empty($item->parent_id)) {
+                                $parent = $item->parent()->first();
+
+                                $parent->total -= $item->subtotal * ($coupon->amount / 100);
+
+                                $parent->saveQuietly();
+                            }
+                        }
+                    }
+                } else {
+                    $order->total -= $coupon->amount;
+                }
+
+                $order->saveQuietly();
+            }
+        }
+    }
+
     public function recalculateOrderDiscounts(Order $order){
         $order->total = $order->subtotal;
 
@@ -255,5 +298,29 @@ trait OrderTrait
         }
 
         $order->saveQuietly();
+    }
+
+    public function getNextOrderNumber(){
+        $max_order_number = Order::withTrashed()->get()->sort(function ($a, $b) {
+            preg_match("/([0-9]+)/", $a->order_number, $a_order_number);
+            preg_match("/([0-9]+)/", $b->order_number, $b_order_number);
+
+            $a_order_number = intval($a_order_number[0]);
+            $b_order_number = intval($b_order_number[0]);
+
+            if ($a_order_number == $b_order_number) {
+                return 0;
+            }
+            return ($a_order_number < $b_order_number) ? -1 : 1;
+        })->last()->order_number;
+
+        preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
+        $max_order_number = intval($max_order_number[0]);
+
+        return "H" . ($max_order_number + 1);
+    }
+
+    public function getNextInvoiceNumber(){
+        return Order::withTrashed()->max("invoice_number") + 1;
     }
 }

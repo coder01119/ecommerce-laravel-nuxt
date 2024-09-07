@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AttachCouponOrderRequest;
+use App\Http\Requests\CreateOrderRequest;
 use App\Http\Requests\GetOrderVolumeByDateRequest;
 use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
@@ -13,6 +14,7 @@ use App\Models\Coupon;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderCoupon;
+use App\Models\OrderItem;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\ShippingMethod;
@@ -595,6 +597,79 @@ class OrderController extends Controller
     {
         $invoice = $this->syncInvoice($order);
         return response()->json($invoice, 201);
+    }
+
+    public function createOrder(CreateOrderRequest $request){
+        $validated = $request->validated();
+
+        $order_data = $validated['order'];
+
+        // CREATES BILLING AND SHIPPING CUSTOMERS
+        $billing_customer = Customer::firstOrCreate($validated['billing_customer']);
+        $shipping_customer = Customer::firstOrCreate($validated['shipping_customer']);
+
+        // CREATES ORDER
+        $order_data['billing_customer_id'] = $billing_customer->id;
+        $order_data['shipping_customer_id'] = $shipping_customer->id;
+        $order_data['subtotal'] = 0.0;
+        $order_data['total'] = 0.0;
+
+        $order_data['invoice_number'] = $this->getNextInvoiceNumber();
+        $order_data['order_number'] = $this->getNextOrderNumber();
+
+        if (empty($order_data['origin'])) {
+            $order_data['origin'] = $_SERVER['REMOTE_HOST'] ?? gethostbyaddr($_SERVER["REMOTE_ADDR"]);
+        }
+
+        $order = Order::create($order_data);
+
+        OrderStatusHistory::create([
+            "order_id" => $order->id,
+            "status_id" => $order_data['status_id']
+        ]);
+
+        if ($request->exists("woocommerce_order_id")) {
+            $order->woocommerceOrder()->save(new WoocommerceOrder([
+                "woocommerce_order_id" => $request->get("woocommerce_order_id")
+            ]));
+        }
+
+        // ADD ORDER ITEMS
+        $order_items = $validated['order_items'];
+
+        foreach ($order_items as $order_item) {
+            $parent_item = $this->addItemToOrder($order, $order_item['product_id'], $order_item['quantity']);
+            
+            if (count($order_item['children']) > 0) {
+                foreach($order_item['children'] as $child){
+                    $this->addItemToOrder($order, $child['product_id'], $child['quantity'], $parent_item->id);
+                }
+            }
+        }
+
+        // ADD SHIPPING METHOD
+        $shipping_method_data = $validated['shipping_method'];
+
+        $this->addShippingToOrder($order, $shipping_method_data['shipping_method_id'], $shipping_method_data['data']);
+
+        // ADD PAYMENT METHOD
+        $payment_data = $validated['payment_method'];
+
+        $this->addPaymentToOrder($order, $payment_data['payment_method_id'], $payment_data['transaction_id'], $payment_data['paid']);
+
+        // ADD COUPONS
+        if($request->exists('coupons')){
+            $coupons = $validated['coupons'];
+        
+            foreach($coupons as $coupon){
+                $this->attachCouponToOrder($order, $coupon['coupon_id']);
+            }
+        }
+
+        $order->is_published = true;
+        $order->save();
+
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
 
     public function generatePackingSlipPDF(Order $order)
