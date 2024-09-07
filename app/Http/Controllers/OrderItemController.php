@@ -31,7 +31,7 @@ class OrderItemController extends Controller
     {
         $validated = $request->validated();
 
-        $product = Product::find($request["product_id"]);
+        $product = Product::find($validated["product_id"]);
 
         if (count($product->childrenProducts) == 0) {
             $product_price = $product->price;

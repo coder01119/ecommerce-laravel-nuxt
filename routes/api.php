@@ -215,6 +215,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("{order}/publish", "publish");
             Route::post("{order}/publish/sjoeff", "publishToSjoeff");
+
+            Route::post("/create-order", "createOrder");
         });
 
         Route::controller(OrderItemController::class)->group(function () {
