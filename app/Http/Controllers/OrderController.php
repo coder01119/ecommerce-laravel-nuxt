@@ -640,7 +640,7 @@ class OrderController extends Controller
         foreach ($order_items as $order_item) {
             $parent_item = $this->addItemToOrder($order, $order_item['product_id'], $order_item['quantity']);
             
-            if (count($order_item['children']) > 0) {
+            if (isset($order_item['children']) && count($order_item['children']) > 0) {
                 foreach($order_item['children'] as $child){
                     $this->addItemToOrder($order, $child['product_id'], $child['quantity'], $parent_item->id);
                 }
