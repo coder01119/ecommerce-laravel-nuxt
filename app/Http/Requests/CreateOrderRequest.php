@@ -54,11 +54,8 @@ class CreateOrderRequest extends BaseRequest
         $order_rules = [
             "order.date_start" => "required|date",
             "order.date_end" => "required|date",
-            "order.order_number" => "nullable",
             "order.status_id" => "required|exists:orders_statuses,id",
-            "order.invoice_number" => "unique:orders,invoice_number|nullable",
             "order.order_note" => "",
-            "order.coupon_id" => "exists:coupons,id|nullable",
             "order.ip_address" => "ip",
             "order.origin" => ""
         ];
