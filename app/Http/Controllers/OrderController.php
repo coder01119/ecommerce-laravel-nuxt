@@ -662,7 +662,7 @@ class OrderController extends Controller
             $coupons = $validated['coupons'];
         
             foreach($coupons as $coupon){
-                $this->attachCouponToOrder($order, $coupon['coupon_id']);
+                $this->attachCouponToOrder($order, $coupon);
             }
         }
 
