@@ -57,7 +57,7 @@
                                         <table>
                                             <tbody>
                                                 @foreach ($order->items as $item)
-                                                    @if (!$item->product->parent_id)
+                                                    @if (!$item->parent_id && $item->quantity > 0)
                                                         <tr style="vertical-align: baseline !important;">
                                                             <td>
                                                                 <p style="margin: 0;">
@@ -66,10 +66,7 @@
                                                                         $output .= $item->product->name;
 
                                                                         $subItems = $order->items
-                                                                            ->where(
-                                                                                'product.parent_id',
-                                                                                $item->product->id,
-                                                                            )
+                                                                            ->where('parent_id', $item->id)
                                                                             ->where('quantity', '>', 0);
 
                                                                         if ($subItems->count() > 0) {
