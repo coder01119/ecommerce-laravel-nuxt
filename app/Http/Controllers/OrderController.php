@@ -258,34 +258,46 @@ class OrderController extends Controller
 
                 if ($new_interval->d - $current_interval->d != 0) {
                     foreach ($order_items as $order_item) {
-                        $product = $order_item->product;
-                        $product_price = $order_item->price;
+                        if($order_item->children()->count() == 0){
+                            $product = $order_item->product;
+                            $product_price = $order_item->price;
 
-                        $product_extra_day_price = (($product_price * $order_item->quantity) / 2);
-                        if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
-                            $product_extra_day_price = $product->extra_day_price;
-                        }
-
-                        $new_item_subtotal = ($product_price * $order_item->quantity) + $product_extra_day_price * $new_interval->d;
-                        $new_item_total = $new_item_subtotal;
-
-                        foreach ($order->coupons as $coupon) {
-                            if ($coupon->is_percentage) {
-                                $new_item_total -= $new_item_subtotal * ($coupon->amount / 100);
+                            $product_extra_day_price = (($product_price * $order_item->quantity) / 2);
+                            if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
+                                $product_extra_day_price = $product->extra_day_price;
                             }
+
+                            $new_item_subtotal = ($product_price * $order_item->quantity) + $product_extra_day_price * $new_interval->d;
+                            $new_item_total = $new_item_subtotal;
+
+                            foreach ($order->coupons as $coupon) {
+                                if ($coupon->is_percentage) {
+                                    $new_item_total -= $new_item_subtotal * ($coupon->amount / 100);
+                                }
+                            }
+
+                            if (!empty($order_item->parent)) {
+                                $parent_order_item = $order_item->parent;
+                
+                                $parent_order_item->subtotal += $new_item_subtotal - $order_item->subtotal;
+                                $parent_order_item->total += $new_item_total - $order_item->total;
+                                $parent_order_item->tax_total += $parent_order_item->total - ($parent_order_item->total / 1.21);
+                
+                                $parent_order_item->saveQuietly();
+                            }
+
+                            $order->subtotal += $new_item_subtotal - $order_item->subtotal;
+                            $order->total += $new_item_total - $order_item->total;
+                            $order->save();
+
+                            $order->items()->updateOrCreate([
+                                "id" => $order_item->id
+                            ], [
+                                "subtotal" => $new_item_subtotal,
+                                "total" => $new_item_total,
+                                "tax_total" => $new_item_total - ($new_item_total / 1.21),
+                            ]);
                         }
-
-                        $order->items()->updateOrCreate([
-                            "id" => $order_item->id
-                        ], [
-                            "subtotal" => $new_item_subtotal,
-                            "total" => $new_item_total,
-                            "tax_total" => $new_item_total - ($new_item_total / 1.21),
-                        ]);
-
-                        $order->subtotal += $new_item_subtotal - $order_item->subtotal;
-                        $order->total += $new_item_total - $order_item->total;
-                        $order->save();
                     }
                 }
             }
