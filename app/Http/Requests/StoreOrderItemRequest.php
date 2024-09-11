@@ -12,7 +12,8 @@ class StoreOrderItemRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'product_id' => "required|exists:products,id|nullable",
+            'product_id' => "required|exists:products,id",
+            'bundle_id' => "exists:bundles,id|nullable",
             'quantity' => "required|integer",
             'parent_id' => "exists:order_items,id|nullable",
         ];
@@ -26,6 +27,7 @@ class StoreOrderItemRequest extends BaseRequest
             'type.required' => "The type of order item is required",
             'total.decimal' => "The total has to be in decimal",
             'product_id.exists' => "This product id is not exists",
+            'bundle_id.exists' => "This bundle id is not exists",
             'parent_id.exists' => "This order item id is not exists",
         ];
     }
