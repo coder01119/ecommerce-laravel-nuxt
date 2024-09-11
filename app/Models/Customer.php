@@ -27,8 +27,16 @@ class Customer extends Model
     ];
 
     protected $appends = [
+        'full_name',
         'full_address'
     ];
+
+    protected function fullName(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->first_name . " " . $this->last_name
+        );
+    }
 
     protected function fullAddress(): Attribute
     {

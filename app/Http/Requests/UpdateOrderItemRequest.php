@@ -13,6 +13,7 @@ class UpdateOrderItemRequest extends BaseRequest
     {
         return [
             'product_id' => "exists:products,id|nullable",
+            'bundle_id' => "exists:bundles,id|nullable",
             'quantity' => "integer",
             'parent_id' => "exists:order_items,id|nullable",
         ];
@@ -24,6 +25,7 @@ class UpdateOrderItemRequest extends BaseRequest
             'quantity.integer' => "The quantity has to be in integer",
             'product_id.exists' => "This product id is not exists",
             'parent_id.exists' => "This order item id is not exists",
+            'bundle_id.exists' => "This bundle id is not exists",
         ];
     }
 }
