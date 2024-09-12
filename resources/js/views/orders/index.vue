@@ -504,6 +504,22 @@ export default {
                 return item;
             });
         },
+        updateOrderStatus(order) {
+            this.isLoading = true;
+            api.put(`/orders/${order.id}`, {
+                status_id: 5,
+            })
+                .then(({ data }) => {
+                    toast.success("Order status updated successfully");
+                    this.getOrders();
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
     },
     components: {
         Layout,
@@ -1039,6 +1055,23 @@ export default {
                                             <ul
                                                 class="d-flex gap-2 list-unstyled mb-0"
                                             >
+                                                <li
+                                                    v-if="
+                                                        $route.query
+                                                            .offsets_lte == -2
+                                                    "
+                                                >
+                                                    <button
+                                                        class="btn btn-subtle-success btn-icon btn-sm"
+                                                        @click="
+                                                            updateOrderStatus(
+                                                                data
+                                                            )
+                                                        "
+                                                    >
+                                                        <i class="ph-check"></i>
+                                                    </button>
+                                                </li>
                                                 <li>
                                                     <router-link
                                                         :to="`/order/${data.id}/view`"
