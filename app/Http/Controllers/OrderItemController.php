@@ -31,6 +31,10 @@ class OrderItemController extends Controller
     {
         $validated = $request->validated();
 
+        if($validated['quantity'] <= 0)
+            return response()->json($order->load("items"), 200);
+
+
         $product = Product::find($validated["product_id"]);
 
         if (count($product->childrenProducts) == 0) {
@@ -103,9 +107,7 @@ class OrderItemController extends Controller
             $order->items()->save($order_item);
         }
 
-        return response()->json($order->load("items"), 200, array(
-            "Connection" => "close"
-        ));
+        return response()->json($order->load("items"), 200);
     }
 
     public function update(UpdateOrderItemRequest $request, Order $order, OrderItem $order_item)
