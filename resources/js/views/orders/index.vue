@@ -504,10 +504,10 @@ export default {
                 return item;
             });
         },
-        updateOrderStatus(order) {
+        updateOrderStatus(order, statusId) {
             this.isLoading = true;
             api.put(`/orders/${order.id}`, {
-                status_id: 5,
+                status_id: statusId,
             })
                 .then(({ data }) => {
                     toast.success("Order status updated successfully");
@@ -1057,15 +1057,36 @@ export default {
                                             >
                                                 <li
                                                     v-if="
-                                                        $route.query
-                                                            .offsets_lte == -2
+                                                        $route.query.offsets ==
+                                                        '0,1,2'
                                                     "
+                                                    title="Switch to '‘onderweg’'"
                                                 >
                                                     <button
                                                         class="btn btn-subtle-success btn-icon btn-sm"
                                                         @click="
                                                             updateOrderStatus(
-                                                                data
+                                                                data,
+                                                                9
+                                                            )
+                                                        "
+                                                    >
+                                                        <i class="ph-path"></i>
+                                                    </button>
+                                                </li>
+                                                <li
+                                                    v-if="
+                                                        $route.query
+                                                            .offsets_lte == -2
+                                                    "
+                                                    title="Switch to 'Gecontroleerd'"
+                                                >
+                                                    <button
+                                                        class="btn btn-subtle-success btn-icon btn-sm"
+                                                        @click="
+                                                            updateOrderStatus(
+                                                                data,
+                                                                5
                                                             )
                                                         "
                                                     >
