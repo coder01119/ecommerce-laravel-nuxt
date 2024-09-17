@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -35,6 +36,26 @@ class Quote extends Model
         "products",
         'category'
     ];
+
+    /**
+     * Interact with the user's first name.
+     */
+    protected function dateStart(): Attribute
+    {
+        return Attribute::make(
+            get: fn (string $value) => (new Carbon($value))->format('y-m-d'),
+        );
+    }
+
+    /**
+     * Interact with the user's first name.
+     */
+    protected function dateEnd(): Attribute
+    {
+        return Attribute::make(
+            get: fn (string $value) => (new Carbon($value))->format('y-m-d'),
+        );
+    }
 
     protected static function boot()
     {
