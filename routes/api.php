@@ -12,6 +12,7 @@ use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IntegrationController;
+use App\Http\Controllers\LabelController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
@@ -195,7 +196,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/wefact_invoice", "updateWeFactInvoice")->withTrashed();
             Route::get("{order}/packingslip", "generatePackingSlipPDF")->withTrashed();
 
-
+            Route::post("{order}/create-shipment", "createShipment");
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
@@ -251,6 +252,29 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("/{quote}/items/", "store");
             Route::put("/{quote}/items/{quote_product_item}", "update");
             Route::delete("/{quote}/items/{quote_product_item}", "destroy");
+        });
+    });
+
+    Route::prefix("quotes")->group(function () {
+        Route::controller(QuoteController::class)->group(function () {
+            Route::get("/", "index");
+            Route::post("/", "store");
+            Route::get("/{quote}", "show")->middleware(['quote-token-verify']);
+            Route::put("/{quote}", "update");
+            Route::delete("/{quote}", "destroy");
+            Route::post("{quote}/publish", "publish");
+        });
+
+        Route::controller(QuoteProductController::class)->group(function () {
+            Route::post("/{quote}/items/", "store");
+            Route::put("/{quote}/items/{quote_product_item}", "update");
+            Route::delete("/{quote}/items/{quote_product_item}", "destroy");
+        });
+    });
+
+    Route::prefix("labels")->group(function () {
+        Route::controller(LabelController::class)->group(function () {
+            Route::post("/{label}/download", "download");
         });
     });
 
