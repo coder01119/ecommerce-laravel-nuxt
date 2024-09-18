@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\OrderDateEndRule;
+
 class StoreOrderRequest extends BaseRequest
 {
     /**
@@ -15,7 +17,11 @@ class StoreOrderRequest extends BaseRequest
             "billing_customer_id" => "required|exists:customers,id",
             "shipping_customer_id" => "required|exists:customers,id",
             "date_start" => "required|date",
-            "date_end" => "required|date",
+            "date_end" => [
+                "required",
+                "date",
+                new OrderDateEndRule
+            ],
             "order_number" => "nullable",
             "status_id" => "required|exists:orders_statuses,id",
             "invoice_number" => "unique:orders,invoice_number|nullable",

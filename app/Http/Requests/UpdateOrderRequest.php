@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\OrderDateEndRule;
 use Illuminate\Validation\Rule;
 
 class UpdateOrderRequest extends BaseRequest
@@ -23,7 +24,10 @@ class UpdateOrderRequest extends BaseRequest
             "billing_customer_id" => "exists:customers,id",
             "shipping_customer_id" => "exists:customers,id",
             "date_start" => "date",
-            "date_end" => "date",
+            "date_end" => [
+                "date",
+                new OrderDateEndRule
+            ],
             "order_number" => "",
             "status_id" => "exists:orders_statuses,id",
             "invoice_number" => [
