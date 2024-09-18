@@ -14,7 +14,8 @@ class Bundle extends Model
     protected $fillable = [
         'name',
         'thumbnail',
-        'price'
+        'price',
+        'full_name'
     ];
 
     protected $with = [

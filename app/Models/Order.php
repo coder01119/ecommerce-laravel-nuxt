@@ -28,7 +28,8 @@ class Order extends Model
         "order_note",
         "created_at",
         "ip_address",
-        "origin"
+        "origin",
+        "shipment_id"
     ];
 
     protected $with = [
@@ -46,6 +47,11 @@ class Order extends Model
     public function status(): BelongsTo
     {
         return $this->belongsTo(OrderStatus::class, "status_id");
+    }
+
+    public function labels(): HasMany
+    {
+        return $this->hasMany(Label::class, 'order_id');
     }
 
     public function billingCustomer(): BelongsTo

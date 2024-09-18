@@ -45,32 +45,21 @@
 
                                         <p>Beste {{ $quote->first_name }},</p>
                                         <p>
-                                            Bedankt voor je offerte aanvraag voor
+                                            Bedankt voor je offerte aanvraag voor 
                                             {{ \Carbon\Carbon::now()->format('d-m-Y') }}
                                         </p>
 
-                                        <p>In de bijlage kun je onze offerte vinden.</p>
-
                                         <p>
-                                            Je kan de offerte accepteren via de ze link:
+                                            Je kan de offerte bekijken via deze link:
                                             <a href="{{ $quote->category->order_website_url . '?quote_id=' . $quote->id . '&quote_token=' . $quote->token }}"
                                                 target="_blank">
-                                                Accepteer de offerte
+                                                Bekijk de offerte
                                             </a>
                                         </p>
 
-                                        <p>
-                                            Wil je deze toch nog iets aanpassen?
-                                            <a href="{{ 'https://huurnu.nl/quote/adjust?quote_id=' . $quote->id . '&quote_token=' . $quote->token }}"
-                                                target="_blank">
-                                                Offerte zelf aanpassen
-                                            </a>
-                                        </p>
-
-                                        <p>Dit betreft geen reservering, de artikelen zijn beschikbaar zo lang de
-                                            voorraad strekt,
+                                        <p>Dit betreft geen reservering, de artikelen zijn beschikbaar zo lang de voorraad strekt,
                                             <span style="font-weight: bold">
-                                                wacht dus niet te lang.
+                                                dus wacht niet te lang!
                                             </span>
                                         </p>
 

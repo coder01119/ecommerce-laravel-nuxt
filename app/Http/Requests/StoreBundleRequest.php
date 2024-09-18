@@ -15,6 +15,7 @@ class StoreBundleRequest extends BaseRequest
     {
         return [
             "name" => "required|string",
+            "full_name" => "required|string",
             "price" => "required|decimal:0,2",
             "thumbnail" => "file|image|nullable",
         ];
@@ -24,6 +25,7 @@ class StoreBundleRequest extends BaseRequest
     {
         return [
             "name.required" => "You forgot to write bundle`s name",
+            "full_name.required" => "You forgot to write bundle`s name",
             "price.required" => "You forgot to write bundle`s price",
             "price.decimal" => "The price has to be in decimal with 2 digits after the decimal point",
             "thumbnail.file" => "Thumbnail has to be a file",

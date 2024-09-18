@@ -17,6 +17,7 @@ export default {
             docImg,
             event: {
                 name: null,
+                full_name: null,
                 price: 0,
                 thumbnail: null,
             },
@@ -93,10 +94,16 @@ export default {
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
-                if (this.submitted && this.event.name && this.event.price) {
+                if (
+                    this.submitted &&
+                    this.event.name &&
+                    this.event.full_name &&
+                    this.event.price
+                ) {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
+                    formData.append("name", this.event.full_name);
                     formData.append("price", this.event.price);
 
                     if (this.dropzoneFile) {
@@ -134,12 +141,14 @@ export default {
                 if (
                     this.submitted &&
                     this.event.name &&
+                    this.event.full_name &&
                     this.event.price &&
                     this.dropzoneFile
                 ) {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
+                    formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
                     formData.append("thumbnail", this.dropzoneFile);
 
@@ -223,6 +232,31 @@ export default {
                                                     'is-invalid':
                                                         submitted &&
                                                         !event.name,
+                                                }"
+                                            />
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div>
+                                            <label
+                                                for="bundleName"
+                                                class="form-label"
+                                            >
+                                                Bundle Full Name
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="bundleName"
+                                                placeholder="Enter bundle full name"
+                                                v-model="event.full_name"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.full_name,
                                                 }"
                                             />
                                         </div>
