@@ -19,10 +19,10 @@ class StoreOrderRequest extends BaseRequest
             "order_number" => "nullable",
             "status_id" => "required|exists:orders_statuses,id",
             "invoice_number" => "unique:orders,invoice_number|nullable",
-            "order_note" => "",
             "coupon_id" => "exists:coupons,id|nullable",
             "ip_address" => "ip",
-            "origin" => ""
+            "origin" => "",
+            "order_note" => "",
         ];
     }
 
@@ -41,7 +41,7 @@ class StoreOrderRequest extends BaseRequest
             "date_end.date" => "It has to be date",
             "invoice_number.unique" => "This invoice number is already used",
             "coupon_id.exists" => "This coupon id is not exists",
-            "ip_address.exists" => "IP address have a wrong format"
+            "ip_address.exists" => "IP address have a wrong format",
         ];
     }
 }
