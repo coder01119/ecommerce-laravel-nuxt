@@ -103,7 +103,7 @@ export default {
                     const formData = new FormData();
 
                     formData.append("name", this.event.name);
-                    formData.append("name", this.event.full_name);
+                    formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
 
                     if (this.dropzoneFile) {
