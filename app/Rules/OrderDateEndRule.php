@@ -35,7 +35,7 @@ class OrderDateEndRule implements ValidationRule, ValidatorAwareRule
         $start_date = new DateTime($data['date_start']);
 
         if($end_date < $start_date){
-            $fail('The :attribute must be today or later date.');
+            $fail('The :attribute must be later then start date.');
         }
     }
 }
