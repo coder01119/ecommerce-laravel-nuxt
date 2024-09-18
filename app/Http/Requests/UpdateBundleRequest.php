@@ -15,6 +15,7 @@ class UpdateBundleRequest extends BaseRequest
     {
         return [
             "name" => "string",
+            "full_name" => "string",
             "price" => "decimal:0,2",
             "thumbnail" => "file|image|nullable",
         ];
