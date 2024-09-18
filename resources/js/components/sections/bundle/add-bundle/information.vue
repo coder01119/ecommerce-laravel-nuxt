@@ -105,13 +105,14 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+                    formData.append("_method", "PUT");
 
                     if (this.dropzoneFile) {
                         formData.append("thumbnail", this.dropzoneFile);
                     }
 
                     // Add customer data
-                    api.put("/bundles/" + this.event.id, formData)
+                    api.post("/bundles/" + this.event.id, formData)
                         .then(async ({ data }) => {
                             toast.success("Updated bundle successfully.");
                             this.setBundle(data);
