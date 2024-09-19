@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Integrations\WeFactIntegration;
+use App\Models\Bundle;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\WefactInvoice;
@@ -222,8 +223,9 @@ trait WeFactTrait
             $parameters['TransactionID'] = $order->paymentMethod->transaction_id;
         }
 
+        // Only child products
         foreach ($order->items as $item) {
-            if ($item->parent_id) {
+            if ($item->parent_id || $item->bundle_id) {
                 continue;
             }
 
@@ -256,6 +258,44 @@ trait WeFactTrait
                 "Number" => $item->quantity
             ];
         }
+
+        // Only bundles
+        $unique_bundles_ids = $order->items
+            ->where('bundle_id', '>', 0)
+            ->where('quantity', '>', 0)
+            ->unique('bundle_id')
+            ->pluck('bundle_id');
+
+        foreach ($unique_bundles_ids as $bundle_id) {
+            $bundle = Bundle::find($bundle_id);
+
+            $output = '';
+            $output .= $bundle->full_name;
+
+            $item = $order->items
+                ->where('bundle_id', $bundle_id)
+                ->where('quantity', '>', 0)
+                ->first();
+
+            $bundle_item = $bundle->products
+                ->where('id', $item->product_id)
+                ->first();
+
+            $quantity = $item->quantity / $bundle_item->pivot->quantity;
+
+            $total_price = $order->items
+                ->where('bundle_id', $bundle_id)
+                ->where('quantity', '>', 0)
+                ->sum('subtotal');
+
+            $parameters['InvoiceLines'][] = [
+                "Description" => $output,
+                "PriceExcl" => $total_price / ($quantity * 1.21),
+                "Number" => $quantity
+            ];
+        }
+
+
 
         if (isset($order->shippingMethod)) {
             $parameters['InvoiceLines'][] = [
