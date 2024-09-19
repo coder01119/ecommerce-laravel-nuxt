@@ -226,9 +226,14 @@ export default {
                             <div
                                 class="d-flex justify-content-between align-items-center pt-3"
                             >
-                                <h5 class="fs-lg mb-3">
-                                    {{ data.name }}
-                                </h5>
+                                <div>
+                                    <h5 class="fs-lg m-0">
+                                        {{ data.full_name }}
+                                    </h5>
+                                    <p class="text-muted">
+                                        {{ data.name }}
+                                    </p>
+                                </div>
                                 <h5 class="fs-lg mb-3">
                                     {{ formatPriceToEUR(data.price) }}
                                 </h5>
