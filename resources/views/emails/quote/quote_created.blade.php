@@ -46,8 +46,8 @@
                                         <p>Beste {{ $quote->first_name }},</p>
                                         <p>
                                             Bedankt voor je offerte aanvraag voor
-                                            {{ Carbon\Carbon::parse($quote->date_start)->format('d-m-Y') }} tot
-                                            {{ Carbon\Carbon::parse($quote->date_end)->format('d-m-Y') }}
+                                            {{ Carbon\Carbon::parse($quote->date_start)->format('d-m-Y') }}
+                                            {{ $quote->date_start !== $quote->date_end ? 'tot ' . Carbon\Carbon::parse($quote->date_end)->format('d-m-Y') : '' }}
                                         </p>
 
                                         <p>
