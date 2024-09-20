@@ -117,9 +117,8 @@ class EmailController extends Controller
                 $templatePath = 'emails.quote.quote_created';
 
                 if (View::exists($templatePath)) {
-                    $quote = Quote::find(25);
+                    $quote = Quote::orderBy('created_at', 'desc')->first();
 
-                    Log::info('$quote' . json_encode($quote));
                     $template = View::make($templatePath, ['quote' => $quote])->render();
                     return response()->json(['template' => $template]);
                 }
@@ -129,8 +128,8 @@ class EmailController extends Controller
                 $templatePath = 'emails.quote.confirm_quote_request';
 
                 if (View::exists($templatePath)) {
-                    $quote = Quote::find(1);
-                    $quote->load(["products"]);
+                    // Find one quote is latest created_at date
+                    $quote = Quote::orderBy('created_at', 'desc')->first();
 
                     $template = View::make($templatePath, ['quote' => $quote])->render();
                     return response()->json(['template' => $template]);
