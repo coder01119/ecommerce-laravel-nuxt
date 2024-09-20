@@ -542,7 +542,7 @@ export default {
                                 <b-link
                                     href="#!"
                                     class="text-decoration-underline text-muted mb-0"
-                                    >{{ data.category }}</b-link
+                                    >{{ data.category?.name }}</b-link
                                 >
                                 <div class="mt-3 hstack gap-2">
                                     <router-link
