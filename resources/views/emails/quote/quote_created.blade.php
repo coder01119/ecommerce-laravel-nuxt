@@ -45,8 +45,9 @@
 
                                         <p>Beste {{ $quote->first_name }},</p>
                                         <p>
-                                            Bedankt voor je offerte aanvraag voor 
-                                            {{ \Carbon\Carbon::now()->format('d-m-Y') }}
+                                            Bedankt voor je offerte aanvraag voor
+                                            {{ Carbon\Carbon::parse($quote->date_start)->format('d-m-Y') }} tot
+                                            {{ Carbon\Carbon::parse($quote->date_end)->format('d-m-Y') }}
                                         </p>
 
                                         <p>
@@ -57,7 +58,8 @@
                                             </a>
                                         </p>
 
-                                        <p>Dit betreft geen reservering, de artikelen zijn beschikbaar zo lang de voorraad strekt,
+                                        <p>Dit betreft geen reservering, de artikelen zijn beschikbaar zo lang de
+                                            voorraad strekt,
                                             <span style="font-weight: bold">
                                                 dus wacht niet te lang!
                                             </span>
