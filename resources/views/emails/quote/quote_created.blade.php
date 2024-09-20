@@ -114,7 +114,7 @@
                                         <br />
 
                                         <p>Als je nog vragen hebt over onze producten of diensten, kan je altijd contact
-                                            opnemen via 085-0600996.</p>
+                                            opnemen via 085-5055123.</p>
 
                                         <p>
                                             Met vriendelijke groet,<br />
