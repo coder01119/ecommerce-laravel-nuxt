@@ -48,7 +48,7 @@
                                             <br />
                                             Heb de offerte goed ontvangen?
                                             <br />
-                                            Als er nog vragen zijn kan je altijd even bellen op: 085-0600996.
+                                            Als er nog vragen zijn kan je altijd even bellen op: 085-5055123.
                                         </p>
 
                                         <p>

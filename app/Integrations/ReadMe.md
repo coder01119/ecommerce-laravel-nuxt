@@ -106,7 +106,7 @@ Array
             [email] = pakketten@huurbijdaniek.nl
             [company_name] = Huurnu.nl.nl
             [name] = Daniek de Groot
-            [phone_number] = 085-0600996
+            [phone_number] = 085-5055123
             [address] = Array
                 (
                     [address] = A de Graaflaan

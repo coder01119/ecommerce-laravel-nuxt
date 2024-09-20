@@ -19,6 +19,6 @@ Jouw reserverlng {{ $order->order_number }}
 @endforeach
 
 De factuur kan je vinden in de bijlage van deze mail.
-Als er nog vragen zijn kan je ons altijd bereiken op 085-0600996.
+Als er nog vragen zijn kan je ons altijd bereiken op 085-5055123.
 Met vriendelijke groet,
 Team Huurnu.nl

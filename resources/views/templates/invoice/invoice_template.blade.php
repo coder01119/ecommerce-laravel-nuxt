@@ -171,7 +171,7 @@
                     <p class="s1">Huurnu.nl.nl</p>
                     <p>A de Graaflaan 5</p>
                     <p>2481KL Woubrugge</p>
-                    <p>Telefoonnummer: 085-0600 996</p>
+                    <p>Telefoonnummer: 085-5055123</p>
                     <p>
                         <a href="mailto:Klantenservice@huurbijdaniek.nl" class="a" target="_blank">E-mail: </a>
                         <a href="mailto:Klantenservice@huurbijdaniek.nl"
