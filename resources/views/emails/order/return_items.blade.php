@@ -86,12 +86,12 @@
                                                 Wil je morgen pas retourneren?
                                             </span>
                                             <br />
-                                            → Neem dan even contact met ons op via 085-0600996 voor een extra huurdag
+                                            → Neem dan even contact met ons op via 085-5055123 voor een extra huurdag
                                             (dit is 50% van de dagprijs).
                                         </p>
 
                                         <p>
-                                            Heb je nog vragen? Dan kan je ons altijd direct bereiken op 085-0600996.
+                                            Heb je nog vragen? Dan kan je ons altijd direct bereiken op 085-5055123.
                                         </p>
 
                                         <p>Met vriendelijke groet,<br />Team Huurnu.nl</p>
