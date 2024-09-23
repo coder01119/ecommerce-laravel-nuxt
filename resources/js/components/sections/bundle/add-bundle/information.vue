@@ -15,11 +15,13 @@ export default {
     data() {
         return {
             docImg,
+            categories: [],
             event: {
                 name: null,
                 full_name: null,
                 price: 0,
                 thumbnail: null,
+                category_id: null,
             },
             submitted: false,
             dataEdit: false,
@@ -65,12 +67,46 @@ export default {
             imageSrc,
         };
     },
-    computed: {},
+    computed: {
+        sortedCategories() {
+            const sorted = [];
+            // First, get all the top-level categories (parent_id is null)
+            const topLevelCategories = this.categories.filter(
+                (category) => category.parent_id === null
+            );
+            // Loop through each top-level category
+            topLevelCategories.forEach((topLevelCategory) => {
+                // Add the top-level category to the sorted array
+                sorted.push(topLevelCategory);
+                // Find all the sub-categories of the current top-level category
+                const subCategories = this.categories.filter(
+                    (category) => category.parent_id === topLevelCategory.id
+                );
+                // Sort the sub-categories by name
+                subCategories.sort((a, b) => a.name.localeCompare(b.name));
+                // Add the sub-categories to the sorted array
+                sorted.push(...subCategories);
+            });
+            return sorted;
+        },
+    },
+    async mounted() {
+        this.getCategories();
+    },
     watch: {},
     methods: {
         deleteRecord(ele) {
             this.dropzoneFile = "";
             this.imageSrc = "";
+        },
+        async getCategories() {
+            await api
+                .get("/categories")
+                .then(({ data }) => {
+                    this.categories = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
         async getBundle(bundle_id) {
             await api
@@ -105,6 +141,10 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+
+                    if (this.event.category_id)
+                        formData.append("category_id", this.event?.category_id);
+
                     formData.append("_method", "PUT");
 
                     if (this.dropzoneFile) {
@@ -151,6 +191,10 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+
+                    if (this.event.category_id)
+                        formData.append("category_id", this.event?.category_id);
+
                     formData.append("thumbnail", this.dropzoneFile);
 
                     // Add customer data
@@ -294,6 +338,35 @@ export default {
                                                     €
                                                 </span>
                                             </div>
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div class="mb-3">
+                                            <label
+                                                for="category"
+                                                class="form-label"
+                                            >
+                                                Category
+                                            </label>
+                                            <b-form-select
+                                                class="form-select"
+                                                id="category"
+                                                aria-label=".form-select-sm example"
+                                                v-model="event.category_id"
+                                            >
+                                                <option></option>
+                                                <option
+                                                    v-for="category of sortedCategories"
+                                                    :key="category.id"
+                                                    :value="category.id"
+                                                >
+                                                    {{
+                                                        category.parent_id &&
+                                                        " &nbsp;&nbsp; "
+                                                    }}
+                                                    {{ category.name }}
+                                                </option>
+                                            </b-form-select>
                                         </div>
                                     </b-col>
                                 </b-row>

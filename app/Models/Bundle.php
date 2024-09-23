@@ -15,7 +15,8 @@ class Bundle extends Model
         'name',
         'thumbnail',
         'price',
-        'full_name'
+        'full_name',
+        'category_id'
     ];
 
     protected $with = [
