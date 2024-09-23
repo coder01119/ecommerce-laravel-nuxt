@@ -72,8 +72,12 @@ class CategoryController extends Controller
     }
     
     public function showProducts(Category $category){
+        $products = $category->products;
         $bundles = $category->bundles;
 
-        return response()->json($category->products()->union($bundles)->get(), 201);
+        return response()->json([
+            "products" => $products, 
+            "bundles" => $bundles
+        ], 201);
     }
 }
