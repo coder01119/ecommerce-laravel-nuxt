@@ -29,6 +29,8 @@ export default {
         };
     },
     async mounted() {
+        this.getCategories();
+
         if (this.bundle) {
             this.dataEdit = true;
             this.event = this.bundle;
@@ -89,9 +91,6 @@ export default {
             });
             return sorted;
         },
-    },
-    async mounted() {
-        this.getCategories();
     },
     watch: {},
     methods: {
