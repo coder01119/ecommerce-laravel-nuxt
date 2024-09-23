@@ -18,12 +18,14 @@ class StoreBundleRequest extends BaseRequest
             "full_name" => "required|string",
             "price" => "required|decimal:0,2",
             "thumbnail" => "file|image|nullable",
+            "category_id" => "exists:categories,id|nullable",
         ];
     }
 
     public function messages(): array
     {
         return [
+            "category_id.exists" => "The category id is not exists",
             "name.required" => "You forgot to write bundle`s name",
             "full_name.required" => "You forgot to write bundle`s name",
             "price.required" => "You forgot to write bundle`s price",
