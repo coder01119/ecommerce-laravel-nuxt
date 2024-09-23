@@ -70,7 +70,7 @@ class EmailService
                 Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "order-gecontroleerd":
-                Mail::to($receiver)->send(new OrderGecontroleerd($order));
+                Mail::to($receiver)->bcc("huurnu.nl+20091983d6@invite.trustpilot.com")->send(new OrderGecontroleerd($order));
                 Log::info("Send OrderGecontroleerd Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "missing-payment":
