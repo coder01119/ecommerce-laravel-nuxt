@@ -105,7 +105,7 @@ function renderReserveItemList($reserveList, $productCount)
             <tr style="align-items: start;">
                 <td style="width: 100%; padding-bottom: 9px;">
                     <img width="200" height="53"
-                        src="https://admin.huurbijdaniek.nl/build/images/logo-dark.png" />
+                        src="https://admin.huurbijdaniek.nl/build/images/logo.svg" />
                 </td>
                 <td>
                     {!! DNS1D::getBarcodeHTML($order->order_number, 'C128', 2, 64) !!}
