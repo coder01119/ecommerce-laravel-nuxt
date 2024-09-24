@@ -279,9 +279,20 @@ export default {
                                                 </h5>
                                             </div>
 
-                                            <h6 class="fs-md text-truncate">
-                                                {{ data.name }}
-                                            </h6>
+                                            <div
+                                                class="d-flex justify-content-between"
+                                            >
+                                                <h6
+                                                    class="fs-md text-truncate m-0"
+                                                >
+                                                    {{ data.name }}
+                                                </h6>
+                                                <h6
+                                                    class="fs-md text-truncate m-0"
+                                                >
+                                                    x {{ data.pivot.quantity }}
+                                                </h6>
+                                            </div>
                                         </b-card-body>
                                     </b-card>
                                 </b-col>
