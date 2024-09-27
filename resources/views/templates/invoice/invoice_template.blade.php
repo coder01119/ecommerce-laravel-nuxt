@@ -168,7 +168,7 @@
                         width="362" height="95" />
                 </td>
                 <td>
-                    <p class="s1">Huurnu.nl.nl</p>
+                    <p class="s1">HuurNu.nl</p>
                     <p>A de Graaflaan 5</p>
                     <p>2481KL Woubrugge</p>
                     <p>Telefoonnummer: 085-5055123</p>
