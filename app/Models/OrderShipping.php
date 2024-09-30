@@ -25,11 +25,16 @@ class OrderShipping extends Model
         'method',
     ];
 
-    protected function data(): Attribute
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
     {
-        return Attribute::make(
-            get: fn (string $value) => json_decode($value)
-        );
+        return [
+            'data' => 'array',
+        ];
     }
 
     public function method(): BelongsTo

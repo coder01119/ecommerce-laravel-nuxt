@@ -197,6 +197,9 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{order}/packingslip", "generatePackingSlipPDF")->withTrashed();
 
             Route::post("{order}/create-shipment", "createShipment");
+            Route::get("{order}/labels", "getLabels");
+            Route::get("{order}/downloadLabels", "downloadLabels");
+            Route::get("{order}/downloadReturnLabels", "downloadReturnLabels");
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
