@@ -171,7 +171,7 @@ export default {
                                 <p class="m-0"><b>Huurnu.nl</b></p>
                                 <p class="m-0">A de Graaflaan 5</p>
                                 <p class="m-0">2481KL Woubrugge</p>
-                                <p class="m-0">Telefoonnummer: 085-0600 996</p>
+                                <p class="m-0">Telefoonnummer: 085-5055123</p>
                                 <p class="m-0">
                                     E-mail: Klantenservice@huurbijdaniek.nl
                                 </p>

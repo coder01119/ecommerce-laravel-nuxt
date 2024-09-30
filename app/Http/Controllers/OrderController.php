@@ -30,6 +30,7 @@ use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Exception;
+use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
@@ -983,5 +984,50 @@ class OrderController extends Controller
             $order->total = $total;
             $order->saveQuietly();
         }
+    }
+
+    public function createShipment(Order $order){
+        try {
+            $boekuwzending = resolve("boekuwzending");
+            
+            $boekuwzending->createShipment($order);
+            $boekuwzending->createReturnShipment($order);
+        } catch (Exception $e) {
+            Log::error("Error creating Boekuwzending Shipment: " . $e->getMessage());
+        }
+
+        return response()->json($order->load(["labels"]), 201);
+    }
+
+    public function getLabels(Order $order){
+        return response()->json($order->labels()->get(), 201);
+    }
+
+    public function downloadLabels(Order $order){
+        $return = null;
+
+        try {
+            $boekuwzending = resolve("boekuwzending");
+            
+            $return = $boekuwzending->downloadLabel($order->shipment_id);
+        } catch (Exception $e) {
+            Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
+        }
+
+        return response()->json($return, 201);
+    }
+
+    public function downloadReturnLabels(Order $order){
+        $return = null;
+
+        try {
+            $boekuwzending = resolve("boekuwzending");
+            
+            $return = $boekuwzending->downloadLabel($order->shipment_return_id);
+        } catch (Exception $e) {
+            Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
+        }
+
+        return response()->json($return, 201);
     }
 }

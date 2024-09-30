@@ -6,7 +6,7 @@
 
 import { createApp } from "vue";
 import routes from "./routes/index";
-// import store from "./store/index";
+import { store } from "./store/index";
 import App from "../js/App.vue";
 import BootstrapVueNext from "bootstrap-vue-next";
 import i18n from "./i18n";
@@ -34,7 +34,7 @@ app.component("example-component", App).component(
 app.use(routes);
 app.use(VueApexCharts);
 app.use(i18n);
-// app.use(store);
+app.use(store);
 app.directive("maska", vMaska);
 app.use(BootstrapVueNext);
 /**
