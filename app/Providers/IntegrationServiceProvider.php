@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Integrations\BoekuwzendingIntegration;
 use App\Integrations\WoocommerceIntegration;
 use Illuminate\Support\ServiceProvider;
 
@@ -16,6 +17,10 @@ class IntegrationServiceProvider extends ServiceProvider
     {
         $this->app->bind("woocommerce", function () {
             return new WoocommerceIntegration();
+        });
+
+        $this->app->bind("boekuwzending", function () {
+            return new BoekuwzendingIntegration();
         });
     }
 

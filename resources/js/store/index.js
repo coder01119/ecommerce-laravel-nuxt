@@ -1,13 +1,12 @@
-import Vue from "vue";
-import Vuex from "vuex";
 import createPersistedState from "vuex-persistedstate";
 import auth from "./modules/auth.store";
+import printersStore from "./modules/printers.store";
+import { createStore } from "vuex";
 
-Vue.use(Vuex);
-
-export default new Vuex.Store({
+export const store = createStore({
     plugins: [createPersistedState()],
     modules: {
+        printersStore,
         auth,
     },
 });
