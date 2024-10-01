@@ -147,6 +147,12 @@ export default {
                                                     bundle.bundle.name
                                                 }}
                                             </router-link>
+
+                                            <span
+                                                class="badge bg-primary rounded-pill ms-2"
+                                            >
+                                                Bundle
+                                            </span>
                                         </h6>
                                         <div
                                             v-for="product of bundle.bundle

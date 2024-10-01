@@ -19,6 +19,7 @@ class StoreBundleRequest extends BaseRequest
             "price" => "required|decimal:0,2",
             "thumbnail" => "file|image|nullable",
             "category_id" => "exists:categories,id|nullable",
+            "stock" => "integer|nullable",
         ];
     }
 
@@ -32,6 +33,7 @@ class StoreBundleRequest extends BaseRequest
             "price.decimal" => "The price has to be in decimal with 2 digits after the decimal point",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
+            "stock.integer" => "Stock has to be an integer",
         ];
     }
 }
