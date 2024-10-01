@@ -971,6 +971,25 @@ export default {
                                                     </small>
                                                 </p>
                                             </div>
+                                            <div v-for="bundle of data.bundles">
+                                                <p
+                                                    class="p-0 m-0"
+                                                    v-if="bundle.quantity > 0"
+                                                >
+                                                    <router-link
+                                                        :to="`/bundle/${bundle.bundle.id}/view`"
+                                                    >
+                                                        {{
+                                                            bundle.bundle
+                                                                .full_name
+                                                        }}
+                                                    </router-link>
+                                                    x
+                                                    <small>
+                                                        {{ bundle.quantity }}
+                                                    </small>
+                                                </p>
+                                            </div>
                                         </td>
                                         <td
                                             style="

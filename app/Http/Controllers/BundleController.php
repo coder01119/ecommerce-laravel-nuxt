@@ -8,10 +8,12 @@ use App\Http\Requests\UpdateBundleRequest;
 use App\Models\Bundle;
 use App\Models\Product;
 use App\Traits\ImageTrait;
+use App\Traits\InventoryTrait;
+use Illuminate\Http\Request;
 
 class BundleController extends Controller
 {
-    use ImageTrait;
+    use ImageTrait, InventoryTrait;
 
     public function index()
     {
@@ -68,12 +70,14 @@ class BundleController extends Controller
         ], 201);
     }
 
-    // Methods for Bundle`s products 
-    public function getBundleProducts(Bundle $bundle){
+    // Methods for Bundle`s products
+    public function getBundleProducts(Bundle $bundle)
+    {
         return response()->json($bundle->products()->get(), 200);
     }
 
-    public function addBundleProduct(SetBundleProductRequest $request, Bundle $bundle){
+    public function addBundleProduct(SetBundleProductRequest $request, Bundle $bundle)
+    {
         $validated = $request->validated();
 
         $bundle->products()->attach($validated['product_id'], [
@@ -83,11 +87,21 @@ class BundleController extends Controller
         return response()->json($bundle->products()->get(), 200);
     }
 
-    public function destroyBundleProduct(Bundle $bundle, Product $product){
+    public function destroyBundleProduct(Bundle $bundle, Product $product)
+    {
         $bundle->products()->detach([
             'product_id' => $product->id
         ]);
 
         return response()->json($bundle->products()->get(), 200);
+    }
+
+
+    // Methods for Stock Managment
+    public function indexMonthStock(Request $request, Bundle $bundle)
+    {
+        $orders = $this->getBundleMonthStock($bundle, $request->get("month"), $request->get("year"));
+
+        return response()->json($orders, 200);
     }
 }

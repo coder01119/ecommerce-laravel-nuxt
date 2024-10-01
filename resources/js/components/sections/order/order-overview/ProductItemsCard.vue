@@ -1,5 +1,5 @@
 <script>
-import ShippingLogo from "../../../../../images/shipping-method.png";
+import api from "../../../../utils/api";
 
 export default {
     props: {
@@ -10,14 +10,28 @@ export default {
     },
     data() {
         return {
-            ShippingLogo,
+            bundles: [],
         };
+    },
+    mounted() {
+        this.getBundles();
     },
     computed: {
         parentItems() {
             return this.order?.items?.filter((data) => {
-                return data.parent_id == null;
+                return data.parent_id == null && data.bundle_id == null;
             });
+        },
+    },
+    methods: {
+        getBundles() {
+            api.get(`/bundles`)
+                .then(({ data }) => {
+                    this.bundles = data;
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
         },
     },
 };
@@ -101,6 +115,67 @@ export default {
                             </td>
                             <td class="fw-medium text-end">
                                 {{ formatPriceToEUR(item.tax_total) }}
+                            </td>
+                        </tr>
+                        <tr
+                            v-for="bundle of order?.bundles"
+                            class="align-items-start"
+                        >
+                            <td class="w-100">
+                                <div
+                                    class="product-item d-flex align-items-center gap-2"
+                                >
+                                    <div
+                                        class="avatar-sm flex-shrink-0 rounded"
+                                    >
+                                        <img
+                                            :src="bundle.bundle.thumbnail"
+                                            alt=""
+                                            class="avatar-sm"
+                                        />
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="fs-md">
+                                            <router-link
+                                                :to="`/bundle/${bundle.id}/view`"
+                                                class="text-reset"
+                                            >
+                                                {{
+                                                    bundle.bundle.full_name ||
+                                                    bundle.bundle.name
+                                                }}
+                                            </router-link>
+                                        </h6>
+                                        <div
+                                            v-for="product of bundle.bundle
+                                                ?.products"
+                                        >
+                                            <div
+                                                class="text-muted d-flex gap-2"
+                                            >
+                                                <p class="m-0">
+                                                    {{ product.name }}
+                                                </p>
+                                                x
+                                                <p class="m-0">
+                                                    {{ product.pivot.quantity }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-medium text-end">
+                                {{ formatPriceToEUR(bundle.price) }}
+                            </td>
+                            <td class="fw-medium text-end">
+                                {{ bundle.quantity }}
+                            </td>
+                            <td class="fw-medium text-end">
+                                {{ formatPriceToEUR(bundle.subtotal) }}
+                            </td>
+                            <td class="fw-medium text-end">
+                                {{ formatPriceToEUR(bundle.tax_total) }}
                             </td>
                         </tr>
                         <tr

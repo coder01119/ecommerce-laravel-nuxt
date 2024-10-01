@@ -1,5 +1,4 @@
 <script>
-import moment from "moment";
 import "@fullcalendar/core";
 import flatPickr from "vue-flatpickr-component";
 import "flatpickr/dist/flatpickr.css";
@@ -10,12 +9,11 @@ import interactionPlugin from "@fullcalendar/interaction";
 import bootstrapPlugin from "@fullcalendar/bootstrap";
 import listPlugin from "@fullcalendar/list";
 
-import { toast } from "vue3-toastify";
 import api from "../../../utils/api";
 import OrderDetailModal from "../../common/OrderDetailModal.vue";
 
 export default {
-    props: ["product"],
+    props: ["bundle"],
     data() {
         return {
             calendarOptions: {
@@ -116,9 +114,9 @@ export default {
         };
     },
     watch: {
-        product() {
-            console.log("value", this.product);
-            if (this.product) {
+        bundle() {
+            console.log("value", this.bundle);
+            if (this.bundle) {
                 this.getOrders();
                 this.getStocks();
             }
@@ -197,14 +195,14 @@ export default {
             this.getStocks();
         },
         async getOrders() {
-            if (!this.product) {
+            if (!this.bundle) {
                 return;
             }
 
             this.isLoading = true;
             await api
                 .get(
-                    `/orders?date_start=${this.filter.date_start}&date_end=${this.filter.date_end}&product=${this.product?.id}`
+                    `/orders?date_start=${this.filter.date_start}&date_end=${this.filter.date_end}&bundle=${this.bundle?.id}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
@@ -215,7 +213,7 @@ export default {
                 });
         },
         async getStocks() {
-            if (!this.product) {
+            if (!this.bundle) {
                 return;
             }
 
@@ -223,7 +221,7 @@ export default {
             const currentStart = calendarApi.view.currentStart;
 
             await api
-                .post(`/products/${this.product.id}/month_stock`, {
+                .post(`/bundles/${this.bundle.id}/month_stock`, {
                     month: currentStart.getMonth() + 1,
                     year: currentStart.getFullYear(),
                 })

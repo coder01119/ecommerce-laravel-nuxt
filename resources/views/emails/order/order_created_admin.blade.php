@@ -123,6 +123,48 @@
                                                         </tr>
                                                     @endif
                                                 @endforeach
+                                                {{-- bundles from order.bundles --}}
+                                                @foreach ($order->bundles as $key => $bundle)
+                                                    <tr style="vertical-align: baseline !important;">
+                                                        <td>
+                                                            <p style="margin: 0;">
+                                                                @php
+                                                                    $output = $bundle->quantity . 'x ';
+                                                                    $output .= $bundle->bundle->full_name;
+
+                                                                    $subItems = $bundle->bundle->products;
+
+                                                                    if ($subItems->count() > 0) {
+                                                                        $output .= ' (';
+                                                                        $ind = 0;
+                                                                        foreach ($subItems as $key => $subItem) {
+                                                                            $output .=
+                                                                                $bundle->quantity *
+                                                                                    $subItem->pivot->quantity .
+                                                                                ' ' .
+                                                                                ($subItem->short_name ??
+                                                                                    $subItem->name);
+                                                                            if ($ind !== $subItems->count() - 1) {
+                                                                                $output .= ', ';
+                                                                            }
+                                                                            $ind++;
+                                                                        }
+                                                                        $output .= ')';
+                                                                    }
+                                                                @endphp
+                                                                {{ $output }}
+                                                            </p>
+
+                                                        </td>
+                                                        <td style="text-align: right; width: 100px;">
+                                                            <p style="text-wrap: nowrap; margin: 0;">
+                                                                {{ '€ ' . number_format($bundle->total, 2, ',', '.') }}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+
+
                                                 @if (isset($order->shippingMethod))
                                                     <tr>
                                                         <td>
