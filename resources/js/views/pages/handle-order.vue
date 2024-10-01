@@ -9,6 +9,7 @@ import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
 import api from "../../utils/api";
+import axios from "axios";
 
 export default {
     data: {
@@ -17,9 +18,10 @@ export default {
             focus: false,
             value: null,
         },
-        order: null,
+        order: {},
         placeholderOrders: [],
         isLoading: false,
+        labels: [],
         items: [
             {
                 text: "Ecommerce",
@@ -72,9 +74,58 @@ export default {
         blurSearchInput() {
             this.searchInput.focus = false;
         },
-        selectOrder(order) {
+        async selectOrder(order) {
             this.order = order;
+
+            if (order?.shipping_method?.data) {
+                this.order.shipping_method.data = JSON.parse(
+                    order?.shipping_method?.data
+                );
+            }
+
             this.searchInput.focus = false;
+
+            await api
+                .get(`/orders/${order.id}/labels`)
+                .then(({ data }) => {
+                    this.labels = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+        async createShipment() {
+            this.loading = true;
+
+            await api
+                .post(`/orders/${this.order.id}/create-shipment`)
+                .then(({ data }) => {
+                    this.labels = data.labels;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+        async printLabel(is_return = false) {
+            if (!this.$store.state.printersStore.defaultPrinter) {
+                await this.$store.dispatch("printersStore/printers");
+            }
+
+            console.log(this.$store.state.printersStore);
+
+            let url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/downloadLabels`;
+            if (is_return) {
+                url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/downloadReturnLabels`;
+            }
+
+            axios.post("http://127.0.0.1:1337/print", null, {
+                params: {
+                    url,
+                    printer: this.$store.state.printersStore.defaultPrinter,
+                },
+            });
         },
     },
     components: {
@@ -120,7 +171,7 @@ export default {
                                         v-for="(
                                             item, index
                                         ) of placeholderOrders"
-                                        :key="item.id"
+                                        :key="index"
                                         :title="item.order_number"
                                         @click="selectOrder(item)"
                                         class="mb-0"
@@ -142,13 +193,13 @@ export default {
                     </b-col>
                 </b-row>
 
-                <b-row v-if="order">
+                <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
                         <h3>Order #{{ order.order_number }}</h3>
                     </b-col>
                 </b-row>
 
-                <b-row v-if="order">
+                <b-row v-if="Object.keys(order).length">
                     <b-col xxl="4" sm="12">
                         <BillingCustomerCard :order="order" />
                     </b-col>
@@ -160,13 +211,81 @@ export default {
                     </b-col>
                 </b-row>
 
-                <b-row v-if="order">
+                <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
                         <ProductItemsCard :order="order" class="mt-3" />
                     </b-col>
                 </b-row>
             </b-col>
-            <b-col lg="5"> </b-col>
+            <b-col lg="5">
+                <div
+                    v-if="
+                        Object.keys(order).length &&
+                        order.shipping_method.data &&
+                        order.shipping_method.data.sjoeff_pickup_point
+                    "
+                    class="h-100"
+                >
+                    <div
+                        class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid pb-5"
+                        v-if="labels.length"
+                    >
+                        <button
+                            class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-4"
+                            type="button"
+                            @click="printLabel(false)"
+                        >
+                            <div class="btn-content">
+                                <i
+                                    class="bi bi-printer align-baseline me-1"
+                                ></i>
+                                Print label
+                            </div>
+                        </button>
+
+                        <button
+                            class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center"
+                            type="button"
+                            @click="printLabel(true)"
+                        >
+                            <div class="btn-content">
+                                <i
+                                    class="bi bi-printer align-baseline me-1"
+                                ></i>
+                                Print return label
+                            </div>
+                        </button>
+                    </div>
+                    <div
+                        class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid"
+                        v-else
+                    >
+                        <h4 class="text-center mb-4">
+                            This order has no shipment created yet
+                        </h4>
+                        <button
+                            class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center"
+                            type="button"
+                            @click="createShipment"
+                        >
+                            <div class="btn-content">
+                                <i
+                                    class="bi bi-plus-circle align-baseline me-1"
+                                ></i>
+                                Create shipment
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div
+                    v-else-if="Object.keys(order).length"
+                    class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid"
+                >
+                    <h4 class="text-center mb-4">
+                        This order can not have labels
+                    </h4>
+                </div>
+            </b-col>
         </b-row>
     </Layout>
 </template>

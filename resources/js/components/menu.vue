@@ -530,6 +530,15 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
+                                to="/settings/printers"
+                                class="nav-link"
+                                data-key="t-printers"
+                            >
+                                {{ $t("t-printers") }}
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
                                 to="/settings/emails"
                                 class="nav-link"
                                 data-key="t-emails"

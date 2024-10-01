@@ -59,7 +59,12 @@ const routes = [
         meta: { title: "Order Statuses", authRequired: true },
         component: () => import("../views/settings/order-statuses/index.vue"),
     },
-
+    {
+        path: "/settings/printers",
+        name: "Printers",
+        meta: { title: "Printers", authRequired: true },
+        component: () => import("../views/settings/printers/index.vue"),
+    },
     {
         path: "/settings/shipping-methods",
         name: "Shipping Methods",

@@ -29,7 +29,8 @@ class Order extends Model
         "created_at",
         "ip_address",
         "origin",
-        "shipment_id"
+        "shipment_id",
+        "shipment_return_id"
     ];
 
     protected $with = [
