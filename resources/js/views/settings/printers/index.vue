@@ -1,11 +1,9 @@
 <script>
 import { SimpleBar } from "simplebar-vue3";
-import { toast } from "vue3-toastify";
 
 import Layout from "../../../layouts/main.vue";
 import PageHeader from "../../../components/page-header.vue";
-import delete_modal from "../../../components/delete_modal.vue";
-import api from "../../../utils/api";
+import { usePrintersStore } from "../../../store/printers";
 
 export default {
     data() {
@@ -26,27 +24,26 @@ export default {
         };
     },
     async mounted() {
-        if (this.$store.state.printersStore.printers.length == 0) {
-            await this.$store.dispatch("printersStore/printers");
+        if (!this.printersStore.printers.length) {
+            await this.printersStore.getPrinters();
         }
 
-        this.printers = this.$store.state.printersStore.printers;
-        this.selectedPrinter = this.$store.state.printersStore.defaultPrinter;
+        this.printers = this.printersStore.printers;
+        this.selectedPrinter = this.printersStore.defaultPrinter;
     },
-    computed: {},
     watch: {
         selectedPrinter: {
             handler(newPrinter) {
-                this.$store.dispatch(
-                    "printersStore/setDefaultPrinter",
-                    newPrinter
-                );
+                this.printersStore.setDefaultPrinter(newPrinter);
             },
             immediate: true,
         },
     },
-    created() {},
-    methods: {},
+    setup() {
+        const printersStore = usePrintersStore();
+
+        return { printersStore };
+    },
     components: {
         Layout,
         PageHeader,
@@ -68,7 +65,7 @@ export default {
                                 class="form-select"
                                 v-model="selectedPrinter"
                             >
-                                <option value="0">
+                                <option value="0" selected>
                                     Select printer for order handling
                                 </option>
                                 <option
