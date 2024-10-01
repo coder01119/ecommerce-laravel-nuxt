@@ -95,6 +95,43 @@ function renderReserveItemList($reserveList, $productCount)
 
     return $reserveItems;
 }
+
+$totalItems = [];
+
+// Add items
+foreach ($order->items as $orderItem) {
+    $totalItems[] = $orderItem;
+}
+
+// Add bundle items
+foreach ($order->bundles as $bundle) {
+    $bundleQuantity = $bundle->quantity;
+
+    $bundle = $bundle->bundle;
+    $bundleProducts = $bundle->products;
+
+    foreach ($bundleProducts as $bundleProduct) {
+        // Check if the product is already in the list
+        $found = false;
+
+        foreach ($totalItems as $orderItem) {
+            if ($orderItem->product->id == $bundleProduct->id) {
+                $orderItem->quantity += $bundleQuantity * $bundleProduct->pivot->quantity;
+                $found = true;
+                break;
+            }
+        }
+
+        if (!$found) {
+            $orderItem = new \stdClass();
+            $orderItem->product = $bundleProduct;
+            $orderItem->quantity = $bundleQuantity * $bundleProduct->pivot->quantity;
+
+            $totalItems[] = $orderItem;
+        }
+    }
+}
+
 ?>
 
 <body>
@@ -157,7 +194,7 @@ function renderReserveItemList($reserveList, $productCount)
             border-bottom: 1px solid #cccccc;
             padding: 0px 10pt 9pt 10pt;
         ">
-            @foreach ($order->items as $orderItem)
+            @foreach ($totalItems as $orderItem)
                 {{-- Product Item --}}
                 @if ($orderItem->product->packing_name && $orderItem->quantity > 0)
                     <p class="s4" style="padding-top: 11pt; text-indent: 0pt; text-align: left">

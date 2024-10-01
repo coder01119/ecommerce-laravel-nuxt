@@ -4,6 +4,7 @@ import PageHeader from "../../components/page-header.vue";
 
 import Tabs from "../../components/sections/order/add-order/tabs.vue";
 import Items from "../../components/sections/order/add-order/items.vue";
+import Bundles from "../../components/sections/order/add-order/bundles.vue";
 import Coupons from "../../components/sections/order/add-order/Coupons.vue";
 import Order from "../../components/sections/order/add-order/order.vue";
 import ShippingMethod from "../../components/sections/order/add-order/shipping-method.vue";
@@ -32,6 +33,12 @@ export default {
                     slug: "items",
                     icon: "ph-dots-nine",
                     component: Items,
+                },
+                {
+                    name: "Bundles",
+                    slug: "bundles",
+                    icon: "ph-package",
+                    component: Bundles,
                 },
                 {
                     name: "Shipping Method",
@@ -106,6 +113,7 @@ export default {
         Layout,
         PageHeader,
         Items,
+        Bundles,
         Order,
         ShippingMethod,
         PaymentMethod,
@@ -155,6 +163,13 @@ export default {
                         :setOrder="setOrder"
                         :setLoading="setLoading"
                         v-if="currentTab == 'items'"
+                    />
+                    <Bundles
+                        :switchTab="switchTab"
+                        :order="order"
+                        :setOrder="setOrder"
+                        :setLoading="setLoading"
+                        v-if="currentTab == 'bundles'"
                     />
                     <ShippingMethod
                         :switchTab="switchTab"

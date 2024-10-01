@@ -37,7 +37,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'product', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte", "sort_by", "sort_by_value"]));
+        $orders = Order::where($request->except(['limit', 'page', 'product', 'bundle', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte", "sort_by", "sort_by_value"]));
 
         if ($request->exists('payment_status')) {
             $payment_status = $request->input('payment_status');
@@ -55,6 +55,14 @@ class OrderController extends Controller
             $product = $request->input('product');
             $orders = $orders->whereHas('items', function ($q) use ($product) {
                 $q->where('product_id', $product);
+            });
+        }
+
+        // Filter by bundle id in order items
+        if ($request->exists('bundle')) {
+            $bundle = $request->input('bundle');
+            $orders = $orders->whereHas('bundles', function ($q) use ($bundle) {
+                $q->where('bundle_id', $bundle);
             });
         }
 
@@ -258,7 +266,7 @@ class OrderController extends Controller
 
                 if ($new_interval->d - $current_interval->d != 0) {
                     foreach ($order_items as $order_item) {
-                        if($order_item->children()->count() == 0){
+                        if ($order_item->children()->count() == 0) {
                             $product = $order_item->product;
                             $product_price = $order_item->price;
 
@@ -278,11 +286,11 @@ class OrderController extends Controller
 
                             if (!empty($order_item->parent)) {
                                 $parent_order_item = $order_item->parent;
-                
+
                                 $parent_order_item->subtotal += $new_item_subtotal - $order_item->subtotal;
                                 $parent_order_item->total += $new_item_total - $order_item->total;
                                 $parent_order_item->tax_total += $parent_order_item->total - ($parent_order_item->total / 1.21);
-                
+
                                 $parent_order_item->saveQuietly();
                             }
 
@@ -611,7 +619,8 @@ class OrderController extends Controller
         return response()->json($invoice, 201);
     }
 
-    public function createOrder(CreateOrderRequest $request){
+    public function createOrder(CreateOrderRequest $request)
+    {
         $validated = $request->validated();
 
         $order_data = $validated['order'];
@@ -651,9 +660,9 @@ class OrderController extends Controller
 
         foreach ($order_items as $order_item) {
             $parent_item = $this->addItemToOrder($order, $order_item['product_id'], $order_item['quantity']);
-            
+
             if (isset($order_item['children']) && count($order_item['children']) > 0) {
-                foreach($order_item['children'] as $child){
+                foreach ($order_item['children'] as $child) {
                     $this->addItemToOrder($order, $child['product_id'], $child['quantity'], $parent_item->id);
                 }
             }
@@ -670,10 +679,10 @@ class OrderController extends Controller
         $this->addPaymentToOrder($order, $payment_data['payment_method_id'], $payment_data['transaction_id'], $payment_data['paid']);
 
         // ADD COUPONS
-        if($request->exists('coupons')){
+        if ($request->exists('coupons')) {
             $coupons = $validated['coupons'];
-        
-            foreach($coupons as $coupon){
+
+            foreach ($coupons as $coupon) {
                 $this->attachCouponToOrder($order, $coupon);
             }
         }

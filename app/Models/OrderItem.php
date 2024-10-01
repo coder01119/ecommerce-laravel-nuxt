@@ -16,7 +16,6 @@ class OrderItem extends Model
         'parent_id',
         'order_id',
         'product_id',
-        'bundle_id',
         'quantity',
         'total',
         'subtotal',
@@ -37,11 +36,6 @@ class OrderItem extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, "product_id");
-    }
-
-    public function bundle(): BelongsTo
-    {
-        return $this->belongsTo(Bundle::class, "bundle_id");
     }
 
     public function parent(): BelongsTo

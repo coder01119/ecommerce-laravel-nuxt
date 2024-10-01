@@ -13,6 +13,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IntegrationController;
 use App\Http\Controllers\LabelController;
+use App\Http\Controllers\OrderBundleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
@@ -131,6 +132,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{bundle}/products", "getBundleProducts");
             Route::post("{bundle}/products", "addBundleProduct");
             Route::delete("{bundle}/products/{product}", "destroyBundleProduct");
+
+            Route::post("{bundle}/month_stock", "indexMonthStock");
         });
     });
 
@@ -229,6 +232,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("items/{order_item}/attributes/attach", "attachAttributeValue");
             Route::post("items/{order_item}/attributes/{attribute_value}/detach", "detachAttributeValue");
+        });
+
+        Route::controller(OrderBundleController::class)->group(function () {
+            Route::get("{order}/bundles", "index");
+            Route::get("bundles/{order_bundle}", "show");
+            Route::post("{order}/bundles", "store");
+            Route::put("{order}/bundles/{order_bundle}", "update");
+            Route::delete("{order}/bundles/{order_bundle}", "destroy");
         });
     });
 

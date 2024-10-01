@@ -24,6 +24,7 @@ class EmailController extends Controller
                     $order = Order::whereHas('status', function ($query) {
                         $query->whereIn('slug', ['processing', 'pending_payment', "on-hold"]);
                     })->first();
+
                     $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
                     $template = View::make($templatePath, ['order' => $order])->render();

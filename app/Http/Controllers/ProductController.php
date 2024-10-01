@@ -232,14 +232,16 @@ class ProductController extends Controller
     }
 
     // Methods for Stock Managment
-    public function indexMonthStock(Request $request, Product $product){
-        $orders = $this->getMonthStock($product, $request->get("month"), $request->get("year"));
-        
+    public function indexMonthStock(Request $request, Product $product)
+    {
+        $orders = $this->getProductMonthStock($product, $request->get("month"), $request->get("year"));
+
         return response()->json($orders, 200);
     }
 
-    public function checkProductAvailability(Request $request, Product $product){
-        if($product->stock == -1)
+    public function checkProductAvailability(Request $request, Product $product)
+    {
+        if ($product->stock == -1)
             return response()->json(true, 200);
 
         $months = [];
@@ -247,27 +249,29 @@ class ProductController extends Controller
         $start_date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"))->startOfDay();
         $end_date = Carbon::createFromFormat('Y-m-d', $request->get("end_date"))->startOfDay();
 
-        for($date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"))->startOfMonth(); $date <= Carbon::createFromFormat('Y-m-d', $request->get("end_date"))->startOfMonth(); $date->addMonth()){
-            $months[$date->format("m")] = $this->getMonthStock($product, $date->format("m"), $date->format("Y"));
+        for ($date = Carbon::createFromFormat('Y-m-d', $request->get("start_date"))->startOfMonth(); $date <= Carbon::createFromFormat('Y-m-d', $request->get("end_date"))->startOfMonth(); $date->addMonth()) {
+            $months[$date->format("m")] = $this->getProductMonthStock($product, $date->format("m"), $date->format("Y"));
         }
 
         $is_available = true;
-        for($date = clone $start_date; $date <= $end_date; $date->addDay()){
-            if($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))){
+        for ($date = clone $start_date; $date <= $end_date; $date->addDay()) {
+            if ($months[$date->format("m")][$date->format("j")] < intval($request->get("quantity"))) {
                 $is_available = false;
                 break;
             }
         }
-        
+
         return response()->json($is_available, 200);
     }
 
-    // Methods for Upsells 
-    public function getUpsellProducts(Product $product){
+    // Methods for Upsells
+    public function getUpsellProducts(Product $product)
+    {
         return response()->json($product->upsells()->get(), 200);
     }
 
-    public function addUpsellProduct(SetUpsellProductRequest $request, Product $product){
+    public function addUpsellProduct(SetUpsellProductRequest $request, Product $product)
+    {
         $validated = $request->validated();
 
         $product->upsells()->attach([
@@ -277,7 +281,8 @@ class ProductController extends Controller
         return response()->json($product->upsells()->get(), 200);
     }
 
-    public function destroyUpsellProduct(Product $product, Product $upsell){
+    public function destroyUpsellProduct(Product $product, Product $upsell)
+    {
         $product->upsells()->detach([
             'upsell_id' => $upsell->id
         ]);
@@ -285,12 +290,14 @@ class ProductController extends Controller
         return response()->json($product->upsells()->get(), 200);
     }
 
-    // Methods for Children  
-    public function getChildrenProducts(Product $product){
+    // Methods for Children
+    public function getChildrenProducts(Product $product)
+    {
         return response()->json($product->childrenProducts()->get(), 200);
     }
 
-    public function addChildrenProduct(SetChildrenProductRequest $request, Product $product){
+    public function addChildrenProduct(SetChildrenProductRequest $request, Product $product)
+    {
         $validated = $request->validated();
 
         $product->childrenProducts()->attach([
@@ -300,7 +307,8 @@ class ProductController extends Controller
         return response()->json($product->childrenProducts()->get(), 200);
     }
 
-    public function destroyChildrenProduct(Product $product, Product $children){
+    public function destroyChildrenProduct(Product $product, Product $children)
+    {
         $product->childrenProducts()->detach([
             'children_id' => $children->id
         ]);
