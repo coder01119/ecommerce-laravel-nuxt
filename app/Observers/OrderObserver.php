@@ -38,8 +38,8 @@ class OrderObserver
                     Log::error("OrderObsever- Error sending OrderCreated Mail: " . $th->getMessage());
                 }
 
-                // $sjoeffIntegration = new SjoeffIntegration();
-                // $sjoeffIntegration->sendPackage($order);
+                $sjoeffIntegration = new SjoeffIntegration();
+                $sjoeffIntegration->sendPackage($order);
             }
         } catch (Exception $e) {
             Log::error("OrderObsever- Error sending OrderCreated Mail: " . $e->getMessage());
