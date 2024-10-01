@@ -6,7 +6,8 @@
 
 import { createApp } from "vue";
 import routes from "./routes/index";
-import { store } from "./store/index";
+import { createPinia } from "pinia";
+import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import App from "../js/App.vue";
 import BootstrapVueNext from "bootstrap-vue-next";
 import i18n from "./i18n";
@@ -25,6 +26,9 @@ import "bootstrap/dist/js/bootstrap";
  * to use in your application's views. An example is included for you.
  */
 
+const pinia = createPinia();
+// pinia.use(piniaPluginPersistedstate);
+
 const app = createApp({});
 
 app.component("example-component", App).component(
@@ -34,7 +38,7 @@ app.component("example-component", App).component(
 app.use(routes);
 app.use(VueApexCharts);
 app.use(i18n);
-app.use(store);
+app.use(pinia);
 app.directive("maska", vMaska);
 app.use(BootstrapVueNext);
 /**

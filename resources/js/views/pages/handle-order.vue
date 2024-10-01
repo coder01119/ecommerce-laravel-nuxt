@@ -10,6 +10,7 @@ import PageHeader from "../../components/page-header.vue";
 
 import api from "../../utils/api";
 import axios from "axios";
+import { usePrintersStore } from "../../store/printers";
 
 export default {
     data: {
@@ -109,11 +110,9 @@ export default {
                 });
         },
         async printLabel(is_return = false) {
-            if (!this.$store.state.printersStore.defaultPrinter) {
-                await this.$store.dispatch("printersStore/printers");
+            if (!this.printersStore.hasDefaultPrinter()) {
+                await this.printersStore.getPrinters();
             }
-
-            console.log(this.$store.state.printersStore);
 
             let url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/downloadLabels`;
             if (is_return) {
@@ -123,10 +122,15 @@ export default {
             axios.post("http://127.0.0.1:1337/print", null, {
                 params: {
                     url,
-                    printer: this.$store.state.printersStore.defaultPrinter,
+                    printer: this.printersStore.defaultPrinter,
                 },
             });
         },
+    },
+    setup() {
+        const printersStore = usePrintersStore();
+
+        return { printersStore };
     },
     components: {
         Layout,
@@ -162,6 +166,7 @@ export default {
                                 <div
                                     id="orders-list-id"
                                     class="position-absolute w-100 z-3"
+                                    style="max-height: 400px; overflow-y: auto"
                                     v-if="
                                         placeholderOrders.length > 0 &&
                                         searchInput.focus
@@ -221,8 +226,8 @@ export default {
                 <div
                     v-if="
                         Object.keys(order).length &&
-                        order.shipping_method.data &&
-                        order.shipping_method.data.sjoeff_pickup_point
+                        order.shipping_method?.data &&
+                        order.shipping_method?.data?.sjoeff_pickup_point
                     "
                     class="h-100"
                 >
