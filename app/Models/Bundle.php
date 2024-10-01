@@ -16,7 +16,8 @@ class Bundle extends Model
         'thumbnail',
         'price',
         'full_name',
-        'category_id'
+        'category_id',
+        "stock"
     ];
 
     protected $with = [
@@ -26,7 +27,7 @@ class Bundle extends Model
     protected function thumbnail(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => (!empty($value)) ? asset("storage/" . $value) : null,
+            get: fn($value) => (!empty($value)) ? asset("storage/" . $value) : null,
         );
     }
 
