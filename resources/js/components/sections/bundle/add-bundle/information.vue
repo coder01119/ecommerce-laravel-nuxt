@@ -306,7 +306,7 @@ export default {
                                         </div>
                                     </b-col>
                                     <b-col lg="6">
-                                        <div class="mb-3">
+                                        <div class="mt-3">
                                             <label
                                                 for="bundlePrice"
                                                 class="form-label"
@@ -340,7 +340,7 @@ export default {
                                         </div>
                                     </b-col>
                                     <b-col lg="6">
-                                        <div class="mb-3">
+                                        <div class="mt-3">
                                             <label
                                                 for="category"
                                                 class="form-label"

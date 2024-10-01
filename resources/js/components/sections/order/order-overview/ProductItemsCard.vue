@@ -135,7 +135,7 @@ export default {
                                         />
                                     </div>
                                     <div class="flex-grow-1">
-                                        <h6 class="fs-md">
+                                        <h6 class="fs-md mb-1">
                                             <router-link
                                                 :to="`/bundle/${bundle.id}/view`"
                                                 class="text-reset"
@@ -158,7 +158,10 @@ export default {
                                                 </p>
                                                 x
                                                 <p class="m-0">
-                                                    {{ product.pivot.quantity }}
+                                                    {{
+                                                        bundle.quantity *
+                                                        product.pivot.quantity
+                                                    }}
                                                 </p>
                                             </div>
                                         </div>
@@ -196,7 +199,7 @@ export default {
                                         />
                                     </div>
                                     <div class="flex-grow-1">
-                                        <h6 class="fs-md">
+                                        <h6 class="fs-md mb-1">
                                             {{
                                                 order?.shipping_method?.method
                                                     ?.name
@@ -212,6 +215,18 @@ export default {
                                                     {{ item.product.name }}
                                                     x
                                                     {{ item.quantity }}
+                                                </p>
+                                                <p
+                                                    v-for="bundle of order?.bundles"
+                                                    class="m-0"
+                                                >
+                                                    {{
+                                                        bundle.bundle
+                                                            .full_name ||
+                                                        bundle.bundle.name
+                                                    }}
+                                                    x
+                                                    {{ bundle.quantity }}
                                                 </p>
                                             </div>
                                         </div>
