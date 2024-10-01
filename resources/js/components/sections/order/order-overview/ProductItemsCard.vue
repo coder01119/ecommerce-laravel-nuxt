@@ -1,5 +1,6 @@
 <script>
 import api from "../../../../utils/api";
+import ShippingLogo from "../../../../../images/shipping-method.png";
 
 export default {
     props: {
@@ -11,6 +12,7 @@ export default {
     data() {
         return {
             bundles: [],
+            ShippingLogo,
         };
     },
     mounted() {
