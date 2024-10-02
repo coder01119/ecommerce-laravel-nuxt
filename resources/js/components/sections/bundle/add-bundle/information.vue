@@ -347,6 +347,30 @@ export default {
                                     <b-col lg="6">
                                         <div class="mt-3">
                                             <label
+                                                for="bundleStock"
+                                                class="form-label"
+                                            >
+                                                Stock
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+                                            </label>
+                                            <b-form-input
+                                                type="text"
+                                                id="bundleStock"
+                                                placeholder="Enter stock"
+                                                v-model="event.stock"
+                                                :class="{
+                                                    'is-invalid':
+                                                        submitted &&
+                                                        !event.stock,
+                                                }"
+                                            ></b-form-input>
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div class="mt-3">
+                                            <label
                                                 for="category"
                                                 class="form-label"
                                             >
