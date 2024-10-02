@@ -100,7 +100,7 @@ trait InventoryTrait
             if ($order_date_start->format("m") == $current_month || $order_date_end->format("m") == $current_month) {
                 for ($date = clone $order_date_start; $date <= $order_date_end; $date->addDay()) {
                     if ($date->format("m") == $current_month) {
-                        $stock_month[$date->day] += $order_bundle->quantity;
+                        $stock_month[$date->day] -= $order_bundle->quantity;
                     }
                 }
             }
