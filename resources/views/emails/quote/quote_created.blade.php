@@ -52,7 +52,7 @@
 
                                         <p>
                                             Je kan de offerte bekijken via deze link:
-                                            <a href="{{ $quote->category->order_website_url . '?quote_id=' . $quote->id . '&quote_token=' . $quote->token }}"
+                                            <a href="{{ 'https://huurnu.nl/winkelwagen?quote_id=' . $quote->id . '&quote_token=' . $quote->token }}"
                                                 target="_blank">
                                                 Bekijk de offerte
                                             </a>
