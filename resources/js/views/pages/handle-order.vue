@@ -1,9 +1,6 @@
 <script>
-import BillingCustomerCard from "../../components/sections/order/order-overview/BillingCustomerCard.vue";
 import ShippingCustomerCard from "../../components/sections/order/order-overview/ShippingCustomerCard.vue";
-import ShippingMethodCard from "../../components/sections/order/order-overview/ShippingMethodCard.vue";
-
-import ProductItemsCard from "../../components/sections/order/order-overview/ProductItemsCard.vue";
+import ShippingMethodCard from "../../components/sections/handle-order/ShippingMethodCard.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
@@ -11,6 +8,7 @@ import PageHeader from "../../components/page-header.vue";
 import api from "../../utils/api";
 import axios from "axios";
 import { usePrintersStore } from "../../store/printers";
+import PackingItemsList from "../../components/sections/handle-order/PackingItemsList.vue";
 
 export default {
     data: {
@@ -135,8 +133,7 @@ export default {
     components: {
         Layout,
         PageHeader,
-        ProductItemsCard,
-        BillingCustomerCard,
+        PackingItemsList,
         ShippingCustomerCard,
         ShippingMethodCard,
     },
@@ -205,20 +202,17 @@ export default {
                 </b-row>
 
                 <b-row v-if="Object.keys(order).length">
-                    <b-col xxl="4" sm="12">
-                        <BillingCustomerCard :order="order" />
-                    </b-col>
-                    <b-col xxl="4" sm="12">
+                    <b-col xxl="6" sm="12">
                         <ShippingCustomerCard :order="order" />
                     </b-col>
-                    <b-col xxl="4" sm="12">
+                    <b-col xxl="6" sm="12">
                         <ShippingMethodCard :order="order" />
                     </b-col>
                 </b-row>
 
                 <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
-                        <ProductItemsCard :order="order" class="mt-3" />
+                        <PackingItemsList :order="order" class="mt-3" />
                     </b-col>
                 </b-row>
             </b-col>
