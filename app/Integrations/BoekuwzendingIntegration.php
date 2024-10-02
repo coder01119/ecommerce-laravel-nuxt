@@ -84,7 +84,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
             $order->fill([
                 "shipment_id" => $shipment->getId()
-            ]);
+            ])->save();
 
             return $order->fresh();
         } catch (RequestFailedException $e) {
@@ -149,7 +149,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
             $order->fill([
                 "shipment_return_id" => $shipment->getId()
-            ]);
+            ])->save();
 
             return $order->fresh();
         } catch (RequestFailedException $e) {
