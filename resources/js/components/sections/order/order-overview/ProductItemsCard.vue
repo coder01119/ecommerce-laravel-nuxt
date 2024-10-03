@@ -85,6 +85,20 @@ export default {
                                                 {{ item.product.name }}
                                             </router-link>
                                         </h6>
+
+                                        <div
+                                            v-for="attr of item?.attributes_values"
+                                        >
+                                            <div
+                                                class="text-muted d-flex gap-2"
+                                            >
+                                                <p class="m-0">
+                                                    {{ attr.attribute.name }}:
+                                                    {{ attr.value }}
+                                                </p>
+                                            </div>
+                                        </div>
+
                                         <div v-for="subItem of order?.items">
                                             <div
                                                 class="text-muted d-flex gap-2"
