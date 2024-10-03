@@ -38,7 +38,22 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $orders = Order::where($request->except(['limit', 'page', 'product', 'bundle', 'payment_status', "query_string", "date_start", "date_end", "start_date_offsets", "status_not_in", "start_date_offsets_lte", "sort_by", "sort_by_value"]));
+        $orders = Order::where($request->except([
+            'limit',
+            'page',
+            'product',
+            'bundle',
+            'payment_status',
+            "query_string",
+            "date_start",
+            "date_end",
+            "start_date_offsets",
+            "status_not_in",
+            "status_in",
+            "start_date_offsets_lte",
+            "sort_by",
+            "sort_by_value"
+        ]));
 
         if ($request->exists('payment_status')) {
             $payment_status = $request->input('payment_status');
@@ -72,6 +87,13 @@ class OrderController extends Controller
             $status_not_in = $request->input('status_not_in');
             $status_not_in = array_map('intval', explode(',', $status_not_in));
             $orders = $orders->whereNotIn('status_id', $status_not_in);
+        }
+
+        // Filter by status in
+        if ($request->exists('status_in')) {
+            $status_in = $request->input('status_in');
+            $status_in = array_map('intval', explode(',', $status_in));
+            $orders = $orders->whereIn('status_id', $status_in);
         }
 
         // For filtering start date with date offsets like 4,5
@@ -995,10 +1017,11 @@ class OrderController extends Controller
         }
     }
 
-    public function createShipment(Order $order){
+    public function createShipment(Order $order)
+    {
         try {
             $boekuwzending = resolve("boekuwzending");
-            
+
             $boekuwzending->createShipment($order);
             $boekuwzending->createReturnShipment($order);
         } catch (Exception $e) {
@@ -1008,16 +1031,18 @@ class OrderController extends Controller
         return response()->json($order->load(["labels"]), 201);
     }
 
-    public function getLabels(Order $order){
+    public function getLabels(Order $order)
+    {
         return response()->json($order->labels()->get(), 201);
     }
 
-    public function downloadLabels(Order $order){
+    public function downloadLabels(Order $order)
+    {
         $return = null;
 
         try {
             $boekuwzending = resolve("boekuwzending");
-            
+
             $return = $boekuwzending->downloadLabel($order->shipment_id);
         } catch (Exception $e) {
             Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
@@ -1026,12 +1051,13 @@ class OrderController extends Controller
         return response()->json($return, 201);
     }
 
-    public function downloadReturnLabels(Order $order){
+    public function downloadReturnLabels(Order $order)
+    {
         $return = null;
 
         try {
             $boekuwzending = resolve("boekuwzending");
-            
+
             $return = $boekuwzending->downloadLabel($order->shipment_return_id);
         } catch (Exception $e) {
             Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());

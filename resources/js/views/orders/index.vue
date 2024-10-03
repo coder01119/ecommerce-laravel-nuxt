@@ -200,6 +200,10 @@ export default {
                 ? "&status_not_in=" + this.$route.query.status_not_in
                 : "";
 
+            const status_in = this.$route.query.status_in
+                ? "&status_in=" + this.$route.query.status_in
+                : "";
+
             const sort_by = this.$route.query.sort_by
                 ? "&sort_by=" + this.$route.query.sort_by
                 : "";
@@ -210,7 +214,7 @@ export default {
 
             await api
                 .get(
-                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}${offsets_lte}${sort_by}${sort_by_value}`
+                    `/orders?limit=${this.orders.per_page}&page=${this.orders.current_page}${paymentStatusQuery}${orderStatusQuery}${queryString}${offsets}${status_not_in}${status_in}${offsets_lte}${sort_by}${sort_by_value}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
@@ -541,7 +545,8 @@ export default {
             v-if="
                 !this.$route.query.offsets &&
                 !this.$route.query.offsets_lte &&
-                !this.$route.query.payment_status
+                !this.$route.query.payment_status &&
+                !this.$route.query.status_in
             "
         >
             <div>
