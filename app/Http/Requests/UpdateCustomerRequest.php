@@ -21,7 +21,8 @@ class UpdateCustomerRequest extends BaseRequest
             "address_2" => "",
             "city" => "",
             "state" => "",
-            "zipcode" => "regex:/^[0-9]{4} ?[A-Za-z]{2}$/i",
+            'zipcode' => "regex:/^([0-9]{4}(?: ?[A-Za-z]{2})?)$/i",
+            'country' => "",
             "note" => "",
             'email' => 'email',
             'phone' => "",
@@ -38,7 +39,7 @@ class UpdateCustomerRequest extends BaseRequest
     {
         return [
             'email.email' => "Customer`s email have a wrong format",
-            'zipcode.regex' => "The format of the zipcode is incorrect. The correct format is 1234AB or 1234 AB",
+            'zipcode.regex' => "The format of the zipcode is incorrect. The correct format is 1234, 1234AB, or 1234 AB",
         ];
     }
 }
