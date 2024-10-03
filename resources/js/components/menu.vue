@@ -13,6 +13,7 @@ export default {
                 count012: 0,
                 countM2: 0,
                 countUnpaid: 0,
+                countProblem: 0,
             },
         };
     },
@@ -230,6 +231,7 @@ export default {
                 offsets,
                 offsets_lte,
                 status_not_in,
+                status_in,
                 sort_by,
                 sort_by_value,
                 payment_status,
@@ -246,6 +248,10 @@ export default {
                     ? "&status_not_in=" + status_not_in
                     : "";
 
+                const status_inQuery = status_in
+                    ? "&status_in=" + status_in
+                    : "";
+
                 const sortByQuery = sort_by ? "&sort_by=" + sort_by : "";
                 const sortQueryValue = sort_by_value
                     ? "&sort_by_value=" + sort_by_value
@@ -257,7 +263,7 @@ export default {
                         : "";
 
                 const res = await api.get(
-                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}${sortByQuery}${sortQueryValue}${paymentStatusQuery}`
+                    `/orders?limit=10&page=1${offsetsQuery}${offsets_lteQuery}${status_not_inQuery}${status_inQuery}${sortByQuery}${sortQueryValue}${paymentStatusQuery}`
                 );
                 return res.data.total;
             };
@@ -284,6 +290,11 @@ export default {
                 sort_by: "date_start",
                 sort_by_value: "asc",
                 status_not_in: "10,19",
+            });
+            this.orderCounts.countProblem = await getOrders({
+                status_in: 20,
+                sort_by: "date_start",
+                sort_by_value: "asc",
             });
         },
     },
@@ -402,6 +413,21 @@ export default {
                                     v-if="orderCounts.countUnpaid > 0"
                                 >
                                     {{ orderCounts.countUnpaid }}
+                                </span>
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link
+                                to="/orders?status_in=20&sort_by=date_start&sort_by_value=asc"
+                                class="nav-link"
+                                data-key="t-d-2"
+                            >
+                                Probleem pakketten
+                                <span
+                                    class="badge bg-danger"
+                                    v-if="orderCounts.countProblem > 0"
+                                >
+                                    {{ orderCounts.countProblem }}
                                 </span>
                             </router-link>
                         </li>
