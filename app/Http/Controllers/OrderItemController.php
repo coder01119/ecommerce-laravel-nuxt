@@ -107,6 +107,10 @@ class OrderItemController extends Controller
             $order->items()->save($order_item);
         }
 
+        if(isset($validated["return_only_item"]) && $validated["return_only_item"]){
+            return response()->json($order_item, 200);
+        }
+
         return response()->json($order->load("items"), 200);
     }
 
