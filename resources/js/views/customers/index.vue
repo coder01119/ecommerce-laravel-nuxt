@@ -46,6 +46,7 @@ export default {
                 status: "",
                 company: "",
                 wefact_debtor_code: "",
+                country: "",
             },
             isLoading: false,
             // Editors
@@ -167,6 +168,7 @@ export default {
                     this.event.address_1 &&
                     this.event.city &&
                     this.event.zipcode &&
+                    this.event.country &&
                     this.event.phone
                 ) {
                     const customer = {
@@ -212,6 +214,7 @@ export default {
                     this.event.address_1 &&
                     this.event.city &&
                     this.event.zipcode &&
+                    this.event.country &&
                     this.event.phone
                 ) {
                     const customer = {
@@ -374,12 +377,15 @@ export default {
                                 </div>
                             </b-col>
                             <b-col xl="3" lg="5" md="6">
-                                <b-button variant="subtle-primary" class="w-100"
-                                    ><i
+                                <b-button
+                                    variant="subtle-primary"
+                                    class="w-100"
+                                >
+                                    <i
                                         class="bi bi-funnel align-baseline me-1"
                                     ></i>
-                                    Filter</b-button
-                                >
+                                    Filter
+                                </b-button>
                             </b-col>
                         </b-row>
                     </b-col>
@@ -421,9 +427,6 @@ export default {
                                         <th>Name</th>
                                         <th>Email</th>
                                         <th>Address</th>
-                                        <th>City</th>
-                                        <th>State</th>
-                                        <th>Zipcode</th>
                                         <th>Phone Number</th>
                                         <th>Company</th>
                                         <th>Joined At</th>
@@ -471,16 +474,8 @@ export default {
                                             {{ data.email }}
                                         </td>
                                         <td class="contact">
-                                            <p class="p-0 m-0">
-                                                {{ data.address_1 }}
-                                            </p>
-                                            <p class="p-0 m-0">
-                                                {{ data.address_2 }}
-                                            </p>
+                                            {{ data.full_address }}
                                         </td>
-                                        <td>{{ data.city }}</td>
-                                        <td>{{ data.state }}</td>
-                                        <td>{{ data.zipcode }}</td>
                                         <td class="phone">
                                             {{ data.phone }}
                                         </td>

@@ -21,6 +21,7 @@ class Customer extends Model
         'state',
         'phone',
         'zipcode',
+        'country',
         'note',
         'company',
         'wefact_debtor_code'
@@ -34,14 +35,14 @@ class Customer extends Model
     protected function fullName(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->first_name . " " . $this->last_name
+            get: fn() => $this->first_name . " " . $this->last_name
         );
     }
 
     protected function fullAddress(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->address_1 . ", " . (!empty($this->address_2) ? $this->address_2 . ", " : "") . $this->city . ", " . $this->state . ", " . $this->zipcode . ", NL"
+            get: fn() => $this->address_1 . ", " . (!empty($this->address_2) ? $this->address_2 . ", " : "") . $this->city . ", " . $this->state . ", " . $this->zipcode . ", " . $this->country
         );
     }
 
