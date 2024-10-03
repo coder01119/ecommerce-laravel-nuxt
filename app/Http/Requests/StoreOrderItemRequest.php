@@ -16,6 +16,7 @@ class StoreOrderItemRequest extends BaseRequest
             'bundle_id' => "exists:bundles,id|nullable",
             'quantity' => "required|integer",
             'parent_id' => "exists:order_items,id|nullable",
+            "return_only_item" => "boolean"
         ];
     }
 
