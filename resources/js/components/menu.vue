@@ -343,7 +343,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=5,6,7,8&status_not_in=19"
+                                to="/orders?offsets=5,6,7,8&status_not_in=19,20"
                                 class="nav-link"
                                 data-key="t-d56"
                             >
@@ -358,7 +358,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=3,4&status_not_in=19"
+                                to="/orders?offsets=3,4&status_not_in=19,20"
                                 class="nav-link"
                                 data-key="t-d34"
                             >
@@ -373,7 +373,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets=0,1,2&status_not_in=19"
+                                to="/orders?offsets=0,1,2&status_not_in=19,20"
                                 class="nav-link"
                                 data-key="t-d12"
                             >
@@ -388,7 +388,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5,10,11,19&sort_by=date_end&sort_by_value=asc"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11,19,20&sort_by=date_end&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
@@ -403,7 +403,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?payment_status=0&status_not_in=10,19&sort_by=date_start&sort_by_value=asc"
+                                to="/orders?payment_status=0&status_not_in=10,19,20&sort_by=date_start&sort_by_value=asc"
                                 class="nav-link"
                                 data-key="t-d-2"
                             >
