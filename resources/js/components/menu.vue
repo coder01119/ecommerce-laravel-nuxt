@@ -269,19 +269,19 @@ export default {
             };
             this.orderCounts.count5678 = await getOrders({
                 offsets: "5,6,7,8",
-                status_not_in: "19",
+                status_not_in: "19,20",
             });
             this.orderCounts.count34 = await getOrders({
                 offsets: "3,4",
-                status_not_in: "19",
+                status_not_in: "19,20",
             });
             this.orderCounts.count012 = await getOrders({
                 offsets: "0,1,2",
-                status_not_in: "19",
+                status_not_in: "19,20",
             });
             this.orderCounts.countM2 = await getOrders({
                 offsets_lte: "-2",
-                status_not_in: "5,10,11,19",
+                status_not_in: "5,10,11,19,20",
                 sort_by: "date_end",
                 sort_by_value: "asc",
             });
@@ -289,7 +289,7 @@ export default {
                 payment_status: 0,
                 sort_by: "date_start",
                 sort_by_value: "asc",
-                status_not_in: "10,19",
+                status_not_in: "10,19,20",
             });
             this.orderCounts.countProblem = await getOrders({
                 status_in: 20,
