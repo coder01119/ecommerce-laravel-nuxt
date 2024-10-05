@@ -423,12 +423,6 @@ export default {
                                 data-key="t-d-2"
                             >
                                 Probleem pakketten
-                                <span
-                                    class="badge bg-danger"
-                                    v-if="orderCounts.countProblem > 0"
-                                >
-                                    {{ orderCounts.countProblem }}
-                                </span>
                             </router-link>
                         </li>
                     </ul>
