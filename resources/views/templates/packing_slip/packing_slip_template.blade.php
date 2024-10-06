@@ -141,7 +141,7 @@ foreach ($order->bundles as $bundle) {
         <table border="0" cellspacing="0" cellpadding="0" style="width: 100%;">
             <tr style="align-items: start;">
                 <td style="width: 100%; padding-bottom: 9px;">
-                    <img height="104" src="https://admin.huurbijdaniek.nl/images/logo.png" />
+                    <img height="104" src="https://admin.huurnu.nl/images/logo.png" />
                 </td>
                 <td>
                     {!! DNS1D::getBarcodeHTML($order->order_number, 'C128', 2, 64) !!}
@@ -316,7 +316,7 @@ foreach ($order->bundles as $bundle) {
                         </p>
                     </td>
                     <td style="">
-                        <img src="https://admin.huurbijdaniek.nl/images/qrcode.png" alt="QR Code" height="110"
+                        <img src="https://admin.huurnu.nl/images/qrcode.png" alt="QR Code" height="110"
                             width="110">
                     </td>
                 </tr>
