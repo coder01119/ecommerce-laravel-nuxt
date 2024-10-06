@@ -164,7 +164,7 @@
         <table style="width: 100%">
             <tr>
                 <td style="width: 385px;">
-                    <img src="https://admin.huurbijdaniek.nl/build/images/logo-dark.png" class="card-logo" alt=""
+                    <img src="https://admin.huurnu.nl/build/images/logo-dark.png" class="card-logo" alt=""
                         width="362" height="95" />
                 </td>
                 <td>
