@@ -116,18 +116,22 @@ export default {
                     <router-link to="/" class="logo logo-dark">
                         <span class="logo-sm">
                             <img :src="logoSm" alt="" height="22" />
+                            <span class="logo-txt">Huurnu.nl</span>
                         </span>
                         <span class="logo-lg">
                             <img :src="logoDark" alt="" height="22" />
+                            <span class="logo-txt">Huurnu.nl</span>
                         </span>
                     </router-link>
                     <!-- Light Logo-->
                     <router-link to="/" class="logo logo-light">
                         <span class="logo-sm">
                             <img :src="logoSm" alt="" height="52" />
+                            <span class="logo-txt">Huurnu.nl</span>
                         </span>
                         <span class="logo-lg">
                             <img :src="logoLight" alt="" height="52" />
+                            <span class="logo-txt">Huurnu.nl</span>
                         </span>
                     </router-link>
                     <b-button
