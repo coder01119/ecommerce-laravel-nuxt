@@ -9,7 +9,7 @@ import avatar3 from "../../../images/users/avatar-3.jpg";
 import avatar4 from "../../../images/users/avatar-4.jpg";
 import avatar5 from "../../../images/users/avatar-5.jpg";
 
-import logo from "../../../images/logo-light.png";
+import logo from "../../../images/logo.png";
 /**
  * Login component
  */
@@ -125,12 +125,12 @@ export default {
                                                     class="effect-circle-2 position-relative mx-auto rounded-circle d-flex align-items-center justify-content-center"
                                                 >
                                                     <div
-                                                        class="effect-circle-3 px-4 mx-auto rounded-circle position-relative text-white fs-4xl d-flex align-items-center justify-content-center"
+                                                        class="effect-circle-3 px-4 mx-auto rounded-circle position-relative text-white fs-2xl d-flex align-items-center justify-content-center"
                                                     >
                                                         <b-img
                                                             :src="logo"
                                                             alt=""
-                                                            fluid
+                                                            height="150"
                                                         />
                                                     </div>
                                                 </div>

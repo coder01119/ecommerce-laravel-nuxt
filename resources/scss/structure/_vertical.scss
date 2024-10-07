@@ -1,6 +1,6 @@
 //
 // _vertical.scss
-// 
+//
 
 .app-content {
     margin-left: $vertical-menu-width;
@@ -13,7 +13,7 @@
 }
 
 .main-content {
-    transition: all .1s ease-out;
+    transition: all 0.1s ease-out;
 
     @media (min-width: 768px) {
         margin-left: $vertical-menu-width;
@@ -21,7 +21,9 @@
 }
 
 .page-content {
-    padding: calc(#{$header-height} + #{$grid-gutter-width}) calc(#{$grid-gutter-width} * 0.5) $footer-height calc(#{$grid-gutter-width} * 0.5);
+    padding: calc(#{$header-height} + #{$grid-gutter-width})
+        calc(#{$grid-gutter-width} * 0.5) $footer-height
+        calc(#{$grid-gutter-width} * 0.5);
 }
 
 .navbar-menu {
@@ -34,7 +36,7 @@
     position: fixed;
     top: 0;
     padding: 0 0 calc(#{$header-height} + 25px) 0;
-    transition: all .1s ease-out;
+    transition: all 0.1s ease-out;
 
     .navbar-nav {
         .nav-link {
@@ -59,7 +61,9 @@
             i {
                 display: inline-block;
                 min-width: $vertical-menu-item-icon-width;
-                font-size: calc(var(--#{$prefix}vertical-menu-item-font-size) * 1.3);
+                font-size: calc(
+                    var(--#{$prefix}vertical-menu-item-font-size) * 1.3
+                );
                 line-height: inherit;
             }
 
@@ -69,22 +73,24 @@
                 z-index: 1;
             }
 
-            &[data-bs-toggle=collapse] {
+            &[data-bs-toggle="collapse"] {
                 &:after {
                     display: block;
                     content: "\F0142";
-                    font-family: 'Material Design Icons';
+                    font-family: "Material Design Icons";
                     margin-left: auto;
-                    transition: transform .2s;
+                    transition: transform 0.2s;
                     font-size: 1.05rem;
                     position: absolute;
                     right: 20px;
                     color: $vertical-menu-title-color;
                 }
 
-                &[aria-expanded=true] {
+                &[aria-expanded="true"] {
                     color: $vertical-menu-item-active-color;
-                    background-color: var(--#{$prefix}vertical-menu-item-active-bg);
+                    background-color: var(
+                        --#{$prefix}vertical-menu-item-active-bg
+                    );
 
                     &:after {
                         transform: rotate(90deg);
@@ -111,7 +117,8 @@
             padding-left: $vertical-menu-item-icon-width;
 
             .nav-link {
-                padding: $vertical-menu-sub-item-padding-y $vertical-menu-sub-item-padding-x;
+                padding: $vertical-menu-sub-item-padding-y
+                    $vertical-menu-sub-item-padding-x;
                 color: $vertical-menu-sub-item-color;
                 // white-space: none;
                 position: relative;
@@ -121,19 +128,19 @@
                 margin: 0;
 
                 &:before {
-                    content: '';
+                    content: "";
                     width: 3.5px;
                     height: 3.5px;
                     background-color: $vertical-menu-sub-item-color;
                     position: absolute;
                     left: 5px;
                     top: 17.5px;
-                    transition: all .4s ease-in-out;
+                    transition: all 0.4s ease-in-out;
                     opacity: 0.5;
                     border-radius: 50%;
                 }
 
-                &[aria-expanded=true] {
+                &[aria-expanded="true"] {
                     background-color: transparent;
                 }
 
@@ -159,7 +166,6 @@
                 padding-left: 15px;
 
                 .nav-link {
-
                     &:before {
                         height: 5px;
                         width: 5px;
@@ -183,7 +189,7 @@
 .navbar-brand-box {
     text-align: center;
     padding: 0 1.3rem;
-    transition: all .1s ease-out;
+    transition: all 0.1s ease-out;
 
     @media (max-width: 767.98px) {
         display: none;
@@ -201,7 +207,7 @@
         background-color: var(--#{$prefix}header-item-sub-color);
         position: absolute;
         border-radius: 2px;
-        transition: .3s cubic-bezier(.8, .5, .2, 1.4);
+        transition: 0.3s cubic-bezier(0.8, 0.5, 0.2, 1.4);
         width: 100%;
         height: 2px;
         display: block;
@@ -224,7 +230,6 @@
 
     .vertical-menu-btn:hover &:not(.open) {
         span {
-
             &:nth-child(1) {
                 top: -1px;
             }
@@ -239,7 +244,6 @@
         transform: rotate(-90deg);
 
         span {
-
             &:nth-child(1) {
                 left: 1px;
                 top: 5px;
@@ -279,12 +283,20 @@
     display: none;
 }
 
+.logo-txt {
+    font-size: 1.2rem;
+    color: $white;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.05em;
+    margin-left: 10px;
+}
+
 [data-layout="vertical"] {
     .app-menu {
         .row {
             margin: 0;
 
-            >* {
+            > * {
                 width: 100%;
                 padding: 0;
             }
@@ -294,7 +306,6 @@
             margin-left: -100%;
             padding: 10px 0 20px 0;
         }
-
     }
 
     .navbar-menu {
@@ -315,7 +326,6 @@
 
     /********** sm-hover **********/
     &[data-sidebar-size="sm-hover"] {
-
         .main-content {
             margin-left: $vertical-menu-width-sm;
 
@@ -360,7 +370,6 @@
 
             // Sidebar Menu
             .navbar-nav {
-
                 .badge {
                     display: none;
                 }
@@ -420,7 +429,6 @@
                 }
 
                 .nav-link {
-
                     i {
                         font-size: 18px;
                     }
@@ -472,7 +480,10 @@
         }
     }
 
-    &:is([data-sidebar-size="sm-hover"], [data-sidebar-size="sm-hover-active"]) {
+    &:is(
+            [data-sidebar-size="sm-hover"],
+            [data-sidebar-size="sm-hover-active"]
+        ) {
         .navbar-header {
             @media (min-width: 1025px) {
                 padding-left: $grid-gutter-width;
@@ -526,7 +537,6 @@
 
             // Sidebar Menu
             .navbar-nav {
-
                 .badge {
                     display: none !important;
                 }
@@ -572,19 +582,17 @@
                 .nav-item {
                     position: relative;
 
-                    >a.menu-link {
+                    > a.menu-link {
                         margin: 0 12px;
                     }
 
                     &:hover {
-
-                        >a.menu-link {
+                        > a.menu-link {
                             position: relative;
                             width: calc(200px + #{$vertical-menu-width-sm});
                             color: $white;
                             background: $vertical-menu-item-hover-bg;
                             transition: none;
-
 
                             span {
                                 display: inline-block;
@@ -598,7 +606,7 @@
                             }
                         }
 
-                        >.menu-dropdown {
+                        > .menu-dropdown {
                             display: block;
                             left: $vertical-menu-width-sm;
                             position: absolute;
@@ -617,7 +625,7 @@
 
                     .nav-item {
                         &:hover {
-                            >.nav-link {
+                            > .nav-link {
                                 color: $vertical-menu-item-hover-color;
 
                                 &:after {
@@ -652,7 +660,7 @@
             background: $vertical-menu-bg;
         }
 
-        &[data-layout-style=detached] {
+        &[data-layout-style="detached"] {
             .navbar-brand-box {
                 top: auto;
             }
@@ -680,7 +688,8 @@
                 .nav-link {
                     display: block;
                     text-align: center;
-                    padding: $vertical-menu-sub-item-padding-y $vertical-menu-sub-item-padding-x*0.35;
+                    padding: $vertical-menu-sub-item-padding-y
+                        $vertical-menu-sub-item-padding-x * 0.35;
 
                     i {
                         display: block;
@@ -696,7 +705,7 @@
                         display: none !important;
                     }
 
-                    &[data-bs-toggle=collapse]:after {
+                    &[data-bs-toggle="collapse"]:after {
                         position: relative;
                         display: inline-block;
                         right: 0;
@@ -704,7 +713,7 @@
                     }
 
                     &.menu-link {
-                        &[data-bs-toggle=collapse]:after {
+                        &[data-bs-toggle="collapse"]:after {
                             display: none;
                         }
                     }
@@ -719,7 +728,6 @@
                 }
             }
 
-
             .menu-title {
                 text-align: center;
 
@@ -733,7 +741,6 @@
     /********** dark **********/
     &[data-sidebar="dark"] {
         &[data-sidebar-size="sm"] {
-
             // Side menu
             .navbar-menu {
                 .navbar-nav {
@@ -762,10 +769,14 @@
         .logo-light {
             display: inline-block;
         }
-
     }
 
-    &:is([data-sidebar="gradient"], [data-sidebar="gradient-2"], [data-sidebar="gradient-3"], [data-sidebar="gradient-4"]) {
+    &:is(
+            [data-sidebar="gradient"],
+            [data-sidebar="gradient-2"],
+            [data-sidebar="gradient-3"],
+            [data-sidebar="gradient-4"]
+        ) {
         .logo-dark {
             display: none;
         }
@@ -788,7 +799,6 @@
 
     /********** detached **********/
     &[data-layout-style="detached"] {
-
         #layout-wrapper,
         .main-content {
             min-height: 100vh;
@@ -836,7 +846,6 @@
 
         &[data-sidebar-size="sm"] {
             @media (min-width: 768px) {
-
                 #layout-wrapper,
                 .main-content {
                     min-height: 1400px;
@@ -844,13 +853,19 @@
             }
         }
 
-        &[data-topbar=dark] {
-            &:is([data-sidebar="gradient"], [data-sidebar="gradient-2"], [data-sidebar="gradient-3"], [data-sidebar="gradient-4"], [data-sidebar="dark"]) {
+        &[data-topbar="dark"] {
+            &:is(
+                    [data-sidebar="gradient"],
+                    [data-sidebar="gradient-2"],
+                    [data-sidebar="gradient-3"],
+                    [data-sidebar="gradient-4"],
+                    [data-sidebar="dark"]
+                ) {
                 .horizontal-logo {
                     .logo-dark {
                         display: none;
                     }
-    
+
                     .logo-light {
                         display: block;
                     }
@@ -858,12 +873,10 @@
             }
         }
     }
-
-
 }
 
 .menu-title {
-    letter-spacing: .05em;
+    letter-spacing: 0.05em;
     cursor: default;
     font-size: 11px;
     text-transform: uppercase;
@@ -907,12 +920,12 @@
 [dir="rtl"] {
     .navbar-menu {
         .navbar-nav {
-            .nav-link[data-bs-toggle=collapse] {
+            .nav-link[data-bs-toggle="collapse"] {
                 &:after {
                     transform: rotate(180deg);
                 }
 
-                &[aria-expanded=true]:after {
+                &[aria-expanded="true"]:after {
                     transform: rotate(270deg);
                 }
             }
@@ -947,30 +960,30 @@
     left: 0;
     background-size: cover;
     background-position: 50%;
-    opacity: .07;
+    opacity: 0.07;
 }
 
 [data-sidebar-image="img-1"] {
     .sidebar-background {
-        background-image: url('../images/sidebar/img-1.jpg');
+        background-image: url("../images/sidebar/img-1.jpg");
     }
 }
 
 [data-sidebar-image="img-2"] {
     .sidebar-background {
-        background-image: url('../images/sidebar/img-2.jpg');
+        background-image: url("../images/sidebar/img-2.jpg");
     }
 }
 
 [data-sidebar-image="img-3"] {
     .sidebar-background {
-        background-image: url('../images/sidebar/img-3.jpg');
+        background-image: url("../images/sidebar/img-3.jpg");
     }
 }
 
 [data-sidebar-image="img-4"] {
     .sidebar-background {
-        background-image: url('../images/sidebar/img-4.jpg');
+        background-image: url("../images/sidebar/img-4.jpg");
     }
 }
 
@@ -982,7 +995,7 @@
         &:focus,
         &:active {
             color: $gray-200;
-            background-color: rgba($gray-200, 0.1)
+            background-color: rgba($gray-200, 0.1);
         }
     }
 }
