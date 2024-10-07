@@ -202,7 +202,7 @@ export default {
             this.isLoading = true;
             await api
                 .get(
-                    `/orders?date_start=${this.filter.date_start}&date_end=${this.filter.date_end}&product=${this.product?.id}`
+                    `/orders?date_start=${this.filter.date_start}&date_end=${this.filter.date_end}&product=${this.product?.id}&bundle_products=${this.product?.id}`
                 )
                 .then(({ data }) => {
                     this.orders = data;
@@ -372,6 +372,7 @@ export default {
             var updatedDate = new Date(date);
             updatedDate.setDate(updatedDate.getDate() + diff);
 
+            // If Sunday, add 1 day, because Sunday is not a working day
             if (updatedDate.getDay() === 0) {
                 updatedDate.setDate(updatedDate.getDate() + 1);
             }

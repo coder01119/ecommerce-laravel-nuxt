@@ -44,6 +44,7 @@ class OrderController extends Controller
             'product',
             'bundle',
             'payment_status',
+            "bundle_products",
             "query_string",
             "date_start",
             "date_end",
@@ -66,12 +67,29 @@ class OrderController extends Controller
             }
         }
 
-        // Filter by product id in order items
-        if ($request->exists('product')) {
-            $product = $request->input('product');
-            $orders = $orders->whereHas('items', function ($q) use ($product) {
-                $q->where('product_id', $product);
-            });
+        if ($request->exists('bundle_products')) {
+            $bundle_products = $request->input('bundle_products');
+
+            if ($request->exists('product')) {
+                $product = $request->input('product');
+                $orders = $orders->whereHas('items', function ($q) use ($product) {
+                    $q->where('product_id', $product);
+                })->orWhereHas('bundles.bundle.products', function ($query) use ($bundle_products) {
+                    $query->where('products.id', $bundle_products);
+                });
+            } else {
+                $orders = $orders->whereHas('bundles.bundle.products', function ($query) use ($bundle_products) {
+                    $query->where('products.id', $bundle_products);
+                });
+            }
+        } else {
+            // Filter by product id in order items
+            if ($request->exists('product')) {
+                $product = $request->input('product');
+                $orders = $orders->whereHas('items', function ($q) use ($product) {
+                    $q->where('product_id', $product);
+                });
+            }
         }
 
         // Filter by bundle id in order items

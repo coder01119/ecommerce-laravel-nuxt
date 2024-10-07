@@ -47,7 +47,7 @@ class Product extends Model
     protected function thumbnail(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => (!empty($value)) ? asset("storage/" . $value) : null,
+            get: fn($value) => (!empty($value)) ? asset("storage/" . $value) : null,
         );
     }
 
