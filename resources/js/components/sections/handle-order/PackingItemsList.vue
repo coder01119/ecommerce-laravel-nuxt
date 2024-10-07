@@ -111,7 +111,7 @@ export default {
         getPackingItemsList(product) {
             let items = [];
 
-            if (product?.packingItems) {
+            if (product?.packing_items) {
                 for (let item of product?.packingItems) {
                     if (item.count > 0) {
                         items.push(`${item.count} ${item.name}`);
@@ -163,7 +163,7 @@ export default {
                     <p>{{ item.quantity }} {{ item.product.packing_name }}</p>
                     <p
                         v-for="(reserve, index) of getReserveItemList(
-                            item.product.reserveItems,
+                            item.product.reserve_items,
                             item.quantity
                         )"
                         :key="index"
