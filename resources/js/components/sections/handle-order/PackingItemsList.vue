@@ -65,7 +65,7 @@ export default {
         },
 
         shippingItems() {
-            return this.order?.shippingMethod?.method?.packing_items?.filter(
+            return this.order?.shipping_method?.method?.packing_items?.filter(
                 (item) => item.count > 0
             );
         },
