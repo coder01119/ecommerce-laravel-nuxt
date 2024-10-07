@@ -65,7 +65,7 @@ export default {
         },
 
         shippingItems() {
-            return this.order?.shippingMethod?.method?.packingItems?.filter(
+            return this.order?.shippingMethod?.method?.packing_items?.filter(
                 (item) => item.count > 0
             );
         },
@@ -105,8 +105,6 @@ export default {
                 }
             }
 
-            console.log(reserveItems);
-
             return reserveItems;
         },
 
@@ -120,8 +118,6 @@ export default {
                     }
                 }
             }
-
-            console.log(items);
 
             return items;
         },
