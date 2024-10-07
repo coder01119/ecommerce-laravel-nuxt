@@ -19,7 +19,6 @@ class UpdateBundleRequest extends BaseRequest
             "price" => "decimal:0,2",
             "thumbnail" => "file|image|nullable",
             "category_id" => "exists:categories,id|nullable",
-            "stock" => "integer|nullable",
         ];
     }
 
@@ -30,7 +29,6 @@ class UpdateBundleRequest extends BaseRequest
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
             "category_id.exists" => "The category id is not exists",
-            "stock.integer" => "Stock has to be an integer",
         ];
     }
 }

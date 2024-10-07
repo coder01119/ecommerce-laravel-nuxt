@@ -133,7 +133,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{bundle}/products", "addBundleProduct");
             Route::delete("{bundle}/products/{product}", "destroyBundleProduct");
 
-            Route::post("{bundle}/month_stock", "indexMonthStock");
+            // Route::post("{bundle}/month_stock", "indexMonthStock");
         });
     });
 

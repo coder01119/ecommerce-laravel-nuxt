@@ -22,7 +22,6 @@ export default {
                 price: 0,
                 thumbnail: null,
                 category_id: null,
-                stock: 0,
             },
             submitted: false,
             dataEdit: false,
@@ -134,7 +133,6 @@ export default {
                     this.submitted &&
                     this.event.name &&
                     this.event.full_name &&
-                    this.event.stock &&
                     this.event.price
                 ) {
                     const formData = new FormData();
@@ -142,7 +140,6 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
-                    formData.append("stock", this.event.stock);
 
                     if (this.event.category_id)
                         formData.append("category_id", this.event?.category_id);
@@ -186,7 +183,6 @@ export default {
                     this.event.name &&
                     this.event.full_name &&
                     this.event.price &&
-                    this.event.stock &&
                     this.dropzoneFile
                 ) {
                     const formData = new FormData();
@@ -194,7 +190,6 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
-                    formData.append("stock", this.event.stock);
 
                     if (this.event.category_id)
                         formData.append("category_id", this.event?.category_id);
@@ -342,30 +337,6 @@ export default {
                                                     €
                                                 </span>
                                             </div>
-                                        </div>
-                                    </b-col>
-                                    <b-col lg="6">
-                                        <div class="mt-3">
-                                            <label
-                                                for="bundleStock"
-                                                class="form-label"
-                                            >
-                                                Stock
-                                                <span class="text-danger">
-                                                    *
-                                                </span>
-                                            </label>
-                                            <b-form-input
-                                                type="text"
-                                                id="bundleStock"
-                                                placeholder="Enter stock"
-                                                v-model="event.stock"
-                                                :class="{
-                                                    'is-invalid':
-                                                        submitted &&
-                                                        !event.stock,
-                                                }"
-                                            ></b-form-input>
                                         </div>
                                     </b-col>
                                     <b-col lg="6">

@@ -96,12 +96,10 @@ class BundleController extends Controller
         return response()->json($bundle->products()->get(), 200);
     }
 
+    // public function indexMonthStock(Request $request, Bundle $bundle)
+    // {
+    //     $orders = $this->getBundleMonthStock($bundle, $request->get("month"), $request->get("year"));
 
-    // Methods for Stock Managment
-    public function indexMonthStock(Request $request, Bundle $bundle)
-    {
-        $orders = $this->getBundleMonthStock($bundle, $request->get("month"), $request->get("year"));
-
-        return response()->json($orders, 200);
-    }
+    //     return response()->json($orders, 200);
+    // }
 }
