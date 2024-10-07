@@ -105,6 +105,8 @@ export default {
                 }
             }
 
+            console.log(reserveItems);
+
             return reserveItems;
         },
 
@@ -112,12 +114,14 @@ export default {
             let items = [];
 
             if (product?.packing_items) {
-                for (let item of product?.packingItems) {
+                for (let item of product?.packing_items) {
                     if (item.count > 0) {
                         items.push(`${item.count} ${item.name}`);
                     }
                 }
             }
+
+            console.log(items);
 
             return items;
         },
