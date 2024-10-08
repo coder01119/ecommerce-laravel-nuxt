@@ -112,6 +112,12 @@ export default {
             this.getOrders();
         },
         "$route.query.payment_status"(newPaymentStatus, oldPaymentStatus) {
+            if (newPaymentStatus == 0) {
+                this.filter.paid = 0;
+            } else {
+                this.filter.paid = null;
+            }
+
             this.selectedOrders = [];
             this.getOrders();
         },
@@ -182,6 +188,10 @@ export default {
         },
         async getOrders() {
             this.isLoading = true;
+
+            if (this.$route.query.payment_status) {
+                this.filter.paid = this.$route.query.payment_status;
+            }
 
             const paymentStatusQuery =
                 this.filter.paid != null
