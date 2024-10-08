@@ -111,6 +111,18 @@ export default {
             this.selectedOrders = [];
             this.getOrders();
         },
+        "$route.query.payment_status"(newPaymentStatus, oldPaymentStatus) {
+            this.selectedOrders = [];
+            this.getOrders();
+        },
+        "$route.query.status_in"(newStatusIn, oldStatusIn) {
+            this.selectedOrders = [];
+            this.getOrders();
+        },
+        "$route.query.status_not_in"(newStatusNotIn, oldStatusNotIn) {
+            this.selectedOrders = [];
+            this.getOrders();
+        },
         "$route.query.sort_by"(newSortBy, oldSortBy) {
             this.sort_by = newSortBy;
             this.getOrders();
