@@ -524,6 +524,20 @@ export default {
                     this.isLoading = false;
                 });
         },
+        async sendReminderEmail(order) {
+            this.isLoading = true;
+            await api
+                .post(`/orders/${order.id}/email/missing-payment/send`)
+                .then(({ data }) => {
+                    toast.success("Email sent successfully", "success");
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
     },
     components: {
         Layout,
@@ -1079,6 +1093,27 @@ export default {
                                             <ul
                                                 class="d-flex gap-2 list-unstyled mb-0"
                                             >
+                                                <li
+                                                    v-if="
+                                                        $route.query
+                                                            .payment_status ==
+                                                        '0'
+                                                    "
+                                                    title="Send reminder email for payment missing"
+                                                >
+                                                    <button
+                                                        class="btn btn-subtle-success btn-icon btn-sm"
+                                                        @click="
+                                                            sendReminderEmail(
+                                                                data
+                                                            )
+                                                        "
+                                                    >
+                                                        <i
+                                                            class="ph-envelope"
+                                                        ></i>
+                                                    </button>
+                                                </li>
                                                 <li
                                                     v-if="
                                                         $route.query.offsets ==
