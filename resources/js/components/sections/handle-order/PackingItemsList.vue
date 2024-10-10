@@ -101,6 +101,8 @@ export default {
                         let rule = item["rule"];
                         rule.replace("n", productCount);
 
+                        console.log(rule);
+
                         let reserveCount = eval(rule);
 
                         reserveItems.push(
