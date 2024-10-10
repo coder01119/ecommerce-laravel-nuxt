@@ -223,45 +223,48 @@ export default {
                         </tr>
                     </tbody>
                 </table>
-                <div
-                    v-for="item of totalItems"
-                    class="align-items-start"
-                    :key="item.id"
-                    v-else
-                >
-                    <p>{{ item.quantity }} {{ item.product.packing_name }}</p>
-                    <p
-                        v-for="(reserve, index) of getReserveItemList(
-                            item.product.reserve_items,
-                            item.quantity
-                        )"
+                <div v-else>
+                    <div
+                        v-for="item of totalItems"
+                        class="align-items-start"
+                        :key="item.id"
+                    >
+                        <p>
+                            {{ item.quantity }} {{ item.product.packing_name }}
+                        </p>
+                        <p
+                            v-for="(reserve, index) of getReserveItemList(
+                                item.product.reserve_items,
+                                item.quantity
+                            )"
+                            :key="index"
+                        >
+                            {{ reserve }}
+                        </p>
+                        <p
+                            v-for="(attrItem, index) of getOrderItemsAttributes(
+                                item
+                            )"
+                            :key="index"
+                        >
+                            {{ attrItem }}
+                        </p>
+                        <p
+                            v-for="(packingItem, index) of getPackingItemsList(
+                                item.product
+                            )"
+                            :key="index"
+                        >
+                            {{ packingItem }}
+                        </p>
+                    </div>
+                    <div
+                        v-for="(shippingItem, index) of shippingItems"
+                        class="align-items-start"
                         :key="index"
                     >
-                        {{ reserve }}
-                    </p>
-                    <p
-                        v-for="(attrItem, index) of getOrderItemsAttributes(
-                            item
-                        )"
-                        :key="index"
-                    >
-                        {{ attrItem }}
-                    </p>
-                    <p
-                        v-for="(packingItem, index) of getPackingItemsList(
-                            item.product
-                        )"
-                        :key="index"
-                    >
-                        {{ packingItem }}
-                    </p>
-                </div>
-                <div
-                    v-for="(shippingItem, index) of shippingItems"
-                    class="align-items-start"
-                    :key="index"
-                >
-                    <p>{{ shippingItem.count }} {{ shippingItem.name }}</p>
+                        <p>{{ shippingItem.count }} {{ shippingItem.name }}</p>
+                    </div>
                 </div>
             </div>
         </b-card-body>

@@ -113,6 +113,7 @@ export default {
                 .post(`/orders/${this.order.id}/create-shipment`)
                 .then(({ data }) => {
                     this.labels = data.labels;
+                    this.order.package_items = data.package_items;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {
