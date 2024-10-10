@@ -1114,6 +1114,31 @@ export default {
                                             >
                                                 <li
                                                     v-if="
+                                                        ($route.query.offsets ==
+                                                            '3,4' ||
+                                                            $route.query
+                                                                .offsets ==
+                                                                '0,1,2') &&
+                                                        data.shipping_method
+                                                            .method.id == 2 &&
+                                                        data.status_id != 18
+                                                    "
+                                                    title="Change status in 'Klaar voor afhalen"
+                                                >
+                                                    <button
+                                                        class="btn btn-subtle-success btn-icon btn-sm"
+                                                        @click="
+                                                            updateOrderStatus(
+                                                                data,
+                                                                18
+                                                            )
+                                                        "
+                                                    >
+                                                        <i class="ph-path"></i>
+                                                    </button>
+                                                </li>
+                                                <li
+                                                    v-if="
                                                         $route.query
                                                             .payment_status ==
                                                         '0'
