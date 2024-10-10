@@ -235,7 +235,7 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
+        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod", "packageItems", "labels"]), 201);
     }
 
     public function store(StoreOrderRequest $request)
@@ -1040,13 +1040,84 @@ class OrderController extends Controller
         try {
             $boekuwzending = resolve("boekuwzending");
 
+            foreach($order->items as $order_item){
+                $itemCount = $order_item->quantity;
+            
+                if($order_item->product->packing_name && $itemCount > 0){
+                    $order->packageItems()->create([
+                        "item_number" => null,
+                        "quantity" => $itemCount,
+                        "name" => $order_item->product->packing_name ,
+                    ]);
+                }
+
+                foreach ($order_item->product->reserveItems as $reserve){
+                    if ($itemCount >= $reserve['start_threshold'] && ($reserve['end_threshold'] === null || $itemCount <= $reserve['end_threshold'])) {
+                        $rule = str_replace('n', $itemCount, $reserve['rule']);
+                        $reserveCount = eval("return $rule;");
+
+                        $order->packageItems()->create([
+                            "item_number" => null,
+                            "quantity" => $reserveCount,
+                            "name" => $reserve['reserve_name'],
+                        ]);
+                    }
+                }
+
+                if(isset($order_item->attributesValues) && $order_item->attributesValues->count() > 0){
+                    $attributes = [];
+                    foreach ($order_item->attributesValues as $value) {
+                        $name = $value->attribute->name;
+                        if (!isset($attributes[$name])) {
+                            $attributes[$name] = [];
+                        }
+                        $attributes[$name][] = $value->value;
+                    }
+
+                    foreach ($attributes as $name => $values) {
+                        $order->packageItems()->create([
+                            "item_number" => null,
+                            "quantity" => 1,
+                            "name" => $name . ': ' . implode(', ', $values),
+                        ]);
+                    }
+                }
+
+                if($order_item->product->packingItems){
+                    foreach ($order_item->product->packingItems as $packing_item) {
+                        if($packing_item->count > 0){
+                            $order->packageItems()->create([
+                                "item_number" => null,
+                                "quantity" => $packing_item->count,
+                                "name" => $packing_item->name,
+                            ]);
+                        }
+                    }
+                }
+            }
+
+            foreach($order->shippingMethod->method->packingItems as $item){
+                if($item->count > 0){
+                    $order->packageItems()->create([
+                        "item_number" => null,
+                        "quantity" => $item->count,
+                        "name" => $item->name,
+                    ]);
+                }
+            }
+
             $boekuwzending->createShipment($order);
             $boekuwzending->createReturnShipment($order);
         } catch (Exception $e) {
             Log::error("Error creating Boekuwzending Shipment: " . $e->getMessage());
         }
 
-        return response()->json($order->load(["labels"]), 201);
+        return response()->json($order->load(["labels", "packageItems"]), 201);
+    }
+
+    public function getPackageItems(Order $order)
+    {
+        return response()->json($order->packageItems()->get(), 201);
     }
 
     public function getLabels(Order $order)
@@ -1066,7 +1137,7 @@ class OrderController extends Controller
             Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
         }
 
-        return response()->json($return, 201);
+        return $return;
     }
 
     public function downloadReturnLabels(Order $order)
@@ -1081,6 +1152,6 @@ class OrderController extends Controller
             Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
         }
 
-        return response()->json($return, 201);
+        return $return;
     }
 }

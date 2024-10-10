@@ -17,6 +17,7 @@ use App\Http\Controllers\OrderBundleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\OrderStatusController;
+use App\Http\Controllers\PackageItemController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\PickupPointController;
 use App\Http\Controllers\ProductController;
@@ -201,8 +202,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::post("{order}/create-shipment", "createShipment");
             Route::get("{order}/labels", "getLabels");
-            Route::get("{order}/downloadLabels", "downloadLabels");
-            Route::get("{order}/downloadReturnLabels", "downloadReturnLabels");
+            Route::get("{order}/package-items", "getPackageItems");
+            Route::get("{order}/download-labels", "downloadLabels");
+            Route::get("{order}/download-return-labels", "downloadReturnLabels");
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
@@ -243,6 +245,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/bundles", "store");
             Route::put("{order}/bundles/{order_bundle}", "update");
             Route::delete("{order}/bundles/{order_bundle}", "destroy");
+        });
+    });
+
+    Route::prefix("package-items")->group(function () {
+        Route::controller(PackageItemController::class)->group(function () {
+            Route::put("/{package_item}", "update");
         });
     });
 

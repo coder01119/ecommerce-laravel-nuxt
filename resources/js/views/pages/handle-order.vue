@@ -73,21 +73,33 @@ export default {
         blurSearchInput() {
             this.searchInput.focus = false;
         },
+        async getOrderPackageItems() {
+            this.loading = true;
+
+            await api
+                .get(`/orders/${this.order.id}/package-items`)
+                .then(({ data }) => {
+                    this.order.package_items = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
         async selectOrder(order) {
-            this.order = order;
-
-            if (order?.shipping_method?.data) {
-                this.order.shipping_method.data = JSON.parse(
-                    order?.shipping_method?.data
-                );
-            }
-
             this.searchInput.focus = false;
 
             await api
-                .get(`/orders/${order.id}/labels`)
+                .get(`/orders/${order.id}/`)
                 .then(({ data }) => {
-                    this.labels = data;
+                    this.labels = data.labels;
+                    this.order = data;
+
+                    if (this.order?.shipping_method?.data) {
+                        this.order.shipping_method.data = JSON.parse(
+                            this.order?.shipping_method?.data
+                        );
+                    }
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {
@@ -112,9 +124,9 @@ export default {
                 await this.printersStore.getPrinters();
             }
 
-            let url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/downloadLabels`;
+            let url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/download-labels`;
             if (is_return) {
-                url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/downloadReturnLabels`;
+                url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/download-return-labels`;
             }
 
             axios.post("http://127.0.0.1:1337/print", null, {
@@ -212,7 +224,11 @@ export default {
 
                 <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
-                        <PackingItemsList :order="order" class="mt-3" />
+                        <PackingItemsList
+                            :order="order"
+                            class="mt-3"
+                            @update-package-items="getOrderPackageItems"
+                        />
                     </b-col>
                 </b-row>
             </b-col>

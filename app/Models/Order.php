@@ -105,4 +105,9 @@ class Order extends Model
     {
         return $this->belongsToMany(Coupon::class, "order_coupons");
     }
+
+    public function packageItems(): HasMany
+    {
+        return $this->hasMany(PackageItem::class, "order_id");
+    }
 }

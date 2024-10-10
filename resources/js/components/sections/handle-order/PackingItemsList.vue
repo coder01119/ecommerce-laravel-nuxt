@@ -2,6 +2,7 @@
 import api from "../../../utils/api";
 import ShippingLogo from "../../../../images/shipping-method.png";
 import { products } from "../../../common/data";
+import { toast } from "vue3-toastify";
 
 export default {
     props: {
@@ -10,8 +11,14 @@ export default {
             required: true,
         },
     },
+    emits: ["update-package-items"],
     data() {
         return {
+            editModal: false,
+            event: {
+                item_number: "",
+            },
+            submitted: false,
             bundles: [],
             ShippingLogo,
         };
@@ -142,6 +149,32 @@ export default {
 
             return packingItems;
         },
+
+        handleSubmit() {
+            this.submitted = true;
+            if (this.submitted) {
+                const packageItem = {
+                    ...this.event,
+                };
+
+                // Update category data
+                api.put("/package-items/" + this.event.id, packageItem)
+                    .then(async ({ data }) => {
+                        toast.success("Success");
+                        this.$emit("update-package-items");
+                        this.editModal = false;
+                    })
+                    .finally(() => {
+                        //
+                    });
+            }
+        },
+
+        editDetails(data) {
+            this.editModal = true;
+            this.event = { ...data };
+            this.submitted = false;
+        },
     },
 };
 </script>
@@ -155,10 +188,46 @@ export default {
         </b-card-header>
         <b-card-body>
             <div class="table-responsive">
+                <table
+                    v-if="order?.package_items && order.package_items.length"
+                    class="table w-100"
+                >
+                    <thead>
+                        <tr>
+                            <th>Artikelnummer</th>
+                            <th>Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            v-for="package_item of order.package_items"
+                            :key="package_item.id"
+                        >
+                            <td>{{ package_item.item_number }}</td>
+                            <td>
+                                {{ package_item.quantity }}
+                                {{ package_item.name }}
+                            </td>
+                            <td>
+                                <b-link
+                                    class="dropdown-item edit-item-btn"
+                                    href="javascript: void(0);"
+                                    @click="editDetails(package_item)"
+                                >
+                                    <i
+                                        class="ri-pencil-fill align-bottom me-2 text-muted"
+                                    ></i>
+                                </b-link>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
                 <div
                     v-for="item of totalItems"
                     class="align-items-start"
                     :key="item.id"
+                    v-else
                 >
                     <p>{{ item.quantity }} {{ item.product.packing_name }}</p>
                     <p
@@ -197,4 +266,46 @@ export default {
             </div>
         </b-card-body>
     </b-card>
+
+    <b-modal
+        class="fade"
+        v-model="editModal"
+        hide-footer
+        header-class="bg-light p-3"
+        title="Edit Package Item"
+        id="editModal"
+        centered
+    >
+        <b-form
+            class="tablelist-form"
+            autocomplete="off"
+            novalidate
+            @submit.prevent="handleSubmit"
+        >
+            <div class="mb-3">
+                <label for="name-field" class="form-label">Item Number</label>
+                <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter item number"
+                    v-model="event.item_number"
+                />
+            </div>
+            <div>
+                <div class="hstack gap-2 justify-content-end">
+                    <b-button
+                        type="button"
+                        variant="light"
+                        @click="editModal = false"
+                    >
+                        Close
+                    </b-button>
+                    <b-button type="submit" variant="success" id="add-btn">
+                        Update
+                    </b-button>
+                </div>
+            </div>
+        </b-form>
+    </b-modal>
 </template>
