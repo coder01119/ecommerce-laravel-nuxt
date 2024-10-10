@@ -99,9 +99,7 @@ export default {
                             productCount <= item["end_threshold"])
                     ) {
                         let rule = item["rule"];
-                        rule.replace("n", productCount);
-
-                        console.log(rule);
+                        rule = rule.replace(/n/gi, productCount);
 
                         let reserveCount = eval(rule);
 
