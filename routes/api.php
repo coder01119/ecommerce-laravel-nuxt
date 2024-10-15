@@ -51,8 +51,8 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
-Route::get("{order}/download-labels", [OrderController::class, 'downloadLabels']);
-Route::get("{order}/download-return-labels", [OrderController::class, 'downloadReturnLabels']);
+Route::get("/orders/{order}/download-labels", [OrderController::class, 'downloadLabels']);
+Route::get("/orders/{order}/download-return-labels", [OrderController::class, 'downloadReturnLabels']);
 
 Route::post('/create-quote', [QuoteController::class, 'createQuote']);
 
