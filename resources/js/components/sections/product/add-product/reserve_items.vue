@@ -25,6 +25,7 @@ export default {
                 end_threshold: null,
                 rule: 1,
                 reserve_name: "",
+                item_number: "",
             },
         };
     },
@@ -262,6 +263,7 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
+                                            <th>Item number</th>
                                             <th>Start Threshold</th>
                                             <th>End Threshold</th>
                                             <th>Rule</th>
@@ -282,6 +284,7 @@ export default {
                                                     0{{ data.id }}
                                                 </b-link>
                                             </td>
+                                            <td>{{ data.item_number }}</td>
                                             <td>{{ data.start_threshold }}</td>
                                             <td>{{ data.end_threshold }}</td>
                                             <td>{{ data.rule }}</td>
@@ -490,6 +493,17 @@ export default {
                     :class="{
                         'is-invalid': submitted && !event.reserve_name,
                     }"
+                />
+            </div>
+
+            <div class="mb-3">
+                <label for="name-field" class="form-label">Item number</label>
+                <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter item number"
+                    v-model="event.item_number"
                 />
             </div>
 

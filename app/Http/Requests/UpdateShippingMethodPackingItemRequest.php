@@ -16,6 +16,7 @@ class UpdateShippingMethodPackingItemRequest extends BaseRequest
         return [
             "name" => "required|string",
             "count" => "required|integer",
+            "item_number" => "string"
         ];
     }
 

@@ -19,7 +19,8 @@ class ProductReserveItem extends Model
         "end_threshold",
         "rule",
         "reserve_name",
-        "product_id"
+        "product_id",
+        "item_number"
     ];
 
     public function product(): BelongsTo

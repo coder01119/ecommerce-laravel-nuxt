@@ -26,6 +26,7 @@ export default {
             event: {
                 id: "",
                 name: "",
+                item_number: "",
                 count: 1,
                 sort_id: null,
             },
@@ -257,6 +258,7 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
+                                            <th>Item number</th>
                                             <th>Name</th>
                                             <th>Count</th>
                                             <th>Sort</th>
@@ -276,6 +278,7 @@ export default {
                                                     0{{ data.id }}
                                                 </b-link>
                                             </td>
+                                            <td>{{ data.item_number }}</td>
                                             <td>{{ data.name }}</td>
                                             <td>{{ data.count }}</td>
                                             <td>{{ data.sort }}</td>
@@ -417,6 +420,16 @@ export default {
                     placeholder="Enter name"
                     v-model="event.name"
                     :class="{ 'is-invalid': submitted && !event.name }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="name-field" class="form-label">Item number</label>
+                <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter item number"
+                    v-model="event.item_number"
                 />
             </div>
             <div class="mb-3">
