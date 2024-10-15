@@ -18,7 +18,8 @@ class ProductPackingItem extends Model
         "name",
         "count",
         "product_id",
-        "sort"
+        "sort",
+        "item_number"
     ];
 
     public function product(): BelongsTo

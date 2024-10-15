@@ -11,7 +11,6 @@ export default {
             required: true,
         },
     },
-    emits: ["update-package-items"],
     data() {
         return {
             editModal: false,
@@ -35,7 +34,30 @@ export default {
                     orderItem?.product?.packing_name &&
                     orderItem.quantity > 0
                 ) {
-                    totalItems.push(orderItem);
+                    totalItems.push({
+                        name: orderItem?.product?.packing_name,
+                        quantity: orderItem.quantity,
+                        number: "",
+                    });
+
+                    this.getReserveItemList(
+                        orderItem.product.reserve_items,
+                        orderItem.quantity
+                    ).forEach((reserveItem) => {
+                        totalItems.push(reserveItem);
+                    });
+
+                    this.getOrderItemsAttributes(orderItem).forEach(
+                        (attrItem) => {
+                            totalItems.push(attrItem);
+                        }
+                    );
+
+                    this.getPackingItemsList(orderItem.product).forEach(
+                        (packageItem) => {
+                            totalItems.push(packageItem);
+                        }
+                    );
                 }
             });
 
@@ -103,11 +125,11 @@ export default {
 
                         let reserveCount = eval(rule);
 
-                        reserveItems.push(
-                            Math.floor(reserveCount) +
-                                " " +
-                                item["reserve_name"]
-                        );
+                        reserveItems.push({
+                            name: item["reserve_name"],
+                            quantity: Math.floor(reserveCount),
+                            number: item["item_number"],
+                        });
                     }
                 }
             }
@@ -121,7 +143,11 @@ export default {
             if (product?.packing_items) {
                 for (let item of product?.packing_items) {
                     if (item.count > 0) {
-                        items.push(`${item.count} ${item.name}`);
+                        items.push({
+                            name: item.name,
+                            quantity: item.count,
+                            number: item.item_number,
+                        });
                     }
                 }
             }
@@ -142,38 +168,14 @@ export default {
             }
 
             for (let attrName in attributes) {
-                packingItems.push(
-                    `1 ${attrName}: ${attributes[attrName].join(", ")}`
-                );
+                packingItems.push({
+                    name: `${attrName}: ${attributes[attrName].join(", ")}`,
+                    quantity: 1,
+                    number: "",
+                });
             }
 
             return packingItems;
-        },
-
-        handleSubmit() {
-            this.submitted = true;
-            if (this.submitted) {
-                const packageItem = {
-                    ...this.event,
-                };
-
-                // Update category data
-                api.put("/package-items/" + this.event.id, packageItem)
-                    .then(async ({ data }) => {
-                        toast.success("Success");
-                        this.$emit("update-package-items");
-                        this.editModal = false;
-                    })
-                    .finally(() => {
-                        //
-                    });
-            }
-        },
-
-        editDetails(data) {
-            this.editModal = true;
-            this.event = { ...data };
-            this.submitted = false;
         },
     },
 };
@@ -187,128 +189,45 @@ export default {
             </b-card-title>
         </b-card-header>
         <b-card-body>
-            <div class="table-responsive">
-                <table
-                    v-if="order?.package_items && order.package_items.length"
-                    class="table w-100"
-                >
-                    <thead>
-                        <tr>
-                            <th>Artikelnummer</th>
-                            <th>Name</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            v-for="package_item of order.package_items"
-                            :key="package_item.id"
-                        >
-                            <td>{{ package_item.item_number }}</td>
-                            <td>
-                                {{ package_item.quantity }}
-                                {{ package_item.name }}
-                            </td>
-                            <td>
-                                <b-link
-                                    class="dropdown-item edit-item-btn"
-                                    href="javascript: void(0);"
-                                    @click="editDetails(package_item)"
-                                >
-                                    <i
-                                        class="ri-pencil-fill align-bottom me-2 text-muted"
-                                    ></i>
-                                </b-link>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div v-else>
-                    <div
-                        v-for="item of totalItems"
+            <table class="table-responsive w-100">
+                <thead>
+                    <th width="15%" class="border p-3">Item number</th>
+                    <th width="10%" class="border p-3">Quantity</th>
+                    <th class="border p-3">Name</th>
+                </thead>
+                <tbody>
+                    <tr
+                        v-for="(item, index) of totalItems"
                         class="align-items-start"
-                        :key="item.id"
+                        :key="index"
                     >
-                        <p>
-                            {{ item.quantity }} {{ item.product.packing_name }}
-                        </p>
-                        <p
-                            v-for="(reserve, index) of getReserveItemList(
-                                item.product.reserve_items,
-                                item.quantity
-                            )"
-                            :key="index"
-                        >
-                            {{ reserve }}
-                        </p>
-                        <p
-                            v-for="(attrItem, index) of getOrderItemsAttributes(
-                                item
-                            )"
-                            :key="index"
-                        >
-                            {{ attrItem }}
-                        </p>
-                        <p
-                            v-for="(packingItem, index) of getPackingItemsList(
-                                item.product
-                            )"
-                            :key="index"
-                        >
-                            {{ packingItem }}
-                        </p>
-                    </div>
-                    <div
+                        <td width="15%" class="border p-3">
+                            {{ item.number }}
+                        </td>
+                        <td width="10%" class="border p-3">
+                            {{ item.quantity }}
+                        </td>
+                        <td class="border p-3">
+                            {{ item.name }}
+                        </td>
+                    </tr>
+                    <tr
                         v-for="(shippingItem, index) of shippingItems"
                         class="align-items-start"
                         :key="index"
                     >
-                        <p>{{ shippingItem.count }} {{ shippingItem.name }}</p>
-                    </div>
-                </div>
-            </div>
+                        <td width="15%" class="border p-3">
+                            {{ shippingItem.item_number }}
+                        </td>
+                        <td width="10%" class="border p-3">
+                            {{ shippingItem.count }}
+                        </td>
+                        <td class="border p-3">
+                            {{ shippingItem.name }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </b-card-body>
     </b-card>
-
-    <b-modal
-        class="fade"
-        v-model="editModal"
-        hide-footer
-        header-class="bg-light p-3"
-        title="Edit Package Item"
-        id="editModal"
-        centered
-    >
-        <b-form
-            class="tablelist-form"
-            autocomplete="off"
-            novalidate
-            @submit.prevent="handleSubmit"
-        >
-            <div class="mb-3">
-                <label for="name-field" class="form-label">Item Number</label>
-                <input
-                    type="text"
-                    id="name-field"
-                    class="form-control"
-                    placeholder="Enter item number"
-                    v-model="event.item_number"
-                />
-            </div>
-            <div>
-                <div class="hstack gap-2 justify-content-end">
-                    <b-button
-                        type="button"
-                        variant="light"
-                        @click="editModal = false"
-                    >
-                        Close
-                    </b-button>
-                    <b-button type="submit" variant="success" id="add-btn">
-                        Update
-                    </b-button>
-                </div>
-            </div>
-        </b-form>
-    </b-modal>
 </template>

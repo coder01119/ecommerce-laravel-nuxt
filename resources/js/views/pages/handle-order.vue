@@ -228,7 +228,6 @@ export default {
                         <PackingItemsList
                             :order="order"
                             class="mt-3"
-                            @update-package-items="getOrderPackageItems"
                         />
                     </b-col>
                 </b-row>

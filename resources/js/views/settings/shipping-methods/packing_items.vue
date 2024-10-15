@@ -33,6 +33,7 @@ export default {
                 id: "",
                 name: "",
                 count: 1,
+                item_number: "",
             },
 
             editorData: "",
@@ -268,6 +269,7 @@ export default {
                                     <thead class="list">
                                         <tr>
                                             <th>Name</th>
+                                            <th>Item number</th>
                                             <th>Count</th>
                                             <th>Action</th>
                                         </tr>
@@ -285,6 +287,7 @@ export default {
                                                 >
                                             </td>
                                             <td>{{ data.name }}</td>
+                                            <td>{{ data.item_number }}</td>
                                             <td>{{ data.count }}</td>
                                             <td>
                                                 <div class="d-flex">
@@ -435,6 +438,16 @@ export default {
                     placeholder="Enter count"
                     v-model="event.count"
                     :class="{ 'is-invalid': submitted && !event.count }"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="name-field" class="form-label">Item number</label>
+                <input
+                    type="text"
+                    id="name-field"
+                    class="form-control"
+                    placeholder="Enter item number"
+                    v-model="event.item_number"
                 />
             </div>
             <div>

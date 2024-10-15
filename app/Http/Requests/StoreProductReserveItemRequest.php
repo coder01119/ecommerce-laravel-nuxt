@@ -18,6 +18,7 @@ class StoreProductReserveItemRequest extends FormRequest
             "end_threshold" => "",
             "rule" => "required|string",
             "reserve_name" => "required|string",
+            "item_number" => "string"
         ];
     }
 

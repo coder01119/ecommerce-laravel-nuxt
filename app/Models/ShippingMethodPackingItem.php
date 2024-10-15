@@ -17,7 +17,8 @@ class ShippingMethodPackingItem extends Model
     protected $fillable = [
         'name',
         "count",
-        "shipping_method_id"
+        "shipping_method_id",
+        "item_number"
     ];
 
     public function shippingMethod(): BelongsTo
