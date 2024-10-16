@@ -31,7 +31,7 @@ export default {
                 active: true,
             },
         ],
-        api_key: process.env.MIX_APP_BEARER_TOKEN,
+        api_key: import.meta.env.VITE_APP_BEARER_TOKEN,
     },
     mounted() {
         // Attach a click event listener to the document
