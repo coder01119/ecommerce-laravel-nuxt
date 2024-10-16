@@ -31,6 +31,7 @@ export default {
                 active: true,
             },
         ],
+        api_key: process.env.MIX_APP_BEARER_TOKEN,
     },
     mounted() {
         // Attach a click event listener to the document
@@ -135,6 +136,9 @@ export default {
                     url,
                     printer: this.printersStore.defaultPrinter,
                 },
+                headers: {
+                    Authorization: `Bearer ${this.api_key}`,
+                },
             });
         },
     },
@@ -225,10 +229,7 @@ export default {
 
                 <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
-                        <PackingItemsList
-                            :order="order"
-                            class="mt-3"
-                        />
+                        <PackingItemsList :order="order" class="mt-3" />
                     </b-col>
                 </b-row>
             </b-col>
