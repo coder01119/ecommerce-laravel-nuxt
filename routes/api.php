@@ -51,8 +51,10 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
-Route::get("/orders/{order}/download-labels", [OrderController::class, 'downloadLabels']);
-Route::get("/orders/{order}/download-return-labels", [OrderController::class, 'downloadReturnLabels']);
+// Route::middleware('auth:api')->group(function () {
+//     Route::get("/orders/{order}/download-labels", [OrderController::class, 'downloadLabels']);
+//     Route::get("/orders/{order}/download-return-labels", [OrderController::class, 'downloadReturnLabels']);
+// });
 
 Route::post('/create-quote', [QuoteController::class, 'createQuote']);
 
@@ -206,8 +208,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/create-shipment", "createShipment");
             Route::get("{order}/labels", "getLabels");
             Route::get("{order}/package-items", "getPackageItems");
-            // Route::get("{order}/download-labels", "downloadLabels");
-            // Route::get("{order}/download-return-labels", "downloadReturnLabels");
+            Route::get("{order}/download-labels", "downloadLabels")->name("orders.download_labels");
+            Route::get("{order}/download-return-labels", "downloadReturnLabels")->name("orders.download_return_labels");
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
