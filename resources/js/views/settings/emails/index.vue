@@ -35,8 +35,16 @@ export default {
                     slug: "order-completed-postnl",
                 },
                 {
+                    title: "Order Onderweg(Afhalen)",
+                    slug: "order-onderweg-afhalen",
+                },
+                {
                     title: "Order Onderweg(Other)",
                     slug: "order-completed-other",
+                },
+                {
+                    title: "Return Appointment Reminder",
+                    slug: "return-appointment-reminder",
                 },
                 {
                     title: "Order Gecontroleerd",
@@ -71,14 +79,14 @@ export default {
             renderedTemplate: null,
         };
     },
-    async mounted() {},
+    async mounted() { },
     computed: {},
     watch: {
         selectedEmailTemplate() {
             this.getEmailTemplate();
         },
     },
-    created() {},
+    created() { },
     methods: {
         async getEmailTemplate() {
             if (this.selectedEmailTemplate?.slug) {
@@ -89,8 +97,8 @@ export default {
                         console.log("data", data);
                         this.renderedTemplate = data.template;
                     })
-                    .catch(({ response: { data } }) => {})
-                    .finally(() => {});
+                    .catch(({ response: { data } }) => { })
+                    .finally(() => { });
             }
         },
     },
@@ -116,19 +124,15 @@ export default {
 
                         <b-row class="mt-2">
                             <b-col lg="12">
-                                <div
-                                    class="my-2 py-3 px-3 border cursor-pointer"
-                                    v-for="emailTemplate in emailTemplates"
-                                    @click="
+                                <div class="my-2 py-3 px-3 border cursor-pointer"
+                                    v-for="emailTemplate in emailTemplates" @click="
                                         this.selectedEmailTemplate =
-                                            emailTemplate
-                                    "
-                                    :class="{
-                                        'bg-blue text-white':
-                                            selectedEmailTemplate?.slug ==
-                                            emailTemplate?.slug,
-                                    }"
-                                >
+                                        emailTemplate
+                                        " :class="{
+                                            'bg-blue text-white':
+                                                selectedEmailTemplate?.slug ==
+                                                emailTemplate?.slug,
+                                        }">
                                     <p class="m-0">
                                         <i class="mdi mdi-email"></i>
                                         {{ emailTemplate.title }}

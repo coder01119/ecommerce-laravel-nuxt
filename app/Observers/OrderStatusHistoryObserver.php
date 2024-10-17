@@ -26,6 +26,10 @@ class OrderStatusHistoryObserver
             switch ($order->status->slug) {
                 case 'onderweg':
                     $emailService->sendOrderEmail($order, "order-completed");
+
+                    if ($order->shippingMethod->method->id == 2) {
+                        $emailService->sendOrderEmail($order, "return-appointment-reminder");
+                    }
                     break;
                 case 'pickup-ready':
                     $emailService->sendOrderEmail($order, "pickup-ready");

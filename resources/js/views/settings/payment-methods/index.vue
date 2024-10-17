@@ -65,8 +65,8 @@ export default {
                 .then(({ data }) => {
                     this.methods = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {});
+                .catch(({ response: { data } }) => { })
+                .finally(() => { });
         },
 
         setPages() {
@@ -206,40 +206,23 @@ export default {
                                 <b-row>
                                     <b-col xl="9" lg="7" md="5">
                                         <div class="search-box">
-                                            <input
-                                                type="text"
-                                                class="form-control search"
-                                                placeholder="Search name"
-                                                v-model="searchQuery"
-                                            />
-                                            <i
-                                                class="ri-search-line search-icon"
-                                            ></i>
+                                            <input type="text" class="form-control search" placeholder="Search name"
+                                                v-model="searchQuery" />
+                                            <i class="ri-search-line search-icon"></i>
                                         </div>
                                     </b-col>
                                     <b-col xl="3" lg="5" md="6">
-                                        <b-button
-                                            variant="subtle-primary"
-                                            class="w-100"
-                                            ><i
-                                                class="bi bi-funnel align-baseline me-1"
-                                            ></i>
-                                            Filter</b-button
-                                        >
+                                        <b-button variant="subtle-primary" class="w-100"><i
+                                                class="bi bi-funnel align-baseline me-1"></i>
+                                            Filter</b-button>
                                     </b-col>
                                 </b-row>
                             </b-col>
                             <b-col lg="4" class="d-flex justify-content-end">
-                                <b-button
-                                    type="button"
-                                    variant="primary"
-                                    class="add-btn"
-                                    @click="toggleModal"
-                                    ><i
-                                        class="bi bi-plus-circle align-baseline me-1"
-                                    ></i>
-                                    Add Method</b-button
-                                >
+                                <b-button type="button" variant="primary" class="add-btn" @click="toggleModal">
+                                    <i class="bi bi-plus-circle align-baseline me-1"></i>
+                                    Add Method
+                                </b-button>
                             </b-col>
                         </b-row>
                     </b-card-body>
@@ -252,47 +235,32 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
+                                            <th>ID</th>
                                             <th>Name</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody class="list">
-                                        <tr
-                                            v-for="(data, index) of resultQuery"
-                                            :key="index"
-                                        >
+                                        <tr v-for="(data, index) of resultQuery" :key="index">
                                             <td class="id d-none">
-                                                <b-link
-                                                    href="#"
-                                                    class="fw-medium link-primary"
-                                                    >0{{ data.id }}</b-link
-                                                >
+                                                <b-link href="#" class="fw-medium link-primary">0{{ data.id }}</b-link>
                                             </td>
+                                            <td>{{ data.id }}</td>
                                             <td>{{ data.name }}</td>
                                             <td>
                                                 <div class="d-flex">
-                                                    <b-link
-                                                        class="dropdown-item edit-item-btn"
-                                                        href="javascript: void(0);"
-                                                        @click="
+                                                    <b-link class="dropdown-item edit-item-btn"
+                                                        href="javascript: void(0);" @click="
                                                             editDetails(data)
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="ri-pencil-fill align-bottom me-2 text-muted"
-                                                        ></i>
+                                                            ">
+                                                        <i class="ri-pencil-fill align-bottom me-2 text-muted"></i>
                                                     </b-link>
-                                                    <b-link
-                                                        class="dropdown-item remove-item-btn"
-                                                        @click="
-                                                            deleteModalToggle(
-                                                                data
-                                                            )
-                                                        "
-                                                        href="javascript: void(0);"
-                                                        ><i
-                                                            class="ri-delete-bin-fill align-bottom me-2 text-muted"
-                                                        ></i>
+                                                    <b-link class="dropdown-item remove-item-btn" @click="
+                                                        deleteModalToggle(
+                                                            data
+                                                        )
+                                                        " href="javascript: void(0);"><i
+                                                            class="ri-delete-bin-fill align-bottom me-2 text-muted"></i>
                                                     </b-link>
                                                 </div>
                                             </td>
@@ -302,9 +270,7 @@ export default {
                             </div>
                             <div class="noresult" v-if="resultQuery.length < 1">
                                 <div class="text-center py-4">
-                                    <i
-                                        class="ph-magnifying-glass fs-1 text-primary"
-                                    ></i>
+                                    <i class="ph-magnifying-glass fs-1 text-primary"></i>
                                     <h5 class="mt-2">Sorry! No Result Found</h5>
                                     <p class="text-muted mb-0">
                                         We did not find any attributes for you
@@ -314,9 +280,7 @@ export default {
                             </div>
                             <b-row
                                 class="align-items-center mt-4 pt-3 justify-content-between text-center text-sm-start"
-                                id="pagination-element"
-                                v-if="resultQuery.length >= 1"
-                            >
+                                id="pagination-element" v-if="resultQuery.length >= 1">
                                 <b-col cols="sm">
                                     <div class="text-muted">
                                         Showing
@@ -332,44 +296,22 @@ export default {
                                 </b-col>
                                 <b-col sm="auto" class="mt-3 mt-sm-0">
                                     <div class="pagination-wrap hstack gap-2">
-                                        <b-link
-                                            class="page-item pagination-prev"
-                                            href="#"
-                                            :disabled="page <= 1"
-                                            @click="page--"
-                                            >Previous</b-link
-                                        >
-                                        <ul
-                                            class="pagination listjs-pagination mb-0"
-                                        >
-                                            <li
-                                                :class="{
-                                                    active: pageNumber == page,
-                                                    disabled:
-                                                        pageNumber == '...',
-                                                }"
-                                                v-for="(
+                                        <b-link class="page-item pagination-prev" href="#" :disabled="page <= 1"
+                                            @click="page--">Previous</b-link>
+                                        <ul class="pagination listjs-pagination mb-0">
+                                            <li :class="{
+                                                active: pageNumber == page,
+                                                disabled:
+                                                    pageNumber == '...',
+                                            }" v-for="(
                                                     pageNumber, index
-                                                ) in pages"
-                                                :key="index"
-                                                @click="page = pageNumber"
-                                            >
-                                                <b-link
-                                                    class="page"
-                                                    href="#"
-                                                    data-i="1"
-                                                    data-page="10"
-                                                    >{{ pageNumber }}</b-link
-                                                >
+                                                ) in pages" :key="index" @click="page = pageNumber">
+                                                <b-link class="page" href="#" data-i="1" data-page="10">{{ pageNumber
+                                                    }}</b-link>
                                             </li>
                                         </ul>
-                                        <b-link
-                                            class="page-item pagination-next"
-                                            href="#"
-                                            @click="page++"
-                                            :disabled="page >= pages.length"
-                                            >Next</b-link
-                                        >
+                                        <b-link class="page-item pagination-next" href="#" @click="page++"
+                                            :disabled="page >= pages.length">Next</b-link>
                                     </div>
                                 </b-col>
                             </b-row>
@@ -381,41 +323,19 @@ export default {
     </Layout>
 
     <!-- modal Show -->
-    <b-modal
-        class="fade"
-        v-model="methodModal"
-        hide-footer
-        header-class="bg-light p-3"
-        :title="dataEdit ? 'Edit Payment Mehtod' : 'Add Payment Method'"
-        id="methodModal"
-        centered
-    >
-        <b-form
-            class="tablelist-form"
-            autocomplete="off"
-            novalidate
-            @submit.prevent="handleSubmit"
-        >
+    <b-modal class="fade" v-model="methodModal" hide-footer header-class="bg-light p-3"
+        :title="dataEdit ? 'Edit Payment Mehtod' : 'Add Payment Method'" id="methodModal" centered>
+        <b-form class="tablelist-form" autocomplete="off" novalidate @submit.prevent="handleSubmit">
             <div class="mb-3">
                 <label for="name-field" class="form-label">Name</label>
-                <input
-                    type="text"
-                    id="name-field"
-                    class="form-control"
-                    placeholder="Enter name"
-                    v-model="event.name"
+                <input type="text" id="name-field" class="form-control" placeholder="Enter name" v-model="event.name"
                     :class="{
                         'is-invalid': submitted && !event.name,
-                    }"
-                />
+                    }" />
             </div>
             <div>
                 <div class="hstack gap-2 justify-content-end">
-                    <b-button
-                        type="button"
-                        variant="light"
-                        @click="methodModal = false"
-                    >
+                    <b-button type="button" variant="light" @click="methodModal = false">
                         Close
                     </b-button>
                     <b-button type="submit" variant="success" id="add-btn">
@@ -427,9 +347,5 @@ export default {
     </b-modal>
 
     <!-- delete modal -->
-    <delete_modal
-        :delete-data="deleteData"
-        :delete-modal="deleteModal"
-        :set-delete-modal="setDeleteModal"
-    />
+    <delete_modal :delete-data="deleteData" :delete-modal="deleteModal" :set-delete-modal="setDeleteModal" />
 </template>

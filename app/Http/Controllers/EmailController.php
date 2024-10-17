@@ -68,6 +68,25 @@ class EmailController extends Controller
                     }
                 }
                 break;
+            case "order-onderweg-afhalen":
+                $templatePath = 'emails.order.order_completed';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['onderweg']);
+                    })->whereHas('shippingMethod', function ($query) {
+                        $query->whereHas('method', function ($query) {
+                            $query->where('id', 2);
+                        });
+                    })->first();
+
+                    if ($order) {
+                        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+                        $template = View::make($templatePath, ['order' => $order])->render();
+                        return response()->json(['template' => $template]);
+                    }
+                }
+                break;
             case 'order-completed-other':
                 $templatePath = 'emails.order.order_completed';
 
@@ -76,7 +95,7 @@ class EmailController extends Controller
                         $query->whereIn('slug', ['onderweg']);
                     })->whereHas('shippingMethod', function ($query) {
                         $query->whereDoesntHave('method', function ($query) {
-                            $query->where('id', 3);
+                            $query->whereIn('id', [3, 2]);
                         });
                     })->first();
 
@@ -85,6 +104,20 @@ class EmailController extends Controller
                     $template = View::make($templatePath, ['order' => $order])->render();
                     return response()->json(['template' => $template]);
                 }
+                break;
+            case 'return-appointment-reminder':
+                $templatePath = 'emails.order.return_appointment_reminder';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['onderweg']);
+                    })->first();
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
+
                 break;
             case 'order-gecontroleerd':
                 $templatePath = 'emails.order.order_gecontroleerd';

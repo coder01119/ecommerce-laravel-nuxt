@@ -11,6 +11,7 @@ use App\Mail\OrderCreatedAdmin;
 use App\Mail\OrderGecontroleerd;
 use App\Mail\PickupReady;
 use App\Mail\QuoteCreated;
+use App\Mail\ReturnAppointmentReminder;
 use App\Mail\ReturnItems;
 use App\Models\Order;
 use App\Traits\WeFactTrait;
@@ -64,10 +65,15 @@ class EmailService
                 Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order->order_number));
                 break;
             case "order-completed-postnl":
+            case "order-completed-afhalen":
             case "order-completed-other":
             case "order-completed":
                 Mail::to($receiver)->send(new OrderCompleted($order));
                 Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
+                break;
+            case "return-appointment-reminder":
+                Mail::to($receiver)->send(new ReturnAppointmentReminder($order));
+                Log::info("Send ReturnAppointmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "order-gecontroleerd":
                 Mail::to($receiver)->bcc("huurnu.nl+20091983d6@invite.trustpilot.com")->send(new OrderGecontroleerd($order));
