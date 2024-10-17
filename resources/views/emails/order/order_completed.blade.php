@@ -106,6 +106,54 @@
                 </td>
             </tr>
         </table>
+    @elseif ($order->shippingMethod->shipping_method_id == 2)
+        <table class="outer">
+            <tr>
+                <td align="center" class="body">
+                    <table class="container">
+                        <tr>
+                            <td>
+                                <div role="separator" class="separator">‌</div>
+                                <table>
+                                    <tr>
+                                        <td class="content">
+                                            <h2>Bedankt voor het ophalen!🚛</h2>
+
+                                            <p>Beste {{ $order->shippingCustomer->first_name }},</p>
+
+                                            <p>Bedankt dat je vandaag je gehuurde producten hebt opgehaald.</p>
+
+                                            <p>Om jouw order goed te laten verlopen moet je de volgende punten goed in
+                                                de gaten houden:</p>
+
+                                            <h4>Levering</h4>
+                                            <ul>
+                                                <li>Test na aankomst direct alle artikelen uit, zo kunnen we je op
+                                                    tijd helpen met eventuele vragen of opmerkingen (wij zijn in het
+                                                    weekend gesloten).</li>
+                                                <li>Controleer of alle materialen op de pakbon zijn meegeleverd.</li>
+                                            </ul>
+
+                                            <h4>Retourneren</h4>
+                                            <ul>
+                                                <li>Doe alle meegeleverde materialen weer netjes terug in de bak. Rol
+                                                    kabels weer netjes op zoals ze ook geleverd zijn.</li>
+                                            </ul>
+
+                                            <p>Binnen nu en 10 minuten krijg je een bericht om een terugbreng afspraak
+                                                te maken.</p>
+                                            <p>Wij wensen je alvast een geslaagde activiteit toe!</p>
+                                            <p>Met vriendelijke groet,<br />Team Huurnu.nl</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div role="separator" class="separator">‌</div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
     @else
         <table class="outer">
             <tr>
