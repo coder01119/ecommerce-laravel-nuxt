@@ -99,10 +99,11 @@ class EmailController extends Controller
                         });
                     })->first();
 
-                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
-
-                    $template = View::make($templatePath, ['order' => $order])->render();
-                    return response()->json(['template' => $template]);
+                    if ($order) {
+                        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+                        $template = View::make($templatePath, ['order' => $order])->render();
+                        return response()->json(['template' => $template]);
+                    }
                 }
                 break;
             case 'return-appointment-reminder':
