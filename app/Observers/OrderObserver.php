@@ -44,6 +44,11 @@ class OrderObserver
                         // Get 7 days before of date_start
                         $sevenDaysLater = $date_start->subDays(7);
 
+                        Log::info(
+                            "Send email pickup-appoinment in OrderStatusHistoryObserver",
+                            ['sevenDaysLater' => $sevenDaysLater, 'date_start' => $date_start, 'today' => $today]
+                        );
+
                         // Check if the today is between 7 days before of date_start and today, need to send email pickup-appoinment
                         if ($today->between($sevenDaysLater, $date_start)) {
                             $emailService->sendOrderEmail($order, "pickup-appoinment");

@@ -19,7 +19,7 @@ class OrderStatusHistoryObserver
         $order->saveQuietly();
         $order->load('status');
 
-        Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " . json_encode($order));
+        Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " .  $order_history->status_id . " "  . json_encode($order));
 
         $emailService = new EmailService();
         // Send email to customer
@@ -34,11 +34,18 @@ class OrderStatusHistoryObserver
                     break;
                 case 'processing': // Verwerken
                     if ($order->is_published && $order->shippingMethod->method->id == 2) {
+                        Log::info("OrderStatusHistoryObserver - Verwerken: " . json_encode($order));
+
                         $today = Carbon::today();
                         // Get date from order.date_start
                         $date_start = Carbon::parse($order->date_start);
                         // Get 7 days before of date_start
                         $sevenDaysLater = $date_start->subDays(7);
+
+                        Log::info(
+                            "Send email pickup-appoinment in OrderStatusHistoryObserver",
+                            ['sevenDaysLater' => $sevenDaysLater, 'date_start' => $date_start, 'today' => $today]
+                        );
 
                         // Check if the today is between 7 days before of date_start and today, need to send email pickup-appoinment
                         if ($today->between($sevenDaysLater, $date_start)) {
