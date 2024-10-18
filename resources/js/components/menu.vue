@@ -13,7 +13,6 @@ export default {
                 count012: 0,
                 countM2: 0,
                 countUnpaid: 0,
-                countProblem: 0,
             },
         };
     },
@@ -290,11 +289,6 @@ export default {
                 sort_by: "date_start",
                 sort_by_value: "asc",
                 status_not_in: "10,19,20",
-            });
-            this.orderCounts.countProblem = await getOrders({
-                status_in: 20,
-                sort_by: "date_start",
-                sort_by_value: "asc",
             });
         },
     },
