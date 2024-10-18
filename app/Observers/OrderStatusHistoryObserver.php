@@ -33,7 +33,7 @@ class OrderStatusHistoryObserver
                     }
                     break;
                 case 'processing': // Verwerken
-                    if ($order->shippingMethod->method->id == 2) {
+                    if ($order->shippingMethod->method->id == 2 && $order->is_published) {
                         $today = Carbon::today();
                         // Get date from order.date_start
                         $date_start = Carbon::parse($order->date_start);
