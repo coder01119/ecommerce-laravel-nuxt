@@ -201,6 +201,22 @@ class EmailController extends Controller
                 }
 
                 break;
+
+            case 'pickup-ready-notify':
+                $templatePath = 'emails.order.pickup_ready_notify';
+
+                if (View::exists($templatePath)) {
+                    $order = Order::whereHas('status', function ($query) {
+                        $query->whereIn('slug', ['processing']);
+                    })->first();
+                    $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+                    $template = View::make($templatePath, ['order' => $order])->render();
+                    return response()->json(['template' => $template]);
+                }
+
+                break;
+
             case 'return-items':
                 $templatePath = 'emails.order.return_items';
 

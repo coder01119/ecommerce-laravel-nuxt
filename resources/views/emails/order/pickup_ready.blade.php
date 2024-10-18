@@ -63,12 +63,8 @@ if ($date_start->format('l') == 'Saturday') {
                                         <p>Beste {{ $order->shippingCustomer->first_name }}
                                             {{ $order->shippingCustomer->last_name }},</p>
                                         <p>
-                                            @if ($order->status_id == 18)
-                                                Herinnering!
-                                            @endif
-
-                                            Binnenkort is het zover; je bestelling bij Huurnu.nl kan bijna opgehaald
-                                            worden!
+                                            Herinnering! Binnenkort is het zover; je bestelling bij Huurnu.nl kan bijna
+                                            opgehaald worden!
                                         </p>
                                         <p>Je afhaaldatum is: {{ $date_start->format('d-m-Y') }}.</p>
                                         <p>Reserveer direct een tijdslot via onderstaande link, zodat wij aanwezig zijn

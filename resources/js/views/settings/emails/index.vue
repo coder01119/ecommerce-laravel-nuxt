@@ -71,6 +71,10 @@ export default {
                     slug: "pickup-ready",
                 },
                 {
+                    title: "Pickup Ready Notify",
+                    slug: "pickup-ready-notify",
+                },
+                {
                     title: "Return Items",
                     slug: "return-items",
                 },
