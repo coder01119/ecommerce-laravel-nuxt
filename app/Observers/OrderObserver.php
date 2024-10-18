@@ -44,9 +44,9 @@ class OrderObserver
                         // Get 7 days before of date_start
                         $sevenDaysLater = $date_start->subDays(7);
 
-                        // Check if the today is between 7 days before of date_start and today, need to send email pickup-ready-notify
+                        // Check if the today is between 7 days before of date_start and today, need to send email pickup-appoinment
                         if ($today->between($sevenDaysLater, $date_start)) {
-                            $emailService->sendOrderEmail($order, "pickup-ready-notify");
+                            $emailService->sendOrderEmail($order, "pickup-appoinment");
                         }
                     }
                 } catch (\Throwable $th) {

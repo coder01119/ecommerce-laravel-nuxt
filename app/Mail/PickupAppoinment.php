@@ -5,18 +5,11 @@ namespace App\Mail;
 use App\Models\Order;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
-use Dompdf\Dompdf;
-use Dompdf\Options;
 
-// use Illuminate\Support\Facades\Storage;
-// use Milon\Barcode\DNS1D;
-
-class PickupReady extends Mailable
+class PickupAppoinment extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -50,11 +43,10 @@ class PickupReady extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.order.pickup_ready',
+            view: 'emails.order.pickup_appoinment',
             with: [
                 'order' => $this->order,
             ],
-            text: 'emails.order.pickup_ready_plain',
         );
     }
 

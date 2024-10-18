@@ -187,8 +187,8 @@ class EmailController extends Controller
 
                 break;
 
-            case 'pickup-ready':
-                $templatePath = 'emails.order.pickup_ready';
+            case 'pickup-appoinment-reminder':
+                $templatePath = 'emails.order.pickup_appoinment_reminder';
 
                 if (View::exists($templatePath)) {
                     $order = Order::whereHas('status', function ($query) {
@@ -202,8 +202,8 @@ class EmailController extends Controller
 
                 break;
 
-            case 'pickup-ready-notify':
-                $templatePath = 'emails.order.pickup_ready_notify';
+            case 'pickup-appoinment':
+                $templatePath = 'emails.order.pickup_appoinment';
 
                 if (View::exists($templatePath)) {
                     $order = Order::whereHas('status', function ($query) {

@@ -26,8 +26,12 @@ export default {
                     slug: "missing-payment",
                 },
                 {
-                    title: "Ready to Pick Up",
-                    slug: "pickup-ready",
+                    title: "Maak een afhaalafspraak Herinnering!",
+                    slug: "pickup-appoinment-reminder",
+                },
+                {
+                    title: "Maak een afhaalafspraak",
+                    slug: "pickup-appoinment",
                 },
                 {
                     title: "Return Items",
@@ -48,7 +52,7 @@ export default {
                     .then(({ data }) => {
                         toast.success("Email sent successfully", "success");
                     })
-                    .catch(({ response: { data } }) => {})
+                    .catch(({ response: { data } }) => { })
                     .finally(() => {
                         this.isLoading = false;
                     });
@@ -67,26 +71,15 @@ export default {
                 </b-card-title>
 
                 <div class="d-flex gap-3">
-                    <b-form-select
-                        v-model="selectedEmailTemplate"
-                        aria-label="Default select example"
-                    >
+                    <b-form-select v-model="selectedEmailTemplate" aria-label="Default select example">
                         <option :value="null">Select Email Template</option>
-                        <option
-                            v-for="email in emailTemplates"
-                            :key="email.slug"
-                            :value="email.slug"
-                        >
+                        <option v-for="email in emailTemplates" :key="email.slug" :value="email.slug">
                             {{ email.title }}
                         </option>
                     </b-form-select>
 
-                    <b-button
-                        @click="sendEmail"
-                        variant="primary"
-                        class="text-nowrap"
-                        :disabled="!selectedEmailTemplate || isLoading"
-                    >
+                    <b-button @click="sendEmail" variant="primary" class="text-nowrap"
+                        :disabled="!selectedEmailTemplate || isLoading">
                         <span v-if="isLoading">
                             <b-spinner small></b-spinner>
                         </span>

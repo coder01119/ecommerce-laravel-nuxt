@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class PickupReadyNotify extends Mailable
+class PickupAppoinmentReminder extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -43,10 +43,10 @@ class PickupReadyNotify extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.order.pickup_ready_notify',
+            view: 'emails.order.pickup_appoinment_reminder',
             with: [
                 'order' => $this->order,
-            ],
+            ]
         );
     }
 
