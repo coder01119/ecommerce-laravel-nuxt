@@ -38,8 +38,6 @@ class OrderObserver
 
                     // Verwerken
                     if ($order->shippingMethod->method->id == 2) {
-                        Log::info("Order Published: Verwerken" . $order->id);
-
                         $today = Carbon::today();
                         // Get date from order.date_start
                         $date_start = Carbon::parse($order->date_start);
