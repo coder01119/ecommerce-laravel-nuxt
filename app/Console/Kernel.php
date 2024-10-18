@@ -94,7 +94,7 @@ class Kernel extends ConsoleKernel
         Log::info('+++++++ Job: Orders: ' . json_encode($orders));
 
         foreach ($orders as $order) {
-            $emailService->sendOrderEmail($order, "pickup-ready-notify");
+            $emailService->sendOrderEmail($order, "pickup-appoinment");
         }
     }
 

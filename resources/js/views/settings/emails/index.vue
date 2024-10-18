@@ -43,7 +43,7 @@ export default {
                     slug: "order-completed-other",
                 },
                 {
-                    title: "Return Appointment Reminder",
+                    title: "Return Appointment Reminder (Afhalen)",
                     slug: "return-appointment-reminder",
                 },
                 {
@@ -67,12 +67,12 @@ export default {
                     slug: "interested-in-product",
                 },
                 {
-                    title: "Ready to Pick Up",
-                    slug: "pickup-ready",
+                    title: "Maak een afhaalafspraak Herinnering! (Afhalen)",
+                    slug: "pickup-appoinment-reminder",
                 },
                 {
-                    title: "Pickup Ready Notify",
-                    slug: "pickup-ready-notify",
+                    title: "Maak een afhaalafspraak (Afhalen)",
+                    slug: "pickup-appoinment",
                 },
                 {
                     title: "Return Items",

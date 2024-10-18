@@ -126,7 +126,7 @@
                                             <p>Om jouw order goed te laten verlopen moet je de volgende punten goed in
                                                 de gaten houden:</p>
 
-                                            <h4>Levering</h4>
+                                            <h4>Na het ophalen</h4>
                                             <ul>
                                                 <li>Test na aankomst direct alle artikelen uit, zo kunnen we je op
                                                     tijd helpen met eventuele vragen of opmerkingen (wij zijn in het

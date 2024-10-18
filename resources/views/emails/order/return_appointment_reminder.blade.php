@@ -37,13 +37,13 @@ use Carbon\Carbon;
 
 // Get the reservation date
 $date_start = Carbon::parse($order->date_start);
-// 1 day before
-$date_start = $date_start->subDays(1);
+// 1 day after
+$date_start = $date_start->addDays(1);
 // If 1 day before of date_start is saturday or sunday, then the pickup date is friday
 if ($date_start->format('l') == 'Saturday') {
-    $date_start = $date_start->subDays(1);
+    $date_start = $date_start->addDays(1);
 } elseif ($date_start->format('l') == 'Sunday') {
-    $date_start = $date_start->subDays(2);
+    $date_start = $date_start->addDays(2);
 }
 
 ?>

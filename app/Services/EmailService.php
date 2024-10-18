@@ -9,8 +9,8 @@ use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
 use App\Mail\OrderCreatedAdmin;
 use App\Mail\OrderGecontroleerd;
-use App\Mail\PickupReady;
-use App\Mail\PickupReadyNotify;
+use App\Mail\PickupAppoinment;
+use App\Mail\PickupAppoinmentReminder;
 use App\Mail\QuoteCreated;
 use App\Mail\ReturnAppointmentReminder;
 use App\Mail\ReturnItems;
@@ -84,13 +84,13 @@ class EmailService
                 Mail::to($receiver)->send(new MissingPaymentInvoice($order, $pdf));
                 Log::info("Send MissingPayment Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
-            case "pickup-ready":
-                Mail::to($receiver)->send(new PickupReady($order));
-                Log::info("Send PickupReady Mail to " . $receiver . " : "   . json_encode($order->order_number));
+            case "pickup-appoinment-reminder":
+                Mail::to($receiver)->send(new PickupAppoinmentReminder($order));
+                Log::info("Send PickupAppoinmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
-            case "pickup-ready-notify":
-                Mail::to($receiver)->send(new PickupReadyNotify($order));
-                Log::info("Send PickupReady Mail to " . $receiver . " : "   . json_encode($order->order_number));
+            case "pickup-appoinment":
+                Mail::to($receiver)->send(new PickupAppoinment($order));
+                Log::info("Send PickupAppoinment Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
             case "return-items":
                 Mail::to($receiver)->send(new ReturnItems($order));
