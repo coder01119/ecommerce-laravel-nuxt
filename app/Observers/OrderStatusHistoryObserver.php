@@ -52,6 +52,7 @@ class OrderStatusHistoryObserver
                             $emailService->sendOrderEmail($order, "pickup-appoinment");
                         }
                     }
+                    break;
                 case 'pickup-ready':
                     Log::info("OrderStatusHistoryObserver - pickup-ready: " . json_encode($order));
                     $emailService->sendOrderEmail($order, "pickup-appoinment-reminder");
