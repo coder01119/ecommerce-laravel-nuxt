@@ -41,30 +41,23 @@ class EmailService
             $order->shippingMethod->data = json_decode($order->shippingMethod->data);
         }
 
-
-        $invoice = $this->downloadInvoice($order);
-        $pdf = base64_decode($invoice['Base64']);
-
-        // $html = view('templates.invoice.invoice_template', compact('order'))->render();
-        // $options = new Options();
-        // $options->set('isRemoteEnabled', true);
-        // $dompdf = new Dompdf($options);
-        // $dompdf->setPaper('A4', 'portrait');
-        // $dompdf->loadHtml($html);
-        // $dompdf->render();
-        // $pdf = $dompdf->output();
-
         $receiver = $order->billingCustomer->email;
 
         switch ($slug) {
             case "order-created":
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
                 Mail::to($receiver)->send(new OrderCreated($order, $pdf));
                 Log::info("Send OrderCreated Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "order-created-admin":
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
                 Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
                 Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order->order_number));
                 break;
+
             case "order-completed-postnl":
             case "order-completed-afhalen":
             case "order-completed-other":
@@ -72,30 +65,40 @@ class EmailService
                 Mail::to($receiver)->send(new OrderCompleted($order));
                 Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "return-appointment-reminder":
                 Mail::to($receiver)->send(new ReturnAppointmentReminder($order));
                 Log::info("Send ReturnAppointmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "order-gecontroleerd":
                 Mail::to($receiver)->bcc("huurnu.nl+20091983d6@invite.trustpilot.com")->send(new OrderGecontroleerd($order));
                 Log::info("Send OrderGecontroleerd Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "missing-payment":
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
+
                 Mail::to($receiver)->send(new MissingPaymentInvoice($order, $pdf));
                 Log::info("Send MissingPayment Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "pickup-appoinment-reminder":
                 Mail::to($receiver)->send(new PickupAppoinmentReminder($order));
                 Log::info("Send PickupAppoinmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "pickup-appoinment":
                 Mail::to($receiver)->send(new PickupAppoinment($order));
                 Log::info("Send PickupAppoinment Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             case "return-items":
                 Mail::to($receiver)->send(new ReturnItems($order));
                 Log::info("Send ReturnItems Mail to " . $receiver . " : "   . json_encode($order->order_number));
                 break;
+
             default:
                 break;
         }
