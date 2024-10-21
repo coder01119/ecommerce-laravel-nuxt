@@ -761,6 +761,8 @@ class OrderController extends Controller
 
     public function sendOrderEmail(Order $order, $template)
     {
+        Log::info("Sending order email" . $template . " " . json_encode($order));
+
         $emailService = new EmailService();
         $emailService->sendOrderEmail($order, $template);
     }
@@ -1040,18 +1042,18 @@ class OrderController extends Controller
         try {
             $boekuwzending = resolve("boekuwzending");
 
-            foreach($order->items as $order_item){
+            foreach ($order->items as $order_item) {
                 $itemCount = $order_item->quantity;
-            
-                if($order_item->product->packing_name && $itemCount > 0){
+
+                if ($order_item->product->packing_name && $itemCount > 0) {
                     $order->packageItems()->create([
                         "item_number" => null,
                         "quantity" => $itemCount,
-                        "name" => $order_item->product->packing_name ,
+                        "name" => $order_item->product->packing_name,
                     ]);
                 }
 
-                foreach ($order_item->product->reserveItems as $reserve){
+                foreach ($order_item->product->reserveItems as $reserve) {
                     if ($itemCount >= $reserve['start_threshold'] && ($reserve['end_threshold'] === null || $itemCount <= $reserve['end_threshold'])) {
                         $rule = str_replace('n', $itemCount, $reserve['rule']);
                         $reserveCount = eval("return $rule;");
@@ -1064,7 +1066,7 @@ class OrderController extends Controller
                     }
                 }
 
-                if(isset($order_item->attributesValues) && $order_item->attributesValues->count() > 0){
+                if (isset($order_item->attributesValues) && $order_item->attributesValues->count() > 0) {
                     $attributes = [];
                     foreach ($order_item->attributesValues as $value) {
                         $name = $value->attribute->name;
@@ -1083,9 +1085,9 @@ class OrderController extends Controller
                     }
                 }
 
-                if($order_item->product->packingItems){
+                if ($order_item->product->packingItems) {
                     foreach ($order_item->product->packingItems as $packing_item) {
-                        if($packing_item->count > 0){
+                        if ($packing_item->count > 0) {
                             $order->packageItems()->create([
                                 "item_number" => null,
                                 "quantity" => $packing_item->count,
@@ -1096,8 +1098,8 @@ class OrderController extends Controller
                 }
             }
 
-            foreach($order->shippingMethod->method->packingItems as $item){
-                if($item->count > 0){
+            foreach ($order->shippingMethod->method->packingItems as $item) {
+                if ($item->count > 0) {
                     $order->packageItems()->create([
                         "item_number" => null,
                         "quantity" => $item->count,

@@ -53,9 +53,11 @@ class OrderStatusHistoryObserver
                         }
                     }
                 case 'pickup-ready':
+                    Log::info("OrderStatusHistoryObserver - pickup-ready: " . json_encode($order));
                     $emailService->sendOrderEmail($order, "pickup-appoinment-reminder");
                     break;
                 case 'gecontroleerd':
+                    Log::info("OrderStatusHistoryObserver - gecontroleerd: " . json_encode($order));
                     $emailService->sendOrderEmail($order, "order-gecontroleerd");
                     break;
                 default:
