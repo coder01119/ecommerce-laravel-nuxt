@@ -203,7 +203,7 @@ export default {
                         :key="index"
                     >
                         <td width="15%" class="border p-3">
-                            {{ item?.item_number }}
+                            {{ item?.packageable?.item_number }}
                         </td>
                         <td width="10%" class="border p-3">
                             {{ item.quantity }}
