@@ -15,4 +15,13 @@ class PackageItem extends Model
         "quantity",
         "name"
     ];
+
+    protected $with = [
+        'packageable'
+    ];
+
+    public function packageable()
+    {
+        return $this->morphTo();
+    }
 }

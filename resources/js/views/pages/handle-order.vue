@@ -43,8 +43,6 @@ export default {
     },
     methods: {
         async getOrders() {
-            this.isLoading = true;
-
             const queryString = this.searchInput.value
                 ? "&query_string=" + this.searchInput.value
                 : "";
@@ -54,10 +52,7 @@ export default {
                 .then(({ data }) => {
                     this.placeholderOrders = data;
                 })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {
-                    this.isLoading = false;
-                });
+                .catch(({ response: { data } }) => {});
         },
         handleClickOutside(event) {
             const targetElement = this.$refs.searchOrder;
@@ -68,26 +63,44 @@ export default {
         searchOrders() {
             this.getOrders();
         },
+        clearOrder() {
+            this.order = {};
+            this.searchInput = {
+                focus: false,
+                value: null,
+            };
+        },
         focusSearchInput() {
             this.searchInput.focus = true;
         },
         blurSearchInput() {
             this.searchInput.focus = false;
         },
-        async getOrderPackageItems() {
-            this.loading = true;
+        async createPackingItems() {
+            this.isLoading = true;
 
             await api
-                .get(`/orders/${this.order.id}/package-items`)
+                .post(`/orders/${this.order.id}/create-package-items`)
                 .then(({ data }) => {
                     this.order.package_items = data;
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {
-                    this.loading = false;
+                    this.isLoading = false;
                 });
         },
+        async getOrderPackageItems() {
+            await api
+                .get(`/orders/${this.order.id}/package-items`)
+                .then(({ data }) => {
+                    this.order.package_items = data;
+
+                    console.log(data);
+                })
+                .catch(({ response: { data } }) => {});
+        },
         async selectOrder(order) {
+            this.isLoading = true;
             this.searchInput.focus = false;
 
             await api
@@ -95,6 +108,8 @@ export default {
                 .then(({ data }) => {
                     this.labels = data.labels;
                     this.order = data;
+
+                    this.getOrderPackageItems();
 
                     if (this.order?.shipping_method?.data) {
                         this.order.shipping_method.data = JSON.parse(
@@ -104,7 +119,7 @@ export default {
                 })
                 .catch(({ response: { data } }) => {})
                 .finally(() => {
-                    this.loading = false;
+                    this.isLoading = false;
                 });
         },
         async createShipment() {
@@ -206,6 +221,14 @@ export default {
                                         </b-card-text>
                                     </b-card>
                                 </div>
+
+                                <button
+                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center position-absolute end-0 top-0"
+                                    type="button"
+                                    @click="clearOrder"
+                                >
+                                    <div class="btn-content">Clear</div>
+                                </button>
                             </div>
                             <!-- <i class="ri-search-line search-icon"></i> -->
                         </b-form>
@@ -229,7 +252,11 @@ export default {
 
                 <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
-                        <PackingItemsList :order="order" class="mt-3" />
+                        <PackingItemsList
+                            :order="order"
+                            class="mt-3"
+                            @create-packing-items="createPackingItems"
+                        />
                     </b-col>
                 </b-row>
             </b-col>
@@ -304,4 +331,5 @@ export default {
             </b-col>
         </b-row>
     </Layout>
+    <LoadingIndicator :isLoading="isLoading" />
 </template>

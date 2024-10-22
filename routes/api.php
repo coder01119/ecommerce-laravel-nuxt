@@ -206,6 +206,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get("{order}/packingslip", "generatePackingSlipPDF")->withTrashed();
 
             Route::post("{order}/create-shipment", "createShipment");
+            Route::post("{order}/create-package-items", "createPackageItems");
             Route::get("{order}/labels", "getLabels");
             Route::get("{order}/package-items", "getPackageItems");
             Route::get("{order}/download-labels", "downloadLabels")->name("orders.download_labels");

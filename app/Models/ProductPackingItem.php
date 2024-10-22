@@ -26,4 +26,9 @@ class ProductPackingItem extends Model
     {
         return $this->belongsTo(Product::class, "product_id");
     }
+
+    public function packageItems()
+    {
+        return $this->morphMany(PackageItem::class, 'packageable');
+    }
 }

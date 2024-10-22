@@ -100,4 +100,9 @@ class Product extends Model
     {
         return $this->belongsToMany(Bundle::class, "bundle_product", "product_id", "bundle_id");
     }
+
+    public function packageItems()
+    {
+        return $this->morphMany(PackageItem::class, 'packageable');
+    }
 }

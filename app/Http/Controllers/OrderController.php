@@ -17,7 +17,9 @@ use App\Models\OrderCoupon;
 use App\Models\OrderItem;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
+use App\Models\PackageItem;
 use App\Models\ShippingMethod;
+use App\Models\ShippingMethodPackingItem;
 use App\Models\WoocommerceOrder;
 use App\Services\EmailService;
 use App\Traits\OrderTrait;
@@ -30,6 +32,7 @@ use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
@@ -249,21 +252,25 @@ class OrderController extends Controller
             $validated['invoice_number'] = Order::withTrashed()->max("invoice_number") + 1;
         }
 
-        $max_order_number = Order::withTrashed()->get()->sort(function ($a, $b) {
-            preg_match("/([0-9]+)/", $a->order_number, $a_order_number);
-            preg_match("/([0-9]+)/", $b->order_number, $b_order_number);
-
-            $a_order_number = intval($a_order_number[0]);
-            $b_order_number = intval($b_order_number[0]);
-
-            if ($a_order_number == $b_order_number) {
-                return 0;
-            }
-            return ($a_order_number < $b_order_number) ? -1 : 1;
-        })->last()->order_number;
-
-        preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
-        $max_order_number = intval($max_order_number[0]);
+        if(Order::withTrashed()->count() > 0){
+            $max_order_number = Order::withTrashed()->get()->sort(function ($a, $b) {
+                preg_match("/([0-9]+)/", $a->order_number, $a_order_number);
+                preg_match("/([0-9]+)/", $b->order_number, $b_order_number);
+    
+                $a_order_number = intval($a_order_number[0]);
+                $b_order_number = intval($b_order_number[0]);
+    
+                if ($a_order_number == $b_order_number) {
+                    return 0;
+                }
+                return ($a_order_number < $b_order_number) ? -1 : 1;
+            })->last()->order_number;
+    
+            preg_match("/([0-9]+)/", $max_order_number, $max_order_number);
+            $max_order_number = intval($max_order_number[0]);
+        }else{
+            $max_order_number = 1;
+        }
 
         $validated['order_number'] = "H" . ($max_order_number + 1);
 
@@ -493,6 +500,10 @@ class OrderController extends Controller
     {
         $validated = $request->validated();
 
+        PackageItem::whereHasMorph("packageable", [ShippingMethodPackingItem::class], function(Builder $query) use ($order) {
+            $query->where("order_id", $order->id);
+        })->delete();
+
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
         $shipping_cost_str = $shipping_method->cost;
 
@@ -508,6 +519,15 @@ class OrderController extends Controller
             ],
             $validated
         );
+
+        foreach($shipping_method->packingItems as $package_item){
+            $packing_item = new PackageItem();
+            $packing_item->order_id = $order->id;
+            $packing_item->quantity = $package_item->count;
+            $packing_item->name = $package_item->name;
+
+            $package_item->packageItems()->save($packing_item);
+        }
 
         $order->save();
 
@@ -526,6 +546,12 @@ class OrderController extends Controller
         $order->total -= $shipping_method->total;
 
         $shipping_method->delete();
+
+        foreach($shipping_method->method->packing_items as $package_item){
+            PackageItem::whereHasMorph("packageable", [ShippingMethodPackingItem::class], function(Builder $query) use ($package_item, $order) {
+                $query->where("packageable_id", $package_item->id)->where("order_id", $order->id);
+            })->delete();
+        }
 
         $order->save();
 
@@ -1042,72 +1068,6 @@ class OrderController extends Controller
         try {
             $boekuwzending = resolve("boekuwzending");
 
-            foreach ($order->items as $order_item) {
-                $itemCount = $order_item->quantity;
-
-                if ($order_item->product->packing_name && $itemCount > 0) {
-                    $order->packageItems()->create([
-                        "item_number" => null,
-                        "quantity" => $itemCount,
-                        "name" => $order_item->product->packing_name,
-                    ]);
-                }
-
-                foreach ($order_item->product->reserveItems as $reserve) {
-                    if ($itemCount >= $reserve['start_threshold'] && ($reserve['end_threshold'] === null || $itemCount <= $reserve['end_threshold'])) {
-                        $rule = str_replace('n', $itemCount, $reserve['rule']);
-                        $reserveCount = eval("return $rule;");
-
-                        $order->packageItems()->create([
-                            "item_number" => null,
-                            "quantity" => $reserveCount,
-                            "name" => $reserve['reserve_name'],
-                        ]);
-                    }
-                }
-
-                if (isset($order_item->attributesValues) && $order_item->attributesValues->count() > 0) {
-                    $attributes = [];
-                    foreach ($order_item->attributesValues as $value) {
-                        $name = $value->attribute->name;
-                        if (!isset($attributes[$name])) {
-                            $attributes[$name] = [];
-                        }
-                        $attributes[$name][] = $value->value;
-                    }
-
-                    foreach ($attributes as $name => $values) {
-                        $order->packageItems()->create([
-                            "item_number" => null,
-                            "quantity" => 1,
-                            "name" => $name . ': ' . implode(', ', $values),
-                        ]);
-                    }
-                }
-
-                if ($order_item->product->packingItems) {
-                    foreach ($order_item->product->packingItems as $packing_item) {
-                        if ($packing_item->count > 0) {
-                            $order->packageItems()->create([
-                                "item_number" => null,
-                                "quantity" => $packing_item->count,
-                                "name" => $packing_item->name,
-                            ]);
-                        }
-                    }
-                }
-            }
-
-            foreach ($order->shippingMethod->method->packingItems as $item) {
-                if ($item->count > 0) {
-                    $order->packageItems()->create([
-                        "item_number" => null,
-                        "quantity" => $item->count,
-                        "name" => $item->name,
-                    ]);
-                }
-            }
-
             $boekuwzending->createShipment($order);
             $boekuwzending->createReturnShipment($order);
         } catch (Exception $e) {
@@ -1115,6 +1075,64 @@ class OrderController extends Controller
         }
 
         return response()->json($order->load(["labels", "packageItems"]), 201);
+    }
+
+    public function createPackageItems(Order $order)
+    {
+        if(count($order->items)){
+            foreach($order->items as $item){
+                $itemCount = $item->quantity;
+                
+                if($item->product->packing_name && $itemCount > 0){
+                    $packing_item = new PackageItem();
+                    $packing_item->order_id = $order->id;
+                    $packing_item->quantity = $itemCount;
+                    $packing_item->name = $item->product->packing_name;
+    
+                    $item->product->packageItems()->save($packing_item);
+                }
+    
+                foreach ($item->product->reserveItems as $reserve){
+                    if ($itemCount >= $reserve['start_threshold'] && ($reserve['end_threshold'] === null || $itemCount <= $reserve['end_threshold'])) {
+                        $rule = str_replace('n', $itemCount, $reserve['rule']);
+                        $reserveCount = eval("return $rule;");
+    
+                        $packing_item = new PackageItem();
+                        $packing_item->order_id = $order->id;
+                        $packing_item->quantity = $reserveCount;
+                        $packing_item->name = $reserve['reserve_name'];
+    
+                        $reserve->packageItems()->save($packing_item);
+                    }
+                }
+
+                if(!empty($item->attributesValues)){
+                    foreach ($item->attributesValues as $attr){
+                        $packing_item = new PackageItem();
+                        $packing_item->order_id = $order->id;
+                        $packing_item->quantity = 1;
+                        $packing_item->name = $attr->attribute->name . ': ' . $attr->value;
+    
+                        $attr->packageItems()->save($packing_item);
+                    }   
+                }
+            }
+        }
+
+        if(!empty($order->shippingMethod)){
+            $shipping_method = $order->shippingMethod->method;
+
+            foreach($shipping_method->packingItems as $package_item){
+                $packing_item = new PackageItem();
+                $packing_item->order_id = $order->id;
+                $packing_item->quantity = $package_item->count;
+                $packing_item->name = $package_item->name;
+    
+                $package_item->packageItems()->save($packing_item);
+            }
+        }
+
+        return response()->json($order->packageItems()->get(), 201);
     }
 
     public function getPackageItems(Order $order)

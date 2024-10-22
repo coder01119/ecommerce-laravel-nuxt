@@ -8,8 +8,10 @@ use App\Http\Requests\UpdateOrderItemRequest;
 use App\Models\AttributeValue;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\PackageItem;
 use App\Models\Product;
 use DateTime;
+use Illuminate\Database\Eloquent\Builder;
 
 class OrderItemController extends Controller
 {
@@ -205,6 +207,13 @@ class OrderItemController extends Controller
 
         $order_item->attributesValues()->attach($attribute_value);
 
+        $packing_item = new PackageItem();
+        $packing_item->order_id = $order_item->order->id;
+        $packing_item->quantity = 1;
+        $packing_item->name = $attribute_value->attribute->name . ': ' . $attribute_value->value;
+
+        $attribute_value->packageItems()->save($packing_item);
+
         $order_item->saveQuietly();
 
         return response()->json($order_item->order()->first(), 201);
@@ -213,6 +222,10 @@ class OrderItemController extends Controller
     public function detachAttributeValue(OrderItem $order_item, AttributeValue $attribute_value)
     {
         $order_item->attributesValues()->detach($attribute_value);
+
+        PackageItem::whereHasMorph("packageable", [AttributeValue::class], function(Builder $query) use ($attribute_value, $order_item) {
+            $query->where("packageable_id", $attribute_value->id)->where("order_id", $order_item->order->id);
+        })->delete();
 
         $order_item->saveQuietly();
 
