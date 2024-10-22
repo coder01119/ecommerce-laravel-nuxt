@@ -11,12 +11,9 @@ export default {
             required: true,
         },
     },
+    emits: ["create-packing-items"],
     data() {
         return {
-            editModal: false,
-            event: {
-                item_number: "",
-            },
             submitted: false,
             bundles: [],
             ShippingLogo,
@@ -189,20 +186,24 @@ export default {
             </b-card-title>
         </b-card-header>
         <b-card-body>
-            <table class="table-responsive w-100">
+            <table
+                class="table-responsive w-100"
+                v-if="order?.package_items && order?.package_items.length"
+            >
                 <thead>
                     <th width="15%" class="border p-3">Item number</th>
-                    <th width="10%" class="border p-3">Quantity</th>
-                    <th class="border p-3">Name</th>
+                    <th width="15%" class="border p-3">Quantity</th>
+                    <th width="35%" class="border p-3">Name</th>
+                    <th width="35%" class="border p-3">Check</th>
                 </thead>
                 <tbody>
                     <tr
-                        v-for="(item, index) of totalItems"
+                        v-for="(item, index) of order?.package_items"
                         class="align-items-start"
                         :key="index"
                     >
                         <td width="15%" class="border p-3">
-                            {{ item.number }}
+                            {{ item?.item_number }}
                         </td>
                         <td width="10%" class="border p-3">
                             {{ item.quantity }}
@@ -210,24 +211,42 @@ export default {
                         <td class="border p-3">
                             {{ item.name }}
                         </td>
-                    </tr>
-                    <tr
-                        v-for="(shippingItem, index) of shippingItems"
-                        class="align-items-start"
-                        :key="index"
-                    >
-                        <td width="15%" class="border p-3">
-                            {{ shippingItem.item_number }}
-                        </td>
-                        <td width="10%" class="border p-3">
-                            {{ shippingItem.count }}
-                        </td>
                         <td class="border p-3">
-                            {{ shippingItem.name }}
+                            <span
+                                v-if="item.count_scanned_items == item.quantity"
+                            >
+                                <i class="bi bi-check-lg text-success"></i>
+                            </span>
+                            <span v-else>
+                                <i class="bi bi-x-lg text-danger"></i>
+                            </span>
                         </td>
                     </tr>
                 </tbody>
             </table>
+            <div
+                class="d-flex flex-column justify-content-center align-items-center"
+                v-else
+            >
+                <h5>Create package items</h5>
+                <button
+                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center"
+                    type="button"
+                    @click="$emit('create-packing-items')"
+                >
+                    <div class="btn-content">
+                        <i class="bi bi-plus-circle align-baseline me-1"></i>
+                        Create package items
+                    </div>
+                </button>
+            </div>
         </b-card-body>
     </b-card>
 </template>
+
+<style scoped>
+.bi-check-lg::before,
+.bi-x-lg::before {
+    font-weight: 700 !important;
+}
+</style>

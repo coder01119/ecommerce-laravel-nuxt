@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\OrderItem;
+use App\Models\PackageItem;
 use App\Traits\WeFactTrait;
 use Illuminate\Support\Facades\Log;
 
@@ -14,16 +15,37 @@ class OrderItemObserver
      */
     public function created(OrderItem $order_item): void
     {
-        // Log::info("OrderItem created: " . $order_item->id . " - " . json_encode($order_item));
-        // try {
-        //     $order = $order_item->order()->first();
-        //     if ($order->is_published) {
-        //         $this->syncInvoice($order_item->order()->first());
-        //     }
-        // } catch (\Throwable $th) {
-        //     //throw $th;
-        //     Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
-        // }
+        Log::info("OrderItem created: " . $order_item->id . " - " . json_encode($order_item));
+        try {
+            $order = $order_item->order()->first();
+            $itemCount = $order_item->quantity;
+            
+            if($order_item->product->packing_name && $itemCount > 0){
+                $packing_item = new PackageItem();
+                $packing_item->order_id = $order->id;
+                $packing_item->quantity = $itemCount;
+                $packing_item->name = $order_item->product->packing_name;
+
+                $order_item->product->packageItems()->save($packing_item);
+            }
+
+            foreach ($order_item->product->reserveItems as $reserve){
+                if ($itemCount >= $reserve['start_threshold'] && ($reserve['end_threshold'] === null || $itemCount <= $reserve['end_threshold'])) {
+                    $rule = str_replace('n', $itemCount, $reserve['rule']);
+                    $reserveCount = eval("return $rule;");
+
+                    $packing_item = new PackageItem();
+                    $packing_item->order_id = $order->id;
+                    $packing_item->quantity = $reserveCount;
+                    $packing_item->name = $reserve['reserve_name'];
+
+                    $reserve->packageItems()->save($packing_item);
+                }
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("OrderItemObserver- Error syncing Invoice: " . $th->getMessage());
+        }
     }
 
     /**

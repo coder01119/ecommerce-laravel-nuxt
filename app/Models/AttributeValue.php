@@ -24,4 +24,9 @@ class AttributeValue extends Model
     public function attribute(): BelongsTo {
         return $this->belongsTo(Attribute::class, "attribute_id");
     }
+
+    public function packageItems()
+    {
+        return $this->morphMany(PackageItem::class, 'packageable');
+    }
 }

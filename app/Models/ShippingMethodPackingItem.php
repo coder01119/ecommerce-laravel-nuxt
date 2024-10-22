@@ -25,4 +25,9 @@ class ShippingMethodPackingItem extends Model
     {
         return $this->belongsTo(ShippingMethod::class, "shipping_method_id");
     }
+
+    public function packageItems()
+    {
+        return $this->morphMany(PackageItem::class, 'packageable');
+    }
 }
