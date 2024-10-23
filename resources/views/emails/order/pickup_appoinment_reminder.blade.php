@@ -67,8 +67,9 @@ if ($date_start->format('l') == 'Saturday') {
                                             opgehaald worden!
                                         </p>
                                         <p>Je afhaaldatum is: {{ $date_start->format('d-m-Y') }}.</p>
-                                        <p>Reserveer direct een tijdslot via onderstaande link, zodat wij aanwezig zijn
-                                            wanneer jij je pakket(ten) op komt halen:</p>
+                                        <p>Als je het nog niet had gedaan reserveer dan direct een tijdslot via
+                                            onderstaande link, zodat wij aanwezig zijn wanneer jij je pakket(ten) op
+                                            komt halen:</p>
                                         <a href="https://koalendar.com/e/afhalen-bij-huurbijdanieknl"
                                             target="_blank">https://koalendar.com/e/afhalen-bij-huurbijdanieknl</a>
                                         <p>Let op: Zaterdag en zondag zijn wij gesloten.</p>
