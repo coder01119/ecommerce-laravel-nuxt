@@ -14,7 +14,8 @@ class UpdateAttributeValueRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "value" => ""
+            "value" => "",
+            "item_number" => "string"
         ];
     }
 

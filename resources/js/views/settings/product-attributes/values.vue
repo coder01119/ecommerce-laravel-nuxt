@@ -30,6 +30,7 @@ export default {
             event: {
                 id: "",
                 value: "",
+                item_number: "",
             },
 
             editorData: "",
@@ -266,6 +267,7 @@ export default {
                                 <table class="table align-middle table-nowrap">
                                     <thead class="list">
                                         <tr>
+                                            <th>Item number</th>
                                             <th>Value</th>
                                             <th>Action</th>
                                         </tr>
@@ -282,6 +284,7 @@ export default {
                                                     >0{{ data.id }}</b-link
                                                 >
                                             </td>
+                                            <td>{{ data.item_number }}</td>
                                             <td>{{ data.value }}</td>
                                             <td>
                                                 <div class="d-flex">
@@ -410,6 +413,18 @@ export default {
             novalidate
             @submit.prevent="handleSubmit"
         >
+            <div class="mb-3">
+                <label for="value-field" class="form-label"
+                    >Package item number</label
+                >
+                <input
+                    type="text"
+                    id="value-field"
+                    class="form-control"
+                    placeholder="Enter item number"
+                    v-model="event.item_number"
+                />
+            </div>
             <div class="mb-3">
                 <label for="value-field" class="form-label">Value</label>
                 <input

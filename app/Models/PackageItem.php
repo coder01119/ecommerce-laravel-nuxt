@@ -11,7 +11,6 @@ class PackageItem extends Model
 
     protected $fillable = [
         "order_id",
-        "item_number",
         "quantity",
         "name"
     ];

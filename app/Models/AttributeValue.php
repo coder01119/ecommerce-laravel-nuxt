@@ -13,6 +13,7 @@ class AttributeValue extends Model
     protected $table = "attributes_values";
 
     protected $fillable = [
+        "item_number",
         "attribute_id",
         "value",
     ];

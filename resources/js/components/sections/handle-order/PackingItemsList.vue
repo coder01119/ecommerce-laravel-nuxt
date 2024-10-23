@@ -212,14 +212,19 @@ export default {
                             {{ item.name }}
                         </td>
                         <td class="border p-3">
-                            <span
-                                v-if="item.count_scanned_items == item.quantity"
-                            >
-                                <i class="bi bi-check-lg text-success"></i>
-                            </span>
-                            <span v-else>
-                                <i class="bi bi-x-lg text-danger"></i>
-                            </span>
+                            <div v-if="item?.packageable?.item_number">
+                                <span
+                                    v-if="
+                                        item.count_scanned_items ==
+                                        item.quantity
+                                    "
+                                >
+                                    <i class="bi bi-check-lg text-success"></i>
+                                </span>
+                                <span v-else>
+                                    <i class="bi bi-x-lg text-danger"></i>
+                                </span>
+                            </div>
                         </td>
                     </tr>
                 </tbody>
