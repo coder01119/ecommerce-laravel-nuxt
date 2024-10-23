@@ -12,7 +12,8 @@ class StoreAttributeValueRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "value" => "required"
+            "value" => "required",
+            "item_number" => "string"
         ];
     }
 
