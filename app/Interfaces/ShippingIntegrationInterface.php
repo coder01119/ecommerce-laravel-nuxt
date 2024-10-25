@@ -2,6 +2,7 @@
 
 namespace App\Interfaces;
 
+use App\Boekuwzending\Resource\Shipment;
 use App\Models\Label;
 use App\Models\Order;
 
@@ -12,14 +13,14 @@ interface ShippingIntegrationInterface{
      * @param Package $package
      * @return Package
      */
-    public function createShipment(Order $order): Order;
+    public function createShipment(Order $order): Shipment;
 
     /**
      * Create new return shipment.
      * @param Package $package
      * @return Package
      */
-    public function createReturnShipment(Order $order): Order;
+    public function createReturnShipment(Order $order): Shipment;
 
     /**
      * Delete package.

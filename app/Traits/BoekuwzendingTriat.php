@@ -90,10 +90,10 @@ trait BoekuwzendingTriat
     public function convertOrderItemToItemBuz($orderItem, ?string $customerReference){
         $item = new BoekuwzendingItem();
 
-        $item->setWeight(isset($orderItem["product"]["weight"]) ? $orderItem["product"]["weight"] * $orderItem["quantity"] : 20);
-        $item->setLength(isset($orderItem["product"]["length"]) ? $orderItem["product"]["length"] * $orderItem["quantity"] : 20);
-        $item->setWidth(isset($orderItem["product"]["width"]) ? $orderItem["product"]["width"] * $orderItem["quantity"] : 20);
-        $item->setHeight(isset($orderItem["product"]["height"]) ? $orderItem["product"]["height"] * $orderItem["quantity"] : 20);
+        $item->setWeight((isset($orderItem["product"]["weight"]) && $orderItem["product"]["weight"] > 0) ? $orderItem["product"]["weight"] * $orderItem["quantity"] : 20);
+        $item->setLength((isset($orderItem["product"]["length"]) && $orderItem["product"]["length"] > 0) ? $orderItem["product"]["length"] * $orderItem["quantity"] : 20);
+        $item->setWidth((isset($orderItem["product"]["width"]) && $orderItem["product"]["width"] > 0) ? $orderItem["product"]["width"] * $orderItem["quantity"] : 20);
+        $item->setHeight((isset($orderItem["product"]["height"]) && $orderItem["product"]["height"] > 0) ? $orderItem["product"]["height"] * $orderItem["quantity"] : 20);
         $item->setQuantity(1);
         $item->setType('package');
         $item->setCustomerReference($customerReference);

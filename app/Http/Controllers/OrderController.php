@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AttachCouponOrderRequest;
 use App\Http\Requests\CreateOrderRequest;
+use App\Http\Requests\CreateShipmentRequest;
 use App\Http\Requests\GetOrderVolumeByDateRequest;
 use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
@@ -238,7 +239,12 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        return response()->json($order, 201);
+        return response()->json($order->load(
+            [
+                "packageItems", 
+                "labels", 
+                "shipments"
+            ]), 201);
     }
 
     public function store(StoreOrderRequest $request)
@@ -1063,18 +1069,26 @@ class OrderController extends Controller
         }
     }
 
-    public function createShipment(Order $order)
+    public function printShipmentLabels(CreateShipmentRequest $request, Order $order)
     {
+        $validated = $request->validated();
+
         try {
             $boekuwzending = resolve("boekuwzending");
 
-            $boekuwzending->createShipment($order);
-            $boekuwzending->createReturnShipment($order);
+            $shipment = null;
+
+            if($validated['is_return']){
+                $shipment = $boekuwzending->createReturnShipment($order);
+            }else{
+                $shipment = $boekuwzending->createShipment($order);
+            }
+           
         } catch (Exception $e) {
             Log::error("Error creating Boekuwzending Shipment: " . $e->getMessage());
         }
 
-        return response()->json($order->load(["labels", "packageItems"]), 201);
+        return base64_decode($shipment->getLabelPdfData());
     }
 
     public function createPackageItems(Order $order)
@@ -1138,40 +1152,5 @@ class OrderController extends Controller
     public function getPackageItems(Order $order)
     {
         return response()->json($order->packageItems()->get(), 201);
-    }
-
-    public function getLabels(Order $order)
-    {
-        return response()->json($order->labels()->get(), 201);
-    }
-
-    public function downloadLabels(Order $order)
-    {
-        $return = null;
-
-        try {
-            $boekuwzending = resolve("boekuwzending");
-
-            $return = $boekuwzending->downloadLabel($order->shipment_id);
-        } catch (Exception $e) {
-            Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
-        }
-
-        return $return;
-    }
-
-    public function downloadReturnLabels(Order $order)
-    {
-        $return = null;
-
-        try {
-            $boekuwzending = resolve("boekuwzending");
-
-            $return = $boekuwzending->downloadLabel($order->shipment_return_id);
-        } catch (Exception $e) {
-            Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
-        }
-
-        return $return;
     }
 }

@@ -122,31 +122,21 @@ export default {
                     this.isLoading = false;
                 });
         },
-        async createShipment() {
-            this.loading = true;
 
-            await api
-                .post(`/orders/${this.order.id}/create-shipment`)
-                .then(({ data }) => {
-                    this.labels = data.labels;
-                    this.order.package_items = data.package_items;
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {
-                    this.loading = false;
-                });
-        },
         async printLabel(is_return = false) {
+            this.isLoading = true;
+
             if (!this.printersStore.hasDefaultPrinter()) {
                 await this.printersStore.getPrinters();
             }
 
-            let url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/download-labels`;
-            if (is_return) {
-                url = `${window.location.protocol}//${window.location.host}/api/orders/${this.order.id}/download-return-labels`;
-            }
+            let url = `${window.location.protocol}//${
+                window.location.host
+            }/api/orders/${
+                this.order.id
+            }/print-shipment?is_return=${+is_return}`;
 
-            axios.post("http://127.0.0.1:1337/print", null, {
+            await axios.post("http://127.0.0.1:1337/print", null, {
                 params: {
                     url,
                     printer: this.printersStore.defaultPrinter,
@@ -155,6 +145,45 @@ export default {
                     Authorization: `Bearer ${this.api_key}`,
                 },
             });
+
+            await api
+                .get(`/orders/${this.order.id}/`)
+                .then(({ data }) => {
+                    this.order = data;
+
+                    if (this.order?.shipping_method?.data) {
+                        this.order.shipping_method.data = JSON.parse(
+                            this.order?.shipping_method?.data
+                        );
+                    }
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
+        async downloadLabels(shipment_id) {
+            this.isLoading = true;
+
+            if (!this.printersStore.hasDefaultPrinter()) {
+                await this.printersStore.getPrinters();
+            }
+
+            let url = `${window.location.protocol}//${window.location.host}/api/shipments/${shipment_id}/download-labels`;
+
+            await axios
+                .post("http://127.0.0.1:1337/print", null, {
+                    params: {
+                        url,
+                        printer: this.printersStore.defaultPrinter,
+                    },
+                    headers: {
+                        Authorization: `Bearer ${this.api_key}`,
+                    },
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
         },
     },
     setup() {
@@ -269,55 +298,94 @@ export default {
                     "
                     class="h-100"
                 >
-                    <div
-                        class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid pb-5"
-                        v-if="labels.length"
-                    >
-                        <button
-                            class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-4"
-                            type="button"
-                            @click="printLabel(false)"
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Labels</h4>
+                        </div>
+                        <div
+                            class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid card-body"
                         >
-                            <div class="btn-content">
-                                <i
-                                    class="bi bi-printer align-baseline me-1"
-                                ></i>
-                                Print label
-                            </div>
-                        </button>
+                            <button
+                                class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-4 w-100"
+                                type="button"
+                                @click="printLabel(false)"
+                            >
+                                <div class="btn-content">
+                                    <i
+                                        class="bi bi-printer align-baseline me-1"
+                                    ></i>
+                                    Print label
+                                </div>
+                            </button>
 
-                        <button
-                            class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center"
-                            type="button"
-                            @click="printLabel(true)"
-                        >
-                            <div class="btn-content">
-                                <i
-                                    class="bi bi-printer align-baseline me-1"
-                                ></i>
-                                Print return label
-                            </div>
-                        </button>
+                            <button
+                                class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center w-100"
+                                type="button"
+                                @click="printLabel(true)"
+                            >
+                                <div class="btn-content">
+                                    <i
+                                        class="bi bi-printer align-baseline me-1"
+                                    ></i>
+                                    Print return label
+                                </div>
+                            </button>
+                        </div>
                     </div>
-                    <div
-                        class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid"
-                        v-else
-                    >
-                        <h4 class="text-center mb-4">
-                            This order has no shipment created yet
-                        </h4>
-                        <button
-                            class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center"
-                            type="button"
-                            @click="createShipment"
-                        >
-                            <div class="btn-content">
-                                <i
-                                    class="bi bi-plus-circle align-baseline me-1"
-                                ></i>
-                                Create shipment
-                            </div>
-                        </button>
+                    <div class="card">
+                        <div class="card-body">
+                            <table class="table-responsive w-100">
+                                <thead>
+                                    <th width="30%" class="border p-3">
+                                        Shipment number
+                                    </th>
+                                    <th width="30%" class="border p-3">
+                                        Labels
+                                    </th>
+                                    <th class="border p-3">Is return</th>
+                                    <th class="border p-3">Actions</th>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        v-for="shipment of order?.shipments"
+                                        class="align-items-start"
+                                        :key="shipment.id"
+                                    >
+                                        <td width="35%" class="border p-3">
+                                            {{ shipment?.shipment_number }}
+                                        </td>
+                                        <td width="35%" class="border p-3">
+                                            <p
+                                                class="mb-1"
+                                                v-for="(
+                                                    label, i
+                                                ) of shipment.labels"
+                                                :key="i"
+                                            >
+                                                {{ label.waybill }}
+                                            </p>
+                                        </td>
+                                        <td class="border p-3">
+                                            <span v-if="shipment.is_return">
+                                                <i
+                                                    class="bi bi-check-lg text-success"
+                                                ></i>
+                                            </span>
+                                        </td>
+                                        <td class="border p-3">
+                                            <b-link
+                                                class="dropdown-item remove-item-btn"
+                                                @click="
+                                                    downloadLabels(shipment.id)
+                                                "
+                                                href="javascript: void(0);"
+                                                ><i class="bi bi-download"></i>
+                                            </b-link>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
                 <div

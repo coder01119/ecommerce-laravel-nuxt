@@ -10,6 +10,7 @@ use App\Traits\BoekuwzendingTriat;
 use App\Boekuwzending\Client as BoekuwzendingClient;
 use App\Boekuwzending\ClientFactory as BoekuwzendingClientFactory;
 use App\Boekuwzending\Exception\RequestFailedException;
+use App\Boekuwzending\Resource\Shipment;
 use App\Boekuwzending\Serializer\Serializer;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -30,7 +31,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
      * @param Package $package
      * @return Package
      */
-    public function createShipment(Order $order): Order{
+    public function createShipment(Order $order): Shipment{
         Log::info('Boekuwzending Create Shipment');
         try {
             if (isset($order->shippingMethod->data)) {
@@ -53,18 +54,15 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
                 return $this->convertOrderItemToItemBuz($item, $customerReference);
             }, $filteredOrderItems->toArray()));
 
-            //Log::info((new Serializer())->serialize($shipimentBuz));
-
-            // if (!$this->checkPackedBoxDimensions($buz->getItems(), $buz->getService())) {
-            //     throw new Exception('Box dimensions exceed maximum allowed dimensions');
-            // }
-
             $shipment = $this->client->shipment->create($shipimentBuz, true);
             Log::info('BoekuwzendingIntegration: ' . print_r($shipment, true));
             Log::info('BoekuwzendingIntegration: Label Created');
-            // $package->statuses()->create(['code' => Status::TYPE_LABELS_CREATED]);
+            
+            $order_shipment = $order->shipments()->create([
+                'shipment_number' => $shipment->getId(),
+                'is_return' => false
+            ]);
 
-            //$i = 0;
             $labels = $shipment->getLabels();
             if ($labels !== null) {
                 foreach ($labels as $label) {
@@ -72,35 +70,28 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
                         'waybill' => $label->getWaybill(),
                         'carrier_code' => $shipment->getService(),
                         'carrier_title' => 'deprecated',
-                        'shipment_id' => $shipment->getId(),
-                        'is_return' => false
+                        'shipment_id' => $order_shipment->id,
                     ]);
-                    // if (isset($packedPackage)) {
-                    //     $clabel->properties()->save(LabelProperty::makePackedBoxProperty($packedPackage->jsonSerialize()[$i]));
-                    // }
-                    //$i++;
                 }
             }
 
-            $order->fill([
-                "shipment_id" => $shipment->getId()
-            ])->save();
-
-            return $order->fresh();
+            return $shipment;
         } catch (RequestFailedException $e) {
             Log::error('BoekuwzendingIntegration: ' . $e->getMessage());
         } catch (Exception $e) {
             Log::error('BoekuwzendingIntegration: ' . $e->getMessage());
         }
 
-        //$package->statuses()->create(['code' => Status::TYPE_CREATED]);
-
-        return $order;
+        return $shipment;
     }
 
-    public function createReturnShipment(Order $order): Order{
+    public function createReturnShipment(Order $order): Shipment{
         Log::info('Boekuwzending Create Return Shipment');
         try {
+            if (isset($order->shippingMethod->data)) {
+                $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+            }
+
             $shipimentBuz = $this->convertOrderToBuz($order, true);
 
             // packing the items
@@ -117,18 +108,16 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
                 return $this->convertOrderItemToItemBuz($item, $customerReference);
             }, $filteredOrderItems->toArray()));
 
-            // Log::info((new Serializer())->serialize($shipimentBuz));
-
-            // if (!$this->checkPackedBoxDimensions($buz->getItems(), $buz->getService())) {
-            //     throw new Exception('Box dimensions exceed maximum allowed dimensions');
-            // }
-
             $shipment = $this->client->shipment->create($shipimentBuz, true);
             Log::info('BoekuwzendingIntegration: ' . print_r($shipment, true));
             Log::info('BoekuwzendingIntegration: Label Created');
             // $package->statuses()->create(['code' => Status::TYPE_LABELS_CREATED]);
 
-            //$i = 0;
+            $order_shipment = $order->shipments()->create([
+                'shipment_number' => $shipment->getId(),
+                'is_return' => true
+            ]);
+
             $labels = $shipment->getLabels();
             
             if ($labels !== null) {
@@ -137,21 +126,12 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
                         'waybill' => $label->getWaybill(),
                         'carrier_code' => $shipment->getService(),
                         'carrier_title' => 'deprecated',
-                        'shipment_id' => $shipment->getId(),
-                        'is_return' => true
+                        'shipment_id' => $order_shipment->id,
                     ]);
-                    // if (isset($packedPackage)) {
-                    //     $clabel->properties()->save(LabelProperty::makePackedBoxProperty($packedPackage->jsonSerialize()[$i]));
-                    // }
-                    //$i++;
                 }
             }
 
-            $order->fill([
-                "shipment_return_id" => $shipment->getId()
-            ])->save();
-
-            return $order->fresh();
+            return $shipment;
         } catch (RequestFailedException $e) {
             Log::error('BoekuwzendingIntegration: ' . $e->getMessage());
         } catch (Exception $e) {
@@ -160,7 +140,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
         //$package->statuses()->create(['code' => Status::TYPE_CREATED]);
 
-        return $order;
+        return $shipment;
     }
 
     /**

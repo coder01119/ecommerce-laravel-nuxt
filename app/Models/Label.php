@@ -16,6 +16,5 @@ class Label extends Model
         'shipment_id', 
         'carrier_code', 
         'carrier_title',
-        'is_return'
     ];
 }
