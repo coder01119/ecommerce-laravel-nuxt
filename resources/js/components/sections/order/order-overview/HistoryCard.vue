@@ -59,7 +59,7 @@ export default {
                         <div class="bar-line" v-if="index !== histories.length - 1">
 
                         </div>
-                        <div class="circle"></div>
+                        <div class="circle-line"></div>
                     </div>
                     <div>
                         <p class="m-0">
@@ -78,7 +78,7 @@ export default {
 
 
 <style>
-.circle {
+.circle-line {
     width: 17px;
     height: 17px;
     border-radius: 50%;
