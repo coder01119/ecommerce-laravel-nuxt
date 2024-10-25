@@ -238,7 +238,7 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod", "packageItems", "labels"]), 201);
+        return response()->json($order, 201);
     }
 
     public function store(StoreOrderRequest $request)

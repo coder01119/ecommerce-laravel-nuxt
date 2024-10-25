@@ -15,6 +15,7 @@ use App\Mail\QuoteCreated;
 use App\Mail\ReturnAppointmentReminder;
 use App\Mail\ReturnItems;
 use App\Models\Order;
+use App\Models\OrderEmailHistory;
 use App\Traits\WeFactTrait;
 use Carbon\Carbon;
 // use Dompdf\Dompdf;
@@ -49,6 +50,14 @@ class EmailService
                 $pdf = base64_decode($invoice['Base64']);
                 Mail::to($receiver)->send(new OrderCreated($order, $pdf));
                 Log::info("Send OrderCreated Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-created",
+                    "name" => 'Order Created',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "order-created-admin":
@@ -56,6 +65,14 @@ class EmailService
                 $pdf = base64_decode($invoice['Base64']);
                 Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
                 Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-created-admin",
+                    "name" => 'Order Created Admin',
+                    "receiver" => "reserveringen@huurbijdaniek.nl"
+                ]);
+
                 break;
 
             case "order-completed-postnl":
@@ -64,16 +81,40 @@ class EmailService
             case "order-completed":
                 Mail::to($receiver)->send(new OrderCompleted($order));
                 Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-completed",
+                    "name" => 'Order Completed',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "return-appointment-reminder":
                 Mail::to($receiver)->send(new ReturnAppointmentReminder($order));
                 Log::info("Send ReturnAppointmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "return-appointment-reminder",
+                    "name" => 'Return Appointment Reminder',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "order-gecontroleerd":
                 Mail::to($receiver)->bcc("huurnu.nl+20091983d6@invite.trustpilot.com")->send(new OrderGecontroleerd($order));
                 Log::info("Send OrderGecontroleerd Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-gecontroleerd",
+                    "name" => 'Order Gecontroleerd',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "missing-payment":
@@ -82,21 +123,53 @@ class EmailService
 
                 Mail::to($receiver)->send(new MissingPaymentInvoice($order, $pdf));
                 Log::info("Send MissingPayment Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "missing-payment",
+                    "name" => 'Missing Payment',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "pickup-appoinment-reminder":
                 Mail::to($receiver)->send(new PickupAppoinmentReminder($order));
                 Log::info("Send PickupAppoinmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "pickup-appoinment-reminder",
+                    "name" => 'Pickup Appoinment Reminder',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "pickup-appoinment":
                 Mail::to($receiver)->send(new PickupAppoinment($order));
                 Log::info("Send PickupAppoinment Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "pickup-appoinment",
+                    "name" => 'Pickup Appoinment',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             case "return-items":
                 Mail::to($receiver)->send(new ReturnItems($order));
                 Log::info("Send ReturnItems Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "return-items",
+                    "name" => 'Return Items',
+                    "receiver" => $receiver
+                ]);
+
                 break;
 
             default:
