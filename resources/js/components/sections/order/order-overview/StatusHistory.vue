@@ -23,32 +23,21 @@ export default {
         </b-card-header>
         <b-card-body>
             <p class="text-center" v-if="statuses?.length === 0">
-                No invoice history found.
+                No status history found.
             </p>
 
             <b-list-group flush>
-                <b-list-group-item
-                    v-for="(history, index) of statuses?.slice(0, showCount)"
-                    :key="index"
-                    :variant="history?.order_status?.color"
-                    class="p-2"
-                >
-                    <div
-                        class="d-flex justify-content-between align-items-center"
-                    >
-                        <div
-                            class="d-flex justify-content-start align-items-center gap-2"
-                        >
-                            <div
-                                :style="{
-                                    background: history?.order_status?.color,
-                                }"
-                                style="
+                <b-list-group-item v-for="(history, index) of statuses?.slice(0, showCount)" :key="index"
+                    :variant="history?.order_status?.color" class="p-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex justify-content-start align-items-center gap-2">
+                            <div :style="{
+                                background: history?.order_status?.color,
+                            }" style="
                                     width: 20px;
                                     height: 20px;
                                     border-radius: 50%;
-                                "
-                            ></div>
+                                "></div>
                             <span>{{ history?.order_status?.name }}</span>
                         </div>
                         <span class="text-end">
@@ -69,23 +58,14 @@ export default {
                     / {{ statuses?.length }}
                 </p>
 
-                <b-button
-                    v-if="statuses?.length > showCount"
-                    @click="showCount += 5"
-                    variant="link"
-                    class="text-decoration-none"
-                >
+                <b-button v-if="statuses?.length > showCount" @click="showCount += 5" variant="link"
+                    class="text-decoration-none">
                     Show More
                 </b-button>
 
-                <b-button
-                    v-if="
-                        histories?.length > 5 && histories?.length < showCount
-                    "
-                    @click="showCount = 5"
-                    variant="link"
-                    class="text-decoration-none"
-                >
+                <b-button v-if="
+                    histories?.length > 5 && histories?.length < showCount
+                " @click="showCount = 5" variant="link" class="text-decoration-none">
                     Show Less
                 </b-button>
             </div>

@@ -40,6 +40,7 @@ class Order extends Model
         'items',
         'paymentMethod',
         'statusesHistory',
+        'emailsHistory',
         "shippingMethod",
         "coupons",
         "wefactInvoices",
@@ -94,6 +95,11 @@ class Order extends Model
     public function statusesHistory(): HasMany
     {
         return $this->hasMany(OrderStatusHistory::class, "order_id")->orderBy("created_at", "DESC");
+    }
+
+    public function emailsHistory(): HasMany
+    {
+        return $this->hasMany(OrderEmailHistory::class, "order_id");
     }
 
     public function woocommerceOrder(): HasOne
