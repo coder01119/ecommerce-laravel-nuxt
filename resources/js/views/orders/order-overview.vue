@@ -15,6 +15,7 @@ import OrderSummaryCard from "../../components/sections/order/order-overview/Ord
 import CouponsCard from "../../components/sections/order/order-overview/CouponsCard.vue";
 import SendEmailCard from "../../components/sections/order/order-overview/SendEmailCard.vue";
 import HistoryCard from "../../components/sections/order/order-overview/HistoryCard.vue";
+import LabelsList from "../../components/sections/order/order-overview/LabelsList.vue";
 
 // Action Buttons
 import PublishOrderButton from "../../components/sections/order/order-overview/buttons/PublishOrderButton.vue";
@@ -74,7 +75,7 @@ export default {
                         );
                     }
                 })
-                .catch(({ response: { data } }) => { })
+                .catch(({ response: { data } }) => {})
                 .finally(() => {
                     this.isLoading = false;
                 });
@@ -85,8 +86,8 @@ export default {
                 .then(({ data }) => {
                     this.order_statuses = data;
                 })
-                .catch(({ response: { data } }) => { })
-                .finally(() => { });
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
         },
     },
     components: {
@@ -111,6 +112,7 @@ export default {
         PublishOrderButton,
         UpdateWeFactInvoiceButton,
         EditButton,
+        LabelsList,
     },
 };
 </script>
@@ -121,11 +123,18 @@ export default {
         <b-row>
             <b-col lg="12">
                 <b-card no-body>
-                    <b-card-body class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <b-card-body
+                        class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+                    >
                         <OrderShortDetails :order="order" />
 
-                        <div class="d-flex justify-content-end align-items-center gap-2">
-                            <PublishOrderButton :order="order" :getOrder="getOrder" />
+                        <div
+                            class="d-flex justify-content-end align-items-center gap-2"
+                        >
+                            <PublishOrderButton
+                                :order="order"
+                                :getOrder="getOrder"
+                            />
                             <PrintPackingSlipButton :order="order" />
                             <EditButton :order="order" />
                             <DeleteButton :order="order" :getOrder="getOrder" />
@@ -155,9 +164,10 @@ export default {
 
                 <b-row>
                     <b-col md="6">
-                        <HistoryCard :order="order" />
+                        <LabelsList :order="order" />
                     </b-col>
                     <b-col md="6">
+                        <HistoryCard :order="order" />
                     </b-col>
                 </b-row>
             </b-col>
@@ -167,10 +177,17 @@ export default {
                 <SendEmailCard :order="order" />
                 <OrderSummaryCard :order="order" />
                 <div class="d-flex justify-content-between gap-1">
-                    <UpdateWeFactInvoiceButton :order="order" :getOrder="getOrder" />
+                    <UpdateWeFactInvoiceButton
+                        :order="order"
+                        :getOrder="getOrder"
+                    />
                     <PrintInvoiceButton :order="order" />
                 </div>
-                <WefactInvoiceHistory :getOrder="getOrder" :order_id="order.id" :histories="order.wefact_invoices" />
+                <WefactInvoiceHistory
+                    :getOrder="getOrder"
+                    :order_id="order.id"
+                    :histories="order.wefact_invoices"
+                />
             </b-col>
         </b-row>
 

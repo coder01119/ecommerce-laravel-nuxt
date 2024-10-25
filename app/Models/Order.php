@@ -57,6 +57,11 @@ class Order extends Model
         return $this->hasMany(Label::class, 'order_id');
     }
 
+    public function shipments(): HasMany
+    {
+        return $this->hasMany(Shipment::class, 'order_id');
+    }
+
     public function billingCustomer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, "billing_customer_id");

@@ -26,6 +26,7 @@ use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ProductReserveItemController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\QuoteProductController;
+use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
@@ -205,12 +206,10 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/wefact_invoice", "updateWeFactInvoice")->withTrashed();
             Route::get("{order}/packingslip", "generatePackingSlipPDF")->withTrashed();
 
-            Route::post("{order}/create-shipment", "createShipment");
+            Route::get("{order}/print-shipment", "printShipmentLabels");
             Route::post("{order}/create-package-items", "createPackageItems");
             Route::get("{order}/labels", "getLabels");
             Route::get("{order}/package-items", "getPackageItems");
-            Route::get("{order}/download-labels", "downloadLabels")->name("orders.download_labels");
-            Route::get("{order}/download-return-labels", "downloadReturnLabels")->name("orders.download_return_labels");
 
             Route::post("statistics/volume/date", "indexVolumeByDate")->withTrashed();
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
@@ -251,6 +250,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/bundles", "store");
             Route::put("{order}/bundles/{order_bundle}", "update");
             Route::delete("{order}/bundles/{order_bundle}", "destroy");
+        });
+    });
+
+    Route::prefix("shipments")->group(function () {
+        Route::controller(ShipmentController::class)->group(function () {
+            Route::get("{shipment}/download-labels", "downloadLabels");
         });
     });
 
