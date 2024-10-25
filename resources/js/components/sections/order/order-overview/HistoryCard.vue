@@ -35,6 +35,11 @@ export default {
                     description: `Order status changed to ${status.order_status.name}`
                 }))
             ];
+
+            // Sort the histories by created_at
+            this.histories = this.histories.sort((a, b) => {
+                return new Date(b.created_at) - new Date(a.created_at);
+            });
         },
     },
 };
