@@ -2,6 +2,8 @@
 import ShippingCustomerCard from "../../components/sections/order/order-overview/ShippingCustomerCard.vue";
 import ShippingMethodCard from "../../components/sections/handle-order/ShippingMethodCard.vue";
 
+import { toast } from "vue3-toastify";
+
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 
@@ -32,16 +34,47 @@ export default {
             },
         ],
         api_key: import.meta.env.VITE_APP_BEARER_TOKEN,
+        orderBarcode: {
+            barcode: "",
+            lastTime: Date.now(),
+        },
     },
     mounted() {
         // Attach a click event listener to the document
         document.addEventListener("click", this.handleClickOutside);
+        document.addEventListener("keydown", this.detectOrder);
     },
     beforeDestroy() {
         // Remove the click event listener when the component is about to be destroyed
         document.removeEventListener("click", this.handleClickOutside);
+        document.removeEventListener("keydown", this.detectOrder);
     },
     methods: {
+        detectOrder(event) {
+            const currentTime = Date.now();
+
+            if (currentTime - this.orderBarcode.lastTime > 100)
+                this.orderBarcode.barcode = "";
+
+            this.orderBarcode.lastTime = currentTime;
+
+            if (event.key === "Enter") {
+                if (
+                    this.orderBarcode.barcode &&
+                    (!Object.keys(this.order).length ||
+                        this.order?.order_number != this.orderBarcode.barcode)
+                ) {
+                    toast.success(`Order ${this.orderBarcode.barcode} scanned`);
+
+                    this.selectOrder(this.orderBarcode.barcode);
+
+                    this.orderBarcode.barcode = "";
+                }
+            } else if (/^[a-zA-Z0-9]$/.test(event.key)) {
+                this.orderBarcode.barcode += event.key;
+            }
+        },
+
         async getOrders() {
             const queryString = this.searchInput.value
                 ? "&query_string=" + this.searchInput.value
@@ -99,12 +132,12 @@ export default {
                 })
                 .catch(({ response: { data } }) => {});
         },
-        async selectOrder(order) {
+        async selectOrder(orderId) {
             this.isLoading = true;
             this.searchInput.focus = false;
 
             await api
-                .get(`/orders/${order.id}/`)
+                .get(`/orders/${orderId}/`)
                 .then(({ data }) => {
                     this.labels = data.labels;
                     this.order = data;
@@ -116,8 +149,12 @@ export default {
                             this.order?.shipping_method?.data
                         );
                     }
+
+                    this.searchInput.value = orderId;
                 })
-                .catch(({ response: { data } }) => {})
+                .catch(({ response: { data } }) => {
+                    toast.error(`Order ${orderId} is not found`);
+                })
                 .finally(() => {
                     this.isLoading = false;
                 });
@@ -236,7 +273,7 @@ export default {
                                         ) of placeholderOrders"
                                         :key="index"
                                         :title="item.order_number"
-                                        @click="selectOrder(item)"
+                                        @click="selectOrder(item.id)"
                                         class="mb-0"
                                     >
                                         <b-card-text>
