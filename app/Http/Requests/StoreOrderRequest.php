@@ -22,7 +22,6 @@ class StoreOrderRequest extends BaseRequest
                 "date",
                 new OrderDateEndRule
             ],
-            "order_number" => "nullable",
             "status_id" => "required|exists:orders_statuses,id",
             "invoice_number" => "unique:orders,invoice_number|nullable",
             "coupon_id" => "exists:coupons,id|nullable",

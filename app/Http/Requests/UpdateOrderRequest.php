@@ -28,7 +28,6 @@ class UpdateOrderRequest extends BaseRequest
                 "date",
                 new OrderDateEndRule
             ],
-            "order_number" => "",
             "status_id" => "exists:orders_statuses,id",
             "invoice_number" => [
                 "nullable",
