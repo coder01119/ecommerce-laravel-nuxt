@@ -42,15 +42,15 @@ export default {
     mounted() {
         // Attach a click event listener to the document
         document.addEventListener("click", this.handleClickOutside);
-        document.addEventListener("keydown", this.detectOrder);
+        document.addEventListener("keydown", this.detectBarcode);
     },
     unmounted() {
         // Remove the click event listener when the component is about to be destroyed
         document.removeEventListener("click", this.handleClickOutside);
-        document.removeEventListener("keydown", this.detectOrder);
+        document.removeEventListener("keydown", this.detectBarcode);
     },
     methods: {
-        detectOrder(event) {
+        detectBarcode(event) {
             const currentTime = Date.now();
 
             if (currentTime - this.orderBarcode.lastTime > 100)
@@ -59,14 +59,22 @@ export default {
             this.orderBarcode.lastTime = currentTime;
 
             if (event.key === "Enter") {
-                if (
-                    this.orderBarcode.barcode &&
-                    (!Object.keys(this.order).length ||
-                        this.order?.order_number != this.orderBarcode.barcode)
-                ) {
-                    toast.success(`Order ${this.orderBarcode.barcode} scanned`);
+                if (this.orderBarcode.barcode) {
+                    if (
+                        Object.keys(this.order).length &&
+                        this.orderBarcode.barcode.indexOf("H") == -1
+                    ) {
+                        this.scanPackageItem(this.orderBarcode.barcode);
+                    } else if (
+                        !Object.keys(this.order).length ||
+                        this.order?.order_number != this.orderBarcode.barcode
+                    ) {
+                        toast.success(
+                            `Order ${this.orderBarcode.barcode} is scanned`
+                        );
 
-                    this.selectOrder(this.orderBarcode.barcode);
+                        this.selectOrder(this.orderBarcode.barcode);
+                    }
 
                     this.orderBarcode.barcode = "";
                 }
@@ -87,6 +95,43 @@ export default {
                 })
                 .catch(({ response: { data } }) => {});
         },
+
+        scanPackageItem(itemNumber) {
+            if (
+                Object.keys(this.order).length &&
+                this.order?.package_items.length
+            ) {
+                let is_found = false;
+
+                this.order.package_items.forEach((packageItem) => {
+                    if (packageItem?.packageable?.item_number == itemNumber) {
+                        if (!packageItem.scanned) {
+                            api.post(
+                                `/package-items/${packageItem.id}/scan`
+                            ).then(({ data }) => {});
+
+                            packageItem.scanned = true;
+
+                            toast.success(
+                                `Product #${this.orderBarcode.barcode} is scanned`
+                            );
+                        } else {
+                            toast.success(
+                                `Product #${this.orderBarcode.barcode} is already scanned`
+                            );
+                        }
+
+                        is_found = true;
+                    }
+                });
+
+                if (!is_found)
+                    toast.error(
+                        `This order don’t have #${this.orderBarcode.barcode}`
+                    );
+            }
+        },
+
         handleClickOutside(event) {
             const targetElement = this.$refs.searchOrder;
             if (!targetElement.contains(event.target)) {
@@ -127,8 +172,6 @@ export default {
                 .get(`/orders/${this.order.id}/package-items`)
                 .then(({ data }) => {
                     this.order.package_items = data;
-
-                    console.log(data);
                 })
                 .catch(({ response: { data } }) => {});
         },
