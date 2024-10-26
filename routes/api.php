@@ -186,8 +186,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("orders")->group(function () {
         Route::controller(OrderController::class)->group(function () {
             Route::get("/", "index")->withTrashed();
-            Route::get("{order}", "show")->withTrashed();
-            //Route::get("{order:order_number}", "show")->withTrashed();
+            Route::get("{order}", "show")->withTrashed()->name("orders.show");
             Route::post("/", "store");
             Route::delete("{order}", "destroy")->withTrashed();
             Route::put("{order}", "update")->withTrashed();

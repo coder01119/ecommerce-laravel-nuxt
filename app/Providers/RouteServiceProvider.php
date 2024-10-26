@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Order;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
@@ -24,6 +25,18 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Route::bind('order', function($value) {
+            if(Route::currentRouteName() == "orders.show"){
+                return Order::where('order_number', $value)->orWhere(function($query) use ($value) {
+                    if(is_numeric($value)){
+                        $query->where('id', $value);
+                    };
+                })->firstOrFail();
+            }
+
+            return Order::where('id', $value)->firstOrFail();
+        });
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
         });
