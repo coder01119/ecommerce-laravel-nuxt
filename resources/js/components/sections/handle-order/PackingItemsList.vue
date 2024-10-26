@@ -213,12 +213,7 @@ export default {
                         </td>
                         <td class="border p-3">
                             <div v-if="item?.packageable?.item_number">
-                                <span
-                                    v-if="
-                                        item.count_scanned_items ==
-                                        item.quantity
-                                    "
-                                >
+                                <span v-if="item.scanned">
                                     <i class="bi bi-check-lg text-success"></i>
                                 </span>
                                 <span v-else>

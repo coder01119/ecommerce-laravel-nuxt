@@ -253,6 +253,12 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 
+    Route::prefix("package-items")->group(function () {
+        Route::controller(PackageItemController::class)->group(function () {
+            Route::post("{packageItem}/scan", "scanPackageItem");
+        });
+    });
+
     Route::prefix("shipments")->group(function () {
         Route::controller(ShipmentController::class)->group(function () {
             Route::get("{shipment}/download-labels", "downloadLabels");

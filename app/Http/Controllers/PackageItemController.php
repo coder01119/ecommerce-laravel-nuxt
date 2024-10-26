@@ -8,12 +8,8 @@ use Illuminate\Http\Request;
 
 class PackageItemController extends Controller
 {
-    public function update(UpdatePackageItemRequest $request, PackageItem $package_item)
-    {
-        $validated = $request->validated();
-
-        $package_item->fill($validated)->save();
-
-        return response()->json($package_item, 201);
+    public function scanPackageItem (PackageItem $packageItem){
+        $packageItem->scanned = true;
+        $packageItem->save();
     }
 }
