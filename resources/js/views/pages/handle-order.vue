@@ -44,7 +44,7 @@ export default {
         document.addEventListener("click", this.handleClickOutside);
         document.addEventListener("keydown", this.detectOrder);
     },
-    beforeDestroy() {
+    unmounted() {
         // Remove the click event listener when the component is about to be destroyed
         document.removeEventListener("click", this.handleClickOutside);
         document.removeEventListener("keydown", this.detectOrder);
