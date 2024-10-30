@@ -54,6 +54,29 @@ export default {
         getStatusName(status_id) {
             return this.labelStatuses[status_id];
         },
+
+        getLabels() {
+            if (this.order?.shipments) {
+                let shipments = this.order?.shipments.sort((a, b) => {
+                    if (a.is_return < b.is_return) {
+                        return -1;
+                    } else if (a.is_return > b.is_return) {
+                        return 1;
+                    }
+
+                    return 0;
+                });
+
+                let labels = [];
+                shipments.forEach((el) => {
+                    labels = [...labels, ...el.labels];
+                });
+
+                return labels;
+            }
+
+            return [];
+        },
     },
     setup() {
         const printersStore = usePrintersStore();
@@ -71,7 +94,7 @@ export default {
         <div class="card-body">
             <b-tabs pills vertical>
                 <b-tab
-                    v-for="label of order?.labels"
+                    v-for="label of getLabels()"
                     :key="label.id"
                     :title="label.waybill"
                 >
