@@ -22,7 +22,6 @@ export default {
         order: {},
         placeholderOrders: [],
         isLoading: false,
-        labels: [],
         print: {
             countLabels: 1,
         },
@@ -271,6 +270,34 @@ export default {
                 });
         },
     },
+    computed: {
+        labels() {
+            if (!this.order?.shipments) return [];
+
+            let labels = [];
+
+            this.order.shipments.forEach((shipment) => {
+                if (!shipment.is_return) {
+                    labels = [...labels, ...shipment.labels];
+                }
+            });
+
+            return labels;
+        },
+        returnLabels() {
+            if (!this.order?.shipments) return [];
+
+            let labels = [];
+
+            this.order.shipments.forEach((shipment) => {
+                if (shipment.is_return) {
+                    labels = [...labels, ...shipment.labels];
+                }
+            });
+
+            return labels;
+        },
+    },
     setup() {
         const printersStore = usePrintersStore();
 
@@ -291,7 +318,7 @@ export default {
         <PageHeader :title="title" :items="items" />
 
         <b-row>
-            <b-col lg="8">
+            <b-col lg="10">
                 <b-row class="mb-4">
                     <b-col sm="12">
                         <h4>Enter order number</h4>
@@ -374,7 +401,7 @@ export default {
                     </b-col>
                 </b-row>
             </b-col>
-            <b-col lg="4">
+            <b-col lg="2">
                 <div
                     v-if="
                         Object.keys(order).length &&
@@ -411,7 +438,7 @@ export default {
                                         <i
                                             class="bi bi-printer align-baseline me-1"
                                         ></i>
-                                        Print label
+                                        Heen label
                                     </div>
                                 </button>
 
@@ -424,7 +451,7 @@ export default {
                                         <i
                                             class="bi bi-printer align-baseline me-1"
                                         ></i>
-                                        Print return label
+                                        Retour label
                                     </div>
                                 </button>
                             </div>
@@ -432,57 +459,52 @@ export default {
                     </div>
                     <div class="card">
                         <div class="card-body">
-                            <table class="table-responsive w-100 fs-md">
-                                <thead>
-                                    <th width="30%" class="border p-3">
-                                        Shipment number
-                                    </th>
-                                    <th width="30%" class="border p-3">
-                                        Labels
-                                    </th>
-                                    <th class="border p-3">Is return</th>
-                                    <th class="border p-3">Actions</th>
-                                </thead>
-                                <tbody>
-                                    <tr
-                                        v-for="shipment of order?.shipments"
-                                        class="align-items-start"
-                                        :key="shipment.id"
+                            <div class="mb-4">
+                                <h5>Heen labels</h5>
+                                <div>
+                                    <div
+                                        v-for="label of labels"
+                                        :key="label.id"
+                                        class="d-flex align-items-center justify-content-between w-100 mb-2"
                                     >
-                                        <td width="35%" class="border p-3">
-                                            {{ shipment?.shipment_number }}
-                                        </td>
-                                        <td width="35%" class="border p-3">
-                                            <p
-                                                class="mb-1"
-                                                v-for="(
-                                                    label, i
-                                                ) of shipment.labels"
-                                                :key="i"
-                                            >
-                                                {{ label.waybill }}
-                                            </p>
-                                        </td>
-                                        <td class="border p-3">
-                                            <span v-if="shipment.is_return">
-                                                <i
-                                                    class="bi bi-check-lg text-success"
-                                                ></i>
-                                            </span>
-                                        </td>
-                                        <td class="border p-3">
-                                            <b-link
-                                                class="dropdown-item remove-item-btn"
-                                                @click="
-                                                    downloadLabels(shipment.id)
-                                                "
-                                                href="javascript: void(0);"
-                                                ><i class="bi bi-download"></i>
-                                            </b-link>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                        <p class="mb-0 fs-lg w-100">
+                                            {{ label.waybill }}
+                                        </p>
+                                        <b-link
+                                            class="dropdown-item remove-item-btn text-end"
+                                            @click="
+                                                downloadLabels(
+                                                    label.shipment_id
+                                                )
+                                            "
+                                            href="javascript: void(0);"
+                                            ><i class="bi bi-download"></i>
+                                        </b-link>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h5>Retour labels</h5>
+
+                                <div
+                                    v-for="label of returnLabels"
+                                    :key="label.id"
+                                    class="d-flex align-items-center justify-content-between w-100 mb-2"
+                                >
+                                    <p class="mb-0 fs-lg w-100">
+                                        {{ label.waybill }}
+                                    </p>
+                                    <b-link
+                                        class="dropdown-item remove-item-btn text-end"
+                                        @click="
+                                            downloadLabels(label.shipment_id)
+                                        "
+                                        href="javascript: void(0);"
+                                        ><i class="bi bi-download"></i>
+                                    </b-link>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

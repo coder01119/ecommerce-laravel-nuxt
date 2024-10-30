@@ -22,20 +22,31 @@ export default {
                             " " +
                             order?.shipping_customer?.last_name
                         }}
+                        <span
+                            class="fw-normal"
+                            v-if="order?.shipping_customer?.company"
+                        >
+                        </span>
                     </router-link>
-                    <span
-                        class="fw-normal"
-                        v-if="order?.shipping_customer?.company"
-                    >
-                        ({{ order?.shipping_customer?.company }})
-                    </span>
+                </p>
+                <p class="mb-0 fs-lg">
+                    {{ order?.shipping_customer?.address_1 }}
+                </p>
+                <p class="mb-0 fs-lg">
+                    {{ order?.shipping_customer?.address_2 }}
+                </p>
+                <p class="mb-0 fs-lg">
+                    {{ order?.shipping_customer?.city + "," }}
+                    {{
+                        order?.shipping_customer?.state
+                            ? order?.shipping_customer?.state + ", "
+                            : ""
+                    }}
+                    {{ order?.shipping_customer?.zipcode + "," }}
                 </p>
                 <p class="mb-1 fs-lg">
                     {{ order?.shipping_customer?.email }} |
                     {{ order?.shipping_customer?.phone }}
-                </p>
-                <p class="mb-0 fs-lg">
-                    {{ order?.shipping_customer?.full_address }}
                 </p>
             </div>
         </b-card-body>
