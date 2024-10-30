@@ -11,7 +11,7 @@ use App\Boekuwzending\Client as BoekuwzendingClient;
 use App\Boekuwzending\ClientFactory as BoekuwzendingClientFactory;
 use App\Boekuwzending\Exception\RequestFailedException;
 use App\Boekuwzending\Resource\Shipment;
-use App\Boekuwzending\Serializer\Serializer;
+use App\Models\Shipment as ModelsShipment;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
@@ -31,7 +31,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
      * @param Package $package
      * @return Package
      */
-    public function createShipment(Order $order): Shipment{
+    public function createShipment(Order $order, int $count_labels): Shipment{
         Log::info('Boekuwzending Create Shipment');
         try {
             if (isset($order->shippingMethod->data)) {
@@ -42,17 +42,13 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
             // packing the items
             $customerReference = $shipimentBuz->getInvoiceReference();
-            Log::info('Packing items');
-            $orderItems = $order->items;
-            Log::info('packedPackage ' . json_encode($orderItems));
 
-            $filteredOrderItems = $orderItems->filter(function ($item, $key) {
-                return count($item->children) == 0;
-            });
+            $packageItem = $order->shippingMethod->method;
+            $packageItem->quantity = $count_labels;
 
-            $shipimentBuz->setItems(array_map(function ($item) use ($customerReference) {
-                return $this->convertOrderItemToItemBuz($item, $customerReference);
-            }, $filteredOrderItems->toArray()));
+            $shipimentBuz->setItems([
+                $this->creteBuzItem($packageItem, $customerReference)
+            ]);
 
             $shipment = $this->client->shipment->create($shipimentBuz, true);
             Log::info('BoekuwzendingIntegration: ' . print_r($shipment, true));
@@ -72,6 +68,10 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
                         'carrier_title' => 'deprecated',
                         'shipment_id' => $order_shipment->id,
                     ]);
+
+                    $label->statuses()->create([
+                        'status_id' => 2
+                    ]);
                 }
             }
 
@@ -85,7 +85,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
         return $shipment;
     }
 
-    public function createReturnShipment(Order $order): Shipment{
+    public function createReturnShipment(Order $order, int $count_labels): Shipment{
         Log::info('Boekuwzending Create Return Shipment');
         try {
             if (isset($order->shippingMethod->data)) {
@@ -96,17 +96,13 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
             // packing the items
             $customerReference = $shipimentBuz->getInvoiceReference();
-            Log::info('Packing items');
-            $orderItems = $order->items;
-            Log::info('packedPackage ' . json_encode($orderItems));
 
-            $filteredOrderItems = $orderItems->filter(function ($item, $key) {
-                return count($item->children) == 0;
-            });
+            $packageItem = $order->shippingMethod->method;
+            $packageItem->quantity = $count_labels;
 
-            $shipimentBuz->setItems(array_map(function ($item) use ($customerReference) {
-                return $this->convertOrderItemToItemBuz($item, $customerReference);
-            }, $filteredOrderItems->toArray()));
+            $shipimentBuz->setItems([
+                $this->creteBuzItem($packageItem, $customerReference)
+            ]);
 
             $shipment = $this->client->shipment->create($shipimentBuz, true);
             Log::info('BoekuwzendingIntegration: ' . print_r($shipment, true));
@@ -164,8 +160,27 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
         return $this->client->shipment->downloadLabels($shipment_id);
     }
 
-    public function handleLabelUpdate(Order $order, mixed $data){
+    public function handleLabelUpdate(ModelsShipment $shipment, mixed $data){
+        $buz_shipment = $this->client->shipment->get($shipment->shipment_number);
 
+        foreach($buz_shipment->getLabels() as $label) {
+            $lbl = $shipment->labels()->where('waybill', $label->getWaybill())->get()->first();
+
+            if ($lbl) {
+                Log::info("Updaet labe status by BUZ webhook lable: " . json_encode($lbl));
+
+                $lbl->statuses()->create([
+                    'status_id' => $this->decodeStatus($label->getStatus())
+                ]);
+                $lbl->status = Label::BUZ_STATUSES[$label->getStatus()];
+                
+                $lbl->save();
+            } else {
+                // Handle the case when $lbl does not exist
+                // For example, you can log an error or take other appropriate actions
+                Log::error("Label with waybill {$label->getWaybill()} does not exist.");
+            }
+        }
     }
 
     public function cancelLabel(Label $label){

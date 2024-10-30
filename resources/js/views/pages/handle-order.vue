@@ -1,5 +1,5 @@
 <script>
-import ShippingCustomerCard from "../../components/sections/order/order-overview/ShippingCustomerCard.vue";
+import ShippingCustomerCard from "../../components/sections/handle-order/ShippingCustomerCard.vue";
 import ShippingMethodCard from "../../components/sections/handle-order/ShippingMethodCard.vue";
 
 import { toast } from "vue3-toastify";
@@ -23,6 +23,9 @@ export default {
         placeholderOrders: [],
         isLoading: false,
         labels: [],
+        print: {
+            countLabels: 1,
+        },
         items: [
             {
                 text: "Ecommerce",
@@ -214,7 +217,9 @@ export default {
                 window.location.host
             }/api/orders/${
                 this.order.id
-            }/print-shipment?is_return=${+is_return}`;
+            }/print-shipment?is_return=${+is_return}&count_labels=${
+                this.print.countLabels
+            }`;
 
             await axios.post("http://127.0.0.1:1337/print", null, {
                 params: {
@@ -286,7 +291,7 @@ export default {
         <PageHeader :title="title" :items="items" />
 
         <b-row>
-            <b-col lg="7">
+            <b-col lg="8">
                 <b-row class="mb-4">
                     <b-col sm="12">
                         <h4>Enter order number</h4>
@@ -369,7 +374,7 @@ export default {
                     </b-col>
                 </b-row>
             </b-col>
-            <b-col lg="5">
+            <b-col lg="4">
                 <div
                     v-if="
                         Object.keys(order).length &&
@@ -383,38 +388,51 @@ export default {
                             <h4>Labels</h4>
                         </div>
                         <div
-                            class="h-100 d-flex flex-column justify-content-center align-items-center container-fluid card-body"
+                            class="h-100 d-flex justify-content-center align-items-stretch gap-3 container-fluid card-body"
                         >
-                            <button
-                                class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-4 w-100"
-                                type="button"
-                                @click="printLabel(false)"
-                            >
-                                <div class="btn-content">
-                                    <i
-                                        class="bi bi-printer align-baseline me-1"
-                                    ></i>
-                                    Print label
-                                </div>
-                            </button>
+                            <div class="w-25 flex-shrink-0">
+                                <b-form-input
+                                    type="number"
+                                    class="h-100 w-100 d-block fs-2xl text-center"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    v-model="print.countLabels"
+                                />
+                            </div>
 
-                            <button
-                                class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center w-100"
-                                type="button"
-                                @click="printLabel(true)"
-                            >
-                                <div class="btn-content">
-                                    <i
-                                        class="bi bi-printer align-baseline me-1"
-                                    ></i>
-                                    Print return label
-                                </div>
-                            </button>
+                            <div class="flex-grow-1">
+                                <button
+                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-3 w-100"
+                                    type="button"
+                                    @click="printLabel(false)"
+                                >
+                                    <div class="btn-content">
+                                        <i
+                                            class="bi bi-printer align-baseline me-1"
+                                        ></i>
+                                        Print label
+                                    </div>
+                                </button>
+
+                                <button
+                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center w-100"
+                                    type="button"
+                                    @click="printLabel(true)"
+                                >
+                                    <div class="btn-content">
+                                        <i
+                                            class="bi bi-printer align-baseline me-1"
+                                        ></i>
+                                        Print return label
+                                    </div>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="card">
                         <div class="card-body">
-                            <table class="table-responsive w-100">
+                            <table class="table-responsive w-100 fs-md">
                                 <thead>
                                     <th width="30%" class="border p-3">
                                         Shipment number

@@ -22,6 +22,10 @@ class ShippingMethod extends Model
         "watermark",
         "service_code",
         "sort",
+        "width",
+        "height",
+        "weight",
+        "length"
     ];
 
 

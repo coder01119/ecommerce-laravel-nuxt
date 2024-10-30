@@ -21,6 +21,10 @@ class UpdateShippingMethodRequest extends BaseRequest
             "watermark" => "string|nullable",
             "service_code" => "string|nullable",
             "sort" => "integer|nullable",
+            "width" => "decimal:0|nullable",
+            "height" => "decimal:0|nullable",
+            "weight" => "decimal:0|nullable",
+            "length" => "decimal:0|nullable",
         ];
     }
 

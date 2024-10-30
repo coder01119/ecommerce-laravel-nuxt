@@ -20,7 +20,11 @@ class StoreShippingMethodRequest extends BaseRequest
             "admin_amount_days_after" => "integer",
             "watermark" => "string|nullable",
             "service_code" => "string|nullable",
-            "sort|nullable" => "integer",
+            "sort" => "integer",
+            "width" => "decimal:0|nullable",
+            "height" => "decimal:0|nullable",
+            "weight" => "decimal:0|nullable",
+            "length" => "decimal:0|nullable",
         ];
     }
 

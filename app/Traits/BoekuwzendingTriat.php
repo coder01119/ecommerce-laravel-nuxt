@@ -4,15 +4,12 @@ namespace App\Traits;
 
 use App\Models\Customer;
 use App\Models\Order;
-use App\Models\OrderItem;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-
 use App\Boekuwzending\Resource\Shipment as BoekuwzendingShipment;
 use App\Boekuwzending\Resource\Contact as BoekuwzendingContact;
 use App\Boekuwzending\Resource\Address as BoekuwzendingAddress;
 use App\Boekuwzending\Resource\PickupPoint as BoekuwzendingPickupPoint;
 use App\Boekuwzending\Resource\Item as BoekuwzendingItem;
+use App\Models\Label;
 use Illuminate\Support\Facades\Log;
 
 trait BoekuwzendingTriat
@@ -22,18 +19,34 @@ trait BoekuwzendingTriat
         $shipment = new BoekuwzendingShipment();
 
         if($is_return){
-            $shipment->setShipFromContact($this->convertCustomerToContactBuz($order->billingCustomer));
-            $shipment->setShipFromAddress($this->convertCustomerToAddressBuz($order->billingCustomer));
+            $contact = new BoekuwzendingContact();
+            $address = new BoekuwzendingAddress();
 
+            // CREATES SHOP CONTACT 
+            $contact->setName("Daniek de Groot");
+            $contact->setEmailAddress("pakketten@huurbijdaniek.nl");
+            $contact->setPhoneNumber("085-0600996");
+            $contact->setCompany('Huurnu.nl');
+
+            $shipment->setShipToContact($contact);
+
+            // CREATES SHOP ADDRESS 
+            $address->setCountryCode("NL");
+            $address->setPostcode("2481KL");
+            $address->setCity("Woubrugge");
+            $address->setStreet("A de Graaflaan");
+            $address->setNumber("5-" . str_replace('H', '', $order->order_number));
+
+            $shipment->setShipToAddress($address);
             $shipment->setInvoiceReference($order->order_number . "R");
         }else{
-            $shipment->setShipToContact($this->convertCustomerToContactBuz($order->billingCustomer));
-            $shipment->setShipToAddress($this->convertCustomerToAddressBuz($order->billingCustomer));
+            $shipment->setShipToContact($this->convertCustomerToContactBuz($order->shippingCustomer));
+            $shipment->setShipToAddress($this->convertCustomerToAddressBuz($order->shippingCustomer));
 
             $shipment->setInvoiceReference($order->order_number);
         }
 
-        $this->setShopRecipientBuz($shipment, $is_return);
+        $this->setShopRecipientBuz($shipment);
 
         $shipment->setTransportType('road_transport');
 
@@ -42,7 +55,9 @@ trait BoekuwzendingTriat
             $shipment->setPickupPoint($this->convertPickupPointBuz($pickupPoint));
         }
 
-        if (isset($order->shippingMethod->method->service_code)) {
+        if($is_return){
+            $shipment->setService("postnl-3085");
+        }else if (isset($order->shippingMethod->method->service_code)) {
             $shipment->setService($order->shippingMethod->method->service_code);
         }
         
@@ -87,14 +102,14 @@ trait BoekuwzendingTriat
         return $pickupPoint;
     }
 
-    public function convertOrderItemToItemBuz($orderItem, ?string $customerReference){
+    public function creteBuzItem($packageItem, ?string $customerReference){
         $item = new BoekuwzendingItem();
 
-        $item->setWeight((isset($orderItem["product"]["weight"]) && $orderItem["product"]["weight"] > 0) ? $orderItem["product"]["weight"] * $orderItem["quantity"] : 20);
-        $item->setLength((isset($orderItem["product"]["length"]) && $orderItem["product"]["length"] > 0) ? $orderItem["product"]["length"] * $orderItem["quantity"] : 20);
-        $item->setWidth((isset($orderItem["product"]["width"]) && $orderItem["product"]["width"] > 0) ? $orderItem["product"]["width"] * $orderItem["quantity"] : 20);
-        $item->setHeight((isset($orderItem["product"]["height"]) && $orderItem["product"]["height"] > 0) ? $orderItem["product"]["height"] * $orderItem["quantity"] : 20);
-        $item->setQuantity(1);
+        $item->setWeight((isset($packageItem->weight) && $packageItem->weight > 0) ? $packageItem->weight : 20);
+        $item->setLength((isset($packageItem->length) && $packageItem->length > 0) ? $packageItem->length : 20);
+        $item->setWidth((isset($packageItem->width) && $packageItem->width > 0) ? $packageItem->width : 20);
+        $item->setHeight((isset($packageItem->height) && $packageItem->height > 0) ? $packageItem->height : 20);
+        $item->setQuantity($packageItem->quantity);
         $item->setType('package');
         $item->setCustomerReference($customerReference);
 
@@ -102,34 +117,52 @@ trait BoekuwzendingTriat
         return $item;
     }
 
-    public function setShopRecipientBuz(BoekuwzendingShipment $shipment, bool $is_return){
-        // CREATES SHOP CONTACT 
+    public function setShopRecipientBuz(BoekuwzendingShipment $shipment){
         $contact = new BoekuwzendingContact();
-
-        $contact->setName("Daniek de Groot");
-        $contact->setEmailAddress("pakketten@huurbijdaniek.nl");
-        $contact->setPhoneNumber("085-5055123");
-        $contact->setCompany('Huurnu.nl');
-
-        if($is_return){
-            $shipment->setShipToContact($contact);
-        }else{
-            $shipment->setShipFromContact($contact);
-        }
-
-        // CREATES SHOP ADDRESS 
         $address = new BoekuwzendingAddress();
 
+        // CREATES SHOP CONTACT 
+        $contact->setName("Daniek de Groot");
+        $contact->setEmailAddress("pakketten@huurbijdaniek.nl");
+        $contact->setCompany('Huurnu.nl');
+
+        $shipment->setShipFromContact($contact);
+
+        // CREATES SHOP ADDRESS 
         $address->setCountryCode("NL");
         $address->setPostcode("2481CS");
         $address->setCity("Woubrugge");
         $address->setStreet("Tjalk");
         $address->setNumber("16");
 
-        if($is_return){
-            $shipment->setShipToAddress($address);
-        }else{
-            $shipment->setShipFromAddress($address);
+        $shipment->setShipFromAddress($address);
+    }
+
+    public function decodeStatus(mixed $status): int
+    {
+        switch ($status) {
+            case 'created':
+                return Label::TYPE_CREATED;
+            case 'scanned':
+                return Label::TYPE_LABEL_SCANNED;
+            case 'in_transit':
+                return Label::TYPE_PACKAGE_IN_TRANSIT;
+            case 'delivered':
+                return Label::TYPE_PACKAGE_DELIVERED;
+            case 'canceled':
+                return Label::TYPE_CANCELLED;
+            case 'at_customs':
+                return Label::TYPE_PACKAGE_SORTING;
+
+            case 'at_pickup_point':
+            case 'picked_up':
+            case 'rejected':
+            case 'return_in_transit':
+            case 'return_delivered':
+            case 'missing':
+                Log::info('Status not yet implemented: ' . $status);
+                break;
         }
+        return Label::TYPE_NULL;
     }
 }

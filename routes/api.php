@@ -359,3 +359,5 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 });
+
+Route::webhooks('webhook-label-update', 'webhook-label-update');

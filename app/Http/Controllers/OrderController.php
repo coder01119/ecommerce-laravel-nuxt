@@ -13,6 +13,7 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Integrations\SjoeffIntegration;
 use App\Models\Coupon;
 use App\Models\Customer;
+use App\Models\Label;
 use App\Models\Order;
 use App\Models\OrderCoupon;
 use App\Models\OrderItem;
@@ -1079,9 +1080,21 @@ class OrderController extends Controller
             $shipment = null;
 
             if($validated['is_return']){
-                $shipment = $boekuwzending->createReturnShipment($order);
+                $shipment = $boekuwzending->createReturnShipment($order, $validated['count_labels']);
             }else{
-                $shipment = $boekuwzending->createShipment($order);
+                $shipment = $boekuwzending->createShipment($order, $validated['count_labels']);
+            }
+
+            if(!empty($shipment)){
+                foreach ($shipment->getLabels() as $label) {
+                    $lbl = Label::all()->where("waybill", $label->getWaybill())->first();
+
+                    $lbl->status = Label::TYPE_PRINTED;
+                    $lbl->statuses()->create([
+                        'status_id' => Label::TYPE_PRINTED
+                    ]);
+                    $lbl->save();
+                }
             }
            
         } catch (Exception $e) {
