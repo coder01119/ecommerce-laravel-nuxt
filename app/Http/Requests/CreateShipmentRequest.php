@@ -14,6 +14,7 @@ class CreateShipmentRequest extends BaseRequest
     {
         return [
             "is_return" => "boolean",
+            "count_labels" => "integer"
         ];
     }
 

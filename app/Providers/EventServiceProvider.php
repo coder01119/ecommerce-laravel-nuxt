@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Events\WebhookLabelUpdate;
+use App\Listeners\WebhookLabelUpdateNotification;
 use App\Models\Coupon;
 use App\Models\Customer;
 use App\Models\Order;
@@ -36,6 +38,10 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
+
+        WebhookLabelUpdate::class => [
+            WebhookLabelUpdateNotification::class
+        ]
     ];
 
     /**

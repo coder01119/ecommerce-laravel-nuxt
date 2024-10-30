@@ -20,20 +20,14 @@ export default {
     <b-card no-body class="">
         <b-card-body class="d-flex gap-3 position-relative">
             <div class="flex-grow-1">
-                <b-card-title
-                    title-tag="h6"
-                    class="mb-3 d-flex justify-content-between align-items-center"
-                >
-                    Shipping Method
-                </b-card-title>
-                <p class="fw-medium fs-md mb-1">
+                <p class="fw-medium fs-lg mb-2">
                     {{
                         order?.shipping_method?.method?.name ||
                         "Shpping method is not selected."
                     }}
                 </p>
                 <p
-                    class="text-muted mb-1"
+                    class="fs-lg fw-semibold mb-1"
                     v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
                 >
                     {{

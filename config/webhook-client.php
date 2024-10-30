@@ -58,6 +58,16 @@ return [
              */
             'process_webhook_job' => App\Jobs\ProcessWebhookJobSjoeff::class,
         ],
+        [
+            'name' => 'webhook-label-update',
+            'signing_secret' => env('BOEKUWZENDING_CLIENT_ID') . env('BOEKUWZENDING_CLIENT_SECRET'),
+            'signature_header_name' => 'meta.hmac',
+            'signature_validator' => App\Jobs\WebhookSignatureValidator::class,
+            'webhook_profile' => \Spatie\WebhookClient\WebhookProfile\ProcessEverythingWebhookProfile::class,
+            'webhook_response' => \Spatie\WebhookClient\WebhookResponse\DefaultRespondsTo::class,
+            'webhook_model' => \Spatie\WebhookClient\Models\WebhookCall::class,
+            'process_webhook_job' => App\Jobs\ProcessWebhookJobLabelUpdate::class,
+        ],
     ],
 
     /*
