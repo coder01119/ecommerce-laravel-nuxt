@@ -418,19 +418,42 @@ export default {
                             class="h-100 d-flex justify-content-center align-items-stretch gap-3 container-fluid card-body"
                         >
                             <div class="w-25 flex-shrink-0">
-                                <b-form-input
-                                    type="number"
-                                    class="h-100 w-100 d-block fs-2xl text-center"
-                                    min="0"
-                                    max="100"
-                                    step="1"
-                                    v-model="print.countLabels"
-                                />
+                                <b-input-group>
+                                    <b-input-group-prepend>
+                                        <button
+                                            class="w-100 btn btn-primary btn-sm"
+                                            @click="
+                                                () =>
+                                                    print.countLabels - 1 > 0
+                                                        ? --print.countLabels
+                                                        : print.countLabels
+                                            "
+                                        >
+                                            -
+                                        </button>
+                                    </b-input-group-prepend>
+                                    <b-form-input
+                                        type="number"
+                                        class="h-100 w-100 fs-2xl text-center"
+                                        min="0"
+                                        max="100"
+                                        step="1"
+                                        v-model="print.countLabels"
+                                    />
+                                    <b-input-group-append>
+                                        <button
+                                            class="w-100 btn btn-primary btn-sm rounded-0"
+                                            @click="() => ++print.countLabels"
+                                        >
+                                            +
+                                        </button>
+                                    </b-input-group-append>
+                                </b-input-group>
                             </div>
 
-                            <div class="flex-grow-1">
+                            <div class="flex-grow-1 d-flex flex-column">
                                 <button
-                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-3 w-100"
+                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center mb-3 w-100 flex-grow-1"
                                     type="button"
                                     @click="printLabel(false)"
                                 >
@@ -443,7 +466,7 @@ export default {
                                 </button>
 
                                 <button
-                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center w-100"
+                                    class="btn btn-primary btn-md add-btn d-flex flex-column justify-content-center align-items-center w-100 flex-grow-1"
                                     type="button"
                                     @click="printLabel(true)"
                                 >
@@ -460,14 +483,14 @@ export default {
                     <div class="card">
                         <div class="card-body">
                             <div class="mb-4">
-                                <h5>Heen labels</h5>
+                                <h5 class="mb-2">Heen labels</h5>
                                 <div>
                                     <div
                                         v-for="label of labels"
                                         :key="label.id"
                                         class="d-flex align-items-center justify-content-between w-100 mb-2"
                                     >
-                                        <p class="mb-0 fs-lg w-100">
+                                        <p class="mb-0 fs-xl w-100">
                                             {{ label.waybill }}
                                         </p>
                                         <b-link
@@ -485,14 +508,14 @@ export default {
                             </div>
 
                             <div>
-                                <h5>Retour labels</h5>
+                                <h5 class="mb-2">Retour labels</h5>
 
                                 <div
                                     v-for="label of returnLabels"
                                     :key="label.id"
                                     class="d-flex align-items-center justify-content-between w-100 mb-2"
                                 >
-                                    <p class="mb-0 fs-lg w-100">
+                                    <p class="mb-0 fs-xl w-100">
                                         {{ label.waybill }}
                                     </p>
                                     <b-link

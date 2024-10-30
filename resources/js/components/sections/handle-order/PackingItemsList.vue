@@ -182,7 +182,7 @@ export default {
     <b-card no-body>
         <b-card-body>
             <table
-                class="table-responsive w-100 fs-lg"
+                class="table-responsive w-100 fs-xl"
                 v-if="order?.package_items && order?.package_items.length"
             >
                 <tbody>
@@ -191,9 +191,6 @@ export default {
                         class="align-items-start"
                         :key="index"
                     >
-                        <td width="15%" class="border p-3">
-                            {{ item?.packageable?.item_number }}
-                        </td>
                         <td width="10%" class="border p-3">
                             {{ item.quantity }}x
                         </td>
@@ -204,9 +201,12 @@ export default {
                             <div v-if="item?.packageable?.item_number">
                                 <span v-if="item.scanned">
                                     <i class="bi bi-check-lg text-success"></i>
+                                    ({{ item?.packageable?.item_number }})
                                 </span>
                                 <span v-else>
-                                    <i class="bi bi-x-lg text-danger"></i>
+                                    <i class="bi bi-x-lg text-danger"></i> ({{
+                                        item?.packageable?.item_number
+                                    }})
                                 </span>
                             </div>
                         </td>
