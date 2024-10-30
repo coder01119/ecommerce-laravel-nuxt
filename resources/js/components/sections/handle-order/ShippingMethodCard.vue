@@ -27,27 +27,36 @@ export default {
                     }}
                 </p>
                 <p
-                    class="fs-lg fw-semibold mb-1"
+                    class="fs-xl fw-semibold mb-0"
+                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                >
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point?.name
+                    }}
+                </p>
+                <p
+                    class="fs-xl fw-semibold mb-0"
                     v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
                 >
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.address
-                    }},
+                    }}
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.house_number
-                    }},
+                    }}
+                </p>
+                <p
+                    class="fs-xl fw-semibold mb-0"
+                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                >
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point?.city
-                    }},
+                    }}
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.postal_code
-                    }},
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point
-                            ?.country
                     }}
                 </p>
                 <p

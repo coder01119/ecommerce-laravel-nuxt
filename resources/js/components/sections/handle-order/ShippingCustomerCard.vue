@@ -13,7 +13,7 @@ export default {
     <b-card no-body class="">
         <b-card-body class="d-flex gap-3">
             <div class="flex-grow-1">
-                <p class="fw-medium fs-lg mb-1">
+                <p class="fw-medium fs-xl mb-1">
                     <router-link
                         :to="`/customers/view/${order?.shipping_customer?.id}`"
                     >
@@ -29,22 +29,15 @@ export default {
                         </span>
                     </router-link>
                 </p>
-                <p class="mb-0 fs-lg">
+                <p class="mb-0 fs-xl">
                     {{ order?.shipping_customer?.address_1 }}
-                </p>
-                <p class="mb-0 fs-lg">
                     {{ order?.shipping_customer?.address_2 }}
                 </p>
-                <p class="mb-0 fs-lg">
-                    {{ order?.shipping_customer?.city + "," }}
-                    {{
-                        order?.shipping_customer?.state
-                            ? order?.shipping_customer?.state + ", "
-                            : ""
-                    }}
-                    {{ order?.shipping_customer?.zipcode + "," }}
+                <p class="mb-0 fs-xl">
+                    {{ order?.shipping_customer?.city }}
+                    {{ order?.shipping_customer?.zipcode }}
                 </p>
-                <p class="mb-1 fs-lg">
+                <p class="mb-1 fs-xl">
                     {{ order?.shipping_customer?.email }} |
                     {{ order?.shipping_customer?.phone }}
                 </p>
