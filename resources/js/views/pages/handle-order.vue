@@ -107,18 +107,19 @@ export default {
 
                 this.order.package_items.forEach((packageItem) => {
                     if (packageItem?.packageable?.item_number == itemNumber) {
-                        if (!packageItem.scanned) {
-                            api.post(
-                                `/package-items/${packageItem.id}/scan`
-                            ).then(({ data }) => {});
-
-                            packageItem.scanned = true;
-
-                            toast.success(
-                                `Product #${this.orderBarcode.barcode} is scanned`
-                            );
+                        if (packageItem.count_scanned != packageItem.quantity) {
+                            api.post(`/package-items/${packageItem.id}/scan`)
+                                .then(({ data }) => {
+                                    packageItem.count_scanned =
+                                        data.count_scanned;
+                                })
+                                .finally(() => {
+                                    toast.success(
+                                        `Product #${this.orderBarcode.barcode} is scanned`
+                                    );
+                                });
                         } else {
-                            toast.success(
+                            toast.error(
                                 `Product #${this.orderBarcode.barcode} is already scanned`
                             );
                         }

@@ -13,7 +13,7 @@ class PackageItem extends Model
         "order_id",
         "quantity",
         "name",
-        "scanned"
+        "count_scanned"
     ];
 
     protected $with = [
