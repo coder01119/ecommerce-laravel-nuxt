@@ -199,15 +199,16 @@ export default {
                         </td>
                         <td class="border p-3">
                             <div v-if="item?.packageable?.item_number">
-                                <span v-if="item.scanned">
+                                {{ item.count_scanned }}
+                                <span
+                                    v-if="item.count_scanned == item.quantity"
+                                >
                                     <i class="bi bi-check-lg text-success"></i>
-                                    ({{ item?.packageable?.item_number }})
                                 </span>
                                 <span v-else>
-                                    <i class="bi bi-x-lg text-danger"></i> ({{
-                                        item?.packageable?.item_number
-                                    }})
+                                    <i class="bi bi-x-lg text-danger"></i>
                                 </span>
+                                ({{ item?.packageable?.item_number }})
                             </div>
                         </td>
                     </tr>

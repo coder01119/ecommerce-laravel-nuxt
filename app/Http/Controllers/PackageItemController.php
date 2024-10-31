@@ -9,7 +9,12 @@ use Illuminate\Http\Request;
 class PackageItemController extends Controller
 {
     public function scanPackageItem (PackageItem $packageItem){
-        $packageItem->scanned = true;
-        $packageItem->save();
+
+        if($packageItem->count_scanned != $packageItem->quantity){
+            $packageItem->count_scanned += 1;
+            $packageItem->save();
+        }
+
+        return response()->json($packageItem, 201);
     }
 }
