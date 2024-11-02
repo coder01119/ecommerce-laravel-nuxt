@@ -1062,10 +1062,10 @@ export default {
                                                         data.shipping_customer
                                                             .company
                                                     "
-                                                    >{{
+                                                    >({{
                                                         data.shipping_customer
                                                             .company
-                                                    }}</span
+                                                    }})</span
                                                 >
                                             </router-link>
                                         </td>
