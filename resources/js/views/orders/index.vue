@@ -1057,6 +1057,16 @@ export default {
                                                     data.shipping_customer
                                                         .last_name
                                                 }}
+                                                <span
+                                                    v-if="
+                                                        data.shipping_customer
+                                                            .company
+                                                    "
+                                                    >{{
+                                                        data.shipping_customer
+                                                            .company
+                                                    }}</span
+                                                >
                                             </router-link>
                                         </td>
                                         <td class="amount">
