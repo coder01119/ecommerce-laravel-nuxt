@@ -39,6 +39,12 @@ class OrderPaymentMethodObserver
                     if ($orderPaymentMethod->paid == 1) {
                         Log::info("orderPaymentMethod updated: Paid ");
                         $this->markInvoiceAsPaid($order);
+
+                        // Check if the order is fully paid
+                        $order = $orderPaymentMethod->order()->first();
+                        $order->status_id = 3;
+                        $order->save();
+                        Log::info("Order status updated to Paid", ['order_id' => $order->id]);
                     } else {
                         Log::info("orderPaymentMethod updated: Not Paid ");
                         $this->markInvoiceAsUnpaid($order);
