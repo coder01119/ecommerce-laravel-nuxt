@@ -63,14 +63,16 @@ class EmailService
             case "order-created-admin":
                 $invoice = $this->downloadInvoice($order);
                 $pdf = base64_decode($invoice['Base64']);
-                Mail::to("reserveringen@huurbijdaniek.nl")->send(new OrderCreatedAdmin($order, $pdf));
-                Log::info("Send OrderCreatedAdmin Mail to reserveringen@huurbijdaniek.nl" . " : "   . json_encode($order->order_number));
+                $receiver = "reserveringen@huurnu.nl";
+
+                Mail::to($receiver)->send(new OrderCreatedAdmin($order, $pdf));
+                Log::info("Send OrderCreatedAdmin Mail to " . $receiver . " : "   . json_encode($order->order_number));
 
                 OrderEmailHistory::create([
                     "order_id" => $order->id,
                     "slug" => "order-created-admin",
                     "name" => 'Order Created Admin',
-                    "receiver" => "reserveringen@huurbijdaniek.nl"
+                    "receiver" => $receiver
                 ]);
 
                 break;
