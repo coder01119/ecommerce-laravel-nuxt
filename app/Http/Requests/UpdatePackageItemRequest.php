@@ -14,7 +14,7 @@ class UpdatePackageItemRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "item_number" => "string"
+            "item_number" => "string|nullable"
         ];
     }
 

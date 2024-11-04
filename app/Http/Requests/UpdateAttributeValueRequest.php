@@ -15,7 +15,7 @@ class UpdateAttributeValueRequest extends BaseRequest
     {
         return [
             "value" => "",
-            "item_number" => "string"
+            "item_number" => "string|nullable"
         ];
     }
 
