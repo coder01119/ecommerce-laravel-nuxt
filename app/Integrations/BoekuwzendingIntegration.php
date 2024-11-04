@@ -124,6 +124,10 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
                         'carrier_title' => 'deprecated',
                         'shipment_id' => $order_shipment->id,
                     ]);
+
+                    $label->statuses()->create([
+                        'status_id' => 2
+                    ]);
                 }
             }
 
@@ -133,8 +137,6 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
         } catch (Exception $e) {
             Log::error('BoekuwzendingIntegration: ' . $e->getMessage());
         }
-
-        //$package->statuses()->create(['code' => Status::TYPE_CREATED]);
 
         return $shipment;
     }

@@ -26,6 +26,45 @@ export default {
             16: "Cancelled",
         },
     },
+    computed: {
+        labels() {
+            if (this.order?.shipments) {
+                let labels = [];
+                this.order.shipments.forEach((el) => {
+                    if (!el.is_return) {
+                        el.labels.forEach((label) => {
+                            label.is_return = el.is_return;
+                        });
+
+                        labels = [...labels, ...el.labels];
+                    }
+                });
+
+                return labels;
+            }
+
+            return [];
+        },
+
+        returnLabels() {
+            if (this.order?.shipments) {
+                let labels = [];
+                this.order.shipments.forEach((el) => {
+                    if (el.is_return) {
+                        el.labels.forEach((label) => {
+                            label.is_return = el.is_return;
+                        });
+
+                        labels = [...labels, ...el.labels];
+                    }
+                });
+
+                return labels;
+            }
+
+            return [];
+        },
+    },
     methods: {
         async downloadLabels(shipment_id) {
             this.isLoading = true;
@@ -54,29 +93,6 @@ export default {
         getStatusName(status_id) {
             return this.labelStatuses[status_id];
         },
-
-        getLabels() {
-            if (this.order?.shipments) {
-                let shipments = this.order?.shipments.sort((a, b) => {
-                    if (a.is_return < b.is_return) {
-                        return -1;
-                    } else if (a.is_return > b.is_return) {
-                        return 1;
-                    }
-
-                    return 0;
-                });
-
-                let labels = [];
-                shipments.forEach((el) => {
-                    labels = [...labels, ...el.labels];
-                });
-
-                return labels;
-            }
-
-            return [];
-        },
     },
     setup() {
         const printersStore = usePrintersStore();
@@ -93,8 +109,50 @@ export default {
         </div>
         <div class="card-body">
             <b-tabs pills vertical>
+                <b-tab disabled>
+                    <template #title
+                        ><h5 class="mb-0">Heen labels</h5></template
+                    >
+                </b-tab>
                 <b-tab
-                    v-for="label of getLabels()"
+                    v-for="label of labels"
+                    :key="label.id"
+                    :title="label.waybill"
+                >
+                    <b-list-group flush>
+                        <b-list-group-item
+                            v-for="(status, index) of label.statuses"
+                            :key="index"
+                            class="d-flex align-items-center border-0"
+                        >
+                            <div class="me-3 relative">
+                                <div
+                                    class="bar-line"
+                                    v-if="index !== label.statuses.length - 1"
+                                ></div>
+                                <div class="circle-line"></div>
+                            </div>
+                            <div>
+                                <p class="m-0">
+                                    <b>
+                                        {{ formatDateYMD(status?.created_at) }}
+                                        {{ formatDateHMS(status?.created_at) }}
+                                    </b>
+                                </p>
+                                <span>{{
+                                    getStatusName(status.status_id)
+                                }}</span>
+                            </div>
+                        </b-list-group-item>
+                    </b-list-group>
+                </b-tab>
+                <b-tab disabled>
+                    <template #title
+                        ><h5 class="mb-0">Retour labels</h5></template
+                    >
+                </b-tab>
+                <b-tab
+                    v-for="label of returnLabels"
                     :key="label.id"
                     :title="label.waybill"
                 >

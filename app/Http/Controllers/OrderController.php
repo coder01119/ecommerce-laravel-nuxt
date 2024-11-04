@@ -1096,6 +1096,19 @@ class OrderController extends Controller
                     $lbl->save();
                 }
             }
+
+            $status = OrderStatus::all()->where("slug", "onderweg")->first();
+
+            if( $status ){
+                OrderStatusHistory::create([
+                    "order_id" => $order->id,
+                    "status_id" =>  $status->id
+                ]);
+    
+                $order->fill([
+                    "status_id" => $status->id
+                ])->save();
+            }
            
         } catch (Exception $e) {
             Log::error("Error creating Boekuwzending Shipment: " . $e->getMessage());
