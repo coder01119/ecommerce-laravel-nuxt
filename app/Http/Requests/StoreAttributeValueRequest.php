@@ -13,7 +13,7 @@ class StoreAttributeValueRequest extends BaseRequest
     {
         return [
             "value" => "required",
-            "item_number" => "string"
+            "item_number" => "string|nullable"
         ];
     }
 

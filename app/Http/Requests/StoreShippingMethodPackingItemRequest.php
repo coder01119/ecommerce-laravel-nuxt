@@ -16,7 +16,7 @@ class StoreShippingMethodPackingItemRequest extends FormRequest
         return [
             "name" => "required|string",
             "count" => "required|integer",
-            "item_number" => "string"
+            "item_number" => "string|nullable"
         ];
     }
 
