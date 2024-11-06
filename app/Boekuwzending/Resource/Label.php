@@ -30,6 +30,11 @@ class Label
     protected $trackAndTraceLink;
 
     /**
+     * @var string|null
+     */
+    protected $status;
+
+    /**
      * @return string
      */
     public function getId(): string
@@ -91,5 +96,21 @@ class Label
     public function setTrackAndTraceLink(?string $trackAndTraceLink): void
     {
         $this->trackAndTraceLink = $trackAndTraceLink;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    /**
+     * @param string|null $status
+     */
+    public function setStatus(?string $status): void
+    {
+        $this->status = $status;
     }
 }

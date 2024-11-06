@@ -168,8 +168,10 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
         foreach($buz_shipment->getLabels() as $label) {
             $lbl = $shipment->labels()->where('waybill', $label->getWaybill())->get()->first();
 
+            Log::info("BUZ shipment labels: " . json_encode($label->getWaybill()));
+
             if ($lbl) {
-                Log::info("Updaet labe status by BUZ webhook lable: " . json_encode($lbl));
+                Log::info("Update label status by BUZ webhook lable: " . json_encode($lbl));
 
                 $lbl->statuses()->create([
                     'status_id' => $this->decodeStatus($label->getStatus())
