@@ -24,7 +24,7 @@ class WebhookLabelUpdateNotification
      */
     public function handle(WebhookLabelUpdate $event): void
     {
-        Log::info("Received webhook from Buz: " . $event->webhookCall->data);
+        Log::info("Received webhook from Buz: " . $event->webhookCall->payload);
 
         $payload = $event->webhookCall->payload;
         $data = $payload['data'];
