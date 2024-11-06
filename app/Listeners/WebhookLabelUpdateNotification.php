@@ -32,7 +32,7 @@ class WebhookLabelUpdateNotification
 
         $shipment = Shipment::all()->where('shipment_number', $data['shipment_id'])->first();
 
-        if($shipment){
+        if(!$shipment){
             return;
         }
 
