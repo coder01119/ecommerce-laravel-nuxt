@@ -270,6 +270,12 @@ export default {
                     this.isLoading = false;
                 });
         },
+        async updateCustomer(customerId, data) {
+            this.isLoading = true;
+            await api.put("/customers/" + customerId, data).finally(() => {
+                this.isLoading = false;
+            });
+        },
     },
     computed: {
         labels() {
@@ -385,7 +391,10 @@ export default {
 
                 <b-row v-if="Object.keys(order).length">
                     <b-col xxl="6" sm="12">
-                        <ShippingCustomerCard :order="order" />
+                        <ShippingCustomerCard
+                            :order="order"
+                            @update-customer="updateCustomer"
+                        />
                     </b-col>
                     <b-col xxl="6" sm="12">
                         <ShippingMethodCard :order="order" />

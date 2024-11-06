@@ -6,6 +6,29 @@ export default {
             required: true,
         },
     },
+    emits: ["update-customer"],
+    methods: {
+        blur(e) {
+            let el = e.target;
+            let name = el.dataset.name;
+
+            if (
+                el.innerText != "" &&
+                this.order?.billing_customer[name] != el.innerText
+            ) {
+                this.$emit("update-customer", this.order?.billing_customer.id, {
+                    [name]: el.innerText,
+                });
+            } else {
+                el.innerText = this.order?.billing_customer[name];
+            }
+        },
+        keydown(e) {
+            if (e.key.indexOf("Enter") != -1) {
+                e.preventDefault();
+            }
+        },
+    },
 };
 </script>
 
@@ -25,20 +48,63 @@ export default {
                             " " +
                             order?.billing_customer?.last_name
                         }}
+                        <span
+                            class="fw-normal"
+                            v-if="order?.billing_customer?.company"
+                        >
+                        </span>
                     </router-link>
+                </p>
+                <div class="mb-0 fs-md">
                     <span
-                        class="fw-normal"
-                        v-if="order?.billing_customer?.company"
+                        data-name="address_1"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.billing_customer?.address_1 }}</span
                     >
-                        ({{ order?.billing_customer?.company }})
-                    </span>
+                    <span
+                        data-name="address_2"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        class="d-inline-block px-2"
+                        >{{ order?.billing_customer?.address_2 }}</span
+                    >
+                </div>
+                <p class="mb-0 fs-md">
+                    <span
+                        data-name="city"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.billing_customer?.city }}</span
+                    >
+                    <span
+                        data-name="zipcode"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        class="d-inline-block px-2"
+                        >{{ order?.billing_customer?.zipcode }}</span
+                    >
                 </p>
-                <p class="text-muted mb-1">
-                    {{ order?.billing_customer?.email }} |
-                    {{ order?.billing_customer?.phone }}
-                </p>
-                <p class="text-muted mb-0">
-                    {{ order?.billing_customer?.full_address }}
+                <p class="mb-1 fs-md">
+                    <span
+                        data-name="email"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.billing_customer?.email }}</span
+                    >
+                    |
+                    <span
+                        data-name="phone"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.billing_customer?.phone }}</span
+                    >
                 </p>
             </div>
         </b-card-body>
