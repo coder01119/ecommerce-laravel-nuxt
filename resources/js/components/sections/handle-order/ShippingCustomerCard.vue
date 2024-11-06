@@ -6,6 +6,33 @@ export default {
             required: true,
         },
     },
+    emits: ["update-customer"],
+    methods: {
+        blur(e) {
+            let el = e.target;
+            let name = el.dataset.name;
+
+            if (
+                el.innerText != "" &&
+                this.order?.shipping_customer[name] != el.innerText
+            ) {
+                this.$emit(
+                    "update-customer",
+                    this.order?.shipping_customer.id,
+                    {
+                        [name]: el.innerText,
+                    }
+                );
+            } else {
+                el.innerText = this.order?.shipping_customer[name];
+            }
+        },
+        keydown(e) {
+            if (e.key.indexOf("Enter") != -1) {
+                e.preventDefault();
+            }
+        },
+    },
 };
 </script>
 
@@ -29,17 +56,56 @@ export default {
                         </span>
                     </router-link>
                 </p>
+                <div class="mb-0 fs-xl">
+                    <span
+                        data-name="address_1"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.shipping_customer?.address_1 }}</span
+                    >
+                    <span
+                        data-name="address_2"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        class="d-inline-block px-2"
+                        >{{ order?.shipping_customer?.address_2 }}</span
+                    >
+                </div>
                 <p class="mb-0 fs-xl">
-                    {{ order?.shipping_customer?.address_1 }}
-                    {{ order?.shipping_customer?.address_2 }}
-                </p>
-                <p class="mb-0 fs-xl">
-                    {{ order?.shipping_customer?.city }}
-                    {{ order?.shipping_customer?.zipcode }}
+                    <span
+                        data-name="city"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.shipping_customer?.city }}</span
+                    >
+                    <span
+                        data-name="zipcode"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        class="d-inline-block px-2"
+                        >{{ order?.shipping_customer?.zipcode }}</span
+                    >
                 </p>
                 <p class="mb-1 fs-xl">
-                    {{ order?.shipping_customer?.email }} |
-                    {{ order?.shipping_customer?.phone }}
+                    <span
+                        data-name="email"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.shipping_customer?.email }}</span
+                    >
+                    |
+                    <span
+                        data-name="phone"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.shipping_customer?.phone }}</span
+                    >
                 </p>
             </div>
         </b-card-body>

@@ -89,6 +89,23 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
+        async updateCustomer(customerId, data) {
+            this.isLoading = true;
+            await api
+                .put("/customers/" + customerId, data)
+                .then(({ data }) => {
+                    if (
+                        this.order.shipping_customer.id ==
+                        this.order.billing_customer.id
+                    ) {
+                        this.order.shipping_customer = data;
+                        this.order.billing_customer = data;
+                    }
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
     },
     components: {
         Layout,
@@ -148,10 +165,16 @@ export default {
             <b-col lg="9">
                 <b-row class="">
                     <b-col xxl="4" sm="12">
-                        <BillingCustomerCard :order="order" />
+                        <BillingCustomerCard
+                            @update-customer="updateCustomer"
+                            :order="order"
+                        />
                     </b-col>
                     <b-col xxl="4" sm="12">
-                        <ShippingCustomerCard :order="order" />
+                        <ShippingCustomerCard
+                            @update-customer="updateCustomer"
+                            :order="order"
+                        />
                     </b-col>
                     <b-col xxl="4" sm="12">
                         <ShippingMethodCard :order="order" />
