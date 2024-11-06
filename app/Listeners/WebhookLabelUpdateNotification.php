@@ -24,10 +24,11 @@ class WebhookLabelUpdateNotification
      */
     public function handle(WebhookLabelUpdate $event): void
     {
-        Log::info("Received webhook from Buz: " . $event->webhookCall->payload);
-
         $payload = $event->webhookCall->payload;
         $data = $payload['data'];
+
+        Log::info("Received webhook from Buz: " . print_r($event->webhookCall->payload, true));
+        Log::info("Received webhook for shipment: " . $data['shipment_id']);
 
         $shipment = Shipment::all()->where('shipment_number', $data['shipment_id'])->first();
 
