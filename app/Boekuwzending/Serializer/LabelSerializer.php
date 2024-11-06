@@ -31,6 +31,9 @@ class LabelSerializer implements SerializerInterface
         $label->setReference($data['reference']);
         $label->setTrackAndTraceLink($data['trackAndTraceLink']);
 
+        if (isset($data['status']))
+            $label->setStatus($data['status']);
+
         return $label;
     }
 }

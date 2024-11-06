@@ -153,12 +153,16 @@ trait BoekuwzendingTriat
                 return Label::TYPE_CANCELLED;
             case 'at_customs':
                 return Label::TYPE_PACKAGE_SORTING;
-
             case 'at_pickup_point':
+                return Label::TYPE_AT_PICKUP_POINT;
             case 'picked_up':
+                return Label::TYPE_LABEL_PICKED_UP;
             case 'rejected':
+                return Label::TYPE_LABEL_REJECTED;
             case 'return_in_transit':
+                return Label::TYPE_LABEL_RETURN_IN_TRANSIT;
             case 'return_delivered':
+                return Label::TYPE_LABEL_RETURN_DELIVERED;
             case 'missing':
                 Log::info('Status not yet implemented: ' . $status);
                 break;
