@@ -3,6 +3,7 @@ import { toast } from "vue3-toastify";
 
 import DeleteModal from "../../../components/delete_modal.vue";
 import api from "../../../utils/api";
+import buzApi from "../../../utils/buzApi";
 
 export default {
     setup() {},
@@ -39,6 +40,9 @@ export default {
         };
     },
     async mounted() {
+        const points = await buzApi.get("/pickup_points/NL/3815KL");
+
+        console.log(points);
         this.getShippingMethods();
     },
     computed: {

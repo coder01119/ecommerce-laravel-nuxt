@@ -51,7 +51,7 @@ export default {
                         <span
                             class="fw-normal"
                             v-if="order?.billing_customer?.company"
-                        >
+                            >({{ order?.billing_customer?.company }})
                         </span>
                     </router-link>
                 </p>
@@ -74,19 +74,19 @@ export default {
                 </div>
                 <p class="mb-0 fs-md">
                     <span
-                        data-name="city"
-                        contenteditable="true"
-                        @blur="blur"
-                        @keydown="keydown"
-                        >{{ order?.billing_customer?.city }}</span
-                    >
-                    <span
                         data-name="zipcode"
                         contenteditable="true"
                         @blur="blur"
                         @keydown="keydown"
-                        class="d-inline-block px-2"
                         >{{ order?.billing_customer?.zipcode }}</span
+                    >
+                    <span
+                        data-name="city"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        class="d-inline-block px-2"
+                        >{{ order?.billing_customer?.city }}</span
                     >
                 </p>
                 <p class="mb-1 fs-md">

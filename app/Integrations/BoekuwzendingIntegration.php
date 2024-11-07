@@ -150,8 +150,8 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
     public function setApiKey()
     {
-        $client_id = env("BUZ_CLIENT_ID");
-        $client_secret = env("BUZ_CLIENT_SECRET");
+        $client_id = env("VITE_APP_BUZ_CLIENT_ID");
+        $client_secret = env("VITE_APP_BUZ_CLIENT_SECRET");
 
         if(!empty($client_id) && !empty($client_secret)){
             $this->client = BoekuwzendingClientFactory::build($client_id, $client_secret);
@@ -170,7 +170,7 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
 
             Log::info("BUZ shipment labels: " . json_encode($label->getWaybill()));
 
-            if ($lbl) {
+            if ($lbl && $lbl->status != Label::BUZ_STATUSES[$label->getStatus()]) {
                 Log::info("Update label status by BUZ webhook lable: " . json_encode($lbl));
 
                 $lbl->statuses()->create([

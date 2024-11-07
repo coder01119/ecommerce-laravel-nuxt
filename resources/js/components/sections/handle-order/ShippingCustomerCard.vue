@@ -75,19 +75,19 @@ export default {
                 </div>
                 <p class="mb-0 fs-xl">
                     <span
-                        data-name="city"
-                        contenteditable="true"
-                        @blur="blur"
-                        @keydown="keydown"
-                        >{{ order?.shipping_customer?.city }}</span
-                    >
-                    <span
                         data-name="zipcode"
                         contenteditable="true"
                         @blur="blur"
                         @keydown="keydown"
-                        class="d-inline-block px-2"
                         >{{ order?.shipping_customer?.zipcode }}</span
+                    >
+                    <span
+                        data-name="city"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        class="d-inline-block px-2"
+                        >{{ order?.shipping_customer?.city }}</span
                     >
                 </p>
                 <p class="mb-1 fs-xl">
