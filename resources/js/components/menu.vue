@@ -268,19 +268,19 @@ export default {
             };
             this.orderCounts.count5678 = await getOrders({
                 offsets: "5,6,7,8",
-                status_not_in: "19,20",
+                status_not_in: "19,20,21",
             });
             this.orderCounts.count34 = await getOrders({
                 offsets: "3,4",
-                status_not_in: "19,20",
+                status_not_in: "19,20,21",
             });
             this.orderCounts.count012 = await getOrders({
                 offsets: "0,1,2",
-                status_not_in: "19,20",
+                status_not_in: "19,20,21",
             });
             this.orderCounts.countM2 = await getOrders({
                 offsets_lte: "-2",
-                status_not_in: "5,10,11,19,20",
+                status_not_in: "5,10,11,19,20,21",
                 sort_by: "date_end",
                 sort_by_value: "asc",
             });
@@ -288,7 +288,7 @@ export default {
                 payment_status: 0,
                 sort_by: "date_start",
                 sort_by_value: "asc",
-                status_not_in: "10,19,20",
+                status_not_in: "10,19,20,21",
             });
         },
     },
@@ -312,7 +312,7 @@ export default {
                     <i class="ph-calendar"></i>
                     <span data-key="t-order-calendar">{{
                         $t("t-order-calendar")
-                    }}</span>
+                        }}</span>
                 </router-link>
             </li>
 
@@ -330,7 +330,7 @@ export default {
                             </router-link>
                         </li>
                         <li class="nav-item">
-                            <router-link to="/orders?offsets=5,6,7,8&status_not_in=19,20" class="nav-link"
+                            <router-link to="/orders?offsets=5,6,7,8&status_not_in=19,20,21" class="nav-link"
                                 data-key="t-d56">
                                 5, 6, 7 or 8 days before
                                 <span class="badge bg-danger" v-if="orderCounts.count5678 > 0">
@@ -339,7 +339,8 @@ export default {
                             </router-link>
                         </li>
                         <li class="nav-item">
-                            <router-link to="/orders?offsets=3,4&status_not_in=19,20" class="nav-link" data-key="t-d34">
+                            <router-link to="/orders?offsets=3,4&status_not_in=19,20,21" class="nav-link"
+                                data-key="t-d34">
                                 3 or 4 days before
                                 <span class="badge bg-danger" v-if="orderCounts.count34 > 0">
                                     {{ orderCounts.count34 }}
@@ -347,7 +348,7 @@ export default {
                             </router-link>
                         </li>
                         <li class="nav-item">
-                            <router-link to="/orders?offsets=0,1,2&status_not_in=19,20" class="nav-link"
+                            <router-link to="/orders?offsets=0,1,2&status_not_in=19,20,21" class="nav-link"
                                 data-key="t-d12">
                                 Today, 1 or 2 days before
                                 <span class="badge bg-danger" v-if="orderCounts.count012 > 0">
@@ -357,7 +358,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?offsets_lte=-2&status_not_in=5,10,11,19,20&sort_by=date_end&sort_by_value=asc"
+                                to="/orders?offsets_lte=-2&status_not_in=5,10,11,19,20,21&sort_by=date_end&sort_by_value=asc"
                                 class="nav-link" data-key="t-d-2">
                                 More than 2 days after
                                 <span class="badge bg-danger" v-if="orderCounts.countM2 > 0">
@@ -367,7 +368,7 @@ export default {
                         </li>
                         <li class="nav-item">
                             <router-link
-                                to="/orders?payment_status=0&status_not_in=10,19,20&sort_by=date_start&sort_by_value=asc"
+                                to="/orders?payment_status=0&status_not_in=10,19,20,21&sort_by=date_start&sort_by_value=asc"
                                 class="nav-link" data-key="t-d-2">
                                 Unpaid orders
                                 <span class="badge bg-danger" v-if="orderCounts.countUnpaid > 0">
@@ -376,8 +377,8 @@ export default {
                             </router-link>
                         </li>
                         <li class="nav-item">
-                            <router-link to="/orders?status_in=20&sort_by=date_start&sort_by_value=asc" class="nav-link"
-                                data-key="t-d-2">
+                            <router-link to="/orders?status_in=20&status_not_in=21&sort_by=date_start&sort_by_value=asc"
+                                class="nav-link" data-key="t-d-2">
                                 Probleem pakketten
                             </router-link>
                         </li>
@@ -506,7 +507,7 @@ export default {
                         <i class="ph-gauge"></i>
                         <span data-key="t-dashboards">{{
                             $t("t-dashboards")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarDashboards">
                         <ul class="nav nav-sm flex-column">
@@ -548,7 +549,7 @@ export default {
                         <i class="ph-calendar"></i>
                         <span data-key="t-calendar">{{
                             $t("t-calendar")
-                        }}</span>
+                            }}</span>
                     </router-link>
                 </li>
 
@@ -756,7 +757,7 @@ export default {
                         <i class="ph-file-text"></i>
                         <span data-key="t-invoices">{{
                             $t("t-invoices")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarInvoices">
                         <ul class="nav nav-sm flex-column">
@@ -784,7 +785,7 @@ export default {
                         <i class="ph-ticket"></i>
                         <span data-key="t-support-tickets">{{
                             $t("t-support-tickets")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarTickets">
                         <ul class="nav nav-sm flex-column">
@@ -806,7 +807,7 @@ export default {
                         <i class="ph-buildings"></i>
                         <span data-key="t-real-estate">{{
                             $t("t-real-estate")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarRealeEstate">
                         <ul class="nav nav-sm flex-column">
@@ -901,7 +902,7 @@ export default {
                         <i class="ph-user-circle"></i>
                         <span data-key="t-authentication">{{
                             $t("t-authentication")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarAuth">
                         <ul class="nav nav-sm flex-column">
@@ -1134,7 +1135,7 @@ export default {
                                     <li class="nav-item">
                                         <router-link to="/ui/offcanvas" class="nav-link" data-key="t-offcanvas">{{
                                             $t("t-offcanvas")
-                                            }}</router-link>
+                                        }}</router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link to="/ui/placeholders" class="nav-link" data-key="t-placeholders">
@@ -1158,17 +1159,17 @@ export default {
                                     <li class="nav-item">
                                         <router-link to="/ui/media" class="nav-link" data-key="t-media-object">{{
                                             $t("t-media-object")
-                                            }}</router-link>
+                                        }}</router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link to="/ui/embed-video" class="nav-link" data-key="t-embed-video">{{
                                             $t("t-embed-video")
-                                            }}</router-link>
+                                        }}</router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link to="/ui/typography" class="nav-link" data-key="t-typography">{{
                                             $t("t-typography")
-                                            }}</router-link>
+                                        }}</router-link>
                                     </li>
                                     <li class="nav-item">
                                         <router-link to="/ui/lists" class="nav-link" data-key="t-lists">{{ $t("t-lists")
@@ -1185,7 +1186,7 @@ export default {
                                     <li class="nav-item">
                                         <router-link to="/ui/utilities" class="nav-link" data-key="t-utilities">{{
                                             $t("t-utilities")
-                                            }}</router-link>
+                                        }}</router-link>
                                     </li>
                                 </ul>
                             </b-col>
@@ -1199,7 +1200,7 @@ export default {
                         <i class="ph-stack-simple"></i>
                         <span data-key="t-advance-ui">{{
                             $t("t-advance-ui")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarAdvanceUI">
                         <ul class="nav nav-sm flex-column">
@@ -1233,7 +1234,7 @@ export default {
                         <i class="ph-wrench"></i>
                         <span data-key="t-custom-ui">{{
                             $t("t-custom-ui")
-                        }}</span>
+                            }}</span>
                         <span class="badge badge-pill bg-danger" data-key="t-custom">{{ $t("t-custom") }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="customUI">
@@ -1349,7 +1350,7 @@ export default {
                         <i class="ph-chart-pie-slice"></i>
                         <span data-key="t-apexcharts">{{
                             $t("t-apexcharts")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarCharts">
                         <ul class="nav nav-sm flex-column">
@@ -1479,7 +1480,7 @@ export default {
                         <i class="bi bi-share"></i>
                         <span data-key="t-multi-level">{{
                             $t("t-multi-level")
-                        }}</span>
+                            }}</span>
                     </b-link>
                     <div class="collapse menu-dropdown" id="sidebarMultilevel">
                         <ul class="nav nav-sm flex-column">
