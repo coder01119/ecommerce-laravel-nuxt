@@ -40,9 +40,9 @@ export default {
         };
     },
     async mounted() {
-        const points = await buzApi.get("/pickup_points/NL/3815KL");
+        // const points = await buzApi.get("/pickup_points/NL/3815KL");
 
-        console.log(points);
+        // console.log(points);
         this.getShippingMethods();
     },
     computed: {
