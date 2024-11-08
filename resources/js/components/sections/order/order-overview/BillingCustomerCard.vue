@@ -40,20 +40,33 @@ export default {
                     Billing Customer
                 </b-card-title>
                 <p class="fw-medium fs-md mb-1">
-                    <router-link
-                        :to="`/customers/view/${order?.billing_customer?.id}`"
+                    <span
+                        data-name="first_name"
+                        contenteditable="true"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.shipping_customer?.first_name }}</span
                     >
-                        {{
-                            order?.billing_customer?.first_name +
-                            " " +
-                            order?.billing_customer?.last_name
-                        }}
-                        <span
-                            class="fw-normal"
-                            v-if="order?.billing_customer?.company"
-                            >({{ order?.billing_customer?.company }})
-                        </span>
-                    </router-link>
+                    <span
+                        data-name="last_name"
+                        contenteditable="true"
+                        class="d-inline-block px-1"
+                        @blur="blur"
+                        @keydown="keydown"
+                        >{{ order?.shipping_customer?.last_name }}</span
+                    >
+                    <span
+                        class="d-inline-block px-1"
+                        v-if="order?.shipping_customer?.company"
+                    >
+                        (<span
+                            data-name="company"
+                            contenteditable="true"
+                            @blur="blur"
+                            @keydown="keydown"
+                            >{{ order?.shipping_customer?.company }}</span
+                        >)
+                    </span>
                 </p>
                 <div class="mb-0 fs-md">
                     <span

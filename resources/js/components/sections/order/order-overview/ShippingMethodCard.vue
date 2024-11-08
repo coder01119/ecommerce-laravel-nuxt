@@ -51,27 +51,36 @@ export default {
                     </p>
                 </div>
                 <p
-                    class="text-muted mb-1"
+                    class="text-muted mb-0"
+                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                >
+                    {{
+                        order?.shipping_method?.data?.sjoeff_pickup_point?.name
+                    }}
+                </p>
+                <p
+                    class="text-muted mb-0"
                     v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
                 >
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.address
-                    }},
+                    }}
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.house_number
-                    }},
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point?.city
-                    }},
+                    }}
+                </p>
+                <p
+                    class="text-muted mb-0"
+                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                >
                     {{
                         order?.shipping_method?.data?.sjoeff_pickup_point
                             ?.postal_code
-                    }},
+                    }}
                     {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point
-                            ?.country
+                        order?.shipping_method?.data?.sjoeff_pickup_point?.city
                     }}
                 </p>
                 <p
