@@ -187,7 +187,16 @@ class BoekuwzendingIntegration implements ShippingIntegrationInterface{
         }
     }
 
-    public function cancelLabel(Label $label){
-        return true;
+    /**
+     * @param string $country Country ISO2 code
+     * @param string $postcode
+     * @param string $filter_distributor Available options: postnl, dpd
+     * @return PickupPoint[]
+     * @throws AuthorizationFailedException
+     * @throws RequestFailedException
+     */
+    public function getPickupPointList(string $country, string $postcode, string $filter_distributor): array
+    {
+        return $this->client->pickupPointList->get($country, $postcode, $filter_distributor);
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Requests\CreateShipmentRequest;
 use App\Http\Requests\GetOrderVolumeByDateRequest;
 use App\Http\Requests\SetOrderPaymentMethodRequest;
 use App\Http\Requests\SetOrderShippingMethodRequest;
+use App\Http\Requests\SetPickupPointRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Integrations\SjoeffIntegration;
@@ -539,6 +540,30 @@ class OrderController extends Controller
         $order->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
+    }
+
+    public function setPickupPoint(SetPickupPointRequest $request, Order $order)
+    {
+        $validated = $request->validated();
+        $shipping_data = json_decode($order->shippingMethod->data, true);
+
+        $shipping_data['sjoeff_pickup_point'] = json_decode($validated['pickup_point'], true);
+
+        $order->shippingMethod()->update(
+            [
+                "data" => json_encode($shipping_data)
+            ]
+        );
+
+        $order->save();
+
+        return response()->json($order->load(
+            [
+                "packageItems", 
+                "labels", 
+                "shipments",
+                "shippingMethod"
+            ]), 201);
     }
 
     public function destroyShippingMethod(Order $order)

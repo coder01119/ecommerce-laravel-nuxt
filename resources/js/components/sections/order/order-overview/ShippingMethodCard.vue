@@ -2,6 +2,7 @@
 import SendOrderToSjoeffButton from "./buttons/SendOrderToSjoeffButton.vue";
 
 import buz_logo from "./../../../../../images/buz_logo.jpg";
+import PickupPointModal from "../../pickup-point-map/pickup-point-modal.vue";
 
 export default {
     props: {
@@ -10,12 +11,15 @@ export default {
             required: true,
         },
     },
+    emits: ["open-pickup-points-map"],
     data() {
         return {
             buz_logo,
+            isMapOpen: false,
         };
     },
     components: {
+        PickupPointModal,
         SendOrderToSjoeffButton,
     },
 };
@@ -114,6 +118,16 @@ export default {
                         style="width: 20px; height: 20px"
                     />
                 </a>
+                <button
+                    @click.prevent="() => $emit('open-pickup-points-map')"
+                    v-if="
+                        order?.shipping_method?.method?.service_code ==
+                        'postnl-3533'
+                    "
+                    class="btn btn-success w-100 mt-2"
+                >
+                    <span>Select pickup point</span>
+                </button>
             </div>
         </b-card-body>
     </b-card>

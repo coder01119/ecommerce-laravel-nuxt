@@ -7,6 +7,7 @@ use App\Http\Requests\StoreShippingMethodRequest;
 use App\Http\Requests\UpdateShippingMethodRequest;
 use App\Models\ShippingMethod;
 use App\Traits\ShippingCalculationTrait;
+use Exception;
 use Illuminate\Http\Request;
 
 class ShippingMethodController extends Controller
@@ -55,5 +56,30 @@ class ShippingMethodController extends Controller
         return response()->json([
             "message" => "The shipping method is deleted"
         ], 201);
+    }
+
+    public function getPickupPoints(Request $request){
+        
+        if(!$request->exists("distributor") || !$request->exists("country") || !$request->exists("postalcode")){
+            return response()->json([
+                "message" => "Incorrect data"
+            ], 500);
+        }
+
+        try{
+            $buz = resolve("boekuwzending");
+
+            $pickupPoints = $buz->getPickupPointList($request->get("country"), $request->get("postalcode"), $request->get("distributor"));
+
+            return response()->json($pickupPoints, 201);
+        }catch(Exception $e){
+            return response()->json([
+                "message" => $e->getMessage()
+            ], 500);
+        }
+
+        return response()->json([
+            "message" => "Something happened"
+        ], 500);
     }
 }
