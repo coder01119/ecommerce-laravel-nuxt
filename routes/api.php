@@ -52,11 +52,6 @@ Route::post('/register', [APIController::class, 'register']);
 Route::post('/forget-password', [APIController::class, 'forget_pass']);
 Route::post('/reset-password', [APIController::class, 'reset_pass']);
 
-// Route::middleware('auth:api')->group(function () {
-//     Route::get("/orders/{order}/download-labels", [OrderController::class, 'downloadLabels']);
-//     Route::get("/orders/{order}/download-return-labels", [OrderController::class, 'downloadReturnLabels']);
-// });
-
 Route::post('/create-quote', [QuoteController::class, 'createQuote']);
 
 Route::webhooks('webhook/sjoeff', 'webhook/sjoeff');
@@ -75,6 +70,12 @@ Route::middleware('auth:sanctum')->group(function () {
         "coupons" => CouponController::class,
         "bundles" => BundleController::class
     ]);
+
+    Route::prefix("shipping_methods")->group(function () {
+        Route::controller(ShippingMethodController::class)->group(function () {
+            Route::get("post-nl/pickup-points", "getPickupPoints");
+        });
+    });
 
     Route::prefix("categories")->group(function () {
         Route::controller(CategoryController::class)->group(function () {
@@ -194,6 +195,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::get("{order}/shipping", "indexShippingMethod")->withTrashed();
             Route::post("{order}/shipping", "setShippingMethod")->withTrashed();
+            Route::put("{order}/pickup-point", "setPickupPoint")->withTrashed();
             Route::delete("{order}/shipping", "destroyShippingMethod")->withTrashed();
             Route::post("{order}/shipping/{shipping_method}/calculate", "calculateShippingCost")->withTrashed();
 

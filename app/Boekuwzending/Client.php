@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Boekuwzending;
 
+use App\Boekuwzending\Endpoints\PickupPointsListEndpoint;
 use App\Boekuwzending\Endpoints\IntegrationEndpoint;
 use App\Boekuwzending\Endpoints\LabelEndpoint;
 use App\Boekuwzending\Endpoints\MeEndpoint;
@@ -72,6 +73,11 @@ class Client
      * @var LabelEndpoint
      */
     public $label;
+
+    /**
+     * @var PickupPointListEndpoint
+     */
+    public $pickupPointList;
 
     /**
      * @var TrackAndTraceEndpoint
@@ -210,6 +216,7 @@ class Client
         $this->me = new MeEndpoint($this, $serializer);
         $this->shipment = new ShipmentEndpoint($this, $serializer);
         $this->trackAndTrace = new TrackAndTraceEndpoint($this, $serializer);
+        $this->pickupPointList = new PickupPointsListEndpoint($this, $serializer);
         $this->label = new LabelEndpoint($this, $serializer);
         $this->service = new ServiceEndpoint($this, $serializer);
         $this->rates = new RateEndpoint($this, $serializer);

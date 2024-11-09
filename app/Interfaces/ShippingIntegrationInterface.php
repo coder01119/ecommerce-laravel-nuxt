@@ -34,6 +34,4 @@ interface ShippingIntegrationInterface{
     public function downloadLabel(Label $label);
 
     public function handleLabelUpdate(ModelsShipment $order, mixed $data);
-
-    public function cancelLabel(Label $label);
 }

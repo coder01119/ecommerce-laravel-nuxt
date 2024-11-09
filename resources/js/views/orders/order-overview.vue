@@ -28,6 +28,7 @@ import EditButton from "../../components/sections/order/order-overview/buttons/E
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
 import api from "../../utils/api";
+import PickupPointModal from "../../components/sections/pickup-point-map/pickup-point-modal.vue";
 
 export default {
     data() {
@@ -47,6 +48,7 @@ export default {
             order: {},
             order_statuses: [],
             isLoading: false,
+            isMapOpen: false,
         };
     },
     async mounted() {
@@ -106,8 +108,41 @@ export default {
                     this.isLoading = false;
                 });
         },
+        async updatePickupPoint(point) {
+            if (
+                point &&
+                this.order?.shipping_method?.method?.service_code ==
+                    "postnl-3533"
+            ) {
+                this.isLoading = true;
+
+                await api
+                    .put(`/orders/${this.order.id}/pickup-point`, {
+                        pickup_point: JSON.stringify(point),
+                    })
+                    .then(({ data }) => {
+                        this.order = data;
+
+                        console.log(data);
+
+                        if (data?.shipping_method?.data) {
+                            this.order.shipping_method.data = JSON.parse(
+                                data.shipping_method.data
+                            );
+                        }
+                    })
+                    .finally(() => {
+                        this.isMapOpen = false;
+                        this.isLoading = false;
+                    });
+            }
+        },
+        openPickupPointsMap() {
+            this.isMapOpen = !this.isMapOpen;
+        },
     },
     components: {
+        PickupPointModal,
         Layout,
         PageHeader,
         OrderShortDetails,
@@ -177,7 +212,10 @@ export default {
                         />
                     </b-col>
                     <b-col xxl="4" sm="12">
-                        <ShippingMethodCard :order="order" />
+                        <ShippingMethodCard
+                            :order="order"
+                            @open-pickup-points-map="openPickupPointsMap"
+                        />
                     </b-col>
                 </b-row>
 
@@ -216,4 +254,10 @@ export default {
 
         <LoadingIndicator :isLoading="isLoading" />
     </Layout>
+
+    <PickupPointModal
+        :isMapOpen="isMapOpen"
+        :zipcode="order?.shipping_customer?.zipcode"
+        @update-pickup-point="updatePickupPoint"
+    />
 </template>
