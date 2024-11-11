@@ -16,9 +16,12 @@ export default {
                 <b-card-title title-tag="h6" class="mb-3">
                     Payment Info
                 </b-card-title>
-                <p class="fw-medium fs-md mb-1">
+                <p
+                    class="fw-medium fs-md mb-1"
+                    v-if="order?.payment_method?.transaction_id"
+                >
                     ID:
-                    {{ order?.payment_method?.transaction_id || "None" }}
+                    {{ order.payment_method.transaction_id }}
                 </p>
                 <p class="text-muted mb-1">
                     Payment Method:

@@ -27,46 +27,30 @@ export default {
                     {{ order?.wefact_invoice_number }}
                 </h6>
             </div>
-            <div
-                class="d-flex justify-content-between align-items-center gap-3"
-                v-if="order?.invoice_number"
-            >
-                <p class="text-muted m-0">Invoice Number:</p>
-                <h6 class="fs-md m-0">
-                    {{ order?.invoice_number }}
-                </h6>
-            </div>
         </div>
         <div class="d-flex flex-column gap-1">
-            <div
-                class="d-flex justify-content-between align-items-center gap-3"
-            >
-                <p class="text-muted m-0">Order datum:</p>
-                <h6 class="fs-md m-0">
-                    {{ formatDateYMD(order?.created_at) }}
-                </h6>
-            </div>
-
-            <div
-                class="d-flex justify-content-between align-items-center gap-3"
-            >
+            <div class="d-flex justify-content-start align-items-center gap-3">
                 <p class="text-muted m-0">Begindatum:</p>
                 <h6 class="fs-md m-0">
                     {{ formatDateYMD(order?.date_start) }}
                 </h6>
             </div>
 
-            <div
-                class="d-flex justify-content-between align-items-center gap-3"
-            >
+            <div class="d-flex justify-content-start align-items-center gap-3">
                 <p class="text-muted m-0">Einddatum:</p>
                 <h6 class="fs-md m-0">
                     {{ formatDateYMD(order?.date_end) }}
                 </h6>
             </div>
-            <div
-                class="d-flex justify-content-between align-items-center gap-3"
-            >
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <div class="d-flex justify-content-start align-items-center gap-3">
+                <p class="text-muted m-0">Order datum:</p>
+                <h6 class="fs-md m-0">
+                    {{ formatDateYMD(order?.created_at) }}
+                </h6>
+            </div>
+            <div class="d-flex justify-content-start align-items-center gap-3">
                 <p class="text-muted m-0">IP Address:</p>
                 <h6 class="fs-md m-0">
                     {{ order?.ip_address }}
