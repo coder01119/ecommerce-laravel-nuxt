@@ -136,6 +136,19 @@ export default {
                     this.isLoading = false;
                 });
         },
+        resendEmail(quote_id) {
+            this.isLoading = true;
+            api.post(`/quotes/${quote_id}/send-email`)
+                .then(({ data }) => {
+                    toast.success("The email was sent successfully");
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
         filterQuery() {
             this.quotes.current_page = 1;
             this.getQuotes();
@@ -328,6 +341,25 @@ export default {
                                                             class="ri-pencil-fill"
                                                         ></i>
                                                     </router-link>
+                                                </li>
+
+                                                <li
+                                                    v-if="
+                                                        data.is_published == 1
+                                                    "
+                                                >
+                                                    <b-link
+                                                        href="javascript: void(0);"
+                                                        class="btn btn-subtle-primary btn-icon btn-sm"
+                                                        @click="
+                                                            resendEmail(data.id)
+                                                        "
+                                                        title="Publish"
+                                                    >
+                                                        <i
+                                                            class="ri-mail-fill"
+                                                        ></i>
+                                                    </b-link>
                                                 </li>
 
                                                 <li>
