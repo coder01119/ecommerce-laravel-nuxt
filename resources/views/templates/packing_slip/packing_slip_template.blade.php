@@ -295,29 +295,13 @@ foreach ($order->bundles as $bundle) {
                             text-decoration: none;
                             font-size: 9pt;
                         ">
-                            Plaats een review via de bijgaande QR code met een leuke foto, van
-                            het gebruik van onze set(s), die we op de website mogen
-                            plaatsen.
-                        </p>
-                        <p
-                            style="
-                            text-indent: 0pt;
-                            text-align: left;
-                            color: #000005;
-                            line-height: 140%;
-                            font-family: Arial, sans-serif;
-                            font-style: normal;
-                            font-weight: normal;
-                            text-decoration: none;
-                            font-size: 9pt;
-                        ">
-                            Mail ons het resultaat, dan storten wij direct € 20 retour op je
-                            rekening.
+                            Ervaar je problemen of heb je nog vragen? Neem contact met ons op via 085-5055123. Dan
+                            helpen we je graag!
                         </p>
                     </td>
                     <td style="">
-                        <img src="https://admin.huurnu.nl/images/qrcode.png" alt="QR Code" height="110"
-                            width="110">
+                        {{-- <img src="https://admin.huurnu.nl/images/qrcode.png" alt="QR Code" height="110"
+                            width="110"> --}}
                     </td>
                 </tr>
             </table>
