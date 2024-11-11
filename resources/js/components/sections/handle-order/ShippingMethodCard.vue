@@ -8,6 +8,7 @@ export default {
             required: true,
         },
     },
+    emits: ["open-pickup-points-map"],
     data() {
         return {
             buz_logo,
@@ -20,12 +21,32 @@ export default {
     <b-card no-body class="">
         <b-card-body class="d-flex gap-3 position-relative">
             <div class="flex-grow-1">
-                <p class="fw-medium fs-lg mb-2">
-                    {{
-                        order?.shipping_method?.method?.name ||
-                        "Shpping method is not selected."
-                    }}
-                </p>
+                <b-card-title
+                    title-tag="h6"
+                    class="mb-3 d-flex justify-content-between align-items-center"
+                >
+                    <p class="fw-medium fs-lg mb-2">
+                        {{
+                            order?.shipping_method?.method?.name ||
+                            "Shpping method is not selected."
+                        }}
+                    </p>
+                    <div class="d-flex gap-2">
+                        <b-button
+                            @click.prevent="
+                                () => $emit('open-pickup-points-map')
+                            "
+                            v-if="
+                                order?.shipping_method?.method?.service_code ==
+                                'postnl-3533'
+                            "
+                            variant="success"
+                            size="sm"
+                        >
+                            <span>Pickup point</span>
+                        </b-button>
+                    </div>
+                </b-card-title>
                 <p
                     class="fs-xl fw-semibold mb-0"
                     v-if="order?.shipping_method?.data?.sjoeff_pickup_point"

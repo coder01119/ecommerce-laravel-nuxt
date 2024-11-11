@@ -34,7 +34,22 @@ export default {
                     class="mb-3 d-flex justify-content-between align-items-center"
                 >
                     Shipping Method
-                    <SendOrderToSjoeffButton :order="order" />
+                    <div class="d-flex gap-2">
+                        <b-button
+                            @click.prevent="
+                                () => $emit('open-pickup-points-map')
+                            "
+                            v-if="
+                                order?.shipping_method?.method?.service_code ==
+                                'postnl-3533'
+                            "
+                            variant="success"
+                            size="sm"
+                        >
+                            <span>Pickup point</span>
+                        </b-button>
+                        <SendOrderToSjoeffButton :order="order" />
+                    </div>
                 </b-card-title>
                 <p class="fw-medium fs-md mb-1">
                     {{
@@ -118,16 +133,6 @@ export default {
                         style="width: 20px; height: 20px"
                     />
                 </a>
-                <button
-                    @click.prevent="() => $emit('open-pickup-points-map')"
-                    v-if="
-                        order?.shipping_method?.method?.service_code ==
-                        'postnl-3533'
-                    "
-                    class="btn btn-success w-100 mt-2"
-                >
-                    <span>Select pickup point</span>
-                </button>
             </div>
         </b-card-body>
     </b-card>

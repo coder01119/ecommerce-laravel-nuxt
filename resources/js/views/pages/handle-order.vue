@@ -11,6 +11,7 @@ import api from "../../utils/api";
 import axios from "axios";
 import { usePrintersStore } from "../../store/printers";
 import PackingItemsList from "../../components/sections/handle-order/PackingItemsList.vue";
+import PickupPointModal from "../../components/sections/pickup-point-map/pickup-point-modal.vue";
 
 export default {
     data: {
@@ -40,6 +41,7 @@ export default {
             barcode: "",
             lastTime: Date.now(),
         },
+        isMapOpen: false,
     },
     mounted() {
         // Attach a click event listener to the document
@@ -276,6 +278,38 @@ export default {
                 this.isLoading = false;
             });
         },
+        async updatePickupPoint(point) {
+            if (
+                point &&
+                this.order?.shipping_method?.method?.service_code ==
+                    "postnl-3533"
+            ) {
+                this.isLoading = true;
+
+                await api
+                    .put(`/orders/${this.order.id}/pickup-point`, {
+                        pickup_point: JSON.stringify(point),
+                    })
+                    .then(({ data }) => {
+                        this.order = data;
+
+                        console.log(data);
+
+                        if (data?.shipping_method?.data) {
+                            this.order.shipping_method.data = JSON.parse(
+                                data.shipping_method.data
+                            );
+                        }
+                    })
+                    .finally(() => {
+                        this.isMapOpen = false;
+                        this.isLoading = false;
+                    });
+            }
+        },
+        openPickupPointsMap() {
+            this.isMapOpen = !this.isMapOpen;
+        },
     },
     computed: {
         labels() {
@@ -311,6 +345,7 @@ export default {
         return { printersStore };
     },
     components: {
+        PickupPointModal,
         Layout,
         PageHeader,
         PackingItemsList,
@@ -397,7 +432,10 @@ export default {
                         />
                     </b-col>
                     <b-col xxl="6" sm="12">
-                        <ShippingMethodCard :order="order" />
+                        <ShippingMethodCard
+                            :order="order"
+                            @open-pickup-points-map="openPickupPointsMap"
+                        />
                     </b-col>
                 </b-row>
 
@@ -551,6 +589,12 @@ export default {
                 </div>
             </b-col>
         </b-row>
+
+        <PickupPointModal
+            :isMapOpen="isMapOpen"
+            :zipcode="order?.shipping_customer?.zipcode"
+            @update-pickup-point="updatePickupPoint"
+        />
+        <LoadingIndicator :isLoading="isLoading" />
     </Layout>
-    <LoadingIndicator :isLoading="isLoading" />
 </template>
