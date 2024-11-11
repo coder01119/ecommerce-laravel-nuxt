@@ -293,7 +293,7 @@ foreach ($order->bundles as $bundle) {
                             font-style: normal;
                             font-weight: normal;
                             text-decoration: none;
-                            font-size: 9pt;
+                            font-size: 13.5pt;
                         ">
                             Ervaar je problemen of heb je nog vragen? Neem contact met ons op via 085-5055123. Dan
                             helpen we je graag!
