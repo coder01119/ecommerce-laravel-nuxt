@@ -287,6 +287,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("/{quote}", "update");
             Route::delete("/{quote}", "destroy");
             Route::post("{quote}/publish", "publish");
+            Route::post("{quote}/send-email", "sendEmail");
         });
 
         Route::controller(QuoteProductController::class)->group(function () {

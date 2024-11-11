@@ -7,6 +7,7 @@ use App\Http\Requests\CreateQuoteRequest;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Http\Requests\UpdateQuoteRequest;
 use App\Models\Quote;
+use App\Services\EmailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use PDO;
@@ -200,5 +201,16 @@ class QuoteController extends Controller
         $this->publish($quote);
 
         return response()->json($quote->load(["products"]), 201);
+    }
+
+    public function sendEmail(Quote $quote){
+        try {
+            $emailService = new EmailService();
+            $emailService->sendQuoteEmail($quote, "quote-created");
+        } catch (\Throwable $th) {
+            Log::error('Error in sending quote email: ' .  $th->getMessage());
+        }
+
+        return response()->json("Email is sent", 201);
     }
 }
