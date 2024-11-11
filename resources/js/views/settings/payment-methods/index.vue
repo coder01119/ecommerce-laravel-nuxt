@@ -31,6 +31,8 @@ export default {
             editData: "",
             event: {
                 name: "",
+                paynl_method_id: "",
+                slug: "",
             },
         };
     },
@@ -237,6 +239,8 @@ export default {
                                         <tr>
                                             <th>ID</th>
                                             <th>Name</th>
+                                            <th>Slug</th>
+                                            <th>Paynl Method ID</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -245,8 +249,10 @@ export default {
                                             <td class="id d-none">
                                                 <b-link href="#" class="fw-medium link-primary">0{{ data.id }}</b-link>
                                             </td>
-                                            <td>{{ data.id }}</td>
-                                            <td>{{ data.name }}</td>
+                                            <td>{{ data?.id }}</td>
+                                            <td>{{ data?.name }}</td>
+                                            <td>{{ data?.slug }}</td>
+                                            <td> {{ data?.paynl_method_id }}</td>
                                             <td>
                                                 <div class="d-flex">
                                                     <b-link class="dropdown-item edit-item-btn"
@@ -331,6 +337,20 @@ export default {
                 <input type="text" id="name-field" class="form-control" placeholder="Enter name" v-model="event.name"
                     :class="{
                         'is-invalid': submitted && !event.name,
+                    }" />
+            </div>
+            <div class="mb-3">
+                <label for="slug-field" class="form-label">Slug</label>
+                <input type="text" id="slug-field" class="form-control" placeholder="Enter slug" v-model="event.slug"
+                    :class="{
+                        'is-invalid': submitted && !event.slug,
+                    }" />
+            </div>
+            <div class="mb-3">
+                <label for="paynl_method_id-field" class="form-label">Paynl Method ID</label>
+                <input type="text" id="paynl_method_id-field" class="form-control" placeholder="Enter paynl method id"
+                    v-model="event.paynl_method_id" :class="{
+                        'is-invalid': submitted && !event.paynl_method_id,
                     }" />
             </div>
             <div>

@@ -12,14 +12,16 @@ class StorePaymentMethodRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name" => "required"
+            "name" => "required",
+            "slug" => "nullable",
+            "paynl_method_id" => "nullable"
         ];
     }
 
     public function messages(): array
-    {   
+    {
         return [
-            "name.required" => "The payment method name is required"
+            "name.required" => "The payment method name is required",
         ];
     }
 }

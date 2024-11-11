@@ -12,14 +12,14 @@ class UpdatePaymentMethodRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name" => ""
+            "name" => "",
+            "slug" => "",
+            "paynl_method_id" => ""
         ];
     }
 
     public function messages(): array
-    {   
-        return [
-            
-        ];
+    {
+        return [];
     }
 }

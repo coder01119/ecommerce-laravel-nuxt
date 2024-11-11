@@ -12,6 +12,8 @@ class PaymentMethod extends Model
     protected $table = "payment_methods";
 
     protected $fillable = [
-        'name'
+        'name',
+        'slug',
+        'paynl_method_id'
     ];
 }
