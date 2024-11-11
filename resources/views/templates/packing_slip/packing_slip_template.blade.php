@@ -299,33 +299,21 @@ foreach ($order->bundles as $bundle) {
                             helpen we je graag!
                         </p>
                     </td>
-                    <td style="">
-                        {{-- <img src="https://admin.huurnu.nl/images/qrcode.png" alt="QR Code" height="110"
-                            width="110"> --}}
-                    </td>
                 </tr>
             </table>
         </div>
 
         @if ($order->shippingMethod->method->watermark)
-            <div style="width: 100%; margin-top: -50px;">
-                <p style="text-align: center; font-size: 90px; font-weight: bold; opacity: 0.3;">
+            <div style="width: 100%; margin-top: -50px; background: red; padding: 0px;">
+                <p
+                    style="text-align: center; font-size: 90px; font-weight: bold; opacity: 0.3; margin: 0px; padding: 0px; ">
                     {{ $order->shippingMethod->method->watermark }}
                 </p>
             </div>
         @endif
 
         <br />
-        <br />
 
-        {{-- Want to show order_note when order(date_end - date_start) is more then 1 day. --}}
-        {{-- @if ($order->date_start && $order->date_end)
-            @php
-                $dateStart = \Carbon\Carbon::parse($order->date_start);
-                $dateEnd = \Carbon\Carbon::parse($order->date_end);
-                $diff = $dateStart->diffInDays($dateEnd);
-            @endphp
-            @if ($diff > 1 || $order->shippingMethod->method->id == 2) --}}
         <div>
             <p
                 style="
@@ -344,8 +332,6 @@ foreach ($order->bundles as $bundle) {
                 {{ $order->order_note }}
             </p>
         </div>
-        {{-- @endif
-        @endif --}}
     </div>
 </body>
 
