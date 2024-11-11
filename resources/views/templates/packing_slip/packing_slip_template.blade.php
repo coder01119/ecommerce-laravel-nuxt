@@ -280,7 +280,7 @@ foreach ($order->bundles as $bundle) {
                             text-decoration: none;
                             font-size: 13.5pt;
                         ">
-                            € 20 terugverdienen?
+                            Nog vragen?
                         </p>
                         <p
                             style="
