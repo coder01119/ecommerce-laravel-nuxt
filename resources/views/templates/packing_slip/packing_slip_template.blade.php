@@ -304,7 +304,7 @@ foreach ($order->bundles as $bundle) {
         </div>
 
         @if ($order->shippingMethod->method->watermark)
-            <div style="width: 100%; margin-top: -50px; background: red; padding: 0px;">
+            <div style="width: 100%; margin-top: -50px; padding: 0px;">
                 <p
                     style="text-align: center; font-size: 90px; font-weight: bold; opacity: 0.3; margin: 0px; padding: 0px; ">
                     {{ $order->shippingMethod->method->watermark }}
