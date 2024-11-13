@@ -59,7 +59,7 @@
                                             </tr>
                                             <tr>
                                                 <td>Telefoon:</td>
-                                                <td>{{ $contact['phone'] }}</td>
+                                                <td>{{ $contact['phone_number'] }}</td>
                                             </tr>
                                             <tr>
                                                 <td>Bericht:</td>
