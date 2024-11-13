@@ -26,6 +26,7 @@ use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ProductReserveItemController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\QuoteProductController;
+use App\Http\Controllers\RequestController;
 use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
@@ -279,21 +280,10 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 
-    Route::prefix("quotes")->group(function () {
-        Route::controller(QuoteController::class)->group(function () {
+    Route::prefix("requests")->group(function () {
+        Route::controller(RequestController::class)->group(function () {
             Route::get("/", "index");
             Route::post("/", "store");
-            Route::get("/{quote}", "show")->middleware(['quote-token-verify']);
-            Route::put("/{quote}", "update");
-            Route::delete("/{quote}", "destroy");
-            Route::post("{quote}/publish", "publish");
-            Route::post("{quote}/send-email", "sendEmail");
-        });
-
-        Route::controller(QuoteProductController::class)->group(function () {
-            Route::post("/{quote}/items/", "store");
-            Route::put("/{quote}/items/{quote_product_item}", "update");
-            Route::delete("/{quote}/items/{quote_product_item}", "destroy");
         });
     });
 
@@ -305,6 +295,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("/{quote}", "update");
             Route::delete("/{quote}", "destroy");
             Route::post("{quote}/publish", "publish");
+            Route::post("{quote}/send-email", "sendEmail");
         });
 
         Route::controller(QuoteProductController::class)->group(function () {
