@@ -5,11 +5,18 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreRequestModelRequest;
 use App\Models\Request;
 use App\Services\EmailService;
+use Illuminate\Http\Request as HttpRequest;
 
 class RequestController extends Controller
 {
-    public function index(){
-        $requests = Request::all();
+    public function index(HttpRequest $request){
+        $requests = Request::where($request->except(['limit', 'page']));
+
+        if ($request->exists("limit")) {
+            $requests = $requests->paginate($request->get("limit"));
+        } else {
+            $requests = $requests->get();
+        }
 
         return response()->json($requests, 201);
     }

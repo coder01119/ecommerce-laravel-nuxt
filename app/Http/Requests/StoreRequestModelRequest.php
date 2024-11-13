@@ -29,7 +29,7 @@ class StoreRequestModelRequest extends BaseRequest
             "last_name.required" => "You forgot to write your last name",
             "email.required" => "You forgot to write your email",
             "email.email" => "Email should be valid",
-            "phone.required" => "You forgot to write your phone",
+            "phone_number.required" => "You forgot to write your phone",
             "message.required" => "You forgot to write your message"
         ];
     }
