@@ -40,10 +40,6 @@ class OrderPaymentMethodObserver
                         Log::info("orderPaymentMethod updated: Paid ");
                         $this->markInvoiceAsPaid($order);
 
-                        // Check if the order is fully paid
-                        $order = $orderPaymentMethod->order()->first();
-                        $order->status_id = 3;
-                        $order->save();
                         Log::info("Order status updated to Paid", ['order_id' => $order->id]);
                     } else {
                         Log::info("orderPaymentMethod updated: Not Paid ");
@@ -54,16 +50,6 @@ class OrderPaymentMethodObserver
         } catch (\Throwable $th) {
             Log::error("OrderPaymentMethodObserver- Error syncing Invoice: " . $th->getMessage());
         }
-
-        // try {
-        //     $order = $orderPaymentMethod->order()->first();
-        //     if ($order->is_published) {
-        //         Log::info("orderPaymentMethod updated: " . $orderPaymentMethod->id . " - " . json_encode($orderPaymentMethod));
-        //         $this->syncInvoice($orderPaymentMethod->order()->first());
-        //     }
-        // } catch (\Throwable $th) {
-        //     Log::error("OrderPaymentMethodObserver- Error syncing Invoice: " . $th->getMessage());
-        // }
 
         $woocommerce = resolve("woocommerce");
         if ($woocommerce->getEnabled()) {
