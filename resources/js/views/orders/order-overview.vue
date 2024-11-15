@@ -24,6 +24,7 @@ import PrintPackingSlipButton from "../../components/sections/order/order-overvi
 import PrintInvoiceButton from "../../components/sections/order/order-overview/buttons/PrintInvoiceButton.vue";
 import UpdateWeFactInvoiceButton from "../../components/sections/order/order-overview/buttons/UpdateWeFactInvoiceButton.vue";
 import EditButton from "../../components/sections/order/order-overview/buttons/EditButton.vue";
+import SendMissingEmailButton from "../../components/sections/order/order-overview/buttons/SendMissingEmailButton.vue";
 
 import Layout from "../../layouts/main.vue";
 import PageHeader from "../../components/page-header.vue";
@@ -164,6 +165,7 @@ export default {
         PublishOrderButton,
         UpdateWeFactInvoiceButton,
         EditButton,
+        SendMissingEmailButton,
         LabelsList,
     },
 };
@@ -183,6 +185,7 @@ export default {
                         <div
                             class="d-flex justify-content-end align-items-center gap-2"
                         >
+                            <SendMissingEmailButton :order="order" />
                             <PublishOrderButton
                                 :order="order"
                                 :getOrder="getOrder"

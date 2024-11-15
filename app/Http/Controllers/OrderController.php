@@ -824,6 +824,17 @@ class OrderController extends Controller
         $emailService = new EmailService();
         $emailService->sendOrderEmail($order, $template);
     }
+    
+    public function missPackageItems(Order $order, Request $request){
+        $validated = $request->validate([
+            'items' => 'array',
+            'items.*.quantity' => 'required',
+            'items.*.name' => 'required'
+        ]);
+
+        $emailService = new EmailService();
+        $emailService->sendMissingItemsEmail($order, $validated['items']);
+    }
 
     public function importOrders(Request $request)
     {

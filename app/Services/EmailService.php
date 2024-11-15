@@ -4,6 +4,7 @@
 namespace App\Services;
 
 use App\Mail\ContactUs;
+use App\Mail\MissingItems;
 use App\Mail\MissingPaymentInvoice;
 use App\Mail\OrderCompleted;
 use App\Mail\OrderCreated;
@@ -177,6 +178,21 @@ class EmailService
             default:
                 break;
         }
+    }
+
+    public function sendMissingItemsEmail(Order $order, $missing_items)
+    {
+        $receiver = $order->billingCustomer->email;
+
+        Mail::to("reserveringen@huurbijdaniek.nl")->send(new MissingItems($order, $missing_items));
+        Log::info("Send MissingItems Mail to {$receiver} : "   . json_encode($missing_items));
+
+        OrderEmailHistory::create([
+            "order_id" => $order->id,
+            "slug" => "missing-items",
+            "name" => 'Missing items',
+            "receiver" => $receiver
+        ]);
     }
 
     // Send Email To Admin that is from Contact US
