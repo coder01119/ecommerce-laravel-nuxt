@@ -13,15 +13,15 @@ class MissingItems extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $missing_items;
+    public $items;
 
     /**
      * Create a new message instance.
      */
     public function __construct(
-        public Order $order, $missing_items
+        public Order $order, $items
     ) {
-        $this->missing_items = $missing_items;
+        $this->items = $items;
     }
 
     /**
@@ -42,6 +42,10 @@ class MissingItems extends Mailable
         return new Content(
             view: 'emails.order.missing_items',
             //text: 'emails.order.order_completed_plain',
+            with: [
+                'order' => $this->order,
+                'items' => $this->items
+            ]
         );
     }
 
