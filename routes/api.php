@@ -218,7 +218,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("order_statuses_with_count", "indexOrderStatusesWithCount")->withTrashed();
             Route::get("count/filter", "indexOrderCount")->withTrashed();
 
-            Route::post("{order}/email/{template}/send", "sendOrderEmail")->withTrashed();
+            Route::post("{order}/email/{template}/send", "sendOrderEmail");
+            Route::post("{order}/miss-items", "missPackageItems");
 
             Route::post("import", "importOrders");
 
