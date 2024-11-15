@@ -46,6 +46,9 @@
                                             Wij hebben jouw pakketten terug ontvangen en gecontroleerd, helaas mist er een onderdeeltje!
                                         </p>
                                         <p>De volgende onderdelen hebben wij niet retour mogen ontvangen:</p>
+                                        @foreach ($items as $item)
+                                        <p>{{ $item['quantity'] }}x {{ $item['name'] }}</p>
+                                        @endforeach
                                         <p>Graag ontvangen we bovenstaande artikelen zo spoedig mogelijk retour.</p>
                                         <p>Je kunt de onderdelen per post sturen met de volgende gegevens:</p>
                                         <p>Huurnu.nl</p>
