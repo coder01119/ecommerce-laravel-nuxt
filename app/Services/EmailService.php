@@ -184,7 +184,7 @@ class EmailService
     {
         $receiver = $order->billingCustomer->email;
 
-        Mail::to("reserveringen@huurbijdaniek.nl")->send(new MissingItems($order, $missing_items));
+        Mail::to($receiver)->send(new MissingItems($order, $missing_items));
         Log::info("Send MissingItems Mail to {$receiver} : "   . json_encode($missing_items));
 
         OrderEmailHistory::create([
