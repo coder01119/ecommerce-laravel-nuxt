@@ -31,6 +31,7 @@ use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\ShippingMethodController;
 use App\Http\Controllers\ShippingMethodPackingItemController;
 use App\Http\Controllers\StatisticsController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +59,12 @@ Route::post('/create-quote', [QuoteController::class, 'createQuote']);
 Route::webhooks('webhook/sjoeff', 'webhook/sjoeff');
 
 Route::middleware('auth:sanctum')->group(function () {
+
+    Route::middleware('admin-access')->group(function() {
+        Route::apiResources([
+            'users' => UserController::class
+        ]);
+    });
 
     Route::apiResources([
         "customers" => CustomerController::class,

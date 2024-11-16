@@ -47,6 +47,7 @@ export default {
                             user_id: data.data.id,
                             name: data.data.name,
                             email: data.data.email,
+                            role: data.data.role,
                         };
                         sessionStorage.setItem(
                             "user",

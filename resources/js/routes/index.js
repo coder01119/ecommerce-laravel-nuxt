@@ -703,6 +703,14 @@ const routes = [
     },
     // Components
 
+    // users
+    {
+        path: "/users",
+        name: "users",
+        meta: { title: "Users", authRequired: true, onlyAdmin: true },
+        component: () => import("../views/users/index.vue"),
+    },
+
     // Bootstrap UI
     {
         path: "/ui/alerts",
@@ -1143,12 +1151,18 @@ router.beforeEach(async (routeTo, routeFrom, next) => {
     }
 
     const authRequired = routeTo.matched.some(
-        (route) => route.meta.authRequire
+        (route) => route.meta.authRequired
     );
+    const onlyAdmin = routeTo.matched.some((route) => route.meta.onlyAdmin);
+
     if (!authRequired) return next();
 
-    if (sessionStorage.getItem("user")) {
-        next();
+    const user = JSON.parse(sessionStorage.getItem("user"));
+
+    if (user) {
+        if (!onlyAdmin || user.role == "admin") return next();
+
+        next({ name: "Home" });
     } else {
         next({ name: "login", query: { redirectFrom: routeTo.fullPath } });
     }
