@@ -36,6 +36,7 @@ export default {
                 })
                 .then(() => {
                     this.toggleModal();
+                    toast.success("Sended Missing Items Email");
                 });
         },
     },

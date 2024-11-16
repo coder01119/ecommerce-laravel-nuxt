@@ -121,6 +121,14 @@ export default {
         }
     },
 
+    computed: {
+        isAdmin() {
+            const user = JSON.parse(sessionStorage.getItem("user"));
+
+            return user?.role == "admin";
+        },
+    },
+
     methods: {
         onRoutechange(ele) {
             this.initActiveMenu(ele.href);
@@ -490,6 +498,13 @@ export default {
                     <i class="ph-percent"></i>
                     <span data-key="t-coupons">{{ $t("t-coupons") }}</span>
                 </router-link>
+            </li>
+
+            <li class="nav-item" v-if="isAdmin">
+                <b-link href="/users/" class="nav-link menu-link">
+                    <i class="ph ph-user-gear"></i>
+                    <span data-key="t-users">{{ $t("t-users") }}</span>
+                </b-link>
             </li>
 
             <li class="nav-item">
