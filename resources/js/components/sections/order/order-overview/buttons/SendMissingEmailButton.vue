@@ -47,7 +47,7 @@ export default {
 </script>
 
 <template>
-    <b-button variant="primary" @click="toggleModal">
+    <b-button variant="primary" size="lg" class="w-100" @click="toggleModal">
         <i class="bi bi-box2"></i>
         Missing items
     </b-button>
