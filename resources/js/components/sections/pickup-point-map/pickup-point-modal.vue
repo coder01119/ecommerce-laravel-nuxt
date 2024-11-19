@@ -96,7 +96,7 @@ export default {
     >
         <div
             class="d-flex flex-column flex-sm-row justify-content-between position-relative gap-3 w-100"
-            style="height: 90vh"
+            style="height: 80vh"
         >
             <div class="w-100 h-100" style="max-width: 400px">
                 <div>

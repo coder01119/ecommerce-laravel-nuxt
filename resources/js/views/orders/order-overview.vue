@@ -185,7 +185,6 @@ export default {
                         <div
                             class="d-flex justify-content-end align-items-center gap-2"
                         >
-                            <SendMissingEmailButton :order="order" />
                             <PublishOrderButton
                                 :order="order"
                                 :getOrder="getOrder"
@@ -247,11 +246,16 @@ export default {
                     />
                     <PrintInvoiceButton :order="order" />
                 </div>
-                <WefactInvoiceHistory
-                    :getOrder="getOrder"
-                    :order_id="order.id"
-                    :histories="order.wefact_invoices"
-                />
+                <div class="mt-3">
+                    <WefactInvoiceHistory
+                        :getOrder="getOrder"
+                        :order_id="order.id"
+                        :histories="order.wefact_invoices"
+                    />
+                </div>
+                <div class="pb-4">
+                    <SendMissingEmailButton :order="order" />
+                </div>
             </b-col>
         </b-row>
 
