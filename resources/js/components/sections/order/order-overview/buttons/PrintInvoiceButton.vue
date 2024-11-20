@@ -83,12 +83,17 @@ export default {
                         const newTab = window.open();
                         newTab.document.open();
                         newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
+                            <head>
+                                <title>${this.order.wefact_invoice_number}</title>
+                            </head>
+                            <body>
+                                <style>
+                                    body {
+                                        margin: 0;
+                                    }
+                                </style>
+                                <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
+                            </body>
                         `);
                         newTab.document.close();
                     })
