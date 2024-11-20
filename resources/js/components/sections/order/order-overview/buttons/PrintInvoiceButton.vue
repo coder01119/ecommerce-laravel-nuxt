@@ -30,6 +30,8 @@ export default {
 
                         // Open PDF in a new tab
                         const newTab = window.open();
+                        newTab.document.title =
+                            this.order?.wefact_invoice_number;
                         newTab.document.open();
                         newTab.document.write(`
                             <style>
