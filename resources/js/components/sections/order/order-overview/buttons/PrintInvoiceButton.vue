@@ -23,27 +23,20 @@ export default {
                 })
                     .then((response) => {
                         const url = window.URL.createObjectURL(
-                            new File(
-                                [byteArray],
-                                this.order.wefact_invoice_number,
-                                {
-                                    type: "application/pdf",
-                                }
-                            )
+                            new Blob([response.data], {
+                                type: "application/pdf",
+                            })
                         );
 
+                        console.log(url);
+
                         // Open PDF in a new tab
-                        const newTab = window.open();
-                        newTab.document.open();
-                        newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
-                        `);
-                        newTab.document.close();
+                        const link = document.createElement("a");
+                        link.href = url;
+                        link.download = `Factuur-${this.order?.invoice_number}.pdf`; // Задати ім'я файлу
+                        link.target = "_blank";
+                        link.click();
+                        window.URL.revokeObjectURL(url);
                     })
                     .catch((error) => {
                         // Handle error
@@ -78,27 +71,18 @@ export default {
                         const byteArray = new Uint8Array(byteNumbers);
 
                         const url = URL.createObjectURL(
-                            new File(
-                                [byteArray],
-                                this.order.wefact_invoice_number,
-                                {
-                                    type: "application/pdf",
-                                }
-                            )
+                            new Blob([byteArray], {
+                                type: "application/pdf",
+                            })
                         );
 
                         // Open PDF in a new tab
-                        const newTab = window.open();
-                        newTab.document.open();
-                        newTab.document.write(`
-                            <style>
-                                body {
-                                    margin: 0;
-                                }
-                            </style>
-                            <iframe src="${url}" style="width: 100%; height: 100%;" frameborder="0"></iframe>
-                        `);
-                        newTab.document.close();
+                        const link = document.createElement("a");
+                        link.href = url;
+                        link.download = `Factuur-${this.order?.wefact_invoice_number}.pdf`; // Задати ім'я файлу
+                        link.target = "_blank";
+                        link.click();
+                        window.URL.revokeObjectURL(url);
                     })
                     .catch((error) => {})
                     .finally(() => {
