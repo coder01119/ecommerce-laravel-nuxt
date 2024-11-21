@@ -28,8 +28,6 @@ export default {
                             })
                         );
 
-                        console.log(url);
-
                         // Open PDF in a new tab
                         const link = document.createElement("a");
                         link.href = url;
