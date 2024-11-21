@@ -56,9 +56,9 @@
                                             hoe jij het hebt ervaren.</p>
 
                                         <p>Je kan een review achterlaten via deze link:<br />
-                                            <a href="https://nl.trustpilot.com/review/huurnu.nl"
+                                            <a href="https://g.page/r/CRfoM48q6laqEBI/review"
                                                 target="_blank" rel="noopener noreferrer">
-                                                https://nl.trustpilot.com/review/huurnu.nl
+                                                https://g.page/r/CRfoM48q6laqEBI/review
                                             </a>
                                         </p>
 

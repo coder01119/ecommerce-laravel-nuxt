@@ -14,6 +14,7 @@ import UpsellProducts from "../../components/sections/product/add-product/upsell
 import api from "../../utils/api";
 import Prices from "../../components/sections/product/add-product/prices.vue";
 import ChildrenProducts from "../../components/sections/product/add-product/children_products.vue";
+import Sale from "../../components/sections/product/add-product/sale.vue";
 
 export default {
     data() {
@@ -43,6 +44,11 @@ export default {
                     name: "Prices",
                     slug: "prices",
                     icon: "ph-currency-circle-dollar",
+                },
+                {
+                    name: "Sale",
+                    slug: "sale",
+                    icon: "ph-tag",
                 },
                 {
                     name: "Chidlren Products",
@@ -126,6 +132,7 @@ export default {
         ReserveItems,
         UpsellProducts,
         Prices,
+        Sale,
     },
 };
 </script>
@@ -183,6 +190,12 @@ export default {
                         :product="product"
                         :setProduct="setProduct"
                         v-if="currentTab == 'prices'"
+                    />
+                    <Sale
+                        :switchTab="switchTab"
+                        :product="product"
+                        :setProduct="setProduct"
+                        v-if="currentTab == 'sale'"
                     />
                     <ChildrenProducts
                         :switchTab="switchTab"
