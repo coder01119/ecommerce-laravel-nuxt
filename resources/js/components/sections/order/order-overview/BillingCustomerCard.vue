@@ -45,7 +45,7 @@ export default {
                         contenteditable="true"
                         @blur="blur"
                         @keydown="keydown"
-                        >{{ order?.shipping_customer?.first_name }}</span
+                        >{{ order?.billing_customer?.first_name }}</span
                     >
                     <span
                         data-name="last_name"
@@ -53,18 +53,18 @@ export default {
                         class="d-inline-block px-1"
                         @blur="blur"
                         @keydown="keydown"
-                        >{{ order?.shipping_customer?.last_name }}</span
+                        >{{ order?.billing_customer?.last_name }}</span
                     >
                     <span
                         class="d-inline-block px-1"
-                        v-if="order?.shipping_customer?.company"
+                        v-if="order?.billing_customer?.company"
                     >
                         (<span
                             data-name="company"
                             contenteditable="true"
                             @blur="blur"
                             @keydown="keydown"
-                            >{{ order?.shipping_customer?.company }}</span
+                            >{{ order?.billing_customer?.company }}</span
                         >)
                     </span>
                 </p>
