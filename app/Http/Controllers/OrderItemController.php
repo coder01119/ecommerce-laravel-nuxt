@@ -40,7 +40,7 @@ class OrderItemController extends Controller
         $product = Product::find($validated["product_id"]);
 
         if (count($product->childrenProducts) == 0) {
-            $product_price = $product->price;
+            $product_price = !empty($product->sale_price) ? $product->sale_price : $product->price;
             if (count($product->prices)) {
                 $new_price = 0;
                 foreach ($product->prices as $price) {
