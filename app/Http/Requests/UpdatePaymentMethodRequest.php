@@ -14,12 +14,15 @@ class UpdatePaymentMethodRequest extends BaseRequest
         return [
             "name" => "",
             "slug" => "",
-            "paynl_method_id" => ""
+            "paynl_method_id" => "",
+            "cost" => "decimal:0,2|nullable"
         ];
     }
 
     public function messages(): array
     {
-        return [];
+        return [
+            "cost.decimal" => "The cost of method have to be decimal",
+        ];
     }
 }

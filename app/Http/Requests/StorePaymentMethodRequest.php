@@ -14,7 +14,8 @@ class StorePaymentMethodRequest extends BaseRequest
         return [
             "name" => "required",
             "slug" => "nullable",
-            "paynl_method_id" => "nullable"
+            "paynl_method_id" => "nullable",
+            "cost" => "decimal:0,2|nullable"
         ];
     }
 
@@ -22,6 +23,7 @@ class StorePaymentMethodRequest extends BaseRequest
     {
         return [
             "name.required" => "The payment method name is required",
+            "cost.decimal" => "The cost of method have to be decimal",
         ];
     }
 }

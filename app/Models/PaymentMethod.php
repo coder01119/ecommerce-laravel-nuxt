@@ -14,6 +14,7 @@ class PaymentMethod extends Model
     protected $fillable = [
         'name',
         'slug',
-        'paynl_method_id'
+        'paynl_method_id',
+        'cost'
     ];
 }

@@ -21,6 +21,7 @@ use App\Models\OrderItem;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\PackageItem;
+use App\Models\PaymentMethod;
 use App\Models\ShippingMethod;
 use App\Models\ShippingMethodPackingItem;
 use App\Models\WoocommerceOrder;
@@ -599,12 +600,20 @@ class OrderController extends Controller
     {
         $validated = $request->validated();
 
+        $payment_method = PaymentMethod::find($validated['payment_method_id']);
+        $validated['cost'] = !empty($payment_method->cost) && $payment_method->cost > 0 ? $payment_method->cost : 0;
+
+        $order->subtotal += $validated['cost'] - ((!empty($order->paymentMethod)) ? $order->paymentMethod->cost : 0);
+        $order->total += $validated['cost'] - ((!empty($order->paymentMethod)) ? $order->paymentMethod->cost : 0);
+
         $order->paymentMethod()->updateOrCreate(
             [
                 "order_id" => $order->id
             ],
             $validated
         );
+        
+        $order->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
@@ -619,7 +628,12 @@ class OrderController extends Controller
             ], 201);
         }
 
+        $order->subtotal -= (!empty($payment_method)) ? $payment_method->cost : 0;
+        $order->total -= (!empty($payment_method)) ? $payment_method->cost : 0;
+
         $payment_method->delete();
+
+        $order->save();
 
         return response()->json($order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]), 201);
     }
