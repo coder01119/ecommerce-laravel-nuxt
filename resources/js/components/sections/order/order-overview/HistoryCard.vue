@@ -20,20 +20,20 @@ export default {
         getOrderHistories() {
             // Create a unified schema
             this.histories = [
-                ...this.order?.emails_history?.map(email => ({
-                    type: 'email',
+                ...this.order?.emails_history?.map((email) => ({
+                    type: "email",
                     id: email.id,
                     order_id: email.order_id,
                     created_at: email.created_at,
-                    description: ` ${email.name} email sent to ${email.receiver} `
+                    description: ` ${email.name} email sent to ${email.receiver} `,
                 })),
-                ...this.order?.statuses_history?.map(status => ({
-                    type: 'status',
+                ...this.order?.statuses_history?.map((status) => ({
+                    type: "status",
                     id: status.id,
                     order_id: status.order_id,
                     created_at: status.created_at,
-                    description: `Order status changed to ${status.order_status.name}`
-                }))
+                    description: `Order status changed to ${status.order_status.name}`,
+                })),
             ];
 
             // Sort the histories by created_at
@@ -58,29 +58,33 @@ export default {
             </p>
 
             <b-list-group flush>
-                <b-list-group-item v-for="(history, index) of histories" :key="index"
-                    :variant="history?.order_status?.color" class="d-flex align-items-center border-0 ">
-                    <div class="me-3 relative ">
-                        <div class="bar-line" v-if="index !== histories.length - 1">
-
-                        </div>
+                <b-list-group-item
+                    v-for="(history, index) of histories"
+                    :key="index"
+                    :variant="history?.order_status?.color"
+                    class="d-flex align-items-center border-0"
+                >
+                    <div class="me-3 relative">
+                        <div
+                            class="bar-line"
+                            v-if="index !== histories.length - 1"
+                        ></div>
                         <div class="circle-line"></div>
                     </div>
                     <div>
                         <p class="m-0">
-                            <b>
-                                {{ formatDateYMD(history?.created_at) }}
-                                {{ formatDateHMS(history?.created_at) }}
-                            </b>
+                            <b>{{ history?.description }} </b>
                         </p>
-                        <span>{{ history?.description }}</span>
+                        <span
+                            >{{ formatDateYMD(history?.created_at) }}
+                            {{ formatDateHMS(history?.created_at) }}</span
+                        >
                     </div>
                 </b-list-group-item>
             </b-list-group>
         </b-card-body>
     </b-card>
 </template>
-
 
 <style>
 .circle-line {

@@ -278,6 +278,14 @@ trait WeFactTrait
             ];
         }
 
+        if (!empty($order->paymentMethod->cost) && $order->paymentMethod->cost > 0) {
+            $parameters['InvoiceLines'][] = [
+                "Description" => $order->paymentMethod->paymentMethod->name,
+                "PriceExcl" => $order->paymentMethod->cost / 1.21,
+                "Number" => 1
+            ];
+        }
+
         if (isset($order->coupons) && $order->coupons->count() > 0) {
             $coupon_description = "Kortingscode: '";
             foreach ($order->coupons as $coupon) {
