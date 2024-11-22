@@ -1,6 +1,7 @@
 <script>
 import api from "../../../../utils/api";
 import ShippingLogo from "../../../../../images/shipping-method.png";
+import PaymentLogo from "../../../../../images/payments-method.png";
 
 export default {
     props: {
@@ -13,6 +14,7 @@ export default {
         return {
             bundles: [],
             ShippingLogo,
+            PaymentLogo,
         };
     },
     mounted() {
@@ -61,6 +63,7 @@ export default {
                     <tbody>
                         <tr
                             v-for="item of parentItems"
+                            :key="item.id"
                             class="align-items-start"
                         >
                             <td class="w-100">
@@ -135,6 +138,7 @@ export default {
                         </tr>
                         <tr
                             v-for="bundle of order?.bundles"
+                            :key="bundle.id"
                             class="align-items-start"
                         >
                             <td class="w-100">
@@ -268,6 +272,55 @@ export default {
                                 {{
                                     formatPriceToEUR(
                                         order?.shipping_method?.tax_total
+                                    )
+                                }}
+                            </td>
+                        </tr>
+                        <tr
+                            class="align-items-start border-top"
+                            v-if="
+                                order?.payment_method &&
+                                order?.payment_method?.cost &&
+                                order?.payment_method.cost > 0
+                            "
+                        >
+                            <td class="w-100">
+                                <div
+                                    class="product-item d-flex align-items-center gap-2"
+                                >
+                                    <div
+                                        class="avatar-sm flex-shrink-0 rounded"
+                                    >
+                                        <img
+                                            :src="PaymentLogo"
+                                            alt=""
+                                            class="avatar-sm"
+                                        />
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="fs-md mb-1">
+                                            {{
+                                                order?.payment_method
+                                                    ?.payment_method?.name
+                                            }}
+                                        </h6>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-medium text-end"></td>
+                            <td class="fw-medium text-end"></td>
+                            <td class="fw-medium text-end">
+                                {{
+                                    formatPriceToEUR(
+                                        order?.payment_method?.cost
+                                    )
+                                }}
+                            </td>
+                            <td class="fw-medium text-end">
+                                {{
+                                    formatPriceToEUR(
+                                        order?.payment_method.cost -
+                                            order.payment_method?.cost / 1.21
                                     )
                                 }}
                             </td>

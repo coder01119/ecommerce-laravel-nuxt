@@ -17,7 +17,8 @@ class OrderPaymentMethod extends Model
         'order_id',
         'payment_method_id',
         'transaction_id',
-        'paid'
+        'paid',
+        'cost'
     ];
 
     protected $with = [
