@@ -156,6 +156,9 @@ class OrderController extends Controller
                     ->orWhereHas('items.product', function ($q) use ($query_string) {
                         $q->where('name', 'like', "%$query_string%");
                     })
+                    ->orWhereHas('bundles.bundle', function ($q) use ($query_string) {
+                        $q->where('full_name', 'like', "%$query_string%");
+                    })
                     ->orWhereHas('billingCustomer', function ($q) use ($query_string) {
                         $q->where('first_name', 'like', "%$query_string%")
                             ->orWhere('last_name', 'like', "%$query_string%")
