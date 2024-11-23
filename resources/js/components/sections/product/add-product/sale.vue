@@ -12,8 +12,8 @@ export default {
             categories: [],
             event: {
                 sale_price: 0,
-                sale_start: new Date(),
-                sale_end: new Date(),
+                sale_start: null,
+                sale_end: null,
             },
             submitted: false,
         };
@@ -22,8 +22,8 @@ export default {
         if (this.product) {
             this.event = {
                 sale_price: this.product?.sale_price,
-                sale_start: this.product?.sale_start,
-                sale_end: this.product?.sale_end,
+                sale_start: this.formatDateToISO(this.product?.sale_start),
+                sale_end: this.formatDateToISO(this.product?.sale_end),
             };
         } else {
             this.switchTab("information");
