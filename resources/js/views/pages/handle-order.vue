@@ -62,6 +62,9 @@ export default {
 
             this.orderBarcode.lastTime = currentTime;
 
+            const elements = document.querySelectorAll("input, button");
+            elements.forEach((el) => el.blur());
+
             if (event.key === "Enter") {
                 if (this.orderBarcode.barcode) {
                     if (
