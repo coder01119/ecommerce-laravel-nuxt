@@ -22,8 +22,12 @@ export default {
         if (this.product) {
             this.event = {
                 sale_price: this.product?.sale_price,
-                sale_start: this.formatDateToISO(this.product?.sale_start),
-                sale_end: this.formatDateToISO(this.product?.sale_end),
+                sale_start: this.product?.sale_start
+                    ? this.formatDateToISO(this.product?.sale_start)
+                    : null,
+                sale_end: this.product?.sale_end
+                    ? this.formatDateToISO(this.product?.sale_end)
+                    : null,
             };
         } else {
             this.switchTab("information");
