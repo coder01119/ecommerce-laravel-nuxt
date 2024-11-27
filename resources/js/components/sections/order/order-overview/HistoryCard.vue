@@ -1,4 +1,8 @@
 <script>
+import { toast } from "vue3-toastify";
+import api from "../../../../utils/api";
+import DeleteModal from "../../../delete_modal.vue";
+
 export default {
     props: {
         order: {
@@ -6,9 +10,17 @@ export default {
             required: true,
         },
     },
+    emits: ["getOrder"],
     data() {
         return {
             histories: [],
+            isAddingNote: false,
+            event: {
+                note: "",
+            },
+            submitted: false,
+            deleteModal: false,
+            deletingNoteId: null,
         };
     },
     watch: {
@@ -34,6 +46,14 @@ export default {
                     created_at: status.created_at,
                     description: `Order status changed to ${status.order_status.name}`,
                 })),
+                ...this.order?.notes?.map((note) => ({
+                    type: "note",
+                    id: note.id,
+                    user: note.user,
+                    order_id: note.order_id,
+                    created_at: note.created_at,
+                    description: `${note.note}`,
+                })),
             ];
 
             // Sort the histories by created_at
@@ -41,6 +61,57 @@ export default {
                 return new Date(b.created_at) - new Date(a.created_at);
             });
         },
+
+        async saveNote() {
+            this.submitted = true;
+            if (this.event.note) {
+                const data = {
+                    note: this.event.note,
+                };
+
+                // Add customer data
+                await api
+                    .post(`/orders/${this.order.id}/notes`, data)
+                    .then(async ({ data }) => {
+                        toast.success("Added note to the order successfully.");
+
+                        this.$emit("getOrder", this.order.id);
+                        this.event.note = "";
+                    })
+                    .catch((error) => {
+                        toast.success("Something has gone wrong");
+                    })
+                    .finally(() => {
+                        this.submitted = false;
+                        this.isAddingNote = false;
+                    });
+            }
+        },
+
+        async removeNote() {
+            await api
+                .delete(`/orders/notes/${this.deletingNoteId}`)
+                .then(async ({ data }) => {
+                    toast.success("Order note is deleted");
+
+                    this.$emit("getOrder", this.order.id);
+                })
+                .catch((error) => {
+                    toast.success("Something has gone wrong");
+                })
+                .finally(() => {
+                    this.deleteModal = false;
+                    this.deletingNoteId = null;
+                });
+        },
+
+        deleteModalToggle(id) {
+            this.deletingNoteId = id;
+            this.deleteModal = true;
+        },
+    },
+    components: {
+        DeleteModal,
     },
 };
 </script>
@@ -71,39 +142,58 @@ export default {
                         ></div>
                         <div class="circle-line"></div>
                     </div>
-                    <div>
-                        <p class="m-0">
-                            <b>{{ history?.description }} </b>
-                        </p>
-                        <span
-                            >{{ formatDateYMD(history?.created_at) }}
-                            {{ formatDateHMS(history?.created_at) }}</span
-                        >
+                    <div class="d-flex w-100 justify-content-between gap-2">
+                        <div>
+                            <p class="m-0">
+                                <b>{{ history?.description }} </b>
+                            </p>
+                            <span
+                                >{{ formatDateYMD(history?.created_at) }}
+                                {{ formatDateHMS(history?.created_at) }}
+                                <b v-if="history?.user">
+                                    {{ `by ${history.user.name}` }}
+                                </b></span
+                            >
+                        </div>
+                        <div v-if="history.type == 'note'">
+                            <b-link
+                                href="javascript: void(0);"
+                                class="btn btn-subtle-danger btn-icon btn-sm remove-item-btn"
+                                @click="deleteModalToggle(history.id)"
+                            >
+                                <i class="ph-trash"></i
+                            ></b-link>
+                        </div>
                     </div>
                 </b-list-group-item>
             </b-list-group>
+
+            <div class="mt-3">
+                <div v-if="isAddingNote">
+                    <b-form-textarea v-model="event.note"></b-form-textarea>
+                    <div class="d-flex mt-3 gap-3">
+                        <b-button
+                            variant="danger"
+                            @click="isAddingNote = false"
+                        >
+                            Cancel
+                        </b-button>
+                        <b-button variant="primary" @click="saveNote">
+                            Save
+                        </b-button>
+                    </div>
+                </div>
+                <b-button
+                    v-else
+                    variant="primary"
+                    class="mt-2"
+                    @click="isAddingNote = true"
+                >
+                    Add note
+                </b-button>
+            </div>
         </b-card-body>
     </b-card>
+
+    <DeleteModal :delete-data="removeNote" :delete-modal="deleteModal" />
 </template>
-
-<style>
-.circle-line {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background-color: white;
-    border: 3px solid var(--tb-vertical-menu-bg);
-    z-index: 10;
-    position: relative;
-}
-
-.bar-line {
-    width: 3px;
-    height: 100%;
-    background-color: var(--tb-vertical-menu-bg);
-    position: absolute;
-    top: 50%;
-    left: 23px;
-    z-index: 3;
-}
-</style>

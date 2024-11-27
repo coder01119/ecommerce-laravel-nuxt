@@ -230,7 +230,7 @@ export default {
                         <LabelsList :order="order" />
                     </b-col>
                     <b-col md="6">
-                        <HistoryCard :order="order" />
+                        <HistoryCard :order="order" @getOrder="getOrder" />
                     </b-col>
                 </b-row>
             </b-col>
