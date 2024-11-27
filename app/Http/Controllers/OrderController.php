@@ -249,7 +249,8 @@ class OrderController extends Controller
             [
                 "packageItems", 
                 "labels", 
-                "shipments"
+                "shipments",
+                "notes"
             ]), 201);
     }
 

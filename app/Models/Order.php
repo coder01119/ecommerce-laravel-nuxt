@@ -102,6 +102,11 @@ class Order extends Model
         return $this->hasMany(OrderStatusHistory::class, "order_id")->orderBy("created_at", "DESC");
     }
 
+    public function notes(): HasMany
+    {
+        return $this->hasMany(OrderNote::class, "order_id")->orderBy("created_at", "DESC");
+    }
+
     public function emailsHistory(): HasMany
     {
         return $this->hasMany(OrderEmailHistory::class, "order_id");

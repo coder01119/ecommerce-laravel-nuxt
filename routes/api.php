@@ -16,6 +16,7 @@ use App\Http\Controllers\LabelController;
 use App\Http\Controllers\OrderBundleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderItemController;
+use App\Http\Controllers\OrderNoteController;
 use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\PackageItemController;
 use App\Http\Controllers\PaymentMethodController;
@@ -261,6 +262,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post("{order}/bundles", "store");
             Route::put("{order}/bundles/{order_bundle}", "update");
             Route::delete("{order}/bundles/{order_bundle}", "destroy");
+        });
+
+        Route::controller(OrderNoteController::class)->group(function (){
+            Route::get("{order}/notes", "index");
+            Route::post("{order}/notes", "store");
+            Route::delete("notes/{order_note}", "destroy");
         });
     });
 
