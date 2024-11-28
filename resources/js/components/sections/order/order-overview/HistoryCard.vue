@@ -14,7 +14,6 @@ export default {
     data() {
         return {
             histories: [],
-            isAddingNote: false,
             event: {
                 note: "",
             },
@@ -83,7 +82,6 @@ export default {
                     })
                     .finally(() => {
                         this.submitted = false;
-                        this.isAddingNote = false;
                     });
             }
         },
@@ -168,29 +166,13 @@ export default {
                 </b-list-group-item>
             </b-list-group>
 
-            <div class="mt-3">
-                <div v-if="isAddingNote">
-                    <b-form-textarea v-model="event.note"></b-form-textarea>
-                    <div class="d-flex mt-3 gap-3">
-                        <b-button
-                            variant="danger"
-                            @click="isAddingNote = false"
-                        >
-                            Cancel
-                        </b-button>
-                        <b-button variant="primary" @click="saveNote">
-                            Save
-                        </b-button>
-                    </div>
+            <div class="mt-3 d-flex gap-3">
+                <b-form-textarea v-model="event.note"></b-form-textarea>
+                <div class="d-flex mt-3 gap-3">
+                    <b-button variant="primary" @click="saveNote">
+                        Save
+                    </b-button>
                 </div>
-                <b-button
-                    v-else
-                    variant="primary"
-                    class="mt-2"
-                    @click="isAddingNote = true"
-                >
-                    Add note
-                </b-button>
             </div>
         </b-card-body>
     </b-card>
