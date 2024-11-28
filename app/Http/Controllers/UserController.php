@@ -61,6 +61,10 @@ class UserController extends Controller
     {
         $validated = $request->validated();
 
+        if(!empty($validated['password'])){
+            $validated['password'] = Hash::make($validated['password']);
+        }
+
         $user->fill($validated)->save();
 
         return response()->json($user, 200);
