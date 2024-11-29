@@ -8,6 +8,7 @@ import Information from "../../components/sections/bundle/add-bundle/information
 import Products from "../../components/sections/bundle/add-bundle/products.vue";
 
 import api from "../../utils/api";
+import UpsellProducts from "../../components/sections/bundle/add-bundle/upsell_products.vue";
 
 export default {
     data() {
@@ -27,6 +28,11 @@ export default {
                     name: "Products",
                     slug: "products",
                     icon: "ph-dots-nine",
+                },
+                {
+                    name: "Upsell Products",
+                    slug: "upsell_products",
+                    icon: "ph-archive",
                 },
             ],
         };
@@ -82,6 +88,7 @@ export default {
         Tabs,
         Information,
         Products,
+        UpsellProducts,
     },
 };
 </script>
@@ -126,6 +133,12 @@ export default {
                         :bundle="bundle"
                         :setBundle="setBundle"
                         v-if="currentTab == 'products'"
+                    />
+                    <UpsellProducts
+                        :switchTab="switchTab"
+                        :bundle="bundle"
+                        :setBundle="setBundle"
+                        v-if="currentTab == 'upsell_products'"
                     />
                 </div>
             </b-col>

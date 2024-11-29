@@ -20,7 +20,8 @@ class Bundle extends Model
     ];
 
     protected $with = [
-        "products"
+        "products",
+        "upsells",
     ];
 
     protected function thumbnail(): Attribute
@@ -33,5 +34,10 @@ class Bundle extends Model
     public function products(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, "bundle_product", "bundle_id", "product_id")->withPivot("quantity");
+    }
+
+    public function upsells(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, "bundle_upsells", "bundle_id", "upsell_id");
     }
 }

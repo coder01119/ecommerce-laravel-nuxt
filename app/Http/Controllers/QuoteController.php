@@ -226,7 +226,7 @@ class QuoteController extends Controller
         $coupon_expired_at = Carbon::parse($coupon->expired_at);
 
         if (
-            !Quote::whereRelation('coupons', 'coupon_id', $coupon->id)->exists()
+            !Quote::whereRelation('coupons', 'quote_id', $quote->id)->whereRelation('coupons', 'coupon_id', $coupon->id)->exists()
             && (empty($coupon->expired_at) || $coupon_expired_at->gte($today))
         ) {
             if (empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()) {
