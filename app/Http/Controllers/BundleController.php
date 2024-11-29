@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SetBundleProductRequest;
+use App\Http\Requests\SetUpsellBundleRequest;
 use App\Http\Requests\StoreBundleRequest;
 use App\Http\Requests\UpdateBundleRequest;
 use App\Models\Bundle;
@@ -96,10 +97,29 @@ class BundleController extends Controller
         return response()->json($bundle->products()->get(), 200);
     }
 
-    // public function indexMonthStock(Request $request, Bundle $bundle)
-    // {
-    //     $orders = $this->getBundleMonthStock($bundle, $request->get("month"), $request->get("year"));
+    // Methods for Upsells
+    public function getUpsellProducts(Product $product)
+    {
+        return response()->json($product->upsells()->get(), 200);
+    }
 
-    //     return response()->json($orders, 200);
-    // }
+    public function addUpsellProduct(SetUpsellBundleRequest $request, Bundle $bundle)
+    {
+        $validated = $request->validated();
+
+        $bundle->upsells()->attach([
+            'upsell_id' => $validated['upsell_id']
+        ]);
+
+        return response()->json($bundle->upsells()->get(), 200);
+    }
+
+    public function destroyUpsellProduct(Bundle $bundle, Product $upsell)
+    {
+        $bundle->upsells()->detach([
+            'upsell_id' => $upsell->id
+        ]);
+
+        return response()->json($bundle->upsells()->get(), 200);
+    }
 }
