@@ -25,6 +25,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductPackingItemController;
 use App\Http\Controllers\ProductPriceController;
 use App\Http\Controllers\ProductReserveItemController;
+use App\Http\Controllers\QuoteBundleController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\QuoteProductController;
 use App\Http\Controllers\RequestController;
@@ -311,12 +312,23 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete("/{quote}", "destroy");
             Route::post("{quote}/publish", "publish");
             Route::post("{quote}/send-email", "sendEmail");
+
+            Route::post("{quote}/coupons/attach", "attachCoupon");
+            Route::post("{quote}/coupons/detach/{coupon}", "detachCoupon");
         });
 
         Route::controller(QuoteProductController::class)->group(function () {
             Route::post("/{quote}/items/", "store");
             Route::put("/{quote}/items/{quote_product_item}", "update");
             Route::delete("/{quote}/items/{quote_product_item}", "destroy");
+        });
+
+        Route::controller(QuoteBundleController::class)->group(function () {
+            Route::get("{quote}/bundles", "index");
+            Route::get("bundles/{quote_bundle}", "show");
+            Route::post("{quote}/bundles", "store");
+            Route::put("{quote}/bundles/{quote_bundle}", "update");
+            Route::delete("{quote}/bundles/{quote_bundle}", "destroy");
         });
     });
 

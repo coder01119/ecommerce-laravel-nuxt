@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
@@ -34,7 +35,9 @@ class Quote extends Model
 
     protected $with = [
         "products",
-        'category'
+        'category',
+        'coupons',
+        'bundles'
     ];
 
     /**
@@ -85,5 +88,15 @@ class Quote extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, "category_id");
+    }
+
+    public function coupons(): BelongsToMany
+    {
+        return $this->belongsToMany(Coupon::class, "quote_coupons");
+    }
+
+    public function bundles(): HasMany
+    {
+        return $this->hasMany(QuoteBundle::class, "quote_id");
     }
 }
