@@ -99,7 +99,7 @@ class QuoteController extends Controller
             }
         }
 
-        return response()->json($quote->load(["products"]), 201);
+        return response()->json($quote->load(["products", 'bundles', 'coupons']), 201);
     }
 
     public function publish(Quote $quote)
