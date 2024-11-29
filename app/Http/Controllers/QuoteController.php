@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AttachCouponQuoteRequest;
 use App\Http\Requests\CreateQuoteRequest;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Http\Requests\UpdateQuoteRequest;
+use App\Models\Coupon;
 use App\Models\Quote;
 use App\Services\EmailService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use PDO;
@@ -48,7 +51,6 @@ class QuoteController extends Controller
 
     public function show(Quote $quote)
     {
-        $quote->load(["products"]);
         return response()->json($quote, 201);
     }
 
@@ -212,5 +214,42 @@ class QuoteController extends Controller
         }
 
         return response()->json("Email is sent", 201);
+    }
+
+    public function attachCoupon(AttachCouponQuoteRequest $request, Quote $quote)
+    {
+        $validated = $request->validated();
+
+        $coupon = Coupon::find($validated['coupon_id']);
+
+        $today = Carbon::today();
+        $coupon_expired_at = Carbon::parse($coupon->expired_at);
+
+        if (
+            !Quote::whereRelation('coupons', 'coupon_id', $coupon->id)->exists()
+            && (empty($coupon->expired_at) || $coupon_expired_at->gte($today))
+        ) {
+            if (empty($coupon->usage_limit) || $coupon->usage_limit > $coupon->orders()->count()) {
+                $quote->coupons()->attach($coupon);
+
+                $quote->saveQuietly();
+            } else {
+                return response()->json([
+                    "message" => "The usage limit is exceeded"
+                ], 201);
+            }
+        }
+
+        return response()->json($quote->load(['coupons']), 201);
+    }
+
+    public function detachCoupon(Quote $quote, Coupon $coupon)
+    {
+        if (Quote::whereRelation('coupons', 'coupon_id', $coupon->id)->exists()) {
+            $quote->coupons()->detach($coupon);
+            $quote->saveQuietly();
+        }
+
+        return response()->json($quote->load(['coupons']), 201);
     }
 }

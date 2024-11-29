@@ -6,6 +6,8 @@ import Tabs from "../../components/sections/quote/add-quote/tabs.vue";
 import Information from "../../components/sections/quote/add-quote/Information.vue";
 import Products from "../../components/sections/quote/add-quote/Products.vue";
 import api from "../../utils/api";
+import Coupons from "../../components/sections/quote/add-quote/Coupons.vue";
+import Bundles from "../../components/sections/quote/add-quote/Bundles.vue";
 
 export default {
     data() {
@@ -30,6 +32,18 @@ export default {
                     slug: "products",
                     icon: "ph-dots-nine",
                     component: Products,
+                },
+                {
+                    name: "Bundles",
+                    slug: "bundles",
+                    icon: "ph-package",
+                    component: Bundles,
+                },
+                {
+                    name: "Coupons",
+                    slug: "coupons",
+                    icon: "ph-percent",
+                    component: Coupons,
                 },
             ],
         };
@@ -93,6 +107,8 @@ export default {
         Products,
         Information,
         Tabs,
+        Coupons,
+        Bundles,
     },
 };
 </script>
@@ -136,6 +152,20 @@ export default {
                         :setQuote="setQuote"
                         :setLoading="setLoading"
                         v-if="currentTab == 'products'"
+                    />
+                    <Bundles
+                        :switchTab="switchTab"
+                        :quote="quote"
+                        :setQuote="setQuote"
+                        :setLoading="setLoading"
+                        v-if="currentTab == 'bundles'"
+                    />
+                    <Coupons
+                        :switchTab="switchTab"
+                        :quote="quote"
+                        :setQuote="setQuote"
+                        :setLoading="setLoading"
+                        v-if="currentTab == 'coupons'"
                     />
                 </div>
             </b-col>

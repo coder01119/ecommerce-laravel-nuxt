@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderBundleRequest;
 use App\Http\Requests\UpdateOrderBundleRequest;
-use App\Http\Requests\UpdateOrderItemRequest;
 use App\Models\Bundle;
 use App\Models\Order;
 use App\Models\OrderBundle;
