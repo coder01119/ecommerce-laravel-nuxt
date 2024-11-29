@@ -217,6 +217,24 @@ export default {
                     });
             }
         },
+
+        publishQuote() {
+            this.setLoading(true);
+            api.post(`/quotes/${this.quote.id}/publish`)
+                .then(({ data }) => {
+                    toast.success("Quote published successfully!");
+                    this.setQuote({
+                        ...this.quote,
+                        is_published: 1,
+                    });
+                })
+                .catch(({ response: { data } }) => {
+                    toast.error(data.message);
+                })
+                .finally(() => {
+                    this.setLoading(false);
+                });
+        },
     },
     components: {},
 };
