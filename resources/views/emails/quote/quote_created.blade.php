@@ -108,6 +108,22 @@
                                                         </tr>
                                                     @endif
                                                 @endforeach
+
+                                                @foreach ($quote->bundles as $item)
+                                                    @if ($item->quantity > 0)
+                                                    <tr>
+                                                        <td>
+                                                            <p style="margin: 0 0 5px 0;">
+                                                                @php
+                                                                    $output = $item->quantity . 'x ';
+                                                                    $output .= $item->bundle->name;
+                                                                @endphp
+                                                                {{ $output }}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                    @endif
+                                                @endforeach
                                             </tbody>
                                         </table>
 

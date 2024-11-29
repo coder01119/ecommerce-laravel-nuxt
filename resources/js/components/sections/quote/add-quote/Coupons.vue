@@ -361,14 +361,21 @@ export default {
         </b-col>
     </b-row>
 
-    <div class="d-flex justify-content-between">
+    <div class="d-flex justify-content-end gap-2 w-100">
         <b-button
-            type="submit"
-            variant="outline-secondary"
-            v-on:click="switchTab('information')"
+            type="button"
+            variant="success"
+            class="add-btn ms-auto"
+            @click="publishQuote"
+            v-if="quote.is_published == 0"
         >
-            Back
+            Publish
         </b-button>
+        <router-link :to="`/quotes`">
+            <b-button type="button" variant="primary" class="add-btn ms-auto">
+                Go to Quotes
+            </b-button>
+        </router-link>
     </div>
     <!-- modal Show -->
     <b-modal
