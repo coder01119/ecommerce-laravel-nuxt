@@ -932,7 +932,7 @@ router.beforeEach(async (routeTo, routeFrom, next) => {
 
     if (!authRequired) return next();
 
-    const user = JSON.parse(localStorage.getItem("user"));
+    const user = JSON.parse(sessionStorage.getItem("user"));
 
     if (user) {
         if (!onlyAdmin || user.role == "admin") return next();

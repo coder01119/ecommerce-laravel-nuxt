@@ -125,7 +125,7 @@ export default {
                 autoClose: 3000,
             });
             setTimeout(() => {
-                localStorage.removeItem("user");
+                sessionStorage.removeItem("user");
                 this.$router.push({ name: "login" });
             }, 1500);
         },
@@ -464,7 +464,7 @@ export default {
     },
     computed: {},
     mounted() {
-        this.user = JSON.parse(localStorage.getItem("user"));
+        this.user = JSON.parse(sessionStorage.getItem("user"));
 
         this.flag = this.$i18n.locale;
         this.languages.forEach((item) => {

@@ -30,7 +30,7 @@ export default {
         };
     },
     beforeCreate() {
-        if (localStorage.getItem("user")) {
+        if (sessionStorage.getItem("user")) {
             this.$router.push("/");
         }
     },
@@ -49,7 +49,7 @@ export default {
                             email: data.data.email,
                             role: data.data.role,
                         };
-                        localStorage.setItem(
+                        sessionStorage.setItem(
                             "user",
                             JSON.stringify(logged_user)
                         );
