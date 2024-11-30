@@ -120,7 +120,7 @@ export default {
                             name: data.data.name,
                             email: data.data.email,
                         };
-                        localStorage.setItem(
+                        sessionStorage.setItem(
                             "user",
                             JSON.stringify(logged_user)
                         );
