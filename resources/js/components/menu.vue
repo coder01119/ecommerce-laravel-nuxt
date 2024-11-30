@@ -123,7 +123,7 @@ export default {
 
     computed: {
         isAdmin() {
-            const user = JSON.parse(sessionStorage.getItem("user"));
+            const user = JSON.parse(localStorage.getItem("user"));
 
             return user?.role == "admin";
         },
