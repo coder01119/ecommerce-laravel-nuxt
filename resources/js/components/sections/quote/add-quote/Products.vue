@@ -2,7 +2,7 @@
 import { toast } from "vue3-toastify";
 import Swal from "sweetalert2";
 import api from "../../../../utils/api";
-import ProductSelector from "../../../common/ProductSelector.vue";
+import ProductBundleSelector from "../../../common/ProductBundleSelector.vue";
 
 export default {
     props: ["switchTab", "quote", "setQuote", "setLoading"],
@@ -12,6 +12,7 @@ export default {
             date: null,
             quote_id: null,
             products: [],
+            bundles: [],
 
             submitted: false,
             itemModal: false,
@@ -20,9 +21,11 @@ export default {
 
             event: {
                 id: "",
-                product_id: "",
+                bundle_id: null,
+                product_id: null,
                 quantity: "",
                 parent_id: "",
+                type: "",
             },
 
             selectedProduct: null,
@@ -32,20 +35,34 @@ export default {
     async mounted() {
         this.quote_id = this.$route?.params?.quote_id;
         this.getProducts();
+        this.getBundles();
     },
     computed: {
         displayedPosts() {
-            return this.quote?.products;
+            return {
+                products: this.quote?.products,
+                bundles: this.quote?.bundles,
+            };
         },
         resultQuery() {
+            let result = {
+                products: this.displayedPosts.products,
+                bundles: this.displayedPosts.bundles,
+            };
+
             if (this.searchQuery) {
                 const search = this.searchQuery.toLowerCase();
-                return this.displayedPosts.filter((data) => {
-                    return data.product_id.toLowerCase().includes(search);
-                });
-            } else {
-                return this.displayedPosts;
+
+                result.products = this.displayedPosts.products.filter((data) =>
+                    data.product_id.toLowerCase().includes(search)
+                );
+
+                result.bundles = this.displayedPosts.bundles.filter((data) =>
+                    data.bundle_id.toLowerCase().includes(search)
+                );
             }
+
+            return result;
         },
         parent_items() {
             return this.quote?.products.filter((data) => {
@@ -73,6 +90,15 @@ export default {
                 .catch(({ response: { data } }) => {})
                 .finally(() => {});
         },
+        async getBundles() {
+            await api
+                .get("/bundles")
+                .then(({ data }) => {
+                    this.bundles = data;
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {});
+        },
         publishQuote() {
             this.setLoading(true);
             api.post(`/quotes/${this.quote.id}/publish`)
@@ -94,16 +120,20 @@ export default {
             if (this.dataEdit) {
                 this.submitted = true;
                 this.setLoading(true);
-                if (this.submitted && this.event.product_id) {
+                if (
+                    this.submitted &&
+                    (this.event.product_id || this.event.bundle_id)
+                ) {
                     const item = {
                         quantity: this.event.quantity,
                     };
 
-                    // Add customer data
-                    api.put(
-                        `/quotes/${this.quote.id}/items/${this.event.id}`,
-                        item
-                    )
+                    let apiUrl = `/quotes/${this.quote.id}/items/${this.event.id}`;
+                    if (this.event.type == "bundle") {
+                        apiUrl = `/quotes/${this.quote.id}/bundles/${this.event.id}`;
+                    }
+
+                    api.put(apiUrl, item)
                         .then(async ({ data }) => {
                             toast.success("Success.");
                             console.log("data", data);
@@ -145,15 +175,20 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.product_id &&
+                    (this.event.product_id || this.event.bundle_id) &&
                     this.event.quantity
                 ) {
                     const item = {
                         ...this.event,
                     };
 
+                    let apiUrl = `/quotes/${this.quote.id}/items`;
+                    if (item.bundle_id) {
+                        apiUrl = `/quotes/${this.quote.id}/bundles`;
+                    }
+
                     // Add customer data
-                    api.post(`/quotes/${this.quote.id}/items`, item)
+                    api.post(apiUrl, item)
                         .then(async ({ data }) => {
                             toast.success(
                                 "The item has been created successfully."
@@ -179,16 +214,22 @@ export default {
             }
         },
 
-        editDetails(data) {
+        editDetails(data, type = "product") {
             console.log("data", data);
             this.dataEdit = true;
             this.itemModal = true;
-            this.event = { ...data };
+            this.event = { ...data, type: type };
             this.submitted = false;
 
-            this.selectedProduct = this.products.find(
-                (product) => product.id == data.product_id
-            );
+            if (type == "bundle") {
+                this.selectedProduct = this.bundles.find(
+                    (bundle) => bundle.id == data.bundle_id
+                );
+            } else {
+                this.selectedProduct = this.products.find(
+                    (product) => product.id == data.product_id
+                );
+            }
         },
 
         toggleModal() {
@@ -197,7 +238,7 @@ export default {
             this.event = {};
             this.submitted = false;
         },
-        deleteData(item) {
+        deleteData(item, type = "product") {
             if (item.id) {
                 Swal.fire({
                     title: "Are you sure?",
@@ -211,8 +252,13 @@ export default {
                 }).then((result) => {
                     if (result.value) {
                         this.setLoading(true);
-                        // Add customer data
-                        api.delete(`/quotes/${this.quote.id}/items/${item.id}`)
+
+                        let apiUrl = `/quotes/${this.quote.id}/items/${item.id}`;
+                        if (type == "bundle") {
+                            apiUrl = `/quotes/${this.quote.id}/bundles/${item.id}`;
+                        }
+
+                        api.delete(apiUrl)
                             .then(async ({ data }) => {
                                 toast.success(
                                     "The item has been deleted successfully"
@@ -237,16 +283,25 @@ export default {
             }
             this.isShowProductSelectModal = true;
         },
-        setSelectedProduct(product) {
-            this.selectedProduct = product;
-            this.event.product_id = product.id;
+
+        setSelectedProduct(product, type) {
+            if (type == "product") {
+                this.selectedProduct = product;
+                this.event.product_id = product.id;
+                this.event.bundle_id = null;
+            } else if (type == "bundle") {
+                this.selectedProduct = product;
+                this.event.bundle_id = product.id;
+                this.event.product_id = null;
+            }
         },
+
         setShowProductSelectModal(value) {
             this.isShowProductSelectModal = value;
         },
     },
     components: {
-        ProductSelector,
+        ProductBundleSelector,
     },
 };
 </script>
@@ -308,7 +363,9 @@ export default {
                             </thead>
                             <tbody class="list">
                                 <tr
-                                    v-for="(data, index) of resultQuery"
+                                    v-for="(
+                                        data, index
+                                    ) of resultQuery.products"
                                     :key="index"
                                 >
                                     <td>
@@ -333,6 +390,45 @@ export default {
                                                 class="dropdown-item remove-item-btn"
                                                 href="javascript: void(0);"
                                                 @click="deleteData(data)"
+                                            >
+                                                <i
+                                                    class="ri-delete-bin-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr
+                                    v-for="(data, index) of resultQuery.bundles"
+                                    :key="index"
+                                >
+                                    <td>
+                                        {{ data.bundle.full_name }}
+                                    </td>
+                                    <td>
+                                        {{ data.quantity }}
+                                    </td>
+                                    <td></td>
+                                    <td>
+                                        <div class="d-flex">
+                                            <b-link
+                                                class="dropdown-item edit-item-btn"
+                                                href="javascript: void(0);"
+                                                @click="
+                                                    editDetails(data, 'bundle')
+                                                "
+                                            >
+                                                <i
+                                                    class="ri-pencil-fill align-bottom me-2 text-muted"
+                                                ></i>
+                                            </b-link>
+                                            <b-link
+                                                class="dropdown-item remove-item-btn"
+                                                href="javascript: void(0);"
+                                                @click="
+                                                    deleteData(data, 'bundle')
+                                                "
                                             >
                                                 <i
                                                     class="ri-delete-bin-fill align-bottom me-2 text-muted"
@@ -460,10 +556,11 @@ export default {
         </b-form>
     </b-modal>
 
-    <ProductSelector
+    <ProductBundleSelector
         :modalShow="isShowProductSelectModal"
         :setModalShow="setShowProductSelectModal"
         :products="products"
+        :bundles="bundles"
         :setSelectedProduct="setSelectedProduct"
     />
 </template>
