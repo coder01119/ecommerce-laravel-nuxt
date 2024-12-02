@@ -164,6 +164,22 @@
                                                     </tr>
                                                 @endforeach
 
+                                                @if (isset($order->paymentMethod))
+                                                    <tr>
+                                                        <td>
+                                                            @if (isset($order->paymentMethod->method->name))
+                                                                <p style="margin: 0;">1x
+                                                                    {{ $order->paymentMethod->method->name }}
+                                                                </p>
+                                                            @endif
+                                                        </td>
+                                                        <td style="text-align: right; width: 100px;">
+                                                            <p style="margin: 0;">€
+                                                                {{ number_format($order->paymentMethod->cost, 2, ',', '.') }}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                @endif
 
                                                 @if (isset($order->shippingMethod))
                                                     <tr>
