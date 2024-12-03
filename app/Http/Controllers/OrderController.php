@@ -17,7 +17,6 @@ use App\Models\Customer;
 use App\Models\Label;
 use App\Models\Order;
 use App\Models\OrderCoupon;
-use App\Models\OrderItem;
 use App\Models\OrderStatus;
 use App\Models\OrderStatusHistory;
 use App\Models\PackageItem;
@@ -463,6 +462,14 @@ class OrderController extends Controller
                             }
                         }
                     }
+
+                    foreach ($order->bundles as $bundle) {
+                        $bundle->total -= $bundle->subtotal * ($coupon->amount / 100);
+
+                        $order->total -= $bundle->subtotal * ($coupon->amount / 100);
+
+                        $bundle->saveQuietly();
+                    }
                 } else {
                     $order->total -= $coupon->amount;
                 }
@@ -491,6 +498,14 @@ class OrderController extends Controller
                     $order->total += $item->subtotal * ($coupon->amount / 100);
 
                     $item->saveQuietly();
+                }
+
+                foreach ($order->bundles as $bundle) {
+                    $bundle->total += $bundle->subtotal * ($coupon->amount / 100);
+
+                    $order->total += $bundle->subtotal * ($coupon->amount / 100);
+
+                    $bundle->saveQuietly();
                 }
             } else {
                 $order->total += $coupon->amount;
