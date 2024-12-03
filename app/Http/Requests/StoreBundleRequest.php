@@ -17,6 +17,7 @@ class StoreBundleRequest extends BaseRequest
             "name" => "required|string",
             "full_name" => "required|string",
             "price" => "required|decimal:0,2",
+            "extra_day_price" => "nullable|decimal:0,2",
             "thumbnail" => "file|image|nullable",
             "category_id" => "exists:categories,id|nullable",
         ];

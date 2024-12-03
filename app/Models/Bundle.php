@@ -15,6 +15,7 @@ class Bundle extends Model
         'name',
         'thumbnail',
         'price',
+        'extra_day_price',
         'full_name',
         'category_id',
     ];

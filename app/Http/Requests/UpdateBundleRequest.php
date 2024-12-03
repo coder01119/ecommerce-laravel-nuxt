@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-
 class UpdateBundleRequest extends BaseRequest
 {
     /**
@@ -17,6 +15,7 @@ class UpdateBundleRequest extends BaseRequest
             "name" => "string",
             "full_name" => "string",
             "price" => "decimal:0,2",
+            "extra_day_price" => "nullable|decimal:0,2",
             "thumbnail" => "file|image|nullable",
             "category_id" => "exists:categories,id|nullable",
         ];

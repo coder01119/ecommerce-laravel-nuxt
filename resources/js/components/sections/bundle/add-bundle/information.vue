@@ -20,6 +20,7 @@ export default {
                 name: null,
                 full_name: null,
                 price: 0,
+                extra_day_price: 0,
                 thumbnail: null,
                 category_id: null,
             },
@@ -140,6 +141,10 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+                    formData.append(
+                        "extra_day_price",
+                        this.event.extra_day_price
+                    );
 
                     if (this.event.category_id)
                         formData.append("category_id", this.event?.category_id);
@@ -190,6 +195,10 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+                    formData.append(
+                        "extra_day_price",
+                        this.event.extra_day_price
+                    );
 
                     if (this.event.category_id)
                         formData.append("category_id", this.event?.category_id);
@@ -329,6 +338,32 @@ export default {
                                                     id="bundlePrice"
                                                     placeholder="Enter price"
                                                     v-model="event.price"
+                                                ></b-form-input>
+                                                <span
+                                                    class="input-group-text"
+                                                    id="basic-addon2"
+                                                >
+                                                    €
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </b-col>
+                                    <b-col lg="6">
+                                        <div class="mt-3">
+                                            <label
+                                                for="bundlePrice"
+                                                class="form-label"
+                                            >
+                                                Extra Day Price
+                                            </label>
+                                            <div class="input-group">
+                                                <b-form-input
+                                                    type="text"
+                                                    id="bundlePrice"
+                                                    placeholder="Enter price"
+                                                    v-model="
+                                                        event.extra_day_price
+                                                    "
                                                 ></b-form-input>
                                                 <span
                                                     class="input-group-text"
