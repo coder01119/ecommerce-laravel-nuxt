@@ -167,9 +167,9 @@
                                                 @if (isset($order->paymentMethod))
                                                     <tr>
                                                         <td>
-                                                            @if (isset($order->paymentMethod->method->name))
+                                                            @if (isset($order->paymentMethod->paymentMethod->name))
                                                                 <p style="margin: 0;">1x
-                                                                    {{ $order->paymentMethod->method->name }}
+                                                                    {{ $order->paymentMethod->paymentMethod->name }}
                                                                 </p>
                                                             @endif
                                                         </td>
