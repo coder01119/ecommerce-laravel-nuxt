@@ -18,6 +18,7 @@ class Bundle extends Model
         'extra_day_price',
         'full_name',
         'category_id',
+        'is_rent'
     ];
 
     protected $with = [
