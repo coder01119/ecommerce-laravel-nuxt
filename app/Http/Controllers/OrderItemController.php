@@ -65,14 +65,16 @@ class OrderItemController extends Controller
             $order_item_final_price = $validated["quantity"] * $validated["price"];
             $order_item_subtotal = $order_item_final_price;
 
-            $date_start = new DateTime($order->date_start);
-            $date_end = new DateTime($order->date_end);
-            $days_interval = $date_start->diff($date_end);
-
-            if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
-                $order_item_subtotal += $days_interval->d * $product->extra_day_price * $validated["quantity"];
-            } else {
-                $order_item_subtotal += $days_interval->d * ($order_item_final_price / 2);
+            if($product->is_rent){
+                $date_start = new DateTime($order->date_start);
+                $date_end = new DateTime($order->date_end);
+                $days_interval = $date_start->diff($date_end);
+    
+                if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
+                    $order_item_subtotal += $days_interval->d * $product->extra_day_price * $validated["quantity"];
+                } else {
+                    $order_item_subtotal += $days_interval->d * ($order_item_final_price / 2);
+                }
             }
 
             $validated['subtotal'] = $order_item_subtotal;
@@ -133,14 +135,16 @@ class OrderItemController extends Controller
             $new_final_price = $request->get("quantity") * $order_item->price;
             $new_subtotal = $new_final_price;
 
-            $date_start = new DateTime($order->date_start);
-            $date_end = new DateTime($order->date_end);
-            $days_interval = $date_start->diff($date_end);
+            if($product->is_rent){
+                $date_start = new DateTime($order->date_start);
+                $date_end = new DateTime($order->date_end);
+                $days_interval = $date_start->diff($date_end);
 
-            if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
-                $new_subtotal += $days_interval->d * $product->extra_day_price * $request->get("quantity");
-            } else {
-                $new_subtotal += $days_interval->d * ($new_final_price / 2);
+                if (!empty($product->extra_day_price) && ($product->extra_day_price > 0)) {
+                    $new_subtotal += $days_interval->d * $product->extra_day_price * $request->get("quantity");
+                } else {
+                    $new_subtotal += $days_interval->d * ($new_final_price / 2);
+                }
             }
 
             $new_total = $new_subtotal;
