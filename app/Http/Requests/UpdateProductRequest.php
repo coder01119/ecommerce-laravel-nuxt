@@ -25,6 +25,7 @@ class UpdateProductRequest extends BaseRequest
             "description" => "",
             "thumbnail" => "file|image|nullable",
             "extra_day_price" => "decimal:0,2",
+            "is_rent" => "boolean",
             "qr_code_url" => "url|nullable",
             "packing_name" => "",
             "width" => "nullable",
@@ -53,6 +54,7 @@ class UpdateProductRequest extends BaseRequest
             "extra_day_price.decimal" => "The extra day price has to be in decimal with 2 digits after the decimal point",
             "qr_code_url.url" => "QR code should be url",
             "sort.integer" => "The sort has to be integer",
+            "is_rent.boolean" => "The type of product has to be boolean",
         ];
     }
 }

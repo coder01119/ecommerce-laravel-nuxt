@@ -35,6 +35,7 @@ class Product extends Model
         "min_order_count",
         "max_order_count",
         "sort",
+        "is_rent"
     ];
 
     protected $with = [

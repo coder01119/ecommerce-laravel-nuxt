@@ -20,6 +20,7 @@ export default {
                 name: null,
                 full_name: null,
                 price: 0,
+                is_rent: 1,
                 extra_day_price: 0,
                 thumbnail: null,
                 category_id: null,
@@ -141,6 +142,7 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+                    formData.append("is_rent", this.event.is_rent);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
@@ -195,6 +197,7 @@ export default {
                     formData.append("name", this.event.name);
                     formData.append("full_name", this.event.full_name);
                     formData.append("price", this.event.price);
+                    formData.append("is_rent", this.event.is_rent);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
@@ -349,7 +352,17 @@ export default {
                                         </div>
                                     </b-col>
                                     <b-col lg="6">
-                                        <div class="mt-3">
+                                        <div class="mt-4">
+                                            <b-form-checkbox
+                                                v-model="event.is_rent"
+                                                :value="1"
+                                                :unchecked-value="0"
+                                                :checked="event.is_rent"
+                                            >
+                                                Is it rent bundle?
+                                            </b-form-checkbox>
+                                        </div>
+                                        <div class="mt-2" v-if="event.is_rent">
                                             <label
                                                 for="bundlePrice"
                                                 class="form-label"

@@ -508,6 +508,13 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/guides" class="nav-link menu-link">
+                    <i class="ph ph-books"></i>
+                    <span data-key="t-guides">{{ $t("t-guides") }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <b-link
                     href="#sidebarSettings"
                     class="nav-link menu-link"

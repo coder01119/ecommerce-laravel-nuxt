@@ -27,6 +27,7 @@ export default {
                 description: "",
                 thumbnail: null,
                 attributes_values: [],
+                is_rent: 1,
                 extra_day_price: 0,
                 qr_code_url: null,
                 packing_name: null,
@@ -167,6 +168,7 @@ export default {
                         formData.append("qr_code_url", this.event.qr_code_url);
                     }
                     formData.append("description", this.event.description);
+                    formData.append("is_rent", this.event.is_rent);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
@@ -253,6 +255,7 @@ export default {
                         formData.append("qr_code_url", this.event.qr_code_url);
                     }
                     formData.append("packing_name", this.event.packing_name);
+                    formData.append("is_rent", this.event.is_rent);
                     formData.append(
                         "extra_day_price",
                         this.event.extra_day_price
@@ -471,20 +474,27 @@ export default {
                                         </div>
                                     </b-col>
                                     <b-col lg="6">
-                                        <div class="mb-3">
+                                        <div class="mt-4">
+                                            <b-form-checkbox
+                                                v-model="event.is_rent"
+                                                :value="1"
+                                                :unchecked-value="0"
+                                                :checked="event.is_rent"
+                                            >
+                                                Is it rent product?
+                                            </b-form-checkbox>
+                                        </div>
+                                        <div class="mt-2" v-if="event.is_rent">
                                             <label
-                                                for="productPrice"
+                                                for="bundlePrice"
                                                 class="form-label"
                                             >
                                                 Extra Day Price
-                                                <span class="text-danger">
-                                                    *
-                                                </span>
                                             </label>
                                             <div class="input-group">
                                                 <b-form-input
                                                     type="text"
-                                                    id="productPrice"
+                                                    id="bundlePrice"
                                                     placeholder="Enter price"
                                                     v-model="
                                                         event.extra_day_price

@@ -38,6 +38,14 @@ const routes = [
         component: () => import("../views/coupons/index.vue"),
     },
 
+    //Guides
+    {
+        path: "/guides",
+        name: "Guides",
+        meta: { title: "Guides", authRequire: true },
+        component: () => import("../views/pages/guides.vue"),
+    },
+
     // Settings
     {
         path: "/settings/product-categories",

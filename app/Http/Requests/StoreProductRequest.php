@@ -33,6 +33,7 @@ class StoreProductRequest extends BaseRequest
             "short_name" => "nullable",
             "min_order_count" => "integer",
             "max_order_count" => "integer",
+            "is_rent" => "required|boolean",
         ];
     }
 
@@ -47,6 +48,8 @@ class StoreProductRequest extends BaseRequest
             "sale_start.date" => "The start of sale have to be date",
             "sale_end.date" => "The end of sale have to be date",
             "extra_day_price.decimal" => "The extra day price has to be in decimal with 2 digits after the decimal point",
+            "is_rent.required" => "You forgot to choose product type",
+            "is_rent.boolean" => "The type of product has to be boolean",
             "thumbnail.file" => "Thumbnail has to be a file",
             "thumbnail.image" => "Thumbnail has to be a image",
             "qr_code_url.url" => "QR code should be url",
