@@ -13,7 +13,6 @@ class UpdateQuoteRequest extends BaseRequest
     {
         return [
             'quote_number' => 'string',
-            "category_id" => "exists:categories,id|nullable",
             "first_name" => "string",
             "last_name" => "string",
             'email' => "email",
@@ -29,7 +28,6 @@ class UpdateQuoteRequest extends BaseRequest
     {
         return [
             "quote_number.string" => "You forgot to add quote number",
-            "category_id.exists" => "The category id is not exists",
             'email.email' => "Customer`s email have a wrong format",
             "date_start.date" => "It has to be date",
             "date_end.date" => "It has to be date",
