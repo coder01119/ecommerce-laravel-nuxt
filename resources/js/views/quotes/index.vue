@@ -386,7 +386,7 @@ export default {
                                                         @click="
                                                             publishQuote(data)
                                                         "
-                                                        title="Publish"
+                                                        title="Send to customer"
                                                     >
                                                         <i
                                                             class="ri-checkbox-circle-fill"
