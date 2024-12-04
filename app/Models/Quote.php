@@ -27,7 +27,6 @@ class Quote extends Model
         "house_number",
         "date_start",
         "date_end",
-        'category_id',
         'quote_number',
         'is_published',
         'origin'
@@ -35,7 +34,6 @@ class Quote extends Model
 
     protected $with = [
         "products",
-        'category',
         'coupons',
         'bundles'
     ];
@@ -83,11 +81,6 @@ class Quote extends Model
     public function products(): HasMany
     {
         return $this->hasMany(QuoteProductItem::class, "quote_id");
-    }
-
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(Category::class, "category_id");
     }
 
     public function coupons(): BelongsToMany

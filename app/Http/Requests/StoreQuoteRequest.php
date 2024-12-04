@@ -17,7 +17,6 @@ class StoreQuoteRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "category_id" => "exists:categories,id|nullable",
             "first_name" => "required|string",
             "last_name" => "required|string",
             'email' => "required|email",
@@ -42,7 +41,6 @@ class StoreQuoteRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            "category_id.exists" => "The category id is not exists",
             "first_name.required" => "You forgot to add first name",
             "last_name.required" => "You forgot to add last name",
             "email.required" => "You forgot to add email",

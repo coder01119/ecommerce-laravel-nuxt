@@ -7,7 +7,6 @@ export default {
     data() {
         return {
             event: {
-                category_id: "",
                 quote_number: "",
                 first_name: "",
                 last_name: "",
@@ -20,7 +19,6 @@ export default {
             },
             submitted: false,
             dataEdit: false,
-            categories: [],
         };
     },
     async mounted() {
@@ -30,20 +28,10 @@ export default {
             this.event.date_start = this.event.date_start.substr(0, 10);
             this.event.date_end = this.event.date_end.substr(0, 10);
         }
-        this.getCategories();
     },
     computed: {},
     watch: {},
     methods: {
-        async getCategories() {
-            api.get(`/categories`)
-                .then(({ data }) => {
-                    this.categories = data;
-                })
-                .catch((error) => {
-                    console.error(error);
-                });
-        },
         handleSubmit() {
             if (this.dataEdit) {
                 this.submitted = true;
@@ -51,7 +39,6 @@ export default {
                     this.submitted &&
                     this.event.id &&
                     this.event.quote_number &&
-                    this.event.category_id &&
                     this.event.first_name &&
                     this.event.last_name &&
                     this.event.email &&
@@ -91,7 +78,6 @@ export default {
                 this.submitted = true;
                 if (
                     this.submitted &&
-                    this.event.category_id &&
                     this.event.first_name &&
                     this.event.last_name &&
                     this.event.email &&
@@ -179,44 +165,6 @@ export default {
                                                 type="text"
                                                 placeholder="Quote Number"
                                             ></b-form-input>
-                                        </div>
-                                    </b-col>
-                                    <b-col md="6" class="mb-3">
-                                        <label
-                                            for="category_id"
-                                            class="form-label"
-                                        >
-                                            Category *
-                                        </label>
-                                        <div>
-                                            <b-form-select
-                                                v-model="event.category_id"
-                                                :class="{
-                                                    'is-invalid':
-                                                        submitted &&
-                                                        !event.category_id,
-                                                }"
-                                                id="category_id"
-                                                name="category_id"
-                                                placeholder="Select Category"
-                                            >
-                                                <template #first>
-                                                    <b-form-select-option
-                                                        :value="null"
-                                                        disabled
-                                                    >
-                                                        Please select one
-                                                    </b-form-select-option>
-                                                </template>
-
-                                                <b-form-select-option
-                                                    v-for="category in categories"
-                                                    :key="category.id"
-                                                    :value="category.id"
-                                                >
-                                                    {{ category.name }}
-                                                </b-form-select-option>
-                                            </b-form-select>
                                         </div>
                                     </b-col>
                                 </b-row>
