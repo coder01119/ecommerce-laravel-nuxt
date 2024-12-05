@@ -76,7 +76,12 @@ export default {
                 formData.append("file", this.event.file);
                 formData.append("filename", this.event.filename);
 
-                api.post(`/guides`, formData)
+                api.post(`/guides`, formData, {
+                    headers: {
+                        // Accept: "application/json",
+                        "Content-Type": "multipart/form-data",
+                    },
+                })
                     .then(({ data }) => {
                         this.guides = data;
 
