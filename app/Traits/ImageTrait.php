@@ -21,22 +21,16 @@ trait ImageTrait
 
     public function verifyAndUploadAs(Request $request, $filename, $path, $name = "")
     {
-        try{
         if ($request->hasFile($filename)) {
             $file = $request->file($filename);
 
             if(!empty($name)){
-                Log::info("GUIDE Stroing: " . !empty($name) . " " . $name . "." . $file->getClientOriginalExtension());
                 $path = $file->storeAs($path, $name . "." . $file->getClientOriginalExtension(), 'public');
             }else{
-                Log::info("GUIDE Stroing: " . !empty($name) . " " . $file->getClientOriginalName());
                 $path = $file->storeAs($path, $file->getClientOriginalName(), 'public');
             }
             
             return $path;
-        }
-        }catch (Exception $e){
-            Log::error("GUIDE ERROR: " . $e->getMessage());
         }
 
         return null;
