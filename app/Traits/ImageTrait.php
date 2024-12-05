@@ -2,7 +2,9 @@
 
 namespace App\Traits;
 
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 trait ImageTrait
@@ -19,16 +21,20 @@ trait ImageTrait
 
     public function verifyAndUploadAs(Request $request, $filename, $path, $name = "")
     {
+        try{
         if ($request->hasFile($filename)) {
             $file = $request->file($filename);
 
             if(!empty($name)){
                 $path = $file->storeAs($path, $name . "." . $file->getClientOriginalExtension(), 'public');
             }else{
-                $path = $file->storeAs($path, $file->getClientOriginalName() . "." . $file->getClientOriginalExtension(), 'public');
+                $path = $file->storeAs($path, $file->getClientOriginalName(), 'public');
             }
             
             return $path;
+        }
+        }catch (Exception $e){
+            Log::error("GUIDE ERROR: " . $e->getMessage());
         }
 
         return null;
