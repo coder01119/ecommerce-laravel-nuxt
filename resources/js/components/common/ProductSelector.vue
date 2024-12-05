@@ -88,6 +88,20 @@ export default {
                 <div>
                     <div>{{ product.name }}</div>
                     <div>{{ formatPriceToEUR(product.price) }}</div>
+                    <div
+                        v-if="
+                            product?.sale_price &&
+                            new Date(product?.sale_start) <= new Date() &&
+                            new Date(product?.sale_end) >= new Date()
+                        "
+                        class="d-flex gap-2"
+                    >
+                        <span class="text-decoration-line-through text-muted">
+                            {{ formatPriceToEUR(product.price) }}
+                        </span>
+                        <span>{{ formatPriceToEUR(product.sale_price) }}</span>
+                    </div>
+                    <div v-else>{{ formatPriceToEUR(product.price) }}</div>
                 </div>
             </div>
         </div>

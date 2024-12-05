@@ -11,6 +11,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\IntegrationController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\OrderBundleController;
@@ -379,6 +380,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix("emails")->group(function () {
         Route::controller(EmailController::class)->group(function () {
             Route::get("{email_slug}/template", "getTemplate");
+        });
+    });
+
+    Route::prefix("guides")->group(function () {
+        Route::controller(GuideController::class)->group(function () {
+            Route::get("/", "index");
+            Route::post("/", "store");
+            Route::delete("/", "destroy");
         });
     });
 });

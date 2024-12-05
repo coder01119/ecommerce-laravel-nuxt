@@ -17,6 +17,28 @@ trait ImageTrait
         return null;
     }
 
+    public function verifyAndUploadAs(Request $request, $filename, $path, $name = "")
+    {
+        if ($request->hasFile($filename)) {
+            $file = $request->file($filename);
+
+            if(!empty($name)){
+                $path = $file->storeAs($path, $name . "." . $file->getClientOriginalExtension(), 'public');
+            }else{
+                $path = $file->storeAs($path, $file->getClientOriginalName() . "." . $file->getClientOriginalExtension(), 'public');
+            }
+            
+            return $path;
+        }
+
+        return null;
+    }
+
+    public function getAllFiles($directory, $disk = "public")
+    {
+        return Storage::disk($disk)->files($directory);
+    }
+
     public function deleteFile($filepath, $disk = "public")
     {
         if (!empty($filepath) && Storage::disk($disk)->exists($filepath)) {
