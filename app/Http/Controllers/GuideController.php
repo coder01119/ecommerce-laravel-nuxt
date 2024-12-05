@@ -29,7 +29,7 @@ class GuideController extends Controller
     }
 
     public function store(Request $request){
-        $this->verifyAndUploadAs($request, 'file', "guides", $request->get("filename"));
+        Log::info("GuideController: " . $this->verifyAndUploadAs($request, 'file', "guides", $request->get("filename")));
 
         $guides = $this->getAllFiles("guides");
 
