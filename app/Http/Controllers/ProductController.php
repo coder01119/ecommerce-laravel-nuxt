@@ -17,7 +17,6 @@ use App\Traits\ImageTrait;
 use App\Traits\InventoryTrait;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
