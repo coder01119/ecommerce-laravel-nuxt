@@ -31,6 +31,7 @@ export default {
         },
         guides: [],
         uploadingModal: false,
+        isLoading: false,
     },
     async mounted() {
         await this.getGuides();
@@ -71,6 +72,8 @@ export default {
         handleSubmit() {
             this.submitted = true;
             if (this.submitted && this.event.file) {
+                this.isLoading = true;
+
                 const formData = new FormData();
 
                 formData.append("file", this.event.file);
@@ -88,7 +91,10 @@ export default {
                         toast.success("Guide is added");
                         this.uploadingModal = false;
                     })
-                    .catch(({ response: { data, status } }) => {});
+                    .catch(({ response: { data, status } }) => {})
+                    .finally(() => {
+                        this.isLoading = false;
+                    });
             }
         },
 
@@ -140,6 +146,7 @@ export default {
     components: {
         Layout,
         PageHeader,
+        LoadingIndicator,
     },
 };
 </script>
