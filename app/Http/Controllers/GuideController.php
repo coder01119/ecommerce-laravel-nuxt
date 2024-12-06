@@ -29,22 +29,24 @@ class GuideController extends Controller
     }
 
     public function store(Request $request){
-        $this->verifyAndUploadAs($request, 'file', "guides", $request->get("filename"));
+        Log::info("GuideController: MIME TYPE " . $request->file("file")->getMimeType());
 
-        $guides = $this->getAllFiles("guides");
+        // $this->verifyAndUploadAs($request, 'file', "guides", $request->get("filename"));
 
-        $results = [];
+        // $guides = $this->getAllFiles("guides");
 
-        foreach($guides as $guide){
-            $results[] = [
-                'name' => str_replace("guides/", "", $guide),
-                'url' => asset(Storage::url("public/" . $guide)),
-                'path' => $guide,
-                'file' => base64_encode(Storage::get("public/" . $guide))
-            ];
-        }
+        // $results = [];
 
-        return response()->json($results, 200);
+        // foreach($guides as $guide){
+        //     $results[] = [
+        //         'name' => str_replace("guides/", "", $guide),
+        //         'url' => asset(Storage::url("public/" . $guide)),
+        //         'path' => $guide,
+        //         'file' => base64_encode(Storage::get("public/" . $guide))
+        //     ];
+        // }
+
+        // return response()->json($results, 200);
     }
 
     public function destroy(Request $request){
