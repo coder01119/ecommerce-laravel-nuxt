@@ -29,7 +29,7 @@ class GuideController extends Controller
     }
 
     public function store(Request $request){
-        Log::info("GuideController: MIME TYPE " . $request->file("file")->getMimeType());
+        Log::info("GuideController: MIME TYPE " . print_r($request->file("file"), true));
 
         // $this->verifyAndUploadAs($request, 'file', "guides", $request->get("filename"));
 
