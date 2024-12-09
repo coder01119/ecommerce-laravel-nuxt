@@ -128,7 +128,7 @@ class StatisticsController extends Controller
         $start = new DateTime($validated['start']);
         $end = new DateTime($validated['end']);
         $product_id = $validated['product_id'];
-        $product_type = $validated['product_id'];
+        $product_type = $validated['product_type'];
 
         $dates = [];
         $totals = [];
