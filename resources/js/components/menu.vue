@@ -515,6 +515,15 @@ export default {
             </li>
 
             <li class="nav-item">
+                <router-link to="/statistics" class="nav-link menu-link">
+                    <i class="ph ph-chart-line"></i>
+                    <span data-key="t-statistics">{{
+                        $t("t-statistics")
+                    }}</span>
+                </router-link>
+            </li>
+
+            <li class="nav-item">
                 <b-link
                     href="#sidebarSettings"
                     class="nav-link menu-link"
