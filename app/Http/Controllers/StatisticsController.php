@@ -6,6 +6,7 @@ use App\Http\Requests\GetProductVolumeRequest;
 use Carbon\Carbon;
 
 use App\Models\Order;
+use App\Models\OrderBundle;
 use App\Models\OrderItem;
 use DateTime;
 use DateTimeZone;
@@ -127,20 +128,34 @@ class StatisticsController extends Controller
         $start = new DateTime($validated['start']);
         $end = new DateTime($validated['end']);
         $product_id = $validated['product_id'];
+        $product_type = $validated['product_id'];
 
         $dates = [];
         $totals = [];
 
         $current_date = $start;
-        while ($current_date <= $end) {
-            $totals[] = intval(OrderItem::whereDate("created_at", $current_date)
-                ->where("product_id", $product_id)
-                ->sum("quantity"));
-                
-            $dates[] = $current_date->format('Y-m-d');
-
-            $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
-            $current_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
+        if($product_type == "bundle"){
+            while ($current_date <= $end) {
+                $totals[] = intval(OrderBundle::whereDate("created_at", $current_date)
+                    ->where("bundle_id", $product_id)
+                    ->sum("quantity"));
+                    
+                $dates[] = $current_date->format('Y-m-d');
+    
+                $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
+                $current_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
+            }
+        }else{
+            while ($current_date <= $end) {
+                $totals[] = intval(OrderItem::whereDate("created_at", $current_date)
+                    ->where("product_id", $product_id)
+                    ->sum("quantity"));
+                    
+                $dates[] = $current_date->format('Y-m-d');
+    
+                $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
+                $current_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
+            }
         }
 
         return response()->json([
