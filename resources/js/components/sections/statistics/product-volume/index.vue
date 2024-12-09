@@ -224,7 +224,7 @@ export default {
                             ></flat-pickr>
                         </div>
                         <div
-                            class="flex justify-content-start align-items-center py-2 px-4 border rounded"
+                            class="flex justify-content-start py-2 px-4 border rounded"
                             @click="openProductSelectModal"
                         >
                             <div

@@ -7,7 +7,7 @@ import api from "../../../../utils/api";
 import { ordersChart } from "./chartsData";
 
 export default {
-    props: ["product", "setProduct"],
+    props: ["product", "setProduct", "showTitle"],
     data() {
         return {
             ordersChart: ordersChart,
@@ -163,8 +163,11 @@ export default {
 <template>
     <b-row>
         <b-col lg="12">
-            <b-card no-body>
-                <b-card-body class="pb-0 mb-lg-n4">
+            <b-card>
+                <b-card-title class="mb-4 flex-grow-1" v-if="showTitle">
+                    Orders Statistics
+                </b-card-title>
+                <div>
                     <div
                         class="d-flex z-1 align-items-center gap-4 position-relative"
                     >
@@ -196,8 +199,6 @@ export default {
                             </b-form-radio>
                         </div>
                     </div>
-                </b-card-body>
-                <b-card-body class="py-4">
                     <apexchart
                         class="apex-charts"
                         v-if="showOption == 'count'"
@@ -214,7 +215,7 @@ export default {
                         :series="series"
                         :options="ordersChart.chartOptions"
                     ></apexchart>
-                </b-card-body>
+                </div>
             </b-card>
         </b-col>
     </b-row>
