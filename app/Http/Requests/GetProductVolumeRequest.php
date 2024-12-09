@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
+
 class GetProductVolumeRequest extends BaseRequest
 {
     /**
@@ -14,7 +16,8 @@ class GetProductVolumeRequest extends BaseRequest
         return [
             "start" => "required|date",
             "end" => "required|date",
-            "product_id" => "required|exists:products,id"
+            "product_id" => "required",
+            "product_type" => ["required", Rule::in(['product', 'bundle'])]
         ];
     }
 

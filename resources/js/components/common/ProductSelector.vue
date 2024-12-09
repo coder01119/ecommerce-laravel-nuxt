@@ -87,7 +87,6 @@ export default {
                 </div>
                 <div>
                     <div>{{ product.name }}</div>
-                    <div>{{ formatPriceToEUR(product.price) }}</div>
                     <div
                         v-if="
                             product?.sale_price &&

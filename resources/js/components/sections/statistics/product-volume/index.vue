@@ -5,7 +5,7 @@ import "flatpickr/dist/flatpickr.css";
 import api from "../../../../utils/api";
 
 import { productChart } from "./chartsData";
-import ProductSelector from "../../../common/ProductSelector.vue";
+import ProductBundleSelector from "../../../common/ProductBundleSelector.vue";
 
 export default {
     props: ["product", "setProduct"],
@@ -14,6 +14,7 @@ export default {
             productChart: productChart,
             productId: null,
             products: [],
+            bundles: [],
             date: this.getDateRange(new Date()),
             config: {
                 mode: "range",
@@ -29,11 +30,15 @@ export default {
             dates: null,
             isShowProductSelectModal: false,
             isLoading: false,
-            selectedProduct: null,
+            selectedProduct: {
+                product: null,
+                type: "product",
+            },
         };
     },
     async mounted() {
         await this.getProducts();
+        await this.getBundles();
     },
     watch: {
         async date() {
@@ -51,13 +56,30 @@ export default {
     methods: {
         async getProducts() {
             await api
-                .get(`/products`)
+                .get(`/products`, {
+                    params: {
+                        only_child: true,
+                    },
+                })
                 .then(({ data }) => {
                     this.products = data;
 
-                    if (!this.selectedProduct) {
-                        this.selectedProduct = data[0];
+                    if (!this.selectedProduct.product) {
+                        this.selectedProduct = {
+                            product: data[0],
+                            type: "product",
+                        };
                     }
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
+        },
+        async getBundles() {
+            await api
+                .get(`/bundles`)
+                .then(({ data }) => {
+                    this.bundles = data;
                 })
                 .catch((error) => {
                     console.error(error);
@@ -87,7 +109,8 @@ export default {
             const req = {
                 start: dateData.start,
                 end: dateData.end,
-                product_id: this.selectedProduct?.id,
+                product_id: this.selectedProduct.product?.id,
+                product_type: this.selectedProduct.type,
             };
 
             this.isLoading = true;
@@ -164,8 +187,11 @@ export default {
             this.isShowProductSelectModal = true;
         },
 
-        setSelectedProduct(product) {
-            this.selectedProduct = product;
+        setSelectedProduct(product, type) {
+            this.selectedProduct = {
+                product,
+                type,
+            };
         },
 
         setShowProductSelectModal(value) {
@@ -174,7 +200,7 @@ export default {
     },
     components: {
         flatPickr,
-        ProductSelector,
+        ProductBundleSelector,
     },
 };
 </script>
@@ -198,16 +224,16 @@ export default {
                             ></flat-pickr>
                         </div>
                         <div
-                            class="product-selector flex justify-content-start align-items-center py-2 px-4 border rounded"
+                            class="flex justify-content-start align-items-center py-2 px-4 border rounded"
                             @click="openProductSelectModal"
                         >
                             <div
                                 class="flex justify-content-start align-items-center gap-4"
-                                v-if="selectedProduct"
+                                v-if="selectedProduct.product"
                             >
                                 <div>
                                     <p class="m-0 text-center">
-                                        {{ selectedProduct?.name }}
+                                        {{ selectedProduct.product?.name }}
                                     </p>
                                 </div>
                             </div>
@@ -226,10 +252,11 @@ export default {
         </b-col>
     </b-row>
 
-    <ProductSelector
+    <ProductBundleSelector
         :modalShow="isShowProductSelectModal"
         :setModalShow="setShowProductSelectModal"
         :products="products"
+        :bundles="bundles"
         :setSelectedProduct="setSelectedProduct"
     />
 </template>

@@ -22,9 +22,17 @@ class ProductController extends Controller
 {
     use ImageTrait, InventoryTrait;
 
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::all();
+        $products = Product::where($request->except([
+            'only_child',
+        ]));
+
+        if ($request->exists('only_child') && $request->input('only_child')) {
+            $products = $products->doesntHave("childrenProducts");
+        }
+
+        $products = $products->get();
 
         return response()->json($products, 201);
     }
