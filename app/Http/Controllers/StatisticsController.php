@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\GetProductVolumeRequest;
 use Carbon\Carbon;
 
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\Product;
-use App\Models\ShippingMethod;
+use DateTime;
+use DateTimeZone;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class StatisticsController extends Controller
 {
@@ -116,5 +118,34 @@ class StatisticsController extends Controller
         return response()->json(
             $popularProducts
         );
+    }
+
+    public function indexProductVolume(GetProductVolumeRequest $request)
+    {
+        $validated = $request->validated();
+
+        $start = new DateTime($validated['start']);
+        $end = new DateTime($validated['end']);
+        $product_id = $validated['product_id'];
+
+        $dates = [];
+        $totals = [];
+
+        $current_date = $start;
+        while ($current_date <= $end) {
+            $totals[] = intval(OrderItem::whereDate("created_at", $current_date)
+                ->where("product_id", $product_id)
+                ->sum("quantity"));
+                
+            $dates[] = $current_date->format('Y-m-d');
+
+            $current_date = new DateTime($current_date->format('Y-m-d') . ' +1 day');
+            $current_date->setTimezone(new DateTimeZone('UTC')); // Set timezone explicitly
+        }
+
+        return response()->json([
+            "dates" => $dates,
+            "counts" => $totals
+        ]);
     }
 }

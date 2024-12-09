@@ -83,7 +83,7 @@ export default {
                 </div>
             </div>
         </b-card-header>
-        <b-card-body class="px-0">
+        <b-card-body>
             <SimpleBar class="px-3" style="max-height: 333px">
                 <div class="vstack gap-2">
                     <div
