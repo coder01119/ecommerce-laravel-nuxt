@@ -146,7 +146,6 @@ export default {
     components: {
         Layout,
         PageHeader,
-        LoadingIndicator,
     },
 };
 </script>
