@@ -12,6 +12,7 @@ import axios from "axios";
 import { usePrintersStore } from "../../store/printers";
 import PackingItemsList from "../../components/sections/handle-order/PackingItemsList.vue";
 import PickupPointModal from "../../components/sections/pickup-point-map/pickup-point-modal.vue";
+import Swal from "sweetalert2";
 
 export default {
     data: {
@@ -62,7 +63,7 @@ export default {
 
             this.orderBarcode.lastTime = currentTime;
 
-            const elements = document.querySelectorAll("input, button");
+            const elements = document.querySelectorAll("button");
             elements.forEach((el) => el.blur());
 
             if (event.key === "Enter") {
@@ -212,45 +213,59 @@ export default {
         },
 
         async printLabel(is_return = false) {
-            this.isLoading = true;
+            Swal.fire({
+                title: "Do you really wanne print, there is already a label printed",
+                text: "",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#34c38f",
+                cancelButtonColor: "#f46a6a",
+                cancelButtonText: "Annuleren",
+                confirmButton: "me-2",
+                confirmButtonText: " Ja",
+            }).then(async (result) => {
+                if (result.value) {
+                    this.isLoading = true;
 
-            if (!this.printersStore.hasDefaultPrinter()) {
-                await this.printersStore.getPrinters();
-            }
-
-            let url = `${window.location.protocol}//${
-                window.location.host
-            }/api/orders/${
-                this.order.id
-            }/print-shipment?is_return=${+is_return}&count_labels=${
-                this.print.countLabels
-            }`;
-
-            await axios.post("http://127.0.0.1:1337/print", null, {
-                params: {
-                    url,
-                    printer: this.printersStore.defaultPrinter,
-                },
-                headers: {
-                    Authorization: `Bearer ${this.api_key}`,
-                },
-            });
-
-            await api
-                .get(`/orders/${this.order.id}/`)
-                .then(({ data }) => {
-                    this.order = data;
-
-                    if (this.order?.shipping_method?.data) {
-                        this.order.shipping_method.data = JSON.parse(
-                            this.order?.shipping_method?.data
-                        );
+                    if (!this.printersStore.hasDefaultPrinter()) {
+                        await this.printersStore.getPrinters();
                     }
-                })
-                .catch(({ response: { data } }) => {})
-                .finally(() => {
-                    this.isLoading = false;
-                });
+
+                    let url = `${window.location.protocol}//${
+                        window.location.host
+                    }/api/orders/${
+                        this.order.id
+                    }/print-shipment?is_return=${+is_return}&count_labels=${
+                        this.print.countLabels
+                    }`;
+
+                    await axios.post("http://127.0.0.1:1337/print", null, {
+                        params: {
+                            url,
+                            printer: this.printersStore.defaultPrinter,
+                        },
+                        headers: {
+                            Authorization: `Bearer ${this.api_key}`,
+                        },
+                    });
+
+                    await api
+                        .get(`/orders/${this.order.id}/`)
+                        .then(({ data }) => {
+                            this.order = data;
+
+                            if (this.order?.shipping_method?.data) {
+                                this.order.shipping_method.data = JSON.parse(
+                                    this.order?.shipping_method?.data
+                                );
+                            }
+                        })
+                        .catch(({ response: { data } }) => {})
+                        .finally(() => {
+                            this.isLoading = false;
+                        });
+                }
+            });
         },
         async downloadLabels(shipment_id) {
             this.isLoading = true;
