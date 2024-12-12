@@ -211,8 +211,62 @@ export default {
                     this.isLoading = false;
                 });
         },
+        async sendLabelApi(is_return) {
+            this.isLoading = true;
 
+            if (!this.printersStore.hasDefaultPrinter()) {
+                await this.printersStore.getPrinters();
+            }
+
+            let url = `${window.location.protocol}//${
+                window.location.host
+            }/api/orders/${
+                this.order.id
+            }/print-shipment?is_return=${+is_return}&count_labels=${
+                this.print.countLabels
+            }`;
+
+            await axios.post("http://127.0.0.1:1337/print", null, {
+                params: {
+                    url,
+                    printer: this.printersStore.defaultPrinter,
+                },
+                headers: {
+                    Authorization: `Bearer ${this.api_key}`,
+                },
+            });
+
+            await api
+                .get(`/orders/${this.order.id}/`)
+                .then(({ data }) => {
+                    this.order = data;
+
+                    if (this.order?.shipping_method?.data) {
+                        this.order.shipping_method.data = JSON.parse(
+                            this.order?.shipping_method?.data
+                        );
+                    }
+                })
+                .catch(({ response: { data } }) => {})
+                .finally(() => {
+                    this.isLoading = false;
+                });
+        },
         async printLabel(is_return = false) {
+            if (
+                is_return &&
+                this.order.shipments.find((el) => el.is_return) == null
+            ) {
+                this.sendLabelApi(is_return);
+                return true;
+            } else if (
+                !is_return &&
+                this.order.shipments.find((el) => !el.is_return) == null
+            ) {
+                this.sendLabelApi(is_return);
+                return true;
+            }
+
             Swal.fire({
                 title: "Do you really wanne print, there is already a label printed",
                 text: "",
@@ -225,45 +279,7 @@ export default {
                 confirmButtonText: " Ja",
             }).then(async (result) => {
                 if (result.value) {
-                    this.isLoading = true;
-
-                    if (!this.printersStore.hasDefaultPrinter()) {
-                        await this.printersStore.getPrinters();
-                    }
-
-                    let url = `${window.location.protocol}//${
-                        window.location.host
-                    }/api/orders/${
-                        this.order.id
-                    }/print-shipment?is_return=${+is_return}&count_labels=${
-                        this.print.countLabels
-                    }`;
-
-                    await axios.post("http://127.0.0.1:1337/print", null, {
-                        params: {
-                            url,
-                            printer: this.printersStore.defaultPrinter,
-                        },
-                        headers: {
-                            Authorization: `Bearer ${this.api_key}`,
-                        },
-                    });
-
-                    await api
-                        .get(`/orders/${this.order.id}/`)
-                        .then(({ data }) => {
-                            this.order = data;
-
-                            if (this.order?.shipping_method?.data) {
-                                this.order.shipping_method.data = JSON.parse(
-                                    this.order?.shipping_method?.data
-                                );
-                            }
-                        })
-                        .catch(({ response: { data } }) => {})
-                        .finally(() => {
-                            this.isLoading = false;
-                        });
+                    this.sendLabelApi(is_return);
                 }
             });
         },
@@ -471,8 +487,12 @@ export default {
                 <div
                     v-if="
                         Object.keys(order).length &&
-                        order.shipping_method?.data &&
-                        order.shipping_method?.data?.sjoeff_pickup_point
+                        (order.shipping_method?.method.service_code ==
+                            'transmission' ||
+                            (order.shipping_method?.method.service_code ==
+                                'postnl-3533' &&
+                                order.shipping_method?.data
+                                    ?.sjoeff_pickup_point))
                     "
                     class="h-100"
                 >
