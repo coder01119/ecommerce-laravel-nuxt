@@ -164,7 +164,7 @@
                                                     </tr>
                                                 @endforeach
 
-                                                @if (isset($order->paymentMethod))
+                                                @if (isset($order->paymentMethod->cost) && $order->paymentMethod->cost > 0)
                                                     <tr>
                                                         <td>
                                                             @if (isset($order->paymentMethod->paymentMethod->name))
