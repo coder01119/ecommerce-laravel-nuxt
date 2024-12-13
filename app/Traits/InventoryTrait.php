@@ -33,13 +33,13 @@ trait InventoryTrait
 
         foreach ($orders as $order) {
             $order_item = $order->items->where('product_id', $product->id)->first();
-            $shippingMethod = $order->shippingMethod->method;
+            $shippingMethod = !empty($order->shippingMethod) ? $order->shippingMethod->method : null;
 
             $order_date_start = new Carbon($order->date_start);
-            $order_date_start->modify("-" . $shippingMethod->admin_amount_days_before . " day");
+            $order_date_start->modify("-" . (!empty($shippingMethod) ? $shippingMethod->admin_amount_days_before : 1) . " day");
 
             $order_date_end = new Carbon($order->date_end);
-            $order_date_end->modify("+" . $shippingMethod->admin_amount_days_after . " day");
+            $order_date_end->modify("+" . (!empty($shippingMethod) ? $shippingMethod->admin_amount_days_after : 1) . " day");
 
             if ($order_date_start->format("N") == 7) {
                 $order_date_start->modify("-1 day");
@@ -78,13 +78,13 @@ trait InventoryTrait
                 foreach ($bundle_products as $bundle_product) {
                     if ($bundle_product->id == $product->id) {
                         Log::info($bundle_product);
-                        $shippingMethod = $order->shippingMethod->method;
+                        $shippingMethod = !empty($order->shippingMethod) ? $order->shippingMethod->method : null;
 
                         $order_date_start = new Carbon($order->date_start);
-                        $order_date_start->modify("-" . $shippingMethod->admin_amount_days_before . " day");
+                        $order_date_start->modify("-" . (!empty($shippingMethod) ? $shippingMethod->admin_amount_days_before : 1) . " day");
 
                         $order_date_end = new Carbon($order->date_end);
-                        $order_date_end->modify("+" . $shippingMethod->admin_amount_days_after . " day");
+                        $order_date_end->modify("+" . (!empty($shippingMethod) ? $shippingMethod->admin_amount_days_after : 1) . " day");
 
                         if ($order_date_start->format("N") == 7) {
                             $order_date_start->modify("-1 day");

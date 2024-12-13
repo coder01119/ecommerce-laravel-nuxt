@@ -257,12 +257,15 @@ export default {
                     title: `#${order.order_number}-${order.billing_customer.first_name} ${order.billing_customer.last_name}`,
                     start: this.calculateDiffDate(
                         order?.date_start,
-                        -order?.shipping_method?.method
-                            ?.admin_amount_days_before
+                        -(
+                            order?.shipping_method?.method
+                                ?.admin_amount_days_before || 1
+                        )
                     ),
                     end: this.calculateDiffDate(
                         order?.date_end,
-                        order?.shipping_method?.method?.admin_amount_days_after
+                        order?.shipping_method?.method
+                            ?.admin_amount_days_after || 1
                     ),
                     backgroundColor: order.status.color + "E0",
                     textColor: "black",
@@ -374,10 +377,6 @@ export default {
 
             // If Sunday, add 1 day, because Sunday is not a working day
             if (updatedDate.getDay() === 0) {
-                updatedDate.setDate(updatedDate.getDate() + 1);
-            }
-
-            if (diff > 0) {
                 updatedDate.setDate(updatedDate.getDate() + 1);
             }
 
