@@ -16,7 +16,7 @@ class ShippingMethodController extends Controller
 
     public function index()
     {
-        return response()->json(ShippingMethod::where("service_code", "!=", "transmission")->get(), 201);
+        return response()->json(ShippingMethod::where("service_code", "!=", "transmission")->orWhereNull("service_code")->get(), 201);
     }
 
     public function show(ShippingMethod $shipping_method)
