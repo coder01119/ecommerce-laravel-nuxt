@@ -1144,17 +1144,21 @@ class OrderController extends Controller
         $validated = $request->validated();
 
         try {
-            $boekuwzending = resolve("boekuwzending");
+            if($order->shippingMethod->method->service_code == "transmission"){
+                $shipment_service = resolve("transmission");
+            }else{
+                $shipment_service = resolve("boekuwzending");
+            }
 
             $shipment = null;
 
             if($validated['is_return']){
-                $shipment = $boekuwzending->createReturnShipment($order, $validated['count_labels']);
+                $shipment = $shipment_service->createReturnShipment($order, $validated['count_labels']);
             }else{
-                $shipment = $boekuwzending->createShipment($order, $validated['count_labels']);
+                $shipment = $shipment_service->createShipment($order, $validated['count_labels']);
             }
 
-            if(!empty($shipment)){
+            if(!empty($shipment) && $order->shippingMethod->method->service_code != "transmission"){
                 foreach ($shipment->getLabels() as $label) {
                     $lbl = Label::all()->where("waybill", $label->getWaybill())->first();
 
@@ -1168,7 +1172,7 @@ class OrderController extends Controller
 
             $status = OrderStatus::all()->where("slug", "onderweg")->first();
 
-            if( $status ){
+            if( $status && $order->shippingMethod->method->service_code != "transmission" ){
                 OrderStatusHistory::create([
                     "order_id" => $order->id,
                     "status_id" =>  $status->id
@@ -1181,6 +1185,10 @@ class OrderController extends Controller
            
         } catch (Exception $e) {
             Log::error("Error creating Boekuwzending Shipment: " . $e->getMessage());
+        }
+
+        if($order->shippingMethod->method->service_code == "transmission"){
+            return base64_decode($shipment->labels->label_content);
         }
 
         return base64_decode($shipment->getLabelPdfData());
