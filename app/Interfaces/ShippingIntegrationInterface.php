@@ -14,14 +14,14 @@ interface ShippingIntegrationInterface{
      * @param Package $package
      * @return Package
      */
-    public function createShipment(Order $order, int $counts_label): Shipment;
+    public function createShipment(Order $order, int $counts_label);
 
     /**
      * Create new return shipment.
      * @param Package $package
      * @return Package
      */
-    public function createReturnShipment(Order $order, int $counts_label): Shipment;
+    public function createReturnShipment(Order $order, int $counts_label);
 
     /**
      * Delete package.
