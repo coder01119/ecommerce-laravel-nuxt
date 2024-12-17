@@ -171,14 +171,16 @@ export default {
                             </div>
                             <div>
                                 <p class="m-0">
-                                    <b>
-                                        {{ formatDateYMD(status?.created_at) }}
-                                        {{ formatDateHMS(status?.created_at) }}
+                                    <b
+                                        >{{ getStatusName(status.status_id) }}
                                     </b>
                                 </p>
-                                <span>{{
-                                    getStatusName(status.status_id)
-                                }}</span>
+                                <span
+                                    >{{ formatDateYMD(status?.created_at) }}
+                                    {{
+                                        formatDateHMS(status?.created_at)
+                                    }}</span
+                                >
                             </div>
                         </b-list-group-item>
                     </b-list-group>
