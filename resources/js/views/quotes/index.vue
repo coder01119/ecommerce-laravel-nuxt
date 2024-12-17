@@ -333,14 +333,9 @@ export default {
                                                     class="p-0 m-0"
                                                     v-if="bundle.quantity > 0"
                                                 >
-                                                    <router-link
-                                                        :to="`/product/${bundle.id}/view`"
-                                                    >
-                                                        {{
-                                                            bundle.bundle
-                                                                .full_name
-                                                        }}
-                                                    </router-link>
+                                                    {{
+                                                        bundle.bundle.full_name
+                                                    }}
                                                     x
                                                     <small>
                                                         {{ bundle.quantity }}
