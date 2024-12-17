@@ -231,7 +231,7 @@ export default {
                                         <th>Email</th>
                                         <!-- <th>House Number</th>
                                         <th>Zip Code</th> -->
-                                        <th>phone</th>
+                                        <th>Phone</th>
                                         <th>Products</th>
                                         <th>Origin</th>
                                         <th scope="col">Actie</th>
@@ -306,6 +306,7 @@ export default {
                                         <td class="products">
                                             <div
                                                 v-for="product of data.products"
+                                                :key="product.id"
                                             >
                                                 <p
                                                     class="p-0 m-0"
@@ -321,6 +322,28 @@ export default {
                                                     x
                                                     <small>
                                                         {{ product.quantity }}
+                                                    </small>
+                                                </p>
+                                            </div>
+                                            <div
+                                                v-for="bundle of data.bundles"
+                                                :key="bundle.id"
+                                            >
+                                                <p
+                                                    class="p-0 m-0"
+                                                    v-if="bundle.quantity > 0"
+                                                >
+                                                    <router-link
+                                                        :to="`/product/${bundle.id}/view`"
+                                                    >
+                                                        {{
+                                                            bundle.bundle
+                                                                .full_name
+                                                        }}
+                                                    </router-link>
+                                                    x
+                                                    <small>
+                                                        {{ bundle.quantity }}
                                                     </small>
                                                 </p>
                                             </div>
