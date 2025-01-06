@@ -54,6 +54,13 @@ export default {
         if (this.product) {
             this.dataEdit = true;
             this.event = this.product;
+
+            if (
+                this.event.packing_name == null ||
+                this.event.packing_name == "null"
+            ) {
+                this.event.packing_name = this.event.name;
+            }
         }
     },
     setup() {
