@@ -33,8 +33,8 @@ class OrderObserver
 
                 try {
                     $emailService = new EmailService();
-                    $emailService->sendOrderEmail($order, "order-created");
-                    $emailService->sendOrderEmail($order, "order-created-admin");
+                    // $emailService->sendOrderEmail($order, "order-created");
+                    // $emailService->sendOrderEmail($order, "order-created-admin");
 
                     // Verwerken
                     if ($order->shippingMethod->method->id == 2) {
@@ -67,7 +67,7 @@ class OrderObserver
 
         try {
             if (
-                $order->is_published && $order->isDirty('is_published')
+                $order->is_published && ($order->isDirty('is_published'))
             ) {
                 Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
                 $this->syncInvoice($order);
@@ -75,23 +75,6 @@ class OrderObserver
         } catch (\Throwable $th) {
             //throw $th;
             Log::error("OrderObsever- Error updating WeFact: " . $th->getMessage());
-        }
-
-        try {
-            $woocommerce = resolve("woocommerce");
-            if ($woocommerce->getEnabled() == true && $order->woocommerceOrder()->exists()) {
-                $woocommerce_order = $order->woocommerceOrder()->first();
-
-                $woocommerce_data = array(
-                    "date_start" => $order->date_start,
-                    "date_end" => $order->date_end,
-                    "order_note" => $order->order_note
-                );
-
-                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id, $woocommerce_data, 'POST');
-            }
-        } catch (Exception $e) {
-            Log::error("OrderObsever- Error updating WooCommerce Order: " . $e->getMessage());
         }
     }
 
