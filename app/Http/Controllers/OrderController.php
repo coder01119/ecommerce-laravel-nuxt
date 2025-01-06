@@ -855,7 +855,7 @@ class OrderController extends Controller
         Log::info("Sending order email" . $template . " " . json_encode($order));
 
         $emailService = new EmailService();
-        $emailService->sendOrderEmail($order, $template);
+        $emailService->sendForceOrderEmail($order, $template);
     }
     
     public function missPackageItems(Order $order, Request $request){
