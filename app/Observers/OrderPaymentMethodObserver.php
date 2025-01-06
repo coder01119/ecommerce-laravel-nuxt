@@ -51,18 +51,18 @@ class OrderPaymentMethodObserver
             Log::error("OrderPaymentMethodObserver- Error syncing Invoice: " . $th->getMessage());
         }
 
-        $woocommerce = resolve("woocommerce");
-        if ($woocommerce->getEnabled()) {
+        try {
             $order = $orderPaymentMethod->order()->first();
-            if ($order->woocommerceOrder()->exists()) {
-                $woocommerce_order = $order->woocommerceOrder()->first();
-
-                $woocommerce_data = array(
-                    "payment" => $orderPaymentMethod,
-                );
-
-                $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/payment", $woocommerce_data, 'POST');
+            
+            if (
+                $order->is_published && $orderPaymentMethod->isDirty('payment_method_id')
+            ) {
+                Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
+                $this->syncInvoice($order);
             }
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error("OrderObsever- Error updating WeFact: " . $th->getMessage());
         }
     }
 }

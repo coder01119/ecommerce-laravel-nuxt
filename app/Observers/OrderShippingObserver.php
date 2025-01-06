@@ -30,34 +30,18 @@ class OrderShippingObserver
      */
     public function updated(OrderShipping $orderShipping): void
     {
-        // try {
-        //     $order = $orderShipping->order()->first();
-        //     if ($order->is_published) {
-        //         Log::info("OrderShipping updated: " . $orderShipping->id . " - " . json_encode($orderShipping));
-        //         $this->syncInvoice($orderShipping->order()->first());
-        //     }
-        // } catch (\Throwable $th) {
-        //     Log::error("OrderShippingObserver- Error syncing Invoice: " . $th->getMessage());
-        // }
-
         try {
-            $woocommerce = resolve("woocommerce");
-
-            if ($woocommerce->getEnabled()) {
-                $order = $orderShipping->order()->first();
-                if ($order->woocommerceOrder()->exists()) {
-                    $woocommerce_order = $order->woocommerceOrder()->first();
-                    $woocommerce = resolve("woocommerce");
-
-                    $woocommerce_data = array(
-                        "shipping" => $orderShipping->load("method"),
-                    );
-
-                    $woocommerce->sendRequest("huurbijdaniek-orders/" . $woocommerce_order->woocommerce_order_id . "/shipping", $woocommerce_data, 'POST');
-                }
+            $order = $orderShipping->order()->first();
+            
+            if (
+                $order->is_published && $orderShipping->isDirty('shipping_method_id')
+            ) {
+                Log::info("Order Updated For WeFact: " . $order->id . " - " . json_encode($order));
+                $this->syncInvoice($order);
             }
         } catch (\Throwable $th) {
-            Log::error("OrderShippingObserver- Error updating WooCommerce Order: " . $th->getMessage());
+            //throw $th;
+            Log::error("OrderObsever- Error updating WeFact: " . $th->getMessage());
         }
     }
 }
