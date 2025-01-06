@@ -33,8 +33,6 @@ class OrderObserver
 
                 try {
                     $emailService = new EmailService();
-                    // $emailService->sendOrderEmail($order, "order-created");
-                    // $emailService->sendOrderEmail($order, "order-created-admin");
 
                     // Verwerken
                     if ($order->shippingMethod->method->id == 2) {

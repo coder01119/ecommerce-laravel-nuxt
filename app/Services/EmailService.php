@@ -28,8 +28,164 @@ class EmailService
 {
     use WeFactTrait;
 
+    public function sendForceOrderEmail(Order $order, $slug)
+    {
+        $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
+
+        // If Order is created before May 1st, we don't send email
+        $cutOffDate = Carbon::createFromDate(2024, 05, 01); // Adjust the year as necessary
+        if ($order->created_at->lt($cutOffDate)) {
+            Log::info("Order created before May 1st, not sending email for order number: " . $order->order_number);
+            return;
+        }
+
+        if (isset($order->shippingMethod->data)) {
+            $order->shippingMethod->data = json_decode($order->shippingMethod->data);
+        }
+
+        $receiver = $order->billingCustomer->email;
+
+        switch ($slug) {
+            case "order-created":
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
+                Mail::to($receiver)->send(new OrderCreated($order, $pdf));
+                Log::info("Send OrderCreated Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-created",
+                    "name" => 'Order Created',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "order-created-admin":
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
+                $receiver = "reserveringen@huurnu.nl";
+
+                Mail::to($receiver)->send(new OrderCreatedAdmin($order, $pdf));
+                Log::info("Send OrderCreatedAdmin Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-created-admin",
+                    "name" => 'Order Created Admin',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "order-completed-postnl":
+            case "order-completed-afhalen":
+            case "order-completed-other":
+            case "order-completed":
+                Mail::to($receiver)->send(new OrderCompleted($order));
+                Log::info("Send OrderCompleted Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-completed",
+                    "name" => 'Order Completed',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "return-appointment-reminder":
+                Mail::to($receiver)->send(new ReturnAppointmentReminder($order));
+                Log::info("Send ReturnAppointmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "return-appointment-reminder",
+                    "name" => 'Return Appointment Reminder',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "order-gecontroleerd":
+                Mail::to($receiver)->bcc("huurnu.nl+20091983d6@invite.trustpilot.com")->send(new OrderGecontroleerd($order));
+                Log::info("Send OrderGecontroleerd Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "order-gecontroleerd",
+                    "name" => 'Order Gecontroleerd',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "missing-payment":
+                $invoice = $this->downloadInvoice($order);
+                $pdf = base64_decode($invoice['Base64']);
+
+                Mail::to($receiver)->send(new MissingPaymentInvoice($order, $pdf));
+                Log::info("Send MissingPayment Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "missing-payment",
+                    "name" => 'Missing Payment',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "pickup-appoinment-reminder":
+                Mail::to($receiver)->send(new PickupAppoinmentReminder($order));
+                Log::info("Send PickupAppoinmentReminder Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "pickup-appoinment-reminder",
+                    "name" => 'Pickup Appoinment Reminder',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "pickup-appoinment":
+                Mail::to($receiver)->send(new PickupAppoinment($order));
+                Log::info("Send PickupAppoinment Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "pickup-appoinment",
+                    "name" => 'Pickup Appoinment',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            case "return-items":
+                Mail::to($receiver)->send(new ReturnItems($order));
+                Log::info("Send ReturnItems Mail to " . $receiver . " : "   . json_encode($order->order_number));
+
+                OrderEmailHistory::create([
+                    "order_id" => $order->id,
+                    "slug" => "return-items",
+                    "name" => 'Return Items',
+                    "receiver" => $receiver
+                ]);
+
+                break;
+
+            default:
+                break;
+        }
+    }
+
     public function sendOrderEmail(Order $order, $slug)
     {
+        if(OrderEmailHistory::where("order_id", $order->id)->where('slug', $slug)->exists()){
+            return false;
+        }
+
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
         // If Order is created before May 1st, we don't send email
