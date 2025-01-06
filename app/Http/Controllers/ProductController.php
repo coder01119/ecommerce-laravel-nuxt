@@ -69,6 +69,10 @@ class ProductController extends Controller
 
         $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
 
+        if(empty($validated['packing_name']) || $validated['packing_name'] != "" || $validated['packing_name'] != "null"){
+            $validated['packing_name'] = $validated['name'];
+        }
+
         $product = Product::create($validated);
 
         return response()->json($product->load([
@@ -97,6 +101,10 @@ class ProductController extends Controller
             $this->deleteFile($current_thumbnail);
 
             $validated['thumbnail'] = $this->verifyAndUpload($request, 'thumbnail', "images/products");
+        }
+
+        if(empty($validated['packing_name']) || $validated['packing_name'] != "" || $validated['packing_name'] != "null"){
+            $validated['packing_name'] = $validated['name'];
         }
 
         $product->fill($validated)->save();
