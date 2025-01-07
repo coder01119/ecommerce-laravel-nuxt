@@ -53,9 +53,9 @@ trait BoekuwzendingTriat
         if($is_return){
             $shipment->setService("postnl-3085");
         }else if (isset($order->shippingMethod->method->service_code)) {
-            $pickupPoint = $order->shippingMethod->data->sjoeff_pickup_point;
-            if ($pickupPoint != null) {
-                $shipment->setPickupPoint($this->convertPickupPointBuz($pickupPoint));
+            if(!empty($order->shippingMethod->data) && !empty($order->shippingMethod->data->sjoeff_pickup_point)){
+                $pickupPoint = $order->shippingMethod->data->sjoeff_pickup_point;
+                    $shipment->setPickupPoint($this->convertPickupPointBuz($pickupPoint));
             }
             
             $shipment->setService($order->shippingMethod->method->service_code);
