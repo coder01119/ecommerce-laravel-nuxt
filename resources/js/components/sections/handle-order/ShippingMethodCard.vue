@@ -47,39 +47,69 @@ export default {
                         </b-button>
                     </div>
                 </b-card-title>
-                <p
-                    class="fs-xl fw-semibold mb-0"
-                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                <div v-if="order?.shipping_method?.data?.sjoeff_pickup_point">
+                    <p
+                        class="fs-xl fw-semibold mb-0"
+                        v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                    >
+                        {{
+                            order?.shipping_method?.data?.sjoeff_pickup_point
+                                ?.name
+                        }}
+                    </p>
+                    <p
+                        class="fs-xl fw-semibold mb-0"
+                        v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                    >
+                        {{
+                            order?.shipping_method?.data?.sjoeff_pickup_point
+                                ?.address
+                        }}
+                        {{
+                            order?.shipping_method?.data?.sjoeff_pickup_point
+                                ?.house_number
+                        }}
+                    </p>
+                    <p
+                        class="fs-xl fw-semibold mb-0"
+                        v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
+                    >
+                        {{
+                            order?.shipping_method?.data?.sjoeff_pickup_point
+                                ?.city
+                        }}
+                        {{
+                            order?.shipping_method?.data?.sjoeff_pickup_point
+                                ?.postal_code
+                        }}
+                    </p>
+                </div>
+                <div
+                    v-else-if="
+                        order?.shipping_method?.method?.service_code ==
+                        'postnl-3085'
+                    "
                 >
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point?.name
-                    }}
-                </p>
-                <p
-                    class="fs-xl fw-semibold mb-0"
-                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
-                >
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point
-                            ?.address
-                    }}
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point
-                            ?.house_number
-                    }}
-                </p>
-                <p
-                    class="fs-xl fw-semibold mb-0"
-                    v-if="order?.shipping_method?.data?.sjoeff_pickup_point"
-                >
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point?.city
-                    }}
-                    {{
-                        order?.shipping_method?.data?.sjoeff_pickup_point
-                            ?.postal_code
-                    }}
-                </p>
+                    <p class="fw-medium fs-xl mb-1">
+                        {{ order?.shipping_customer?.first_name }}
+                        {{ order?.shipping_customer?.last_name }}
+                        <span v-if="order?.shipping_customer?.company"
+                            >({{ order?.shipping_customer?.company }})</span
+                        >
+                    </p>
+                    <div class="mb-0 fs-xl">
+                        {{ order?.shipping_customer?.address_1 }}
+                        {{ order?.shipping_customer?.address_2 }}
+                    </div>
+                    <p class="mb-0 fs-xl">
+                        {{ order?.shipping_customer?.zipcode }}
+                        {{ order?.shipping_customer?.city }}
+                    </p>
+                    <p class="mb-1 fs-xl">
+                        {{ order?.shipping_customer?.email }} |
+                        {{ order?.shipping_customer?.phone }}
+                    </p>
+                </div>
                 <p
                     class="text-muted mb-1 d-flex justify-content-between align-items-center"
                 >
