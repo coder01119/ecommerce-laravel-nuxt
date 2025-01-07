@@ -92,16 +92,17 @@ export default {
         },
 
         async getOrders() {
-            const queryString = this.searchInput.value
-                ? "&query_string=" + this.searchInput.value
-                : "";
+            if (this.searchInput.value) {
+                const queryString =
+                    "limit=10&page=1&query_string=" + this.searchInput.value;
 
-            await api
-                .get(`/orders?${queryString}`)
-                .then(({ data }) => {
-                    this.placeholderOrders = data;
-                })
-                .catch(({ response: { data } }) => {});
+                await api
+                    .get(`/orders?${queryString}`)
+                    .then(({ data }) => {
+                        this.placeholderOrders = data.data;
+                    })
+                    .catch(({ response: { data } }) => {});
+            }
         },
 
         scanPackageItem(itemNumber) {
@@ -489,6 +490,8 @@ export default {
                         Object.keys(order).length &&
                         (order.shipping_method?.method.service_code ==
                             'transmission' ||
+                            order.shipping_method?.method.service_code ==
+                                'postnl-3085' ||
                             (order.shipping_method?.method.service_code ==
                                 'postnl-3533' &&
                                 order.shipping_method?.data
