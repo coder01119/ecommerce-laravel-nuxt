@@ -59,6 +59,8 @@ class Client
         if($response->getStatusCode() >= 200 && $response->getStatusCode() < 300 ){
             $body = json_decode($response->getBody()->getContents());
 
+            Log::info(print_r($body, true));
+
             return $body->data;
         }else{
             return false;
