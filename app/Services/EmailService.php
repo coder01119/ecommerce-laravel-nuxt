@@ -182,9 +182,9 @@ class EmailService
 
     public function sendOrderEmail(Order $order, $slug)
     {
-        if(OrderEmailHistory::where("order_id", $order->id)->where('slug', $slug)->exists()){
-            return false;
-        }
+        // if(OrderEmailHistory::where("order_id", $order->id)->where('slug', $slug)->exists()){
+        //     return false;
+        // }
 
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
