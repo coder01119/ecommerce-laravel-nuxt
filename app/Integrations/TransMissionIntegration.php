@@ -48,6 +48,31 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
             }
 
             $shipment = $this->client->createShipment($data);
+
+            if(!empty($shipment->transport_number)){
+                // $order_shipment = $order->shipments()->create([
+                //     'shipment_number' => $shipment->transport_number,
+                //     'is_return' => false
+                // ]);
+
+
+    
+                // $labels = $shipment->getLabels();
+                // if ($labels !== null) {
+                //     foreach ($labels as $label) {
+                //         $label = $order->labels()->create([
+                //             'waybill' => $label->getWaybill(),
+                //             'carrier_code' => $shipment->getService(),
+                //             'carrier_title' => 'deprecated',
+                //             'shipment_id' => $order_shipment->id,
+                //         ]);
+    
+                //         $label->statuses()->create([
+                //             'status_id' => 2
+                //         ]);
+                //     }
+                // }
+            }
         }catch (Exception $e){
             Log::error("TransMissionIntegration: " . print_r($e->getMessage(), true));
         }
