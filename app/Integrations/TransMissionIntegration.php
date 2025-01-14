@@ -9,6 +9,7 @@ use App\Traits\TransMissionTriat;
 use App\TransMission\Client;
 use Exception;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class TransMissionIntegration implements ShippingIntegrationInterface{
     use TransMissionTriat;
@@ -37,7 +38,13 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
                 "customer_number" => 2523,
                 "labels" => "PDF",
                 "addresses" => [],
-                "shipment_units" => []
+                "shipment_units" => [],
+                "references" => [
+                    [
+                        "type" => "NRORDER",
+                        "reference" => $order->order_number
+                    ]
+                ]
             ];
     
             $data["addresses"] = $this->getShippingAddress($order->shippingCustomer, false);
@@ -50,29 +57,43 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
             $shipment = $this->client->createShipment($data);
 
             if(!empty($shipment->transport_number)){
-                // $order_shipment = $order->shipments()->create([
-                //     'shipment_number' => $shipment->transport_number,
-                //     'is_return' => false
-                // ]);
+                if(!ModelsShipment::where('shipment_number', $shipment->transport_number)->exists()){
+                    $order_shipment = $order->shipments()->create([
+                        'shipment_number' => $shipment->transport_number,
+                        'is_return' => false
+                    ]);
+                }else{
+                    $order_shipment = ModelsShipment::where('shipment_number', $shipment->transport_number)->first();
+                }
 
+                $currentCountLabels = $order_shipment->labels()->count();
 
+                for ($index = $currentCountLabels + 1; $index <= $count_labels + $currentCountLabels; $index++) {
+                    $labelWaybill = $shipment->transport_number;
+
+                    if($index < 10){
+                        $labelWaybill .= "00" . $index;
+                    }else if($index >= 10 && $index < 100){
+                        $labelWaybill .= "0" . $index;
+                    }else{
+                        $labelWaybill .= $index;
+                    }
+
+                    $label = $order->labels()->create([
+                        'waybill' => $labelWaybill,
+                        'carrier_code' => "transmission",
+                        'carrier_title' => 'deprecated',
+                        'shipment_id' => $order_shipment->id,
+                    ]);
     
-                // $labels = $shipment->getLabels();
-                // if ($labels !== null) {
-                //     foreach ($labels as $label) {
-                //         $label = $order->labels()->create([
-                //             'waybill' => $label->getWaybill(),
-                //             'carrier_code' => $shipment->getService(),
-                //             'carrier_title' => 'deprecated',
-                //             'shipment_id' => $order_shipment->id,
-                //         ]);
-    
-                //         $label->statuses()->create([
-                //             'status_id' => 2
-                //         ]);
-                //     }
-                // }
+                    $label->statuses()->create([
+                        'status_id' => 2
+                    ]);
+                }
+
+                Storage::disk('public')->put('labels/transmission/' . $shipment->transport_number . '.pdf', base64_decode($shipment->labels->label_content));
             }
+
         }catch (Exception $e){
             Log::error("TransMissionIntegration: " . print_r($e->getMessage(), true));
         }
@@ -90,10 +111,16 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
                 "customer_number" => 2523,
                 "labels" => "PDF",
                 "addresses" => [],
-                "shipment_units" => []
+                "shipment_units" => [],
+                "references" => [
+                    [
+                        "type" => "NRORDER",
+                        "reference" => $order->order_number . "R"
+                    ]
+                ]
             ];
     
-            $data["addresses"] = $this->getShippingAddress($order->shippingCustomer, false);
+            $data["addresses"] = $this->getShippingAddress($order->shippingCustomer, true);
     
             $packageItem = $order->shippingMethod->method;
             for($i = 1; $i <= $count_labels; $i++){
@@ -101,6 +128,44 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
             }
 
             $shipment = $this->client->createShipment($data);
+
+            if(!empty($shipment->transport_number)){
+                if(!ModelsShipment::where('shipment_number', $shipment->transport_number)->exists()){
+                    $order_shipment = $order->shipments()->create([
+                        'shipment_number' => $shipment->transport_number,
+                        'is_return' => true
+                    ]);
+                }else{
+                    $order_shipment = ModelsShipment::where('shipment_number', $shipment->transport_number)->first();
+                }
+
+                $currentCountLabels = $order_shipment->labels()->count();
+
+                for ($index = $currentCountLabels + 1; $index <= $count_labels + $currentCountLabels; $index++) {
+                    $labelWaybill = $shipment->transport_number;
+
+                    if($index < 10){
+                        $labelWaybill .= "00" . $index;
+                    }else if($index >= 10 && $index < 100){
+                        $labelWaybill .= "0" . $index;
+                    }else{
+                        $labelWaybill .= $index;
+                    }
+
+                    $label = $order->labels()->create([
+                        'waybill' => $labelWaybill,
+                        'carrier_code' => "transmission",
+                        'carrier_title' => 'deprecated',
+                        'shipment_id' => $order_shipment->id,
+                    ]);
+    
+                    $label->statuses()->create([
+                        'status_id' => 2
+                    ]);
+                }
+
+                Storage::disk('public')->put('labels/transmission/' . $shipment->transport_number . '.pdf', base64_decode($shipment->labels->label_content));
+            }
         }catch (Exception $e){
             Log::error("TransMissionIntegration: " . print_r($e->getMessage(), true));
         }
@@ -126,7 +191,7 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
     }
 
     public function downloadLabel($shipment_id){
-        
+        return Storage::disk('public')->get('labels/transmission/' . $shipment_id . '.pdf');
     }
 
     public function handleLabelUpdate(ModelsShipment $shipment, mixed $data){

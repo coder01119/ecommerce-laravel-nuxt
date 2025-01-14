@@ -17,9 +17,15 @@ class ShipmentController extends Controller
         $return = null;
 
         try {
-            $boekuwzending = resolve("boekuwzending");
+            $order = $shipment->order()->first();
 
-            $return = $boekuwzending->downloadLabel($shipment->shipment_number);
+            if($order->shippingMethod->method->service_code == "transmission"){
+                $shipment_service = resolve("transmission");
+            }else{
+                $shipment_service = resolve("boekuwzending");
+            }
+
+            $return = $shipment_service->downloadLabel($shipment->shipment_number);
         } catch (Exception $e) {
             Log::error("Error downloading Boekuwzending Label: " . $e->getMessage());
         }
