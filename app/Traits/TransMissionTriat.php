@@ -91,15 +91,15 @@ trait TransMissionTriat
             $consignor = [
                 "type" => "consignor",
                 "name" => "Daniek de Groot",
-                "address1" => "Tjalk",
-                "housenumber" => "6",
-                "postalcode" => "2481CS",
+                "address1" => "A de Graaflaan",
+                "housenumber" => "5",
+                "postalcode" => "2481KL",
                 "city" => "Woubrugge",
                 "country_code" => "NL",
                 "contact" => [
                     "language" => "NL",
                     "name" => "Daniek de Groot",
-                    "email_address" => "pakketten@huurbijdaniek.nl",
+                    "email_address" => "Pakketten@huurnu.nl",
                 ]
             ];
         }
@@ -128,15 +128,15 @@ trait TransMissionTriat
             $loading = [
                 "type" => "loading",
                 "name" => "Daniek de Groot",
-                "address1" => "Tjalk",
-                "housenumber" => "6",
-                "postalcode" => "2481CS",
+                "address1" => "A de Graaflaan",
+                "housenumber" => "5",
+                "postalcode" => "2481KL",
                 "city" => "Woubrugge",
                 "country_code" => "NL",
                 "contact" => [
                     "language" => "NL",
                     "name" => "Daniek de Groot",
-                    "email_address" => "pakketten@huurbijdaniek.nl",
+                    "email_address" => "Pakketten@huurnu.nl",
                 ]
             ];
         }
@@ -157,7 +157,7 @@ trait TransMissionTriat
                 "contact" => [
                     "language" => "NL",
                     "name" => "Daniek de Groot",
-                    "email_address" => "pakketten@huurbijdaniek.nl",
+                    "email_address" => "Pakketten@huurnu.nl",
                 ]
             ];
         }else{
@@ -185,7 +185,7 @@ trait TransMissionTriat
         $item = [
             "unit_number" => $unitNumber,
             "description" => "",
-            "unit_type" => "EP",
+            "unit_type" => "COL",
             "measurements" => [
                 "weight" => (isset($packageItem->weight) && $packageItem->weight > 0) ? $packageItem->weight : 20,
                 "length" => (isset($packageItem->length) && $packageItem->length > 0) ? $packageItem->length : 20,
