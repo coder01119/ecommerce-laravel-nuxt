@@ -829,25 +829,9 @@ class OrderController extends Controller
     {
         $order->load(["billingCustomer", "shippingCustomer", "status", "shippingMethod", "items", "paymentMethod"]);
 
+        $packing_slip = $this->generatePackingSlipDomPDF($order); 
 
-        // Load the HTML template
-        $html = view('templates.packing_slip.packing_slip_template', compact('order'))->render();
-
-        $options = new Options();
-        $options->set('isRemoteEnabled', true);
-        // Create a new Dompdf instance
-        $dompdf = new Dompdf($options);
-        $dompdf->setPaper('A4', 'portrait'); // Replace 'A4' with your desired paper size ('letter', 'legal', etc.)
-        // Set the PDF content
-        $dompdf->loadHtml($html);
-
-        // (Optional) Set any additional configuration options for Dompdf
-
-        // Render the PDF
-        $dompdf->render();
-
-        // Generate and return the PDF as a response
-        return $dompdf->stream('packing_slip.pdf');
+        return $packing_slip->stream('packing_slip.pdf');
     }
 
     public function sendOrderEmail(Order $order, $template)

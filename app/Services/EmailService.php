@@ -17,6 +17,7 @@ use App\Mail\ReturnAppointmentReminder;
 use App\Mail\ReturnItems;
 use App\Models\Order;
 use App\Models\OrderEmailHistory;
+use App\Traits\OrderTrait;
 use App\Traits\WeFactTrait;
 use Carbon\Carbon;
 // use Dompdf\Dompdf;
@@ -26,7 +27,7 @@ use Illuminate\Support\Facades\Mail;
 
 class EmailService
 {
-    use WeFactTrait;
+    use WeFactTrait, OrderTrait;
 
     public function sendForceOrderEmail(Order $order, $slug)
     {
@@ -63,10 +64,14 @@ class EmailService
 
             case "order-created-admin":
                 $invoice = $this->downloadInvoice($order);
-                $pdf = base64_decode($invoice['Base64']);
-                $receiver = "reserveringen@huurnu.nl";
+                $invoice_pdf = base64_decode($invoice['Base64']);
+                
+                $packing_slip = $this->generatePackingSlipDomPDF($order);
+                $packing_slip_pdf = base64_decode($packing_slip->output());
 
-                Mail::to($receiver)->send(new OrderCreatedAdmin($order, $pdf));
+                $receiver = "ilia.gumeniuk2018@gmail.com";
+
+                Mail::to($receiver)->send(new OrderCreatedAdmin($order, $invoice_pdf, $packing_slip_pdf));
                 Log::info("Send OrderCreatedAdmin Mail to " . $receiver . " : "   . json_encode($order->order_number));
 
                 OrderEmailHistory::create([
@@ -219,10 +224,14 @@ class EmailService
 
             case "order-created-admin":
                 $invoice = $this->downloadInvoice($order);
-                $pdf = base64_decode($invoice['Base64']);
+                $invoice_pdf = base64_decode($invoice['Base64']);
+
+                $packing_slip = $this->generatePackingSlipDomPDF($order);
+                $packing_slip_pdf = base64_decode($packing_slip->output());
+
                 $receiver = "reserveringen@huurnu.nl";
 
-                Mail::to($receiver)->send(new OrderCreatedAdmin($order, $pdf));
+                Mail::to($receiver)->send(new OrderCreatedAdmin($order, $invoice_pdf, $packing_slip_pdf));
                 Log::info("Send OrderCreatedAdmin Mail to " . $receiver . " : "   . json_encode($order->order_number));
 
                 OrderEmailHistory::create([
