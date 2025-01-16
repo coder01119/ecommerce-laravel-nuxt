@@ -69,7 +69,7 @@ class EmailService
                 $packing_slip = $this->generatePackingSlipDomPDF($order);
                 $packing_slip_pdf = base64_decode($packing_slip->output());
 
-                $receiver = "ilia.gumeniuk2018@gmail.com";
+                $receiver = "reserveringen@huurnu.nl";
 
                 Mail::to($receiver)->send(new OrderCreatedAdmin($order, $invoice_pdf, $packing_slip_pdf));
                 Log::info("Send OrderCreatedAdmin Mail to " . $receiver . " : "   . json_encode($order->order_number));
