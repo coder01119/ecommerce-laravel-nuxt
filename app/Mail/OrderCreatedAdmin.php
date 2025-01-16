@@ -14,17 +14,19 @@ class OrderCreatedAdmin extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $invoicePDF;
+    public $invoice;
+    public $packing_slip;
 
     /**
      * Create a new message instance.
      */
     public function __construct(
         public Order $order,
-        $pdf
-
+        $invoice,
+        $packing_slip
     ) {
-        $this->invoicePDF = $pdf;
+        $this->invoice = $invoice;
+        $this->packing_slip = $packing_slip;
     }
 
     /**
@@ -58,7 +60,9 @@ class OrderCreatedAdmin extends Mailable
     public function attachments(): array
     {
         return [
-            Attachment::fromData(fn () => $this->invoicePDF, 'Factuur-' . $this->order->wefact_invoice_number . '.pdf')
+            Attachment::fromData(fn () => $this->invoice, 'Factuur-' . $this->order->wefact_invoice_number . '.pdf')
+                ->withMime('application/pdf'),
+            Attachment::fromData(fn () => $this->packing_slip, 'Packing-Slip-' . $this->order->order_number . '.pdf')
                 ->withMime('application/pdf'),
         ];
     }

@@ -11,6 +11,8 @@ use App\Models\ShippingMethod;
 use DateTime;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 
 trait OrderTrait
 {
@@ -322,5 +324,19 @@ trait OrderTrait
 
     public function getNextInvoiceNumber(){
         return Order::withTrashed()->max("invoice_number") + 1;
+    }
+
+    public function generatePackingSlipDomPDF(Order $order){
+        $html = view('templates.packing_slip.packing_slip_template', compact('order'))->render();
+
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        $dompdf = new Dompdf($options);
+        $dompdf->setPaper('A4', 'portrait'); 
+        $dompdf->loadHtml($html);
+
+        $dompdf->render();
+
+        return $dompdf;
     }
 }
