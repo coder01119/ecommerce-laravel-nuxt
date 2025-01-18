@@ -459,7 +459,19 @@ export default {
 
                 <b-row v-if="Object.keys(order).length">
                     <b-col sm="12">
-                        <h3>Order #{{ order.order_number }}</h3>
+                        <div class="d-flex align-items-end">
+                            <h3>Order #{{ order.order_number }}</h3>
+                            <h4 class="ms-5">
+                                {{ formatDateYMD(order?.date_start) }}
+                                {{
+                                    order?.date_start != order?.date_end
+                                        ? `tot ${formatDateYMD(
+                                              order?.date_end
+                                          )}`
+                                        : ""
+                                }}
+                            </h4>
+                        </div>
                     </b-col>
                 </b-row>
 
