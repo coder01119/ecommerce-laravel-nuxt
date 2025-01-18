@@ -156,6 +156,22 @@ class WeFactIntegration
         return null;
     }
 
+    // WeFact API Doc: https://www.wefact.nl/api/facturen/credit/
+    public function creditInvoice(Order $order)
+    {
+        $parameters = [
+            "InvoiceCode" => $order->wefact_invoice_number
+        ];
+
+        $response = $this->sendRequest('invoice', 'credit', $parameters);
+
+        if ($response['status'] == 'success' && isset($response['invoice'])) {
+            return $response['invoice'];
+        }
+
+        return false;
+    }
+    
     public function sendByEmail(Order $order)
     {
         $parameters = [
@@ -200,20 +216,7 @@ class WeFactIntegration
         return false;
     }
 
-    public function creditInvoice(Order $order)
-    {
-        $parameters = [
-            "InvoiceCode" => $order->wefact_invoice_number
-        ];
-
-        $response = $this->sendRequest('invoice', 'credit', $parameters);
-
-        if ($response['status'] == 'success' && isset($response['invoice'])) {
-            return $response['invoice'];
-        }
-
-        return false;
-    }
+    
 
     public function markInvoiceAsUnpaid(Order $order)
     {

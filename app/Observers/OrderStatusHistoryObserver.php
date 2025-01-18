@@ -6,6 +6,7 @@ use App\Models\OrderStatusHistory;
 use App\Services\EmailService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Integrations\WeFactIntegration;
 
 class OrderStatusHistoryObserver
 {
@@ -22,6 +23,7 @@ class OrderStatusHistoryObserver
         Log::info("OrderStatusHistoryObserver: " . json_encode($order->order_number) . " " .  $order_history->status_id . " "  . json_encode($order));
 
         $emailService = new EmailService();
+        $weFact = new WeFactIntegration();
         // Send email to customer
         try {
             switch ($order->status->slug) {
@@ -60,6 +62,12 @@ class OrderStatusHistoryObserver
                 case 'gecontroleerd':
                     Log::info("OrderStatusHistoryObserver - gecontroleerd: " . json_encode($order));
                     $emailService->sendOrderEmail($order, "order-gecontroleerd");
+                    break;
+                    // Then you need to write here new case for status. And here you need to use new method creditInvoice.
+                    // To get slug of order status you can go to admin panel. For this order status is 	geannuleerd-met-kennis
+                case 'geannuleerd-met-kennis':
+                    Log::info("OrderStatusHistoryObserver - geannuleerd-met-kennis: " . json_encode($order));
+                    $weFact->creditInvoice($order);
                     break;
                 default:
                     // default case
