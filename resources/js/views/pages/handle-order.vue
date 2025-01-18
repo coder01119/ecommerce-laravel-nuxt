@@ -43,6 +43,12 @@ export default {
             lastTime: Date.now(),
         },
         isMapOpen: false,
+        labelPrint: {
+            transmission: {
+                loading_date: null,
+                pickup_date: null,
+            },
+        },
     },
     mounted() {
         // Attach a click event listener to the document
@@ -328,8 +334,6 @@ export default {
                     .then(({ data }) => {
                         this.order = data;
 
-                        console.log(data);
-
                         if (data?.shipping_method?.data) {
                             this.order.shipping_method.data = JSON.parse(
                                 data.shipping_method.data
@@ -510,7 +514,7 @@ export default {
                                 <b-input-group>
                                     <b-input-group-prepend>
                                         <button
-                                            class="w-100 btn btn-primary btn-sm"
+                                            class="w-100 btn btn-primary btn-sm rounded-0"
                                             @click="
                                                 () =>
                                                     print.countLabels - 1 > 0

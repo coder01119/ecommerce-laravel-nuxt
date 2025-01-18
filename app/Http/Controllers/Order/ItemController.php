@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Order;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\AttachAttributeValueRequest;
 use App\Http\Requests\StoreOrderItemRequest;
 use App\Http\Requests\UpdateOrderItemRequest;
@@ -13,7 +14,7 @@ use App\Models\Product;
 use DateTime;
 use Illuminate\Database\Eloquent\Builder;
 
-class OrderItemController extends Controller
+class ItemController extends Controller
 {
     public function index(Order $order)
     {

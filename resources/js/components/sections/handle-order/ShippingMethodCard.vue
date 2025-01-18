@@ -1,4 +1,5 @@
 <script>
+import api from "../../../utils/api";
 import buz_logo from "./../../../../images/buz_logo.jpg";
 
 export default {
@@ -9,10 +10,62 @@ export default {
         },
     },
     emits: ["open-pickup-points-map"],
+    computed: {
+        method() {
+            return this.order?.shipping_method?.method;
+        },
+
+        methodData() {
+            return this.order?.shipping_method?.data;
+        },
+    },
     data() {
         return {
             buz_logo,
+            transmission: {
+                loading_date: null,
+                pickup_date: null,
+            },
         };
+    },
+    mounted() {
+        console.log(this.methodData);
+
+        let loadingDate = null;
+        if (!this.methodData?.loading_date) {
+            loadingDate = new Date(this.order.date_start);
+            loadingDate.setDate(
+                loadingDate.getDate() - this.method.amount_days_before
+            );
+        } else {
+            loadingDate = new Date(this.methodData.loading_date);
+        }
+
+        let pickupDate = null;
+        if (!this.methodData?.pickup_date) {
+            pickupDate = new Date(this.order.date_end);
+            pickupDate.setDate(
+                pickupDate.getDate() + this.method.amount_days_after
+            );
+        } else {
+            pickupDate = new Date(this.methodData.pickup_date);
+        }
+
+        this.transmission.loading_date = this.formatDateToISO(loadingDate);
+        this.transmission.pickup_date = this.formatDateToISO(pickupDate);
+    },
+    watch: {
+        transmission: {
+            async handler() {
+                await api.post(`/orders/${this.order.id}/shipping/data`, {
+                    data: {
+                        loading_date: this.transmission.loading_date,
+                        pickup_date: this.transmission.pickup_date,
+                    },
+                });
+            },
+            deep: true,
+        },
     },
 };
 </script>
@@ -110,6 +163,84 @@ export default {
                         {{ order?.shipping_customer?.phone }}
                     </p>
                 </div>
+                <div v-else-if="method?.service_code == 'transmission'">
+                    <div class="flex-grow-1">
+                        <p class="fw-medium fs-xl mb-1">
+                            <span data-name="first_name">{{
+                                order?.shipping_customer?.first_name
+                            }}</span>
+                            <span
+                                data-name="last_name"
+                                class="d-inline-block px-1"
+                                >{{ order?.shipping_customer?.last_name }}</span
+                            >
+                            <span
+                                class="d-inline-block px-1"
+                                v-if="order?.shipping_customer?.company"
+                            >
+                                (<span data-name="company">{{
+                                    order?.shipping_customer?.company
+                                }}</span
+                                >)
+                            </span>
+                        </p>
+                        <div class="mb-0 fs-xl">
+                            <span data-name="address_1">{{
+                                order?.shipping_customer?.address_1
+                            }}</span>
+                            <span
+                                data-name="address_2"
+                                class="d-inline-block px-2"
+                                >{{ order?.shipping_customer?.address_2 }}</span
+                            >
+                        </div>
+                        <p class="mb-0 fs-xl">
+                            <span data-name="zipcode">{{
+                                order?.shipping_customer?.zipcode
+                            }}</span>
+                            <span
+                                data-name="city"
+                                class="d-inline-block px-2"
+                                >{{ order?.shipping_customer?.city }}</span
+                            >
+                        </p>
+                        <p class="mb-1 fs-xl">
+                            <span data-name="email">{{
+                                order?.shipping_customer?.email
+                            }}</span>
+                            |
+                            <span data-name="phone">{{
+                                order?.shipping_customer?.phone
+                            }}</span>
+                        </p>
+                    </div>
+
+                    <div class="d-flex gap-3 mt-4">
+                        <div class="flex-grow-1 fw-medium">
+                            <label for="loading_date" class="form-label fs-md">
+                                Loading Date Of Label
+                            </label>
+
+                            <b-form-input
+                                type="date"
+                                id="loading_date"
+                                v-model="transmission.loading_date"
+                            ></b-form-input>
+                        </div>
+
+                        <div class="flex-grow-1">
+                            <label for="pickup_date" class="form-label fs-md">
+                                Loading Date Of Return Label
+                            </label>
+
+                            <b-form-input
+                                type="date"
+                                id="pickup_date"
+                                v-model="transmission.pickup_date"
+                            ></b-form-input>
+                        </div>
+                    </div>
+                </div>
                 <p
                     class="text-muted mb-1 d-flex justify-content-between align-items-center"
                 >
@@ -134,6 +265,7 @@ export default {
                     "
                     target="_blank"
                     class="position-absolute bottom-0 end-0 m-4 p-0"
+                    v-if="method?.service_code?.includes('postnl')"
                 >
                     <img
                         :src="buz_logo"

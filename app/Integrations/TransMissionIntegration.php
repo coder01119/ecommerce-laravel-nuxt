@@ -32,9 +32,12 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
         Log::info('TransMission Create Shipment');
 
         try{
+            $shippingData = json_decode($order->shippingMethod->data);
+
             $data = [
                 "type" => "T",
                 "depot_number" => "2700",
+                'date' => $shippingData->loading_date,
                 "customer_number" => 2523,
                 "labels" => "PDF",
                 "addresses" => [],
@@ -47,7 +50,7 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
                 ]
             ];
     
-            $data["addresses"] = $this->getShippingAddress($order->shippingCustomer, false);
+            $data["addresses"] = $this->getShippingAddress($order, false);
     
             $packageItem = $order->shippingMethod->method;
             for($i = 1; $i <= $count_labels; $i++){
@@ -105,27 +108,32 @@ class TransMissionIntegration implements ShippingIntegrationInterface{
         Log::info('TransMission Create Shipment');
 
         try{
+            $shippingData = json_decode($order->shippingMethod->data);
+
             $data = [
-                "type" => "T",
+                "type" => "A",
                 "depot_number" => "2700",
                 "customer_number" => 2523,
                 "labels" => "PDF",
+                'date' => $shippingData->pickup_date,
                 "addresses" => [],
                 "shipment_units" => [],
                 "references" => [
                     [
                         "type" => "NRORDER",
-                        "reference" => $order->order_number . "R"
+                        "reference" => $order->order_number
                     ]
                 ]
             ];
     
-            $data["addresses"] = $this->getShippingAddress($order->shippingCustomer, true);
+            $data["addresses"] = $this->getShippingAddress($order, true);
     
             $packageItem = $order->shippingMethod->method;
             for($i = 1; $i <= $count_labels; $i++){
                 $data["shipment_units"][] = $this->getItem($packageItem, $i);
             }
+
+            Log::info("Transmission return label data: " . print_r($data, true));
 
             $shipment = $this->client->createShipment($data);
 

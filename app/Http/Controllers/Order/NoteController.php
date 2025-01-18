@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Order;
 
+use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderNote;
 use Illuminate\Http\Request;
 
-class OrderNoteController extends Controller
+class NoteController extends Controller
 {
     public function index(Order $order){
         return response()->json($order->notes()->get(), 200);
