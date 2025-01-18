@@ -69,6 +69,9 @@ class OrderStatusHistoryObserver
                     Log::info("OrderStatusHistoryObserver - geannuleerd-met-kennis: " . json_encode($order));
                     $weFact->creditInvoice($order);
                     break;
+                case 'Order-kinderfeestje':
+                    Log::info("OrderStatusHistoryObserver - Order-kinderfeestje: " . json_encode($order));
+                    break;
                 default:
                     // default case
                     break;
