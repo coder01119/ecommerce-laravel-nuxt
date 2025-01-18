@@ -62,123 +62,103 @@ trait TransMissionTriat
         return $shipment;
     }
 
-    public function getShippingAddress(Customer $customer, $is_return){
+    public function getShippingAddress(Order $order, $is_return){
+        $customer = $order->shippingCustomer;
+        $shippingData = json_decode($order->shippingMethod->data);
+
+        if($is_return){
+            return [
+                $this->getShippingPickup($customer, $shippingData->pickup_date),
+            ];
+        }
+
         return [
-            $this->getShippingConsignor($customer, $is_return),
-            $this->getShippingLoading($customer, $is_return),
-            $this->getShippingDelivery($customer, $is_return),
+            $this->getShippingConsignor(),
+            $this->getShippingLoading($shippingData->loading_date),
+            $this->getShippingDelivery($customer),
         ];
     }
 
-    public function getShippingConsignor(Customer $customer, $is_return){
-        if($is_return){
-            $consignor = [
-                "type" => "consignor",
-                "name" => $customer->full_name,
-                "address1" => $customer->address_1,
-                "housenumber" => $customer->address_2,
-                "postalcode" => $customer->zipcode,
-                "city" => $customer->city,
-                "country_code" => $customer->country,
-                "contact" => [
-                    "language" => "NL",
-                    "name" => $customer->full_name,
-                    "phonenumber" => $customer->phone,
-                    "email_address" => $customer->email,
-                ]
-            ];
-        }else{
-            $consignor = [
-                "type" => "consignor",
+    public function getShippingConsignor(){
+        $consignor = [
+            "type" => "consignor",
+            "name" => "Daniek de Groot",
+            "address1" => "A de Graaflaan",
+            "housenumber" => "5",
+            "postalcode" => "2481KL",
+            "city" => "Woubrugge",
+            "country_code" => "NL",
+            "contact" => [
+                "language" => "NL",
                 "name" => "Daniek de Groot",
-                "address1" => "A de Graaflaan",
-                "housenumber" => "5",
-                "postalcode" => "2481KL",
-                "city" => "Woubrugge",
-                "country_code" => "NL",
-                "contact" => [
-                    "language" => "NL",
-                    "name" => "Daniek de Groot",
-                    "email_address" => "Pakketten@huurnu.nl",
-                ]
-            ];
-        }
+                "email_address" => "Pakketten@huurnu.nl",
+            ]
+        ];
+        
 
         return $consignor;
     }
 
-    public function getShippingLoading(Customer $customer, $is_return){
-        if($is_return){
-            $loading = [
-                "type" => "loading",
-                "name" => $customer->full_name,
-                "address1" => $customer->address_1,
-                "housenumber" => $customer->address_2,
-                "postalcode" => $customer->zipcode,
-                "city" => $customer->city,
-                "country_code" => $customer->country,
-                "contact" => [
-                    "language" => "NL",
-                    "name" => $customer->full_name,
-                    "phonenumber" => $customer->phone,
-                    "email_address" => $customer->email,
-                ]
-            ];
-        }else{
-            $loading = [
-                "type" => "loading",
+    public function getShippingLoading($date){
+        $loading = [
+            "type" => "loading",
+            "name" => "Daniek de Groot",
+            "address1" => "A de Graaflaan",
+            "housenumber" => "5",
+            "postalcode" => "2481KL",
+            "city" => "Woubrugge",
+            "country_code" => "NL",
+            "date" => $date,
+            "contact" => [
+                "language" => "NL",
                 "name" => "Daniek de Groot",
-                "address1" => "A de Graaflaan",
-                "housenumber" => "5",
-                "postalcode" => "2481KL",
-                "city" => "Woubrugge",
-                "country_code" => "NL",
-                "contact" => [
-                    "language" => "NL",
-                    "name" => "Daniek de Groot",
-                    "email_address" => "Pakketten@huurnu.nl",
-                ]
-            ];
-        }
+                "email_address" => "Pakketten@huurnu.nl",
+            ]
+        ];
 
         return $loading;
     }
 
-    public function getShippingDelivery(Customer $customer, $is_return){
-        if($is_return){
-            $delivery = [
-                "type" => "delivery",
-                "name" => "Daniek de Groot",
-                "address1" => "A de Graaflaan",
-                "housenumber" => "5",
-                "postalcode" => "2481KL",
-                "city" => "Woubrugge",
-                "country_code" => "NL",
-                "contact" => [
-                    "language" => "NL",
-                    "name" => "Daniek de Groot",
-                    "email_address" => "Pakketten@huurnu.nl",
-                ]
-            ];
-        }else{
-            $delivery = [
-                "type" => "delivery",
+    public function getShippingDelivery(Customer $customer){
+        $delivery = [
+            "type" => "delivery",
+            "name" => $customer->full_name,
+            "address1" => $customer->address_1,
+            "housenumber" => $customer->address_2,
+            "postalcode" => $customer->zipcode,
+            "city" => $customer->city,
+            "country_code" => $customer->country,
+            "contact" => [
+                "language" => "NL",
                 "name" => $customer->full_name,
-                "address1" => $customer->address_1,
-                "housenumber" => $customer->address_2,
-                "postalcode" => $customer->zipcode,
-                "city" => $customer->city,
-                "country_code" => $customer->country,
-                "contact" => [
-                    "language" => "NL",
-                    "name" => $customer->full_name,
-                    "phonenumber" => $customer->phone,
-                    "email_address" => $customer->email,
-                ]
-            ];
-        }
+                "phonenumber" => $customer->phone,
+                "email_address" => $customer->email,
+            ]
+        ];
 
         return $delivery;
+    }
+
+    public function getShippingPickup(Customer $customer, $date){
+        $pickup = [
+            "type" => "pickup",
+            "name" => $customer->full_name,
+            "name2" => $customer->full_name,
+            "address1" => $customer->address_1,
+            "housenumber" => $customer->address_2,
+            "postalcode" => $customer->zipcode,
+            "city" => $customer->city,
+            "country_code" => $customer->country,
+            "date" => $date,
+            "contact" => [
+                "language" => "NL",
+                "name" => $customer->full_name,
+                "phonenumber" => $customer->phone,
+                "email_address" => $customer->email,
+            ]
+        ];
+
+        return $pickup;
     }
 
     public function getItem($packageItem, ?int $unitNumber){

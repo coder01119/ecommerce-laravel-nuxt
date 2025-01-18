@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Order;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\AttachCouponOrderRequest;
 use App\Http\Requests\CreateOrderRequest;
 use App\Http\Requests\CreateShipmentRequest;
@@ -199,7 +200,6 @@ class OrderController extends Controller
 
         return response()->json($orders, 201);
     }
-
 
     public function indexOrderCount(Request $request)
     {
@@ -535,6 +535,19 @@ class OrderController extends Controller
         $shipping_method = ShippingMethod::find($validated['shipping_method_id']);
         $shipping_cost_str = $shipping_method->cost;
 
+        if(!empty($shipping_method->service_code) && $shipping_method->service_code == "transmission"){
+            $loading_date = new DateTime($order->date_start);
+            $loading_date->modify("-" . $shipping_method->amount_days_before . " days");
+
+            $pickup_date = new DateTime($order->date_end);
+            $pickup_date->modify("+" . $shipping_method->amount_days_after . " days");
+
+            $validated['data'] = json_encode([
+                "loading_date" => $loading_date->format("Y-m-d"),
+                "pickup_date" => $pickup_date->format("Y-m-d")
+            ]);
+        }
+
         $validated['total'] = $this->costCalculation($shipping_cost_str, $order->items, $order->shippingCustomer->full_address, $order->total);
         $validated["tax_total"] = ($validated['total'] / 1.21) * 0.21;
 
@@ -572,6 +585,29 @@ class OrderController extends Controller
         $order->shippingMethod()->update(
             [
                 "data" => json_encode($shipping_data)
+            ]
+        );
+
+        $order->save();
+
+        return response()->json($order->load(
+            [
+                "packageItems", 
+                "labels", 
+                "shipments",
+                "shippingMethod"
+            ]), 201);
+    }
+
+    public function setShippingData(Request $request, Order $order)
+    {
+        $validated = $request->validate([
+            'data' => 'array'
+        ]);
+
+        $order->shippingMethod()->update(
+            [
+                "data" => json_encode($validated['data'])
             ]
         );
 

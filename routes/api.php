@@ -14,11 +14,11 @@ use App\Http\Controllers\EmailController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\IntegrationController;
 use App\Http\Controllers\LabelController;
-use App\Http\Controllers\OrderBundleController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\OrderItemController;
-use App\Http\Controllers\OrderNoteController;
-use App\Http\Controllers\OrderStatusController;
+use App\Http\Controllers\Order\BundleController as OrderBundleController;
+use App\Http\Controllers\Order\OrderController;
+use App\Http\Controllers\Order\ItemController as OrderItemController;
+use App\Http\Controllers\Order\NoteController as OrderNoteController;
+use App\Http\Controllers\Order\StatusController as OrderStatusController;
 use App\Http\Controllers\PackageItemController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\PickupPointController;
@@ -206,11 +206,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put("{order}", "update")->withTrashed();
             Route::post("{order}/restore", "restore")->withTrashed();
 
-            Route::get("{order}/shipping", "indexShippingMethod")->withTrashed();
-            Route::post("{order}/shipping", "setShippingMethod")->withTrashed();
-            Route::put("{order}/pickup-point", "setPickupPoint")->withTrashed();
-            Route::delete("{order}/shipping", "destroyShippingMethod")->withTrashed();
-            Route::post("{order}/shipping/{shipping_method}/calculate", "calculateShippingCost")->withTrashed();
+            Route::get("{order}/shipping", "indexShippingMethod");
+            Route::post("{order}/shipping", "setShippingMethod");
+            Route::post("{order}/shipping/data", "setShippingData");
+            Route::put("{order}/pickup-point", "setPickupPoint");
+            Route::delete("{order}/shipping", "destroyShippingMethod");
+            Route::post("{order}/shipping/{shipping_method}/calculate", "calculateShippingCost");
 
             Route::get("{order}/payment", "indexPaymentMethod")->withTrashed();
             Route::post("{order}/payment", "setPaymentMethod")->withTrashed();

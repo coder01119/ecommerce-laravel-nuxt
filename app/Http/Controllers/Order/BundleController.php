@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Order;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderBundleRequest;
 use App\Http\Requests\UpdateOrderBundleRequest;
 use App\Models\Bundle;
@@ -10,7 +11,7 @@ use App\Models\OrderBundle;
 use App\Models\Product;
 use DateTime;
 
-class OrderBundleController extends Controller
+class BundleController extends Controller
 {
     public function index(Order $order)
     {
